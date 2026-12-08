@@ -3,10 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TOEIC Vol.5 – LC & RC Vocabulary · 1600 từ</title>
-    <meta name="description" content="Ôn tập 1600 từ vựng TOEIC ETS Vol.5 phần Listening và Reading với flashcard, phiên âm IPA, quiz luyện tập" />
+    <title>TOEIC Vol.5 – LC · RC · Bổ sung</title>
+    <meta name="description" content="Ôn tập từ vựng TOEIC ETS Vol.5 phần Listening, Reading và 30 chủ đề từ vựng thông dụng với flashcard, phiên âm, quiz và lịch ôn tự động" />
+    <meta name="theme-color" content="#F4EFE5" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='12' fill='%23F4EFE5'/%3E%3Ctext x='50' y='72' font-family='Georgia,serif' font-size='60' text-anchor='middle' fill='%231F5A45'%3ET%3C/text%3E%3C/svg%3E" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -22,7 +24,7 @@
         --gold: #ffc947;
         --purple: #a78bfa;
         --text: #dde3f8;
-        --muted: #6b77a0;
+        --muted: #7480a8;
         --muted2: #8892b8;
         --lc-color: #ff6b6b;
         --rc-color: #4f8fff;
@@ -32,7 +34,7 @@
       body {
         background: var(--bg);
         color: var(--text);
-        font-family: "Be Vietnam Pro", sans-serif;
+        font-family: "Be Vietnam Pro","Manrope",sans-serif;
         font-size: 15px;
         line-height: 1.5;
         min-height: 100vh;
@@ -69,33 +71,35 @@
         padding:6px 18px; border-radius:999px; margin-bottom:20px;
       }
       .eyebrow::before { content:"◆"; font-size:8px; }
-      h1 { font-family:"Lexend",sans-serif; font-size:clamp(32px,6vw,64px); font-weight:800; letter-spacing:-1px; line-height:1.1; }
+      h1 { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:clamp(32px,6vw,64px); font-weight:800; letter-spacing:-1px; line-height:1.1; }
       h1 em { font-style:normal; background:linear-gradient(135deg,#4f8fff,#a78bfa); background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
       .tagline { margin-top:14px; color:var(--muted2); font-size:16px; }
 
       /* GLOBAL STATS */
       .global-stats { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:36px; animation:fadeDown 0.7s 0.1s ease both; }
       .gstat { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px 24px; text-align:center; min-width:100px; }
-      .gstat-n { font-family:"Lexend",sans-serif; font-size:26px; font-weight:800; }
+      .gstat-n { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:26px; font-weight:800; }
       .gstat-n.blue { color:var(--accent); }
       .gstat-n.gold { color:var(--gold); }
       .gstat-n.green { color:var(--accent3); }
       .gstat-n.red { color:var(--accent2); }
+      .gstat-n.purple { color:var(--purple); }
       .gstat-l { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-top:2px; }
 
       /* SECTION TOGGLE (LC/RC) */
-      .section-toggle { display:flex; justify-content:center; gap:10px; margin-bottom:28px; animation:fadeDown 0.7s 0.12s ease both; }
+      .section-toggle { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:28px; animation:fadeDown 0.7s 0.12s ease both; }
       .sec-btn {
         padding:14px 32px; border-radius:14px; border:2px solid var(--border2);
-        background:var(--card); color:var(--muted); font-family:"Lexend",sans-serif;
+        background:var(--card); color:var(--muted); font-family:"Manrope","Be Vietnam Pro",sans-serif;
         font-size:15px; font-weight:700; cursor:pointer; transition:all 0.25s;
         display:flex; align-items:center; gap:10px;
       }
       .sec-btn:hover { border-color:var(--accent); color:var(--text); }
       .sec-btn.active-lc { background:linear-gradient(135deg,#ff6b6b,#f59e0b); border-color:transparent; color:#fff; }
       .sec-btn.active-rc { background:linear-gradient(135deg,#4f8fff,#7c3aed); border-color:transparent; color:#fff; }
+      .sec-btn.active-extra { background:linear-gradient(135deg,#a78bfa,#ec4899); border-color:transparent; color:#fff; }
       .sec-btn .sec-icon { font-size:20px; }
-      .sec-btn .sec-count { font-size:11px; opacity:0.8; font-weight:400; font-family:"Be Vietnam Pro",sans-serif; }
+      .sec-btn .sec-count { font-size:11px; opacity:0.8; font-weight:400; font-family:"Be Vietnam Pro","Manrope",sans-serif; }
 
       /* CONTROLS */
       .controls { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:32px; animation:fadeDown 0.7s 0.15s ease both; }
@@ -103,7 +107,7 @@
       .search-wrap svg { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; }
       input[type="text"] {
         width:100%; background:var(--card); border:1px solid var(--border2); color:var(--text);
-        font-family:"Be Vietnam Pro",sans-serif; font-size:14px;
+        font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:14px;
         padding:12px 14px 12px 42px; border-radius:12px; outline:none; transition:border-color 0.2s;
       }
       input[type="text"]:focus { border-color:var(--accent); }
@@ -111,7 +115,7 @@
       .btn-row { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
       .chip {
         background:var(--card); border:1px solid var(--border2); color:var(--muted);
-        font-family:"Be Vietnam Pro",sans-serif; font-size:12px; font-weight:600;
+        font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:12px; font-weight:600;
         padding:9px 16px; border-radius:999px; cursor:pointer; transition:all 0.18s; white-space:nowrap;
       }
       .chip:hover { border-color:var(--accent); color:var(--accent); }
@@ -124,9 +128,13 @@
 
       /* TEST TABS */
       .test-tabs { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin-bottom:28px; animation:fadeDown 0.7s 0.2s ease both; }
+      .test-tabs.extra-tabs { flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; padding-bottom:8px; scrollbar-width:thin; scrollbar-color:var(--border2) transparent; }
+      .test-tabs.extra-tabs::-webkit-scrollbar { height:6px; }
+      .test-tabs.extra-tabs::-webkit-scrollbar-thumb { background:var(--border2); border-radius:99px; }
+      .test-tabs.extra-tabs .ttab { flex:0 0 auto; }
       .ttab {
         background:var(--card); border:1px solid var(--border); color:var(--muted);
-        font-family:"Lexend",sans-serif; font-size:13px; font-weight:700;
+        font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:13px; font-weight:700;
         padding:10px 18px; border-radius:10px; cursor:pointer; transition:all 0.2s;
       }
       .ttab:hover { border-color:var(--border2); color:var(--text); }
@@ -135,24 +143,36 @@
       /* TABLE */
       .table-section { animation:fadeUp 0.5s 0.25s ease both; }
       .section-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; flex-wrap:wrap; gap:10px; }
-      .section-title { font-family:"Lexend",sans-serif; font-size:22px; font-weight:800; }
-      .section-title span { font-size:14px; color:var(--muted); font-weight:400; font-family:"Be Vietnam Pro",sans-serif; margin-left:8px; }
+      .section-title { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:22px; font-weight:800; }
+      .section-title span { font-size:14px; color:var(--muted); font-weight:400; font-family:"Be Vietnam Pro","Manrope",sans-serif; margin-left:8px; }
+      .section-tools { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
       .showing-info { color:var(--muted); font-size:13px; }
+      .study-now-btn { background:linear-gradient(135deg,#ffc947,#f59e0b); border:none; color:#1a1300; font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:12.5px; font-weight:800; padding:10px 16px; border-radius:999px; cursor:pointer; transition:transform 0.15s, box-shadow 0.2s; }
+      .study-now-btn:hover { transform:translateY(-1px); box-shadow:0 8px 24px #ffc94733; }
+      .pager { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin:0 0 28px; }
+      .pager-info { color:var(--muted); font-size:12px; }
+      .pager-btns { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+      .pbtn { min-width:34px; height:34px; padding:0 10px; border-radius:9px; border:1px solid var(--border); background:var(--card); color:var(--muted2); cursor:pointer; font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:12px; font-weight:700; transition:all 0.15s; }
+      .pbtn:hover:not(:disabled) { border-color:var(--accent); color:var(--accent); }
+      .pbtn.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+      .pbtn:disabled { opacity:0.35; cursor:default; }
+      .pager-dots { color:var(--muted); padding:0 3px; font-size:12px; }
       .table-wrap { background:var(--card); border:1px solid var(--border); border-radius:20px; overflow:hidden; margin-bottom:20px; }
       table { width:100%; border-collapse:collapse; }
       thead tr { background:linear-gradient(90deg,#161c30,#141828); border-bottom:1px solid var(--border); }
-      th { font-family:"Lexend",sans-serif; font-size:10px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--muted); padding:16px 20px; text-align:left; }
+      th { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:10px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--muted); padding:16px 20px; text-align:left; }
       th:first-child { width:50px; text-align:center; }
       th:last-child { width:60px; text-align:center; }
       tbody tr { border-bottom:1px solid var(--border); transition:background 0.15s; animation:rowIn 0.3s ease both; }
       tbody tr:last-child { border-bottom:none; }
       tbody tr:hover { background:#1a2038; }
       td { padding:13px 20px; font-size:14px; vertical-align:middle; }
-      td:first-child { text-align:center; color:var(--muted); font-size:11px; font-family:"Lexend",sans-serif; font-weight:700; }
+      td:first-child { text-align:center; color:var(--muted); font-size:11px; font-family:"Manrope","Be Vietnam Pro",sans-serif; font-weight:700; }
       td:last-child { text-align:center; }
       .word { font-weight:700; font-size:15px; color:#fff; letter-spacing:0.2px; }
       .phonetic { color:var(--purple); font-size:12px; font-style:italic; margin-left:6px; opacity:0.85; }
       .meaning { color:var(--gold); font-weight:500; }
+      .ex-line { display:block; color:var(--muted2); font-size:12px; font-style:italic; margin-top:3px; line-height:1.45; }
       .speak-btn {
         background:#1a2038; border:1px solid var(--border2); color:var(--text);
         font-size:12px; line-height:1; padding:6px 8px; border-radius:8px;
@@ -186,22 +206,22 @@
       .qprogress { font-size:11px; color:var(--muted); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:14px; }
       .qbar { height:4px; background:var(--border); border-radius:99px; margin-bottom:28px; overflow:hidden; }
       .qbar-fill { height:100%; background:linear-gradient(90deg,#4f8fff,#a78bfa); border-radius:99px; transition:width 0.4s ease; }
-      .qword { font-family:"Lexend",sans-serif; font-size:clamp(28px,5vw,42px); font-weight:800; color:#fff; margin-bottom:6px; word-break:break-word; }
+      .qword { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:clamp(28px,5vw,42px); font-weight:800; color:#fff; margin-bottom:6px; word-break:break-word; }
       .qhint { font-size:13px; color:var(--muted); margin-bottom:28px; }
       .qopts { display:grid; gap:10px; }
       .qopt {
         background:#1a2038; border:1px solid var(--border2); color:var(--text);
-        font-family:"Be Vietnam Pro",sans-serif; font-size:14px; font-weight:500;
+        font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:14px; font-weight:500;
         padding:14px 18px; border-radius:12px; cursor:pointer; transition:all 0.18s; text-align:left;
       }
       .qopt:hover { background:#202840; border-color:var(--accent); }
       .qopt.correct { background:#43e97b15; border-color:var(--accent3); color:var(--accent3); }
       .qopt.wrong { background:#ff6b6b15; border-color:var(--accent2); color:var(--accent2); }
-      .result-score { font-family:"Lexend",sans-serif; font-size:72px; font-weight:800; color:var(--accent3); margin:10px 0; }
+      .result-score { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:72px; font-weight:800; color:var(--accent3); margin:10px 0; }
       .qbtn-row { display:flex; gap:12px; justify-content:center; margin-top:20px; flex-wrap:wrap; }
       .qbtn {
         background:var(--border); border:none; color:var(--muted2);
-        font-family:"Be Vietnam Pro",sans-serif; font-size:14px; font-weight:600;
+        font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:14px; font-weight:600;
         padding:13px 26px; border-radius:12px; cursor:pointer; transition:all 0.18s;
       }
       .qbtn:hover { background:var(--accent); color:#fff; }
@@ -234,7 +254,7 @@
         background:linear-gradient(145deg,#1a1830,#201840);
         transform:rotateY(180deg);
       }
-      .flash-word { font-family:"Lexend",sans-serif; font-size:clamp(28px,6vw,48px); font-weight:800; color:#fff; margin-bottom:8px; }
+      .flash-word { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:clamp(28px,6vw,48px); font-weight:800; color:#fff; margin-bottom:8px; }
       .flash-ipa { color:var(--purple); font-size:16px; margin-bottom:12px; }
       .flash-type { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:1.5px; }
       .flash-meaning { font-size:24px; font-weight:600; color:var(--gold); margin-bottom:12px; }
@@ -243,12 +263,227 @@
       .flash-controls { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
       .flash-btn {
         background:var(--card); border:1px solid var(--border2); color:var(--text);
-        font-family:"Be Vietnam Pro",sans-serif; font-size:14px; font-weight:600;
+        font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:14px; font-weight:600;
         padding:12px 24px; border-radius:12px; cursor:pointer; transition:all 0.18s;
       }
       .flash-btn:hover { border-color:var(--accent); color:var(--accent); }
       .flash-btn.primary { background:linear-gradient(135deg,#43e97b,#38f9d7); border:none; color:#000; }
       .flash-btn.danger { background:linear-gradient(135deg,#ff6b6b,#f59e0b); border:none; color:#fff; }
+
+      /* DAILY DASHBOARD */
+      .dash { position:relative; display:flex; align-items:center; justify-content:space-between; gap:32px; background:linear-gradient(135deg,#121833,#141828 55%,#171b34); border:1px solid var(--border2); border-radius:24px; padding:28px 32px; margin-bottom:24px; overflow:hidden; animation:fadeUp 0.5s 0.05s ease both; }
+      .dash::before { content:""; position:absolute; inset:0; background:radial-gradient(600px 220px at 0% 0%,#4f8fff1f,transparent 70%), radial-gradient(420px 220px at 100% 100%,#a78bfa14,transparent 70%); pointer-events:none; }
+      .dash-info { position:relative; min-width:0; }
+      .dash-eyebrow { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+      .dash-date { font-size:11px; letter-spacing:1.6px; text-transform:uppercase; color:var(--muted); font-weight:700; }
+      .dash-exam { font-size:11px; font-weight:700; color:var(--gold); background:#ffc94712; border:1px solid #ffc94733; padding:4px 10px; border-radius:999px; }
+      .dash-exam.urgent { color:#ff8f8f; background:#ff6b6b14; border-color:#ff6b6b40; }
+      .dash-title { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:clamp(22px,3vw,30px); font-weight:800; letter-spacing:-0.6px; }
+      .dash-sub { color:var(--muted2); font-size:13px; margin-top:6px; max-width:540px; }
+      .dash-numbers { display:flex; gap:26px; margin:18px 0 20px; flex-wrap:wrap; }
+      .dnum b { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:26px; line-height:1.05; display:block; }
+      .dnum:nth-child(1) b { color:var(--accent2); }
+      .dnum:nth-child(2) b { color:var(--accent); }
+      .dnum:nth-child(3) b { color:var(--accent3); }
+      .dnum span { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.8px; }
+      .dash-actions { display:flex; gap:9px; flex-wrap:wrap; }
+      .dash-foot { margin-top:16px; font-size:12px; color:var(--muted); }
+      .dash-foot b { color:var(--text); }
+      .btn-primary { background:linear-gradient(135deg,#4f8fff,#7c3aed); border:none; color:#fff; font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:14px; font-weight:700; padding:13px 22px; border-radius:12px; cursor:pointer; transition:transform 0.15s, box-shadow 0.2s; }
+      .btn-primary:hover { transform:translateY(-1px); box-shadow:0 10px 30px #4f8fff40; }
+      .btn-ghost { background:#1a2038; border:1px solid var(--border2); color:var(--text); font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:14px; font-weight:600; padding:12px 18px; border-radius:12px; cursor:pointer; transition:all 0.15s; }
+      .btn-ghost:hover { border-color:var(--accent); color:var(--accent); }
+      .ring-wrap { position:relative; width:158px; height:158px; flex-shrink:0; }
+      .ring { width:100%; height:100%; transform:rotate(-90deg); }
+      .ring-bg { fill:none; stroke:#1e2540; stroke-width:9; }
+      .ring-fill { fill:none; stroke:url(#ringGrad); stroke-width:9; stroke-linecap:round; stroke-dasharray:326.7; stroke-dashoffset:326.7; transition:stroke-dashoffset 0.6s ease; filter:drop-shadow(0 0 10px #43e97b55); }
+      .ring-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+      .ring-center b { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:26px; font-weight:800; }
+      .ring-center span { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-top:2px; }
+      .notice { display:flex; align-items:center; gap:12px; background:linear-gradient(135deg,#ffc94710,#ff6b6b08); border:1px solid #ffc94733; border-radius:14px; padding:12px 16px; margin-bottom:18px; font-size:13px; color:var(--text); animation:fadeUp 0.4s ease both; flex-wrap:wrap; }
+      .notice b { color:var(--gold); }
+      .notice .btn-primary { margin-left:auto; padding:9px 16px; font-size:13px; }
+
+      /* SRS STATE */
+      .srs-state { font-size:10px; color:var(--muted); margin-left:8px; white-space:nowrap; }
+      .srs-state.new { color:var(--accent); }
+      .srs-state.due { color:var(--gold); }
+      .srs-state.ok { color:var(--accent3); }
+
+      /* STUDY OVERLAY */
+      .study-overlay { display:none; position:fixed; inset:0; z-index:300; background:#070a12f2; backdrop-filter:blur(12px); flex-direction:column; align-items:center; justify-content:center; padding:76px 18px 30px; }
+      .study-overlay.show { display:flex; animation:fadeIn 0.25s ease; }
+      .study-top { position:absolute; top:0; left:0; right:0; display:flex; align-items:center; gap:14px; padding:16px 20px; }
+      .icon-btn { width:40px; height:40px; border-radius:50%; background:#141828; border:1px solid var(--border2); color:var(--muted2); font-size:15px; cursor:pointer; transition:all 0.15s; flex-shrink:0; }
+      .icon-btn:hover { color:#fff; border-color:var(--accent2); }
+      .study-progress { flex:1; display:flex; align-items:center; gap:12px; min-width:0; }
+      .study-bar { flex:1; height:6px; border-radius:99px; background:#1a2038; overflow:hidden; }
+      .study-bar > div { height:100%; width:0; background:linear-gradient(90deg,#4f8fff,#a78bfa); border-radius:99px; transition:width 0.3s ease; }
+      .study-count { font-size:12px; color:var(--muted2); white-space:nowrap; font-variant-numeric:tabular-nums; }
+      .study-streak { font-size:12px; color:var(--gold); white-space:nowrap; font-weight:700; }
+      .study-card { width:min(640px,94vw); min-height:390px; background:linear-gradient(160deg,#141828,#191e38); border:1px solid var(--border2); border-radius:28px; padding:48px 36px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; position:relative; cursor:pointer; box-shadow:0 40px 120px #000000a0; animation:scaleIn 0.3s ease; }
+      .study-badge { position:absolute; top:18px; left:20px; font-size:10px; letter-spacing:1.3px; text-transform:uppercase; font-weight:700; padding:5px 11px; border-radius:999px; }
+      .badge-new { color:var(--accent); background:#4f8fff14; border:1px solid #4f8fff38; }
+      .badge-review { color:var(--gold); background:#ffc94714; border:1px solid #ffc94738; }
+      .study-word { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:clamp(34px,6vw,54px); font-weight:800; color:#fff; letter-spacing:-1px; word-break:break-word; line-height:1.1; }
+      .study-type { color:var(--muted); font-size:11px; letter-spacing:1.6px; text-transform:uppercase; margin-top:12px; }
+      .study-sound { margin-top:18px; width:44px; height:44px; border-radius:50%; background:#1a2038; border:1px solid var(--border2); color:var(--accent); font-size:17px; cursor:pointer; transition:all 0.15s; }
+      .study-sound:hover { border-color:var(--accent); transform:scale(1.08); }
+      .study-divider { width:56px; height:2px; background:var(--border2); margin:24px 0 20px; }
+      .study-meaning { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:clamp(22px,3.4vw,30px); font-weight:700; color:var(--gold); line-height:1.3; }
+      .study-ex { font-size:13px; color:var(--muted2); font-style:italic; margin-top:12px; line-height:1.55; max-width:470px; }
+      .study-hint { color:var(--muted); font-size:12px; margin-top:24px; }
+      .study-hint kbd { background:#1a2038; border:1px solid var(--border2); border-bottom-width:2px; border-radius:5px; padding:1px 6px; font-size:11px; color:var(--muted2); font-family:inherit; }
+      .study-bottom { margin-top:20px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center; min-height:58px; align-items:center; }
+      .rate-btn { border:none; color:#fff; font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:14px; font-weight:700; padding:13px 20px; border-radius:14px; cursor:pointer; min-width:112px; transition:transform 0.15s, filter 0.15s; }
+      .rate-btn:hover { transform:translateY(-2px); filter:brightness(1.08); }
+      .rate-again { background:linear-gradient(135deg,#ff6b6b,#e63946); }
+      .rate-hard { background:linear-gradient(135deg,#f59e0b,#f97316); }
+      .rate-good { background:linear-gradient(135deg,#4f8fff,#6366f1); }
+      .rate-easy { background:linear-gradient(135deg,#43e97b,#22c55e); color:#052e16; }
+      .rate-key { display:block; font-size:10px; opacity:0.7; font-weight:600; margin-top:2px; }
+      .summary-title { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:24px; font-weight:800; margin-top:10px; }
+      .summary-score { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:42px; font-weight:800; color:var(--accent3); margin:6px 0; }
+      .summary-grid { display:flex; gap:20px; flex-wrap:wrap; justify-content:center; margin:8px 0 4px; }
+      .summary-grid span { display:block; font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.8px; }
+      .summary-grid b { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:20px; }
+      .summary-word { font-size:12px; color:var(--muted); margin-top:14px; max-width:380px; line-height:1.6; }
+      .summary-word b { color:var(--text); }
+
+      /* SETTINGS */
+      .modal-overlay { display:none; position:fixed; inset:0; z-index:350; background:#070a12e6; backdrop-filter:blur(10px); align-items:center; justify-content:center; padding:18px; }
+      .modal-overlay.show { display:flex; animation:fadeIn 0.2s ease; }
+      .modal { width:min(470px,94vw); max-height:90vh; overflow:auto; background:var(--card); border:1px solid var(--border2); border-radius:22px; padding:26px; box-shadow:0 40px 120px #00000090; animation:scaleIn 0.28s ease; }
+      .modal h3 { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:19px; font-weight:800; margin-bottom:20px; }
+      .field { margin-bottom:16px; }
+      .field > label { display:block; font-size:11px; color:var(--muted2); letter-spacing:0.6px; text-transform:uppercase; font-weight:700; margin-bottom:7px; }
+      .field input[type="date"], .field input[type="time"], .field select { width:100%; background:#1a2038; border:1px solid var(--border2); color:var(--text); font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:14px; padding:11px 12px; border-radius:10px; outline:none; }
+      .field input:focus, .field select:focus { border-color:var(--accent); }
+      .remind-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+      .remind-row input[type="time"] { width:auto; flex:1; min-width:120px; }
+      .switch-row { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text); white-space:nowrap; }
+      .switch-row input { width:17px; height:17px; accent-color:var(--accent); }
+      .modal-hint { font-size:11px; color:var(--muted); line-height:1.5; margin-top:8px; }
+      .modal-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:20px; }
+      .mbtn { background:#1a2038; border:1px solid var(--border2); color:var(--text); font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:12.5px; font-weight:600; padding:10px 14px; border-radius:10px; cursor:pointer; transition:all 0.15s; }
+      .mbtn:hover { border-color:var(--accent); color:var(--accent); }
+      .mbtn.primary { background:linear-gradient(135deg,#4f8fff,#7c3aed); border:none; color:#fff; margin-left:auto; }
+      .mbtn.danger { color:#ff8f8f; border-color:#ff6b6b35; }
+      .mbtn.danger:hover { border-color:var(--accent2); color:var(--accent2); }
+
+      /* TOAST */
+      .toast-wrap { position:fixed; right:18px; bottom:18px; z-index:400; display:flex; flex-direction:column; gap:10px; pointer-events:none; }
+      .toast { background:#141828; border:1px solid var(--border2); border-left:3px solid var(--accent3); border-radius:12px; padding:12px 16px; color:var(--text); font-size:13px; box-shadow:0 14px 40px #00000080; max-width:340px; animation:fadeUp 0.25s ease; transition:opacity 0.3s, transform 0.3s; }
+
+      /* READING HUB */
+      .reading-hub { display:flex; align-items:center; justify-content:space-between; gap:24px; background:linear-gradient(135deg,#101a2e,#141828 55%,#1b1730); border:1px solid #2b3558; border-radius:22px; padding:24px 28px; margin-bottom:24px; position:relative; overflow:hidden; animation:fadeUp 0.5s 0.08s ease both; }
+      .reading-hub::before { content:""; position:absolute; inset:0; background:radial-gradient(500px 200px at 100% 0%,#43e97b14,transparent 70%); pointer-events:none; }
+      .reading-hub-info { position:relative; min-width:0; }
+      .reading-hub-eyebrow { font-size:10px; letter-spacing:2px; font-weight:700; color:var(--accent3); margin-bottom:8px; }
+      .reading-hub h2 { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:clamp(20px,2.4vw,26px); font-weight:800; }
+      .reading-hub p { color:var(--muted2); font-size:13px; margin-top:5px; }
+      .reading-hub-meta { color:var(--muted) !important; font-size:12px !important; margin-top:10px !important; }
+      .reading-open-btn { position:relative; flex-shrink:0; }
+
+      /* READING OVERLAY */
+      .reading-overlay { display:none; position:fixed; inset:0; z-index:500; background:#070a12; flex-direction:column; }
+      .reading-overlay.show { display:flex; animation:fadeIn 0.2s ease; }
+      .reading-topbar { height:64px; flex-shrink:0; display:flex; align-items:center; gap:14px; padding:0 18px; background:#0b0f1c; border-bottom:1px solid var(--border); }
+      .reading-title { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:16px; font-weight:800; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .reading-timer { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:18px; font-weight:800; color:var(--accent3); font-variant-numeric:tabular-nums; }
+      .reading-timer.warn { color:var(--accent2); animation:pulse 1s infinite; }
+      .reading-picker { flex:1; overflow:auto; padding:28px 20px 60px; width:100%; max-width:1120px; margin:0 auto; }
+      .reading-picker-head { margin-bottom:20px; }
+      .reading-picker-head h2 { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:clamp(22px,3vw,30px); font-weight:800; }
+      .reading-picker-head p { color:var(--muted2); font-size:13px; margin-top:6px; }
+      .test-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:12px; margin-bottom:30px; }
+      .test-card { background:var(--card); border:1px solid var(--border2); border-radius:16px; padding:16px 18px; cursor:pointer; transition:all 0.18s; }
+      .test-card:hover { border-color:var(--accent); transform:translateY(-2px); box-shadow:0 12px 30px #4f8fff18; }
+      .test-card .test-no { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:30px; font-weight:800; color:#fff; line-height:1; }
+      .test-card .test-sub { font-size:11px; color:var(--muted); margin-top:4px; }
+      .test-card .test-best { font-size:11px; color:var(--gold); margin-top:10px; }
+      .test-card .test-best.none { color:var(--muted); }
+      .reading-history { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:8px 16px; }
+      .reading-history h3 { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:14px; margin:10px 0; }
+      .history-row { display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid var(--border); font-size:12.5px; }
+      .history-row:first-of-type { border-top:none; }
+      .history-row b { font-family:"Manrope","Be Vietnam Pro",sans-serif; color:var(--accent3); }
+      .history-row .h-date { margin-left:auto; color:var(--muted); font-size:11px; }
+      .reading-error { background:#ff6b6b0a; border:1px solid #ff6b6b33; border-radius:14px; padding:18px; color:var(--text); font-size:13px; line-height:1.6; }
+      .reading-error code { background:#1a2038; padding:2px 6px; border-radius:5px; color:var(--gold); }
+
+      /* READING EXAM */
+      .reading-exam { flex:1; display:flex; min-height:0; }
+      .reading-viewer { flex:1; display:flex; flex-direction:column; min-width:0; background:#0a0d18; }
+      .viewer-toolbar { height:44px; flex-shrink:0; display:flex; align-items:center; gap:8px; padding:0 12px; border-bottom:1px solid var(--border); background:#0b0f1c; }
+      .icon-btn.small { width:32px; height:32px; font-size:14px; }
+      .page-label { font-size:11px; color:var(--muted2); font-variant-numeric:tabular-nums; }
+      .viewer-spacer { flex:1; }
+      .page-scroll { flex:1; overflow:auto; padding:16px; display:block; }
+      #reading-page-img { display:block; margin:0 auto; width:100%; max-width:none; height:auto; background:#fff; border-radius:4px; box-shadow:0 12px 40px #000000aa; opacity:0; transition:opacity 0.18s; }
+      #reading-page-img.loaded { opacity:1; }
+      .page-load-error { padding:70px 20px; text-align:center; color:var(--muted2); font-size:13px; line-height:1.8; }
+      .page-load-error code { background:#1a2038; padding:2px 6px; border-radius:5px; color:var(--gold); }
+      .reading-sheet { width:460px; flex-shrink:0; display:flex; flex-direction:column; background:#0b0f1c; border-left:1px solid var(--border); }
+      .sheet-head { height:44px; flex-shrink:0; display:flex; align-items:center; justify-content:space-between; padding:0 14px; border-bottom:1px solid var(--border); font-size:12px; font-weight:700; color:var(--muted2); }
+      .sheet-head span:last-child { color:var(--accent); }
+      .sheet-scroll { flex:1; overflow:auto; padding:10px; }
+      .sheet-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:start; }
+      .sheet-col { min-width:0; }
+      .part-block { border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-bottom:10px; }
+      .part-title { position:sticky; top:0; z-index:1; background:#11162a; padding:7px 8px; font-size:10px; font-weight:800; letter-spacing:0.8px; text-transform:uppercase; color:var(--muted2); display:flex; justify-content:space-between; }
+      .part-body { padding:5px; }
+      .ans-row { display:grid; grid-template-columns:26px repeat(4,1fr); gap:3px; margin-bottom:3px; }
+      .ans-no { font-size:10px; color:var(--muted); text-align:right; padding-top:9px; font-variant-numeric:tabular-nums; }
+      .ans-opt { height:30px; border-radius:5px; border:1px solid var(--border); background:#141828; color:var(--muted2); font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:10px; font-weight:700; cursor:pointer; padding:0; transition:all 0.12s; }
+      .ans-opt:hover { border-color:var(--accent); color:var(--accent); }
+      .ans-opt.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+
+      /* READING RESULT */
+      .reading-result { flex:1; overflow:auto; padding:26px 20px 60px; }
+      .result-card { max-width:900px; margin:0 auto; background:var(--card); border:1px solid var(--border2); border-radius:22px; padding:26px; }
+      .result-head { display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin-bottom:18px; }
+      .result-score { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:64px; font-weight:800; line-height:1; color:var(--accent3); }
+      .result-score small { font-size:20px; color:var(--muted); font-weight:600; }
+      .result-meta h3 { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:20px; }
+      .result-meta p { color:var(--muted2); font-size:13px; margin-top:4px; }
+      .part-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:18px 0; }
+      .part-card { background:#141a2e; border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+      .part-card span { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.8px; }
+      .part-card b { display:block; font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:20px; margin-top:3px; }
+      .wrong-list { margin-top:18px; max-height:340px; overflow:auto; border:1px solid var(--border); border-radius:12px; }
+      .wrong-row { display:grid; grid-template-columns:60px 1fr 1fr 1fr; gap:8px; padding:8px 12px; border-top:1px solid var(--border); font-size:12px; }
+      .wrong-row:first-child { border-top:none; }
+      .wrong-row.head { background:#11162a; color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:0.6px; }
+      .wrong-row .bad { color:var(--accent2); }
+      .wrong-row .good { color:var(--accent3); }
+      .result-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
+      .result-empty { color:var(--muted2); font-size:13px; margin-top:12px; }
+
+      @media (max-width:900px) {
+        .reading-hub { flex-direction:column; align-items:flex-start; }
+        .reading-open-btn { width:100%; }
+        .reading-exam { flex-direction:column; }
+        .reading-viewer { height:56%; }
+        .reading-sheet { width:100%; height:44%; border-left:none; border-top:1px solid var(--border); }
+        .reading-topbar { height:56px; padding:0 10px; gap:8px; }
+        .reading-title { font-size:13px; }
+        .reading-timer { font-size:15px; }
+        .reading-picker { padding:18px 14px 50px; }
+        .result-head { gap:12px; }
+        .result-score { font-size:48px; }
+        .part-grid { grid-template-columns:1fr; }
+        .wrong-row { grid-template-columns:44px 1fr 1fr 1fr; font-size:11px; }
+      }
+      @media (max-width:520px) {
+        .sheet-grid { grid-template-columns:1fr; }
+        .reading-viewer { height:50%; }
+        .reading-sheet { height:50%; }
+        .reading-title { display:none; }
+        .reading-timer { display:block; font-size:14px; }
+        .ans-opt { height:36px; font-size:11px; }
+        .ans-no { padding-top:11px; font-size:10px; }
+      }
 
       /* ANIMATIONS */
       @keyframes fadeDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:none; } }
@@ -256,15 +491,388 @@
       @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
       @keyframes scaleIn { from { opacity:0; transform:scale(0.9); } to { opacity:1; transform:scale(1); } }
       @keyframes rowIn { from { opacity:0; transform:translateX(-6px); } to { opacity:1; transform:none; } }
+      @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.55; } }
+
+      /* ACCESSIBILITY */
+      button:focus-visible, a:focus-visible, input:focus-visible,
+      select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+        outline:2px solid var(--accent);
+        outline-offset:2px;
+      }
 
       /* RESPONSIVE */
+      @media (max-width:820px) {
+        .dash { flex-direction:column; align-items:stretch; gap:22px; padding:24px; }
+        .ring-wrap { align-self:center; width:140px; height:140px; }
+        .study-card { min-height:360px; padding:44px 24px; }
+        .rate-btn { min-width:calc(50% - 6px); }
+      }
       @media (max-width:600px) {
         th:nth-child(4), td:nth-child(4) { display:none; }
         .qcard { padding:32px 24px; }
         .flashcard-container { height:260px; }
         .flash-word { font-size:28px; }
         .sec-btn { padding:10px 20px; font-size:13px; }
+        .dash-numbers { gap:18px; }
+        .study-top { padding:12px 14px; }
+        .study-streak { display:none; }
+        .study-overlay { padding-top:66px; }
+        .notice .btn-primary { margin-left:0; width:100%; }
+        .study-card { min-height:330px; }
       }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration:0.001ms !important;
+          animation-iteration-count:1 !important;
+          transition-duration:0.001ms !important;
+          scroll-behavior:auto !important;
+        }
+      }
+
+      /* ═══════════════════════════════════════════════
+         PAPER THEME · exam-paper / study-desk direction
+         ═══════════════════════════════════════════════ */
+      :root {
+        --bg:#F4EFE5; --surface:#ECE5D8; --card:#FFFDF8;
+        --border:#DCD3C3; --border2:#C9BEAA;
+        --text:#211C16; --muted:#6D6456; --muted2:#4E463C;
+        --accent:#1F5A45; --accent2:#A23B2A; --accent3:#2F6B4F;
+        --gold:#8A5A1B; --purple:#6B4E71;
+        --lc-color:#A23B2A; --rc-color:#1F5A45;
+        --fs-caption:11px; --fs-meta:12px; --fs-body:14px; --fs-emphasis:16px;
+        --fs-h3:20px; --fs-h2:26px; --fs-num:32px; --fs-display:56px;
+      }
+      body { background:var(--bg); color:var(--text); font-family:"Be Vietnam Pro","Manrope",sans-serif; }
+      body::after, .glow-orb { display:none !important; }
+      *, *::before, *::after { animation:none !important; }
+      ::selection { background:#CFE0D6; color:var(--text); }
+      .app { max-width:1180px; }
+
+      header { text-align:left; padding:40px 0 24px; border-bottom:1px solid var(--border); margin-bottom:24px; }
+      .eyebrow { background:none; border:none; padding:0; color:var(--muted); letter-spacing:1.3px; font-size:10px; }
+      .eyebrow::before { content:none; }
+      h1 { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-weight:600; font-size:clamp(38px,6vw,60px); letter-spacing:-0.4px; line-height:1.04; }
+      h1 em { background:none; -webkit-text-fill-color:currentColor; color:var(--accent); font-style:normal; }
+      .tagline { color:var(--muted); font-size:14px; margin-top:10px; }
+
+      h2, h3, .dash-title, .section-title, .gstat-n, .dnum b, .ring-center b,
+      .study-word, .study-meaning, .summary-title, .summary-score, .qword, .flash-word,
+      .result-score, .modal h3, .reading-hub h2, .reading-picker-head h2,
+      .test-card .test-no, .reading-history h3, .result-meta h3, .part-card b,
+      .summary-grid b {
+        font-family:"Manrope","Be Vietnam Pro",sans-serif !important;
+        font-weight:600 !important;
+        letter-spacing:0 !important;
+      }
+      .reading-title { font-family:"Manrope","Be Vietnam Pro",sans-serif !important; font-weight:600 !important; letter-spacing:0 !important; font-size:18px; }
+      .sec-btn, .ttab, .pbtn, th, td:first-child, .reading-timer,
+      .history-row b, .ans-opt, .gstat-l, .dnum span, .ring-center span, .tag,
+      .qbtn, .flash-btn, .mbtn, .chip, .btn-primary, .btn-ghost,
+      .speak-btn, .star-btn, .icon-btn {
+        font-family:"Be Vietnam Pro","Manrope",sans-serif !important;
+      }
+
+      .global-stats { display:flex; gap:0; background:var(--card); border:1px solid var(--border); border-radius:8px; overflow:hidden; margin-bottom:24px; }
+      .gstat { flex:1; min-width:0; background:transparent; border:none; border-right:1px solid var(--border); border-radius:0; padding:14px 10px; }
+      .gstat:last-child { border-right:none; }
+      .gstat-n, .gstat-n.blue, .gstat-n.red, .gstat-n.gold, .gstat-n.green, .gstat-n.purple { color:var(--text); font-size:26px; }
+      .gstat-l { color:var(--muted); font-size:10px; letter-spacing:0.8px; }
+
+      .section-toggle { gap:0; border-bottom:1px solid var(--border); margin-bottom:24px; justify-content:flex-start; }
+      .sec-btn { background:transparent !important; border:none; border-bottom:2px solid transparent; border-radius:0; color:var(--muted); padding:12px 18px; gap:10px; }
+      .sec-btn:hover { color:var(--text); border-bottom-color:var(--border2); }
+      .sec-btn.active-lc, .sec-btn.active-rc, .sec-btn.active-extra { background:transparent !important; color:var(--text); border-bottom-color:var(--accent) !important; }
+      .sec-btn .sec-icon { width:30px; height:30px; flex-shrink:0; border:1px solid var(--border2); border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:11px; line-height:1; font-weight:600; letter-spacing:0; color:var(--muted2); font-family:"Be Vietnam Pro","Manrope",sans-serif; }
+      .sec-btn.active-lc .sec-icon, .sec-btn.active-rc .sec-icon, .sec-btn.active-extra .sec-icon { border-color:var(--accent); color:var(--accent); }
+      .sec-btn strong { font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:12px; letter-spacing:0.6px; }
+      .sec-count { font-size:10px; color:var(--muted); }
+
+      .search-wrap svg { color:var(--muted); }
+      input[type="text"] { background:var(--card); border:1px solid var(--border2); color:var(--text); border-radius:5px; min-height:44px; }
+      input[type="text"]::placeholder { color:var(--muted); }
+      input[type="text"]:focus { border-color:var(--accent); }
+      .chip { background:transparent; border:1px solid var(--border); color:var(--muted2); border-radius:4px; padding:12px 14px; min-height:44px; }
+      .chip:hover { border-color:var(--accent); color:var(--accent); }
+      .chip.on { background:var(--text); border-color:var(--text); color:var(--card); }
+      .chip.gold-chip.on { background:var(--gold); border-color:var(--gold); color:#fff; }
+      .quiz-chip { background:transparent; border:1px solid var(--accent); color:var(--accent); border-radius:4px; }
+      .quiz-chip:hover { background:var(--accent); color:#fff; }
+      .flash-chip { background:transparent; border:1px solid var(--border2); color:var(--text); border-radius:4px; }
+      .flash-chip:hover { background:var(--text); color:var(--card); }
+
+      .test-tabs { gap:2px; justify-content:flex-start; border-bottom:1px solid var(--border); margin-bottom:24px; padding-bottom:0; }
+      .test-tabs.extra-tabs { padding-bottom:6px; }
+      .ttab { background:transparent !important; border:none; border-bottom:2px solid transparent; border-radius:0; color:var(--muted); padding:12px 14px; min-height:44px; font-size:12px; font-weight:600; }
+      .ttab:hover { color:var(--text); }
+      .ttab.on { background:transparent !important; color:var(--text); border-bottom-color:var(--accent); }
+
+      .table-wrap { background:var(--card); border:1px solid var(--border); border-radius:8px; }
+      thead tr { background:#F1EADD; border-bottom:1px solid var(--border2); }
+      th { color:var(--muted); font-size:10px; letter-spacing:0.8px; padding:12px 16px; }
+      tbody tr { border-bottom:1px solid var(--border); animation:none; }
+      tbody tr:hover { background:#F8F3E8; }
+      td { padding:11px 16px; font-size:14px; }
+      td:first-child { color:var(--muted); font-size:11px; font-weight:600; }
+      .word { color:var(--text); font-size:15px; font-weight:600; }
+      .meaning { color:var(--accent); font-weight:500; }
+      .ex-line { color:var(--muted2); font-size:12px; }
+      .speak-btn { background:transparent; border:1px solid var(--border); color:var(--muted2); width:30px; height:30px; border-radius:50%; font-size:10px; }
+      .speak-btn:hover { background:#F1EADD; border-color:var(--accent); color:var(--accent); }
+      .star-btn { color:var(--muted); font-size:18px; }
+      .star-btn:hover { transform:none; color:var(--accent); }
+      .star-btn.on { color:var(--gold); }
+      .tag { border-radius:3px; font-size:10px; letter-spacing:0.4px; }
+      .tag.v { color:#2F5D8A; border-color:#2F5D8A66; background:#2F5D8A0D; }
+      .tag.n { color:#2F6B4F; border-color:#2F6B4F66; background:#2F6B4F0D; }
+      .tag.adj { color:#8A5A1B; border-color:#8A5A1B66; background:#8A5A1B0D; }
+      .tag.adv { color:#A23B2A; border-color:#A23B2A66; background:#A23B2A0D; }
+      .tag.ph { color:#6B4E71; border-color:#6B4E7166; background:#6B4E710D; }
+      .srs-state { font-size:11px; color:var(--muted); }
+      .srs-state.new { color:var(--accent); }
+      .srs-state.due { color:var(--accent2); }
+      .srs-state.ok { color:var(--accent3); }
+      .no-results { color:var(--muted); }
+
+      .pager { border-top:1px solid var(--border); padding-top:14px; }
+      .pager-info { color:var(--muted); }
+      .pbtn { background:transparent; border:1px solid var(--border); color:var(--muted2); border-radius:4px; cursor:pointer; min-width:38px; height:38px; }
+      .pbtn:hover:not(:disabled) { border-color:var(--accent); color:var(--accent); }
+      .pbtn.on { background:var(--text); border-color:var(--text); color:var(--card); }
+      .pbtn:disabled { opacity:0.35; }
+
+      .dash { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:24px 26px; box-shadow:none; }
+      .dash::before { display:none; }
+      .dash-title { font-size:30px; }
+      .dash-sub { color:var(--muted2); font-size:14px; }
+      .dash-date { color:var(--muted); }
+      .dash-exam { background:#F3EADB; border:1px solid var(--border); color:var(--gold); border-radius:4px; font-weight:600; }
+      .dash-numbers { gap:32px; }
+      .dnum b { font-size:30px; }
+      .dnum span { color:var(--muted); }
+      .dash-foot { color:var(--muted); }
+      .btn-primary { background:var(--accent); color:#FFFDF8; border-radius:4px; box-shadow:none; font-weight:600; min-height:44px; }
+      .btn-primary:hover { background:#174634; transform:none; box-shadow:none; }
+      .btn-ghost { background:transparent; border:1px solid var(--border2); color:var(--text); border-radius:4px; min-height:44px; }
+      .btn-ghost:hover { background:#F5EFE4; border-color:var(--accent); color:var(--accent); }
+      .study-now-btn { background:var(--text); color:var(--card); border-radius:4px; font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:12px; font-weight:600; padding:9px 14px; }
+      .study-now-btn:hover { background:var(--accent); color:#fff; transform:none; box-shadow:none; }
+      .ring-wrap { width:132px; height:132px; }
+      .ring-bg { stroke:var(--border); stroke-width:6; }
+      .ring-fill { stroke:var(--accent); stroke-width:6; filter:none; }
+      .ring-center b { font-size:26px; }
+      .ring-center span { color:var(--muted); }
+
+      .notice { background:#F8F2E7; border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:0; color:var(--text); }
+      .notice b { color:var(--text); }
+      .notice-link { margin-left:auto; background:none; border:none; color:var(--accent); font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:14px; font-weight:600; cursor:pointer; text-decoration:none; padding:8px 4px; min-height:44px; display:inline-flex; align-items:center; }
+
+      .reading-hub { background:var(--card); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:10px; padding:22px 26px; }
+      .reading-hub::before { display:none; }
+      .reading-hub-eyebrow { color:var(--accent); letter-spacing:1.4px; }
+      .reading-hub h2 { font-size:28px; }
+      .reading-hub p { color:var(--muted2); }
+      .reading-hub-meta { color:var(--muted) !important; }
+
+      .study-overlay, #quiz-overlay, #flash-overlay { background:#211C16EE; backdrop-filter:none; }
+      .icon-btn { background:transparent; border:1px solid var(--border2); color:var(--muted2); }
+      .icon-btn:hover { color:var(--accent); border-color:var(--accent); }
+      .study-card { background:var(--card); border:1px solid var(--border); border-radius:10px; box-shadow:0 20px 60px #211C1633; }
+      .study-badge.badge-new { color:var(--accent); background:#E7F0EA; border:1px solid #B9D3C4; }
+      .study-badge.badge-review { color:var(--gold); background:#F5EBDD; border:1px solid #DCC5A3; }
+      .study-word { color:var(--text); font-size:clamp(36px,6vw,56px); }
+      .study-type { color:var(--muted); }
+      .study-sound { background:transparent; border:1px solid var(--border2); color:var(--accent); }
+      .study-divider { background:var(--border); }
+      .study-meaning { color:var(--accent); }
+      .study-ex { color:var(--muted2); }
+      .study-hint { color:var(--muted); }
+      .study-hint kbd { background:#F1EADD; border-color:var(--border); color:var(--muted2); }
+      .study-bar { background:#D9D0C0; }
+      .study-bar > div { background:var(--accent); }
+      .study-count { color:#D8D0C3; }
+      .study-streak { color:#D9A75A; }
+      .study-bar { background:#4A4136; }
+      .study-bar > div { background:#7FB89A; }
+      .flash-progress { color:#D8D0C3; }
+      .rate-btn { border-radius:4px; }
+      .rate-again { background:var(--accent2); }
+      .rate-hard { background:var(--gold); }
+      .rate-good { background:var(--accent); }
+      .rate-easy { background:var(--accent3); color:#fff; }
+      .summary-title { font-size:26px; }
+      .summary-score { color:var(--accent); }
+      .summary-grid b { font-size:22px; }
+      .summary-word { color:var(--muted2); }
+
+      .modal-overlay { background:#211C16AA; backdrop-filter:none; }
+      .modal { background:var(--card); border:1px solid var(--border); border-radius:10px; box-shadow:0 20px 60px #211C1633; }
+      .modal h3 { font-size:22px; }
+      .field > label { color:var(--muted); }
+      .field input[type="date"], .field input[type="time"], .field select { background:#F8F3E9; border:1px solid var(--border2); color:var(--text); border-radius:5px; }
+      .modal-hint { color:var(--muted); }
+      .mbtn { background:transparent; border:1px solid var(--border2); color:var(--text); border-radius:4px; }
+      .mbtn:hover { border-color:var(--accent); color:var(--accent); }
+      .mbtn.primary { background:var(--accent); color:#fff; border:none; }
+      .mbtn.danger { color:var(--accent2); border-color:#D8B3AA; }
+
+      .toast { background:var(--card); border:1px solid var(--border); border-left:3px solid var(--accent); color:var(--text); box-shadow:0 8px 24px #211C1622; }
+
+      .qcard { background:var(--card); border:1px solid var(--border); border-radius:10px; box-shadow:0 20px 60px #211C1633; }
+      .qprogress, .qhint, .flash-progress, .flash-type, .flash-test-info, .flash-hint { color:var(--muted); }
+      .qbar { background:var(--border); }
+      .qbar-fill { background:var(--accent); }
+      .qword { color:var(--text); }
+      .qopt { background:#F8F3E9; border:1px solid var(--border); color:var(--text); border-radius:4px; }
+      .qopt:hover { background:#F1EADD; border-color:var(--accent); color:var(--text); }
+      .qopt.correct { background:#E7F0EA; border-color:var(--accent3); color:var(--accent3); }
+      .qopt.wrong { background:#FBF1EE; border-color:var(--accent2); color:var(--accent2); }
+      .qbtn { background:transparent; border:1px solid var(--border2); color:var(--text); border-radius:4px; }
+      .qbtn:hover { background:var(--text); color:var(--card); }
+      .qbtn.primary { background:var(--accent); color:#fff; border:none; }
+      .flash-face { border:1px solid var(--border); border-radius:10px; box-shadow:0 20px 60px #211C1633; }
+      .flash-front { background:var(--card); }
+      .flash-back { background:#F8F3E9; }
+      .flash-word { color:var(--text); }
+      .flash-ipa { color:var(--purple); }
+      .flash-meaning { color:var(--accent); }
+      .flash-btn { background:var(--card); border:1px solid var(--border2); color:var(--text); border-radius:4px; }
+      .flash-btn:hover { border-color:var(--accent); color:var(--accent); }
+      .flash-btn.primary { background:var(--accent3); color:#fff; border:none; }
+      .flash-btn.danger { background:var(--accent2); color:#fff; border:none; }
+      .study-overlay, #quiz-overlay, #flash-overlay { background:#211C16; }
+      .flash-progress { color:#D8D0C3; }
+
+      .reading-overlay { background:var(--bg); }
+      .reading-topbar { background:var(--card); border-bottom:1px solid var(--border); }
+      .reading-timer { color:var(--accent); font-size:17px; font-weight:600; }
+      .reading-timer.warn { color:var(--accent2); animation:none; }
+      .reading-picker-head h2 { font-size:30px; }
+      .reading-picker-head p { color:var(--muted2); }
+      .test-grid { grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); }
+      .test-card { background:var(--card); border:1px solid var(--border); border-radius:6px; }
+      .test-card:hover { border-color:var(--accent); transform:none; box-shadow:none; }
+      .test-card .test-no { color:var(--text); font-size:32px; }
+      .test-card .test-sub { color:var(--muted); }
+      .test-card .test-best { color:var(--gold); }
+      .reading-history { background:var(--card); border:1px solid var(--border); border-radius:8px; }
+      .reading-history h3 { font-size:16px; }
+      .history-row { border-top:1px solid var(--border); color:var(--muted2); }
+      .history-row b { color:var(--accent); }
+      .reading-error { background:#FBF1EE; border:1px solid #D8B3AA; color:var(--text); border-radius:6px; }
+      .reading-error code { background:#F1E7DA; color:var(--gold); }
+      .reading-exam { background:var(--bg); }
+      .reading-viewer, .page-scroll { background:#E8E0D2; }
+      .viewer-toolbar { background:var(--card); border-bottom:1px solid var(--border); }
+      .page-label { color:var(--muted); }
+      #reading-page-img { box-shadow:0 8px 24px #4E463C26; border:1px solid var(--border2); border-radius:2px; }
+      .page-load-error { color:var(--muted2); }
+      .reading-sheet { background:var(--card); border-left:1px solid var(--border); }
+      .sheet-head { background:var(--card); border-bottom:1px solid var(--border); color:var(--muted2); }
+      .sheet-head span:last-child { color:var(--accent); }
+      .part-block { border:1px solid var(--border); border-radius:4px; }
+      .part-title { background:#F1EADD; color:var(--muted2); }
+      .ans-no { color:var(--muted); }
+      .ans-opt { background:var(--card); border:1px solid var(--border); color:var(--muted2); border-radius:3px; }
+      .ans-opt:hover { border-color:var(--accent); color:var(--accent); }
+      .ans-opt.on { background:var(--accent); border-color:var(--accent); color:#FFFDF8; }
+      .result-card { background:var(--card); border:1px solid var(--border); border-radius:10px; }
+      .result-score { color:var(--accent); }
+      .result-score small { color:var(--muted); }
+      .result-meta h3 { font-size:22px; }
+      .part-card { background:#F8F2E7; border:1px solid var(--border); border-radius:6px; }
+      .part-card span { color:var(--muted); }
+      .part-card b { font-size:22px; }
+      .wrong-list { border:1px solid var(--border); border-radius:6px; }
+      .wrong-row { border-top:1px solid var(--border); }
+      .wrong-row.head { background:#F1EADD; color:var(--muted); }
+      .wrong-row .bad { color:var(--accent2); }
+      .wrong-row .good { color:var(--accent3); }
+      .result-empty { color:var(--muted2); }
+
+      @media (max-width:700px) {
+        .global-stats { display:grid; grid-template-columns:repeat(3,1fr); }
+        .gstat { border-right:1px solid var(--border); border-bottom:1px solid var(--border); }
+        .gstat:nth-child(3n) { border-right:none; }
+        .gstat:nth-child(n+4) { border-bottom:none; }
+        .section-toggle { flex-wrap:wrap; overflow:visible; }
+        .sec-btn { flex:0 0 auto; padding:10px 10px; }
+        .sec-btn .sec-count, .sec-btn .sec-icon { display:none; }
+        .speak-btn { width:36px; height:36px; }
+        .star-btn { padding:8px; }
+      }
+
+      /* TYPE SCALE · 8 bước */
+      .eyebrow, .gstat-l, .dnum span, .ring-center span, .sec-count, .dash-date,
+      .dash-exam, .tag, .srs-state, .ans-no, .rate-key, .part-card span, .qprogress,
+      .study-type, .reading-hub-eyebrow, .study-badge, .part-title, .wrong-row.head,
+      .field > label, .flash-type, .flash-test-info, .sec-icon, .summary-grid span, th {
+        font-size:var(--fs-caption) !important;
+      }
+      .dash-foot, .study-count, .study-streak, .flash-progress, .ex-line, .pager-info,
+      .showing-info, .section-title span, .test-sub, .test-best, .page-label, .history-row,
+      .qhint, .flash-hint, .summary-word, .result-meta p, .wrong-row, .modal-hint,
+      .study-hint, .pbtn, .ttab, .ans-opt, .speak-btn, .mbtn, .study-now-btn, .sheet-head,
+      .reading-hub-meta {
+        font-size:var(--fs-meta) !important;
+      }
+      body, .dash-sub, .tagline, .reading-hub p, .reading-picker-head p, .notice,
+      .notice-link, .practice-link, .chip, .btn-primary, .btn-ghost, .qopt, .qbtn,
+      .flash-btn, .rate-btn, .field input, td, .meaning, .result-empty, .reading-error,
+      .toast, .sec-btn, .sec-btn strong, .study-ex {
+        font-size:var(--fs-body) !important;
+      }
+      .word, .reading-title, .reading-history h3 {
+        font-size:var(--fs-emphasis) !important;
+      }
+      .modal h3, .result-meta h3, .part-card b, .summary-grid b, .reading-timer,
+      .star-btn, .result-score small {
+        font-size:var(--fs-h3) !important;
+      }
+      .dash-title, .section-title, .reading-hub h2, .reading-picker-head h2,
+      .gstat-n, .gstat-n.blue, .gstat-n.red, .gstat-n.gold, .gstat-n.green, .gstat-n.purple,
+      .dnum b, .ring-center b, .study-meaning, .summary-title, .flash-meaning {
+        font-size:var(--fs-h2) !important;
+      }
+      .test-card .test-no, .summary-score, .qword, .flash-word {
+        font-size:var(--fs-num) !important;
+      }
+      h1, .study-word { font-size:clamp(36px,6vw,var(--fs-display)) !important; }
+      .result-score { font-size:var(--fs-display) !important; }
+
+      /* Hành động luyện thêm — không dùng style filter/chip */
+      .practice-row { display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; margin-top:2px; }
+      .practice-label { font-size:11px; letter-spacing:0.8px; text-transform:uppercase; color:var(--muted); }
+      .practice-link { background:none; border:none; color:var(--accent); font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:14px; font-weight:600; cursor:pointer; padding:8px 0; min-height:44px; }
+      .practice-link:hover { color:var(--text); }
+
+      /* Trạng thái filter thống nhất: mọi chip active đều nền mực */
+      .chip.gold-chip.on { background:var(--text); border-color:var(--text); color:var(--card); }
+
+      /* Nút đóng trên overlay tối: tương phản đủ cao */
+      .study-overlay .icon-btn, #quiz-overlay .icon-btn, #flash-overlay .icon-btn {
+        color:#F4EFE5; border-color:#8A7E6C; background:transparent;
+      }
+      .study-overlay .icon-btn:hover, #quiz-overlay .icon-btn:hover, #flash-overlay .icon-btn:hover {
+        background:var(--accent3); color:#F4EFE5; border-color:var(--accent3);
+      }
+      .study-overlay :focus-visible, #quiz-overlay :focus-visible, #flash-overlay :focus-visible {
+        outline-color:#F4EFE5;
+      }
+
+      /* Không gạch chân link hành động */
+      .notice-link { text-decoration:none !important; }
+      .notice-link:hover { color:var(--text); }
+
+      @media (max-width:520px) {
+        .reading-timer { font-size:var(--fs-emphasis) !important; }
+      }
+
+      /* Phát âm: play / pause / resume */
+      .pron-bars { display:inline-flex; align-items:center; justify-content:center; gap:3px; }
+      .pron-bars i { display:block; width:3px; height:12px; background:currentColor; border-radius:1px; }
+      .study-sound .pron-bars i { width:4px; height:16px; }
+      .speak-btn.speaking, .study-sound.speaking { border-color:var(--accent3); color:var(--accent3); }
+      .speak-btn.paused, .study-sound.paused { border-color:var(--gold); color:var(--gold); }
     </style>
   </head>
   <body>
@@ -274,32 +882,85 @@
     <div class="app">
       <header>
         <div class="eyebrow">ETS TOEIC Vol. 5 · LC & RC</div>
-        <h1>1600 từ vựng<br /><em>Listening & Reading</em></h1>
-        <p class="tagline">Phần nghe · Phần đọc · Flashcard · Phiên âm · Quiz</p>
+        <h1><span id="hero-total">1600</span> từ vựng<br /><em>Listening · Reading · Bổ sung</em></h1>
+        <p class="tagline">Theo chủ đề · Flashcard · Phiên âm · Quiz · Lịch ôn tự động</p>
       </header>
+
+      <!-- TODAY DASHBOARD -->
+      <div class="notice" id="notice" style="display:none"></div>
+      <section class="dash" id="dash">
+        <div class="dash-info">
+          <div class="dash-eyebrow">
+            <span class="dash-date" id="dash-date">Hôm nay</span>
+            <span class="dash-exam" id="dash-exam">Đang tính ngày thi</span>
+          </div>
+          <h2 class="dash-title" id="dash-title">Phiên học hôm nay</h2>
+          <p class="dash-sub" id="dash-sub">Đang tính lịch ôn…</p>
+          <div class="dash-numbers">
+            <div class="dnum"><b id="d-due">0</b><span>Đến hạn ôn</span></div>
+            <div class="dnum"><b id="d-new">0</b><span>Từ mới hôm nay</span></div>
+            <div class="dnum"><b id="d-done">0</b><span>Đã trả lời</span></div>
+          </div>
+          <div class="dash-actions">
+            <button class="btn-primary" id="dash-cta" onclick="SRS.startSession()">Bắt đầu phiên học</button>
+            <button class="btn-ghost" onclick="SRS.startTriage()">Sàng lọc nhanh</button>
+            <button class="btn-ghost" onclick="SRS.openSettings()">Cài đặt</button>
+          </div>
+          <div class="dash-foot">Chuỗi <b id="streak-n">0</b> ngày · Đã học <b id="learned-n">0</b>/<span id="total-n">1600</span> từ · Thuộc <b id="mastered-n">0</b></div>
+        </div>
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#43e97b" />
+                <stop offset="100%" stop-color="#4f8fff" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="60" cy="60" r="52" />
+            <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="52" />
+          </svg>
+          <div class="ring-center"><b id="ring-pct">0%</b><span>mục tiêu ngày</span></div>
+        </div>
+      </section>
+
+      <!-- READING EXAM HUB -->
+      <section class="reading-hub" id="reading-hub">
+        <div class="reading-hub-info">
+          <div class="reading-hub-eyebrow">TOEIC READING · PART 5–7</div>
+          <h2>Luyện đề Reading trên đề thật</h2>
+          <p>10 đề ETS 2026 · 100 câu · 75 phút · chấm điểm và lưu lịch sử</p>
+          <p class="reading-hub-meta" id="reading-hub-meta">Đang kiểm tra backend…</p>
+        </div>
+        <button class="btn-ghost reading-open-btn" onclick="READING.open()">Vào thi Reading</button>
+      </section>
 
       <!-- GLOBAL STATS -->
       <div class="global-stats">
         <div class="gstat"><div class="gstat-n blue" id="g-total">1600</div><div class="gstat-l">Tổng từ</div></div>
         <div class="gstat"><div class="gstat-n red" id="g-lc">800</div><div class="gstat-l">LC · Nghe</div></div>
         <div class="gstat"><div class="gstat-n blue" id="g-rc">800</div><div class="gstat-l">RC · Đọc</div></div>
+        <div class="gstat"><div class="gstat-n purple" id="g-extra">0</div><div class="gstat-l">Bổ sung</div></div>
         <div class="gstat"><div class="gstat-n gold" id="g-starred">0</div><div class="gstat-l">Đã đánh dấu</div></div>
-        <div class="gstat"><div class="gstat-n green" id="g-showing">1600</div><div class="gstat-l">Đang hiển thị</div></div>
+        <div class="gstat"><div class="gstat-n red" id="g-due">0</div><div class="gstat-l">Đến hạn ôn</div></div>
       </div>
 
       <!-- LC / RC TOGGLE -->
       <div class="section-toggle">
         <button class="sec-btn active-lc" id="btn-lc" onclick="setSection('lc')">
-          <span class="sec-icon">🎧</span>
-          <div><strong>LISTENING</strong><br><span class="sec-count">800 từ · Phần nghe</span></div>
+          <span class="sec-icon">L</span>
+          <div><strong>Listening</strong><br><span class="sec-count">800 từ · Phần nghe</span></div>
         </button>
         <button class="sec-btn" id="btn-rc" onclick="setSection('rc')">
-          <span class="sec-icon">📖</span>
-          <div><strong>READING</strong><br><span class="sec-count">800 từ · Phần đọc</span></div>
+          <span class="sec-icon">R</span>
+          <div><strong>Reading</strong><br><span class="sec-count">800 từ · Phần đọc</span></div>
+        </button>
+        <button class="sec-btn" id="btn-extra" onclick="setSection('extra')">
+          <span class="sec-icon">B</span>
+          <div><strong>Bổ sung</strong><br><span class="sec-count" id="extra-count">30 chủ đề · từ thông dụng</span></div>
         </button>
         <button class="sec-btn" id="btn-all" onclick="setSection('all')">
-          <span class="sec-icon">📚</span>
-          <div><strong>TẤT CẢ</strong><br><span class="sec-count">1600 từ</span></div>
+          <span class="sec-icon">A</span>
+          <div><strong>Tất cả</strong><br><span class="sec-count" id="all-count">1600 từ</span></div>
         </button>
       </div>
 
@@ -318,11 +979,14 @@
           <button class="chip" data-type="adj" onclick="setType('adj',this)">Tính từ</button>
           <button class="chip" data-type="adv" onclick="setType('adv',this)">Trạng từ</button>
           <button class="chip" data-type="ph" onclick="setType('ph',this)">Cụm từ</button>
-          <button class="chip gold-chip" data-type="starred" onclick="setType('starred',this)">⭐ Đã đánh dấu</button>
+          <button class="chip gold-chip" data-type="starred" onclick="setType('starred',this)">Đã đánh dấu</button>
+          <button class="chip" data-type="due" onclick="setType('due',this)">Đến hạn</button>
+          <button class="chip" data-type="new" onclick="setType('new',this)">Chưa học</button>
         </div>
-        <div class="btn-row">
-          <button class="chip quiz-chip" onclick="startQuiz()">🎯 Quiz luyện tập</button>
-          <button class="chip flash-chip" onclick="startFlashcard()">🃏 Flashcard ôn tập</button>
+        <div class="practice-row" aria-label="Luyện thêm">
+          <span class="practice-label">Luyện thêm</span>
+          <button class="practice-link" onclick="startQuiz()">Quiz luyện tập →</button>
+          <button class="practice-link" onclick="startFlashcard()">Flashcard ôn tập →</button>
         </div>
       </div>
 
@@ -335,7 +999,10 @@
       <div class="table-section">
         <div class="section-header">
           <div class="section-title" id="sec-title">Tất cả <span id="sec-sub">10 Tests · 1600 từ</span></div>
-          <div class="showing-info" id="showing-info">Hiển thị 1600 từ</div>
+          <div class="section-tools">
+            <button class="study-now-btn" id="study-section-btn" style="display:none" onclick="SRS.startCurrentSection()">Học chủ đề này</button>
+            <div class="showing-info" id="showing-info">Hiển thị 1600 từ</div>
+          </div>
         </div>
         <div class="table-wrap">
           <table>
@@ -344,20 +1011,121 @@
               <th>Từ vựng</th>
               <th>Nghĩa tiếng Việt</th>
               <th>Loại từ</th>
-              <th>⭐</th>
+              <th>Lưu</th>
             </tr></thead>
             <tbody id="tbody"></tbody>
           </table>
-          <div class="no-results" id="no-results"><span>🔍</span>Không tìm thấy từ nào phù hợp</div>
+          <div class="no-results" id="no-results">Không tìm thấy từ nào phù hợp</div>
+        </div>
+        <div class="pager" id="pager"></div>
+      </div>
+    </div>
+
+    <!-- STUDY SESSION -->
+    <div id="study-overlay" class="study-overlay" role="dialog" aria-modal="true" aria-label="Phiên học từ vựng">
+      <div class="study-top">
+        <button class="icon-btn" onclick="SRS.closeSession()" title="Đóng (Esc)">✕</button>
+        <div class="study-progress">
+          <div class="study-bar"><div id="study-bar-fill"></div></div>
+          <span class="study-count" id="study-count">0 / 0</span>
+        </div>
+        <div class="study-streak" id="study-streak">Chuỗi 0</div>
+      </div>
+      <div class="study-card" id="study-card" onclick="SRS.reveal()"></div>
+      <div class="study-bottom" id="study-bottom"></div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="settings-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Cài đặt học tập">
+      <div class="modal">
+        <h3>Cài đặt học tập</h3>
+        <div class="field">
+          <label>Ngày thi TOEIC</label>
+          <input type="date" id="set-exam" />
+        </div>
+        <div class="field">
+          <label>Từ mới mỗi ngày (mục tiêu)</label>
+          <select id="set-new">
+            <option value="10">10 từ · nhẹ nhàng</option>
+            <option value="15">15 từ</option>
+            <option value="20">20 từ</option>
+            <option value="25">25 từ · khuyến nghị</option>
+            <option value="30">30 từ</option>
+            <option value="40">40 từ</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Thứ tự học từ mới</label>
+          <select id="set-order">
+            <option value="mix">Trộn đều bổ sung + LC/RC (khuyến nghị)</option>
+            <option value="extra">Từ vựng bổ sung trước</option>
+            <option value="core">Bộ LC/RC trước</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Nhắc học mỗi ngày</label>
+          <div class="remind-row">
+            <label class="switch-row"><input type="checkbox" id="set-remind" /> Bật nhắc học</label>
+            <input type="time" id="set-remind-time" />
+          </div>
+          <p class="modal-hint" id="notify-hint">Thông báo hệ thống cần trang chạy trên https hoặc localhost. Khi mở bằng file, trang vẫn nhắc bằng thông báo trong tab.</p>
+        </div>
+        <div class="modal-actions">
+          <button class="mbtn" onclick="SRS.exportProgress()">Xuất tiến độ</button>
+          <button class="mbtn" onclick="document.getElementById('import-file').click()">Nhập</button>
+          <input type="file" id="import-file" accept="application/json" style="display:none" />
+          <button class="mbtn danger" onclick="SRS.resetProgress()">Xoá</button>
+          <button class="mbtn primary" onclick="SRS.saveSettings()">Lưu</button>
         </div>
       </div>
     </div>
 
+    <!-- READING EXAM -->
+    <div id="reading-overlay" class="reading-overlay" role="dialog" aria-modal="true" aria-label="Thi Reading">
+      <div class="reading-topbar">
+        <button class="icon-btn" id="reading-close" title="Đóng">✕</button>
+        <div class="reading-title" id="reading-title">TOEIC Reading</div>
+        <div class="reading-timer" id="reading-timer">75:00</div>
+        <button class="btn-primary" id="reading-submit" style="display:none">Nộp bài</button>
+      </div>
+      <div id="reading-picker" class="reading-picker"></div>
+      <div id="reading-exam" class="reading-exam" style="display:none">
+        <div class="reading-viewer">
+          <div class="viewer-toolbar">
+            <button class="icon-btn small" id="reading-prev" title="Trang trước">‹</button>
+            <span class="page-label" id="reading-page-label">Trang 1 / 28</span>
+            <button class="icon-btn small" id="reading-next" title="Trang sau">›</button>
+            <span class="viewer-spacer"></span>
+            <button class="icon-btn small" id="reading-zoom-out" title="Thu nhỏ">−</button>
+            <span class="page-label" id="reading-zoom-label">100%</span>
+            <button class="icon-btn small" id="reading-zoom-in" title="Phóng to">+</button>
+          </div>
+          <div class="page-scroll" id="page-scroll">
+            <img id="reading-page-img" alt="Trang đề Reading" />
+            <div class="page-load-error" id="page-load-error" style="display:none">Không tải được trang đề.<br />Chạy <code>run-server.bat</code> và thử lại.</div>
+          </div>
+        </div>
+        <aside class="reading-sheet">
+          <div class="sheet-head">
+            <span>Phiếu trả lời</span>
+            <span id="reading-answered" aria-live="polite">0 / 100</span>
+          </div>
+          <div class="sheet-scroll" id="sheet-scroll">
+            <div class="sheet-grid">
+              <div class="sheet-col" id="sheet-col-1"></div>
+              <div class="sheet-col" id="sheet-col-2"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <div id="reading-result" class="reading-result" style="display:none"></div>
+    </div>
+
     <!-- QUIZ -->
-    <div id="quiz-overlay"><div class="qcard" id="qcard"></div></div>
+    <div id="quiz-overlay" role="dialog" aria-modal="true" aria-label="Quiz từ vựng"><div class="qcard" id="qcard"></div></div>
 
     <!-- FLASHCARD -->
-    <div id="flash-overlay">
+    <div id="flash-overlay" role="dialog" aria-modal="true" aria-label="Flashcard từ vựng">
       <div class="flash-progress" id="flash-progress"></div>
       <div class="flashcard-container" onclick="flipCard()">
         <div class="flashcard" id="flashcard">
@@ -366,16 +1134,18 @@
         </div>
       </div>
       <div class="flash-controls">
-        <button class="flash-btn danger" onclick="flashMark('hard')">😓 Khó</button>
-        <button class="flash-btn" onclick="flashMark('ok')">🤔 Tạm ổn</button>
-        <button class="flash-btn primary" onclick="flashMark('easy')">✅ Dễ</button>
+        <button class="flash-btn danger" onclick="flashMark('hard')">Khó</button>
+        <button class="flash-btn" onclick="flashMark('ok')">Tạm ổn</button>
+        <button class="flash-btn primary" onclick="flashMark('easy')">Dễ</button>
       </div>
       <div class="flash-controls" style="margin-top:-8px">
-        <button class="flash-btn" onclick="closeFlash()" style="font-size:12px;padding:8px 18px">✕ Đóng</button>
+        <button class="flash-btn" onclick="closeFlash()" style="font-size:12px;padding:8px 18px">Đóng</button>
       </div>
     </div>
 
     <script>
+const BACKEND_BASE = location.protocol === 'file:' ? 'http://127.0.0.1:8123' : '';
+
 // ═══════════════════════════════════════════════
 //  DATA
 // ═══════════════════════════════════════════════
@@ -2049,17 +2819,452 @@ const RC_TESTS = [
         ],
       ];
 
+// ═══════════════════════════════════════════════
+//  EXTRA VOCAB · 30 chủ đề (từ file TỪ VỰNG THÔNG DỤNG BÀI THI TOEIC.docx)
+// ═══════════════════════════════════════════════
+const EXTRA_TOPICS = [
+  { en: "Corporate Strategy & Governance", vi: "Quản trị & Chiến lược Doanh nghiệp", words: [
+    {"w":"Implement","m":"Tiến hành, thực thi","t":"v","ex":"Implement a new corporate policy"},
+    {"w":"Acquisition","m":"Sự thâu tóm, mua lại","t":"n","ex":"Mergers and acquisitions (M&A)"},
+    {"w":"Restructure","m":"Tái cấu trúc","t":"v","ex":"Restructure the organizational chart"},
+    {"w":"Strategy","m":"Chiến lược","t":"n","ex":"Long-term growth strategy"},
+    {"w":"Subsidiary","m":"Công ty con","t":"n","ex":"Oversee overseas subsidiaries"},
+    {"w":"Board of directors","m":"Hội đồng quản trị","t":"ph","ex":"Convene a board meeting"},
+    {"w":"Executive","m":"Lãnh đạo cấp cao / Thuộc quản lý","t":"n","ex":"Chief Executive Officer (CEO)"},
+    {"w":"Initiative","m":"Sáng kiến, kế hoạch mới","t":"n","ex":"Take the initiative on a project"},
+    {"w":"Consolidate","m":"Củng cố, hợp nhất","t":"v","ex":"Consolidate regional offices"},
+    {"w":"Compliance","m":"Sự tuân thủ (quy định)","t":"n","ex":"Ensure compliance with safety standards"},
+  ] },
+  { en: "Human Resources & Recruitment", vi: "Nhân sự & Tuyển dụng", words: [
+    {"w":"Applicant","m":"Ứng viên xin việc","t":"n","ex":"Review prospective applicants' CVs"},
+    {"w":"Qualified","m":"Đủ năng lực, phẩm chất","t":"adj","ex":"Highly qualified candidate"},
+    {"w":"Compensation","m":"Lương thưởng, đãi ngộ","t":"n","ex":"Competitive compensation package"},
+    {"w":"Recruit","m":"Tuyển dụng / Nhân viên mới","t":"v","ex":"Recruit top talent in engineering"},
+    {"w":"Evaluation","m":"Sự đánh giá (năng lực)","t":"n","ex":"Annual performance evaluation"},
+    {"w":"Promote","m":"Thăng chức","t":"v","ex":"Be promoted to senior manager"},
+    {"w":"Resignation","m":"Sự thôi việc","t":"n","ex":"Submit a letter of resignation"},
+    {"w":"Probation","m":"Thời gian thử việc","t":"n","ex":"Serve a three-month probation period"},
+    {"w":"Credentials","m":"Bằng cấp, chứng chỉ","t":"n","ex":"Verify academic credentials"},
+    {"w":"Onboarding","m":"Quy trình hòa nhập nhân viên mới","t":"n","ex":"Complete mandatory onboarding modules"},
+  ] },
+  { en: "Financial Management & Accounting", vi: "Tài chính & Kế toán", words: [
+    {"w":"Budget","m":"Ngân sách / Lập ngân sách","t":"n","ex":"Allocate budget for research"},
+    {"w":"Revenue","m":"Doanh thu","t":"n","ex":"Quarterly revenue growth"},
+    {"w":"Expenditure","m":"Chi phí, khoản chi","t":"n","ex":"Monitor operating expenditures"},
+    {"w":"Audit","m":"Kiểm toán / Kiểm tra kế toán","t":"n","ex":"Undergo an internal financial audit"},
+    {"w":"Reimburse","m":"Hoàn tiền, bồi hoàn","t":"v","ex":"Reimburse travel expenses"},
+    {"w":"Statement","m":"Báo cáo, sao kê","t":"n","ex":"Bank account statement"},
+    {"w":"Profitable","m":"Có lợi nhuận","t":"adj","ex":"Highly profitable investment"},
+    {"w":"Asset","m":"Tài sản","t":"n","ex":"Liquid and fixed assets"},
+    {"w":"Fiscal","m":"Thuộc tài chính/ngân sách","t":"adj","ex":"The end of the fiscal year"},
+    {"w":"Discrepancy","m":"Sự sai lệch, chênh lệch","t":"n","ex":"Resolve accounting discrepancies"},
+  ] },
+  { en: "Sales, Marketing & Public Relations", vi: "Bán hàng & Truyền thông", words: [
+    {"w":"Campaign","m":"Chiến dịch (quảng cáo)","t":"n","ex":"Launch an email marketing campaign"},
+    {"w":"Demographic","m":"Nhóm nhân khẩu học","t":"n","ex":"Target a younger demographic"},
+    {"w":"Publicity","m":"Sự công khai, quảng bá","t":"n","ex":"Generate positive publicity"},
+    {"w":"Promotion","m":"Khuyến mãi / Sáng kiến quảng cáo","t":"n","ex":"Promotional discount code"},
+    {"w":"Market share","m":"Thị phần","t":"ph","ex":"Expand market share in Asia"},
+    {"w":"Endorsement","m":"Sự bảo chứng, quảng cáo từ người nổi tiếng","t":"n","ex":"Celebrity product endorsement"},
+    {"w":"Brochure","m":"Tờ rơi quảng cáo","t":"n","ex":"Distribute promotional brochures"},
+    {"w":"Competitor","m":"Đối thủ cạnh tranh","t":"n","ex":"Outperform main market competitors"},
+    {"w":"Feedback","m":"Phản hồi của khách hàng","t":"n","ex":"Gather customer feedback"},
+    {"w":"Launch","m":"Ra mắt (sản phẩm)","t":"v","ex":"Product launch event"},
+  ] },
+  { en: "Procurement, Logistics & Manufacturing", vi: "Thu mua, Vận chuyển & Sản xuất", words: [
+    {"w":"Inventory","m":"Hàng tồn kho","t":"n","ex":"Maintain accurate inventory records"},
+    {"w":"Supplier","m":"Nhà cung cấp","t":"n","ex":"Select a reliable component supplier"},
+    {"w":"Vendor","m":"Nhà cung cấp","t":"n","ex":"Select a reliable component supplier"},
+    {"w":"Shipment","m":"Lô hàng, sự giao hàng","t":"n","ex":"Track international shipments"},
+    {"w":"Defective","m":"Bị lỗi, hỏng hóc","t":"adj","ex":"Return defective merchandise"},
+    {"w":"Warehouse","m":"Nhà kho","t":"n","ex":"Store raw materials in the warehouse"},
+    {"w":"Capacity","m":"Sức chứa, công suất","t":"n","ex":"Operate at full manufacturing capacity"},
+    {"w":"Assembly line","m":"Dây chuyền lắp ráp","t":"ph","ex":"Automate the factory assembly line"},
+    {"w":"Freight","m":"Hàng hóa vận chuyển (tàu/máy bay)","t":"n","ex":"Freight transport charges"},
+    {"w":"Procurement","m":"Sự thu mua thiết bị/nguyên liệu","t":"n","ex":"Head of the procurement division"},
+    {"w":"Surplus","m":"Dư thừa, thặng dư","t":"n","ex":"Surplus inventory sale"},
+  ] },
+  { en: "Business Contracts & Negotiation", vi: "Hợp đồng & Đàm phán", words: [
+    {"w":"Agreement","m":"Thỏa thuận, hợp đồng","t":"n","ex":"Sign a binding lease agreement"},
+    {"w":"Negotiate","m":"Thương lượng, đàm phán","t":"v","ex":"Negotiate contract terms"},
+    {"w":"Obligation","m":"Nghĩa vụ, trách nhiệm","t":"n","ex":"Fulfill contractual obligations"},
+    {"w":"Clause","m":"Điều khoản hợp đồng","t":"n","ex":"Review the confidentiality clause"},
+    {"w":"Terminate","m":"Chấm dứt (hợp đồng)","t":"v","ex":"Terminate a service contract"},
+    {"w":"Penalty","m":"Khoản phạt","t":"n","ex":"Breach of contract penalty"},
+    {"w":"Renew","m":"Gia hạn","t":"v","ex":"Renew a subscription or license"},
+    {"w":"Representative","m":"Người đại diện","t":"n","ex":"Legal representative of the firm"},
+    {"w":"Bilateral","m":"Song phương","t":"adj","ex":"Bilateral trade agreement"},
+    {"w":"Warranty","m":"Giấy bảo hành","t":"n","ex":"Covered under a two-year warranty"},
+  ] },
+  { en: "Office Operations & IT Systems", vi: "Vận hành Văn phòng & CNTT", words: [
+    {"w":"Maintenance","m":"Sự bảo trì","t":"n","ex":"Routine equipment maintenance"},
+    {"w":"Upgrade","m":"Nâng cấp","t":"v","ex":"Upgrade IT network security"},
+    {"w":"Malfunction","m":"Trục trặc, hỏng hóc","t":"n","ex":"System malfunction error"},
+    {"w":"Correspondence","m":"Thư từ, thông tin liên lạc","t":"n","ex":"Business email correspondence"},
+    {"w":"Agenda","m":"Chương trình cuộc họp","t":"n","ex":"Set the meeting agenda"},
+    {"w":"Minutes","m":"Biên bản cuộc họp","t":"n","ex":"Take the official meeting minutes"},
+    {"w":"Collaborate","m":"Hợp tác","t":"v","ex":"Collaborate across departments"},
+    {"w":"Efficient","m":"Hiệu quả, tiết kiệm","t":"adj","ex":"Energy-efficient appliances"},
+    {"w":"Outage","m":"Sự mất điện/mất mạng","t":"n","ex":"Unexpected server outage"},
+    {"w":"Schedule","m":"Lịch trình / Lên lịch","t":"n","ex":"Ahead of / Behind schedule"},
+  ] },
+  { en: "Customer Relations & Hospitality", vi: "Dịch vụ Khách hàng, Du lịch & Khách sạn", words: [
+    {"w":"Reservation","m":"Sự đặt chỗ trước","t":"n","ex":"Confirm hotel reservation details"},
+    {"w":"Accommodation","m":"Nơi ở, lưu trú","t":"n","ex":"Provide overnight accommodation"},
+    {"w":"Complimentary","m":"Miễn phí (dịch vụ)","t":"adj","ex":"Complimentary breakfast buffet"},
+    {"w":"Inquiry","m":"Thắc mắc, yêu cầu thông tin","t":"n","ex":"Respond to customer inquiries"},
+    {"w":"Hospitality","m":"Ngành khách sạn / Sự hiếu khách","t":"n","ex":"High standards of hospitality"},
+    {"w":"Patron","m":"Khách hàng quen, người ủng hộ","t":"n","ex":"Valued restaurant patrons"},
+    {"w":"Itinerary","m":"Lịch trình chuyến đi","t":"n","ex":"Detailed travel itinerary"},
+    {"w":"Refund","m":"Hoàn tiền","t":"n","ex":"Request a full refund"},
+    {"w":"Concierge","m":"Nhân viên hỗ trợ khách hàng","t":"n","ex":"Consult the hotel concierge desk"},
+    {"w":"Satisfaction","m":"Sự hài lòng","t":"n","ex":"Customer satisfaction survey"},
+  ] },
+  { en: "Real Estate & Facilities", vi: "Bất động sản & Cơ sở vật chất", words: [
+    {"w":"Lease","m":"Hợp đồng thuê / Cho thuê","t":"n","ex":"Sign a commercial property lease"},
+    {"w":"Tenant","m":"Người thuê nhà/văn phòng","t":"n","ex":"Prospective office tenants"},
+    {"w":"Landlord","m":"Chủ nhà/chủ mặt bằng","t":"n","ex":"Commercial real estate landlord"},
+    {"w":"Premises","m":"Cơ sở, khuôn viên","t":"n","ex":"No smoking on company premises"},
+    {"w":"Renovation","m":"Sự cải tạo, sửa chữa","t":"n","ex":"Structural building renovation"},
+    {"w":"Facility","m":"Cơ sở vật chất, nhà máy","t":"n","ex":"State-of-the-art research facility"},
+    {"w":"Deposit","m":"Tiền đặt cọc","t":"n","ex":"Pay a refundable security deposit"},
+    {"w":"Utility","m":"Dịch vụ điện nước, tiện ích","t":"n","ex":"Monthly utility bill payments"},
+    {"w":"Vacant","m":"Trống, chưa có người ở","t":"adj","ex":"Vacant commercial space"},
+    {"w":"Spatial","m":"Thuộc không gian","t":"adj","ex":"Spatial layout of the office"},
+  ] },
+  { en: "Health, Safety & Environment", vi: "Sức khỏe, An toàn & Môi trường", words: [
+    {"w":"Precaution","m":"Biện pháp phòng ngừa","t":"n","ex":"Take workplace safety precautions"},
+    {"w":"Hazardous","m":"Độc hại, nguy hiểm","t":"adj","ex":"Disposal of hazardous waste"},
+    {"w":"Emergency","m":"Trường hợp khẩn cấp","t":"n","ex":"Emergency evacuation procedure"},
+    {"w":"Regulations","m":"Quy định, luật lệ","t":"n","ex":"Strict environmental regulations"},
+    {"w":"Inspection","m":"Sự kiểm tra, thanh tra","t":"n","ex":"Undergo a routine safety inspection"},
+    {"w":"Protective","m":"Bảo hộ, bảo vệ","t":"adj","ex":"Wear protective gear / equipment"},
+    {"w":"Contamination","m":"Sự ô nhiễm, nhiễm bẩn","t":"n","ex":"Prevent water supply contamination"},
+    {"w":"Ergonomic","m":"Công phác học (tốt cho thể trạng)","t":"adj","ex":"Ergonomic office furniture"},
+    {"w":"Occupational","m":"Thuộc nghề nghiệp","t":"adj","ex":"Occupational health guidelines"},
+    {"w":"Sustainable","m":"Bền vững (môi trường)","t":"adj","ex":"Sustainable energy solutions"},
+  ] },
+  { en: "Advanced Business Transactions & Payments", vi: "Giao dịch & Thanh toán", words: [
+    {"w":"Invoice","m":"Hóa đơn yêu cầu thanh toán","t":"n","ex":"Issue an itemized invoice"},
+    {"w":"Receipt","m":"Biên lai đã thanh toán","t":"n","ex":"Keep the receipt for reimbursement"},
+    {"w":"Overdue","m":"Quá hạn thanh toán","t":"adj","ex":"An overdue account balance"},
+    {"w":"Remittance","m":"Sự chuyển tiền, khoản tiền gửi","t":"n","ex":"Electronic remittance advice"},
+    {"w":"Installment","m":"Trả góp, phần thanh toán","t":"n","ex":"Pay in monthly installments"},
+    {"w":"Default","m":"Vỡ nợ, không trả đúng hạn","t":"v","ex":"Default on a bank loan"},
+    {"w":"Billing statement","m":"Báo cáo cước phí/tài khoản","t":"ph","ex":"Check the monthly billing statement"},
+    {"w":"Processing fee","m":"Phí xử lý giao dịch","t":"ph","ex":"Subject to a minor processing fee"},
+    {"w":"Wire transfer","m":"Chuyển khoản ngân hàng","t":"ph","ex":"Direct wire transfer to vendor"},
+    {"w":"Transaction","m":"Giao dịch","t":"n","ex":"Secure online banking transaction"},
+  ] },
+  { en: "Professional Development & Training", vi: "Đào tạo & Phát triển Năng lực", words: [
+    {"w":"Workshop","m":"Hội thảo thực hành","t":"n","ex":"Professional development workshop"},
+    {"w":"Seminar","m":"Hội thảo chuyên đề","t":"n","ex":"Attend a leadership seminar"},
+    {"w":"Mentor","m":"Người hướng dẫn / Cố vấn","t":"n","ex":"Assign a mentor to new hires"},
+    {"w":"Proficiency","m":"Sự thành thạo, giỏi","t":"n","ex":"Language proficiency level"},
+    {"w":"Expertise","m":"Chuyên môn, kiến thức chuyên sâu","t":"n","ex":"Technical expertise in software"},
+    {"w":"Curriculum","m":"Chương trình giảng dạy/đào tạo","t":"n","ex":"Update the training curriculum"},
+    {"w":"Competency","m":"Năng lực, trình độ","t":"n","ex":"Core leadership competencies"},
+    {"w":"Certificate","m":"Chứng chỉ, văn bằng","t":"n","ex":"Earn a professional certificate"},
+    {"w":"Skill set","m":"Bộ kỹ năng","t":"ph","ex":"Expand your professional skill set"},
+    {"w":"Hands-on","m":"Thực hành, thực tế","t":"adj","ex":"Hands-on training experience"},
+  ] },
+  { en: "Phrasal Verbs & Fixed Expressions", vi: "Động từ ghép & Cụm cố định xuất hiện Part 5", words: [
+    {"w":"Carry out","m":"Tiến hành, thực hiện","t":"ph","ex":"Carry out a market survey"},
+    {"w":"Call off","m":"Hủy bỏ","t":"ph","ex":"Call off the scheduled conference"},
+    {"w":"Put off","m":"Trì hoãn","t":"ph","ex":"Put off the deadline until Friday"},
+    {"w":"Take over","m":"Tiếp quản","t":"ph","ex":"Take over the managerial post"},
+    {"w":"Pertain to","m":"Liên quan đến","t":"ph","ex":"Regulations pertaining to safety"},
+    {"w":"Adhere to","m":"Tuân thủ (luật, quy định)","t":"ph","ex":"Adhere to strict guidelines"},
+    {"w":"Comply with","m":"Tuân theo","t":"ph","ex":"Comply with environmental laws"},
+    {"w":"Attribute to","m":"Quy cho, nhờ vào","t":"ph","ex":"Success attributed to hard work"},
+    {"w":"In accordance with","m":"Phù hợp với, theo như","t":"ph","ex":"In accordance with company policy"},
+    {"w":"On behalf of","m":"Thay mặt cho","t":"ph","ex":"Speak on behalf of the board"},
+  ] },
+  { en: "Essential Academic & Business Transitions", vi: "Từ nối & Trạng từ liên kết Part 6 & 7", words: [
+    {"w":"Furthermore","m":"Hơn nữa, ngoài ra","t":"adv","ex":"Adding supporting information"},
+    {"w":"Nevertheless","m":"Tuy nhiên, dù sao","t":"adv","ex":"Expressing contrast"},
+    {"w":"Consequently","m":"Kết quả là, do đó","t":"adv","ex":"Showing result or cause-and-effect"},
+    {"w":"Meanwhile","m":"Trong khi đó","t":"adv","ex":"Describing simultaneous events"},
+    {"w":"Alternatively","m":"Hoặc là, lựa chọn khác","t":"adv","ex":"Introducing a substitute option"},
+    {"w":"Prior to","m":"Trước khi (bằng Before)","t":"ph","ex":"Prior to signing the agreement"},
+    {"w":"Notwithstanding","m":"Mặc dù, bất chấp","t":"ph","ex":"Notwithstanding the cost increase"},
+    {"w":"In light of","m":"Xét đến, vì lý do","t":"ph","ex":"In light of recent financial losses"},
+    {"w":"Regarding","m":"Về việc, liên quan đến","t":"ph","ex":"Inquiries regarding the new product"},
+    {"w":"Concerning","m":"Về việc, liên quan đến","t":"ph","ex":"Inquiries regarding the new product"},
+    {"w":"Unless","m":"Trừ khi","t":"ph","ex":"Unless otherwise specified"},
+  ] },
+  { en: "Key Functional Words by Question Types", vi: "Từ vựng bẫy hay gặp theo dạng câu hỏi", words: [
+    {"w":"Substantial","m":"Đáng kể, lớn","t":"adj","ex":"Part 5: Substantial increase/growth"},
+    {"w":"Tentative","m":"Dự kiến, chưa cố định","t":"adj","ex":"Part 6: Tentative schedule/plan"},
+    {"w":"Unanimous","m":"Nhất trí, đồng lòng","t":"adj","ex":"Part 7: Unanimous decision/vote"},
+    {"w":"Reluctant","m":"Ngần ngại, không sẵn lòng","t":"adj","ex":"Part 7: Reluctant to accept terms"},
+    {"w":"Versatile","m":"Đa năng, linh hoạt","t":"adj","ex":"Part 7: Versatile product features"},
+    {"w":"Comprehensive","m":"Toàn diện, đầy đủ","t":"adj","ex":"Part 5: Comprehensive training manual"},
+    {"w":"Imminent","m":"Sắp xảy ra (gần kề)","t":"adj","ex":"Part 6: Imminent product launch"},
+    {"w":"Mandatory","m":"Bắt buộc","t":"adj","ex":"Part 5/6: Mandatory safety training"},
+    {"w":"Preliminary","m":"Sơ bộ, ban đầu","t":"adj","ex":"Part 7: Preliminary test results"},
+    {"w":"Drastically","m":"Một cách mạnh mẽ/đột ngột","t":"adv","ex":"Part 5: Reduce costs drastically"},
+  ] },
+  { en: "Event Planning & Conferences", vi: "Tổ chức Sự kiện & Hội nghị", words: [
+    {"w":"Venue","m":"Địa điểm (tổ chức sự kiện)","t":"n","ex":"Reserve a spacious conference venue"},
+    {"w":"Catering","m":"Dịch vụ cung cấp đồ ăn/uống","t":"n","ex":"Hire a reliable catering service"},
+    {"w":"Keynote speaker","m":"Diễn giả chính","t":"ph","ex":"Deliver the keynote address"},
+    {"w":"Attendee","m":"Người tham dự","t":"n","ex":"Confirm the number of attendees"},
+    {"w":"Registration","m":"Sự đăng ký","t":"n","ex":"Early-bird registration deadline"},
+    {"w":"Banquet","m":"Tiệc lớn, tiệc chiêu đãi","t":"n","ex":"Annual awards banquet"},
+    {"w":"Accommodate","m":"Đáp ứng, chứa được","t":"v","ex":"Accommodate up to 500 guests"},
+    {"w":"Postpone","m":"Hoãn lại","t":"v","ex":"Postpone the outdoor exhibition"},
+    {"w":"Session","m":"Phiên họp, buổi thảo luận","t":"n","ex":"Breakout training session"},
+    {"w":"Audio-visual (AV)","m":"Thiết bị âm thanh - hình ảnh","t":"adj","ex":"AV equipment setup"},
+  ] },
+  { en: "Corporate Legal & Intellectual Property", vi: "Pháp lý Doanh nghiệp & Sở hữu Trí tuệ", words: [
+    {"w":"Patent","m":"Bằng sáng chế / Cấp bằng","t":"n","ex":"Apply for a technology patent"},
+    {"w":"Copyright","m":"Bản quyền","t":"n","ex":"Intellectual copyright infringement"},
+    {"w":"Liable","m":"Chịu trách nhiệm pháp lý","t":"adj","ex":"Liable for damages caused by defect"},
+    {"w":"Litigation","m":"Việc kiện tụng, tranh chấp","t":"n","ex":"Pending commercial litigation"},
+    {"w":"Regulation","m":"Quy định, điều lệ","t":"n","ex":"Strict government regulations"},
+    {"w":"Jurisdiction","m":"Thẩm quyền tài phán","t":"n","ex":"Under local court jurisdiction"},
+    {"w":"Confidentiality","m":"Tính bảo mật","t":"n","ex":"Non-disclosure and confidentiality"},
+    {"w":"Validity","m":"Giá trị pháp lý, hiệu lực","t":"n","ex":"Verify the validity of the permit"},
+    {"w":"Enforce","m":"Thi hành, bắt buộc tuân thủ","t":"v","ex":"Enforce strict workplace rules"},
+    {"w":"Dispute","m":"Tranh chấp, bất đồng","t":"n","ex":"Resolve a contract dispute"},
+  ] },
+  { en: "Technology, Automation & AI", vi: "Công nghệ, Tự động hóa & Hạ tầng", words: [
+    {"w":"Automation","m":"Sự tự động hóa","t":"n","ex":"Factory line automation"},
+    {"w":"Infrastructure","m":"Cơ sở hạ tầng","t":"n","ex":"IT infrastructure overhaul"},
+    {"w":"Compatibility","m":"Tính tương thích","t":"n","ex":"Ensure software compatibility"},
+    {"w":"Database","m":"Cơ sở dữ liệu","t":"n","ex":"Centralized customer database"},
+    {"w":"Protocol","m":"Giao thức, quy trình","t":"n","ex":"Cybersecurity safety protocol"},
+    {"w":"Deployment","m":"Sự triển khai (hệ thống/phần mềm)","t":"n","ex":"System-wide cloud deployment"},
+    {"w":"Bandwidth","m":"Băng thông","t":"n","ex":"Expand network bandwidth capacity"},
+    {"w":"Optimization","m":"Sự tối ưu hóa","t":"n","ex":"Search engine optimization (SEO)"},
+    {"w":"Migration","m":"Sự dịch chuyển (dữ liệu/hệ thống)","t":"n","ex":"Data migration to new servers"},
+    {"w":"Backup","m":"Sao lưu dữ liệu","t":"n","ex":"Conduct daily data backups"},
+  ] },
+  { en: "High-Frequency Tricky Word Families", vi: "Các họ từ dễ bẫy Part 5 & 6", words: [
+    {"w":"Considerable","m":"Đáng kể","t":"adj","ex":"Considerable đi với số lượng/chi phí; Considerate chỉ tính cách con người."},
+    {"w":"Considerate","m":"Chu đáo, quan tâm","t":"adj","ex":"Considerable đi với số lượng/chi phí; Considerate chỉ tính cách con người."},
+    {"w":"Economic","m":"Thuộc về kinh tế","t":"adj","ex":"Economical car/method (tiết kiệm); Economic growth (tăng trưởng kinh tế)."},
+    {"w":"Economical","m":"Tiết kiệm, có lợi kinh tế","t":"adj","ex":"Economical car/method (tiết kiệm); Economic growth (tăng trưởng kinh tế)."},
+    {"w":"Informative","m":"Cung cấp nhiều thông tin","t":"adj","ex":"Informative brochure (tờ rơi bổ ích); Make an informed decision (quyết định có cơ sở)."},
+    {"w":"Informed","m":"Có tri thức, nắm rõ tin tức","t":"adj","ex":"Informative brochure (tờ rơi bổ ích); Make an informed decision (quyết định có cơ sở)."},
+    {"w":"Reliable","m":"Đáng tin cậy","t":"adj","ex":"Reliable service (dịch vụ tốt); Reliant on imported goods (phụ thuộc vào hàng nhập)."},
+    {"w":"Reliant","m":"Phụ thuộc vào","t":"adj","ex":"Reliable service (dịch vụ tốt); Reliant on imported goods (phụ thuộc vào hàng nhập)."},
+    {"w":"Respective","m":"Tương ứng, riêng biệt","t":"adj","ex":"Return to their respective seats (về chỗ riêng của từng người)."},
+    {"w":"Respectful","m":"Tôn trọng, lễ phép","t":"adj","ex":"Return to their respective seats (về chỗ riêng của từng người)."},
+    {"w":"Successive","m":"Liên tiếp, kế tiếp","t":"adj","ex":"For three successive years (trong 3 năm liên tiếp)."},
+    {"w":"Successful","m":"Thành công","t":"adj","ex":"For three successive years (trong 3 năm liên tiếp)."},
+    {"w":"Appreciable","m":"Đáng kể, có thể nhận thấy","t":"adj","ex":"Appreciable difference (khác biệt rõ); Be appreciative of support (biết ơn sự giúp đỡ)."},
+    {"w":"Appreciative","m":"Trân trọng, biết ơn","t":"adj","ex":"Appreciable difference (khác biệt rõ); Be appreciative of support (biết ơn sự giúp đỡ)."},
+    {"w":"Compliant","m":"Tuân thủ","t":"adj","ex":"Thường đi với giới từ with (in compliance with)."},
+    {"w":"Compliance","m":"Sự tuân thủ","t":"n","ex":"Thường đi với giới từ with (in compliance with)."},
+  ] },
+  { en: "Advanced Prepositional Phrases", vi: "Các cụm giới từ nâng cao Part 5", words: [
+    {"w":"In anticipation of","m":"Để chuẩn bị cho, dự đoán trước","t":"ph","ex":"In anticipation of heavy holiday sales..."},
+    {"w":"At one's earliest convenience","m":"Sớm nhất có thể (lịch sự)","t":"ph","ex":"Please reply at your earliest convenience."},
+    {"w":"In response to","m":"Để phản hồi lại","t":"ph","ex":"In response to customer demand..."},
+    {"w":"Regardless of","m":"Bất kể, không phân biệt","t":"ph","ex":"Regardless of weather conditions..."},
+    {"w":"With the exception of","m":"Ngoại trừ","t":"ph","ex":"Open daily with the exception of holidays."},
+    {"w":"On short notice","m":"Trong thời gian ngắn, báo gấp","t":"ph","ex":"Thank you for attending on such short notice."},
+    {"w":"Under the direction of","m":"Dưới sự chỉ đạo của","t":"ph","ex":"Project managed under the direction of Ms. Lee."},
+    {"w":"In comparison with","m":"So với","t":"ph","ex":"Sales increased in comparison with last quarter."},
+    {"w":"For your reference","m":"Để bạn tham khảo","t":"ph","ex":"Attached is the updated report for your reference."},
+    {"w":"Subject to change","m":"Có thể thay đổi","t":"ph","ex":"Prices are subject to change without prior notice."},
+  ] },
+  { en: "Market Research & Consumer Behavior", vi: "Nghiên cứu Thị trường & Hành vi Tiêu dùng", words: [
+    {"w":"Consumer","m":"Người tiêu dùng","t":"n","ex":"Consumer preference survey"},
+    {"w":"Trend","m":"Xu hướng","t":"n","ex":"Emerging market trends"},
+    {"w":"Saturate","m":"Bão hòa (thị trường)","t":"v","ex":"A highly saturated mobile market"},
+    {"w":"Target audience","m":"Khách hàng mục tiêu","t":"ph","ex":"Identify the primary target audience"},
+    {"w":"Brand loyalty","m":"Độ trung thành với thương hiệu","t":"ph","ex":"Build long-term brand loyalty"},
+    {"w":"Focus group","m":"Nhóm thảo luận trọng điểm","t":"ph","ex":"Conduct focus group interviews"},
+    {"w":"Niche market","m":"Thị trường ngách","t":"ph","ex":"Expand into a specialized niche market"},
+    {"w":"Penetrate","m":"Thâm nhập (thị trường)","t":"v","ex":"Successfully penetrate overseas markets"},
+    {"w":"Outsourcing","m":"Thuê ngoài (dịch vụ/sản xuất)","t":"n","ex":"Reduce costs through IT outsourcing"},
+    {"w":"Benchmark","m":"Tiêu chuẩn so sánh, đối chiếu","t":"n","ex":"Set an industry quality benchmark"},
+  ] },
+  { en: "Project Management & Workflow", vi: "Quản lý Dự án & Quy trình", words: [
+    {"w":"Milestone","m":"Cột mốc quan trọng","t":"n","ex":"Reach a major project milestone"},
+    {"w":"Deadline","m":"Hạn chót","t":"n","ex":"Meet / miss a tight deadline"},
+    {"w":"Feasibility","m":"Tính khả thi","t":"n","ex":"Conduct a feasibility study"},
+    {"w":"Delegate","m":"Giao phó / Đại biểu","t":"v","ex":"Delegate tasks to team members"},
+    {"w":"Supervise","m":"Giám sát, quản lý","t":"v","ex":"Supervise the construction site"},
+    {"w":"Bottleneck","m":"Điểm nghẽn (quy trình)","t":"n","ex":"Identify production line bottlenecks"},
+    {"w":"Scope","m":"Phạm vi (dự án)","t":"n","ex":"Define the scope of work (SOW)"},
+    {"w":"Allocation","m":"Sự phân bổ (nguồn lực/vốn)","t":"n","ex":"Resource allocation strategy"},
+    {"w":"Contingency","m":"Kế hoạch dự phòng","t":"n","ex":"Formulate a contingency plan"},
+    {"w":"Streamline","m":"Tối ưu hóa, tinh gọn","t":"v","ex":"Streamline administrative procedures"},
+  ] },
+  { en: "Chart & Data Interpretation", vi: "Từ vựng Mô tả Biểu đồ & Dữ liệu - Part 7", words: [
+    {"w":"Fluctuate","m":"Biến động, thay đổi thất thường","t":"v","ex":"Stock prices fluctuated wildly"},
+    {"w":"Surge","m":"Tăng vọt","t":"v","ex":"A sudden surge in online demand"},
+    {"w":"Plummet","m":"Giảm mạnh, lao dốc","t":"v","ex":"Profits plummeted in the third quarter"},
+    {"w":"Stagnant","m":"Trì trệ, không phát triển","t":"adj","ex":"Stagnant economic growth"},
+    {"w":"Peak","m":"Đạt đỉnh","t":"v","ex":"Reach a peak during the holidays"},
+    {"w":"Moderate","m":"Vừa phải, khiêm tốn","t":"adj","ex":"A moderate increase in revenue"},
+    {"w":"Proportion","m":"Tỷ lệ, phần","t":"n","ex":"A large proportion of total sales"},
+    {"w":"Outpace","m":"Vượt qua, tăng nhanh hơn","t":"v","ex":"Sales growth outpacing expenses"},
+    {"w":"Plateau","m":"Chững lại, ổn định ở mức cao","t":"v","ex":"Sales plateaued after six months"},
+    {"w":"Sharply","m":"Một cách đột ngột/rõ rệt","t":"adv","ex":"Increase / drop sharply"},
+  ] },
+  { en: "High-Frequency Adverbs in Part 5", vi: "Trạng từ tần suất cao hay bẫy", words: [
+    {"w":"Promptly","m":"Ngay lập tức, đúng giờ","t":"adv","ex":"Respond promptly / Arrive promptly at 9 AM"},
+    {"w":"Temporarily","m":"Tạm thời","t":"adv","ex":"Closed temporarily for repairs"},
+    {"w":"Particularly","m":"Đặc biệt là","t":"adv","ex":"Particularly effective / Useful particularly for..."},
+    {"w":"Adversely","m":"Thất lợi, tiêu cực","t":"adv","ex":"Adversely affect sales / Be adversely impacted"},
+    {"w":"Exclusively","m":"Độc quyền, dành riêng","t":"adv","ex":"Available exclusively for members"},
+    {"w":"Mutually","m":"Lẫn nhau, cùng có lợi","t":"adv","ex":"Mutually beneficial agreement"},
+    {"w":"Consistently","m":"Liền mạch, luôn luôn","t":"adv","ex":"Consistently deliver high quality"},
+    {"w":"Severely","m":"Nghiêm trọng, nặng nề","t":"adv","ex":"Severely damaged in transit"},
+    {"w":"Unanimously","m":"Nhất trí, 100%","t":"adv","ex":"Unanimously approved by the council"},
+    {"w":"Precisely","m":"Một cách chính xác","t":"adv","ex":"Precisely measured / State precisely"},
+  ] },
+  { en: "Core Verbs with Specialized Business Meanings", vi: "Động từ quen thuộc nhưng mang nghĩa kinh doanh", words: [
+    {"w":"Address","m":"Xử lý, giải quyết (vấn đề)","t":"v","ex":"Address customer concerns · Nghĩa thường: Địa chỉ"},
+    {"w":"Accommodate","m":"Đáp ứng (yêu cầu/sức chứa)","t":"v","ex":"Accommodate special dietary needs · Nghĩa thường: Cho ở trọ"},
+    {"w":"Conduct","m":"Tiến hành, thực hiện","t":"v","ex":"Conduct a survey / research · Nghĩa thường: Tác phong"},
+    {"w":"Promote","m":"Thăng chức","t":"v","ex":"Be promoted to vice president · Nghĩa thường: Quảng bá"},
+    {"w":"Process","m":"Xử lý (đơn hàng/hồ sơ)","t":"v","ex":"Process credit card payments · Nghĩa thường: Quy trình"},
+    {"w":"Secure","m":"Giành được, đạt được","t":"v","ex":"Secure a major government contract · Nghĩa thường: An toàn"},
+    {"w":"Issue","m":"Phát hành, cấp (giấy tờ)","t":"v","ex":"Issue a refund / a press release · Nghĩa thường: Vấn đề"},
+    {"w":"Extend","m":"Gửi tới, dành cho (lời mời/cảm ơn)","t":"v","ex":"Extend an invitation / heartfelt thanks · Nghĩa thường: Kéo dài"},
+    {"w":"Facility","m":"Cơ sở vật chất, nhà máy","t":"v","ex":"Tour the manufacturing facility · Nghĩa thường: Xanh đẹp"},
+    {"w":"Subject","m":"Phải chịu, phụ thuộc vào (adj)","t":"v","ex":"Subject to management approval · Nghĩa thường: Chủ đề"},
+  ] },
+  { en: "Advanced Contract Clauses & Legal Terms", vi: "Điều khoản Hợp đồng Nâng cao", words: [
+    {"w":"Confidentiality","m":"Sự bảo mật","t":"n","ex":"Sign a non-disclosure and confidentiality agreement"},
+    {"w":"Indemnify","m":"Bồi thường thiệt hại","t":"v","ex":"Indemnify the client against third-party claims"},
+    {"w":"Liabilities","m":"Nghĩa vụ pháp lý / Khoản nợ","t":"n","ex":"Assume all financial liabilities"},
+    {"w":"Amicable","m":"Thỏa đáng, hòa giải","t":"adj","ex":"Reach an amicable settlement"},
+    {"w":"Stipulate","m":"Quy định rõ (trong hợp đồng)","t":"v","ex":"As stipulated in Section 4 of the contract"},
+    {"w":"Null and void","m":"Không có hiệu lực pháp lý","t":"ph","ex":"The contract is declared null and void"},
+    {"w":"Breach","m":"Sự vi phạm (hợp đồng)","t":"n","ex":"Sue for breach of contract"},
+    {"w":"Default","m":"Sự không thực hiện đúng cam kết","t":"n","ex":"In the event of default by either party"},
+    {"w":"Amend","m":"Sửa đổi, bổ sung (văn bản)","t":"v","ex":"Amend the existing agreement terms"},
+    {"w":"Binding","m":"Có tính ràng buộc (pháp lý)","t":"adj","ex":"A legally binding commitment"},
+  ] },
+  { en: "Advanced Prepositions & Conjunctions", vi: "Giới từ & Liên từ Bẫy Part 5", words: [
+    {"w":"Despite","m":"Mặc dù","t":"ph","ex":"Đi với Danh từ/V-ing (Despite heavy rain...)"},
+    {"w":"In spite of","m":"Mặc dù","t":"ph","ex":"Đi với Danh từ/V-ing (Despite heavy rain...)"},
+    {"w":"Although","m":"Mặc dù","t":"ph","ex":"Đi với Mệnh đề S + V (Although it rained heavily...)"},
+    {"w":"Even though","m":"Mặc dù","t":"ph","ex":"Đi với Mệnh đề S + V (Although it rained heavily...)"},
+    {"w":"Due to","m":"Bởi vì","t":"ph","ex":"Đi với Danh từ/V-ing (Due to unexpected delays...)"},
+    {"w":"Owing to","m":"Bởi vì","t":"ph","ex":"Đi với Danh từ/V-ing (Due to unexpected delays...)"},
+    {"w":"Because","m":"Bởi vì","t":"ph","ex":"Đi với Mệnh đề S + V (Since Mr. Park was absent...)"},
+    {"w":"Since","m":"Bởi vì","t":"ph","ex":"Đi với Mệnh đề S + V (Since Mr. Park was absent...)"},
+    {"w":"As","m":"Bởi vì","t":"ph","ex":"Đi với Mệnh đề S + V (Since Mr. Park was absent...)"},
+    {"w":"Unless","m":"Trừ khi (= If not)","t":"ph","ex":"Unless otherwise noted, the office is closed..."},
+    {"w":"Provided that","m":"Miễn là, với điều kiện","t":"ph","ex":"Provided that all forms are submitted on time..."},
+    {"w":"As long as","m":"Miễn là, với điều kiện","t":"ph","ex":"Provided that all forms are submitted on time..."},
+    {"w":"In case of","m":"Trong trường hợp","t":"ph","ex":"Đi với Danh từ (In case of emergency, call...)"},
+    {"w":"Whereas","m":"Trong khi (đối lập)","t":"ph","ex":"Sales rose in Q1, whereas expenses dropped..."},
+    {"w":"While","m":"Trong khi (đối lập)","t":"ph","ex":"Sales rose in Q1, whereas expenses dropped..."},
+    {"w":"Except for","m":"Ngoại trừ / Bên cạnh","t":"ph","ex":"Except for the director, everyone attended."},
+    {"w":"Aside from","m":"Ngoại trừ / Bên cạnh","t":"ph","ex":"Except for the director, everyone attended."},
+    {"w":"Notwithstanding","m":"Dù cho, bất chấp","t":"ph","ex":"Notwithstanding the budget cuts, we expanded."},
+  ] },
+  { en: "High-Frequency Compound Nouns", vi: "Danh từ ghép xuất hiện dày đặc", words: [
+    {"w":"Safety inspection","m":"Sự kiểm tra an toàn","t":"n","ex":"Pass the annual safety inspection"},
+    {"w":"Customer satisfaction","m":"Sự hài lòng của khách hàng","t":"n","ex":"Conduct a customer satisfaction survey"},
+    {"w":"Assembly line","m":"Dây chuyền lắp ráp","t":"n","ex":"Streamline factory assembly line operations"},
+    {"w":"Performance evaluation","m":"Đánh giá hiệu suất công việc","t":"n","ex":"Prepare for the annual performance evaluation"},
+    {"w":"Expiration date","m":"Ngày hết hạn","t":"n","ex":"Check the expiration date on food products"},
+    {"w":"Attendance record","m":"Hồ sơ điểm danh / Chuyên cần","t":"n","ex":"Maintain an impeccable attendance record"},
+    {"w":"Lounge area","m":"Khu vực nghỉ ngơi / Chờ","t":"n","ex":"Relax in the executive lounge area"},
+    {"w":"Confidentiality agreement","m":"Thỏa thuận bảo mật","t":"n","ex":"Sign a standard confidentiality agreement"},
+    {"w":"Market research","m":"Nghiên cứu thị trường","t":"n","ex":"Allocate funds for extensive market research"},
+    {"w":"Press release","m":"Thông cáo báo chí","t":"n","ex":"Issue an official press release tomorrow"},
+  ] },
+  { en: "Strategic Business Negotiations", vi: "Đàm phán & Thương lượng", words: [
+    {"w":"Concession","m":"Sự nhượng bộ","t":"n","ex":"Make key concessions during negotiations"},
+    {"w":"Compromise","m":"Sự thỏa hiệp","t":"n","ex":"Reach a compromise on the pricing model"},
+    {"w":"Leverage","m":"Tận dụng lợi thế","t":"n","ex":"Leverage strong market position"},
+    {"w":"Counteroffer","m":"Lời đề nghị đáp trả","t":"n","ex":"Submit a competitive counteroffer"},
+    {"w":"Deadlock","m":"Sự bế tắc","t":"n","ex":"Break the deadlock in contract talks"},
+    {"w":"Impasse","m":"Sự bế tắc","t":"n","ex":"Break the deadlock in contract talks"},
+    {"w":"Tentative","m":"Dự kiến, chưa chính thức","t":"adj","ex":"Reach a tentative agreement"},
+    {"w":"Consensus","m":"Sự nhất trí, đồng thuận","t":"n","ex":"Build team consensus on the project direction"},
+    {"w":"Flexibility","m":"Sự linh hoạt","t":"n","ex":"Show flexibility regarding delivery dates"},
+    {"w":"Propose","m":"Đề xuất","t":"v","ex":"Propose an alternative payment schedule"},
+    {"w":"Unanimous","m":"Đồng lòng, 100% nhất trí","t":"adj","ex":"Receive unanimous approval from the board"},
+  ] },
+  { en: "Executive Leadership & Operations", vi: "Lãnh đạo Exec & Vận hành", words: [
+    {"w":"Oversight","m":"Sự giám sát / (Hoặc) Sự sai sót","t":"n","ex":"Provide management oversight on operations"},
+    {"w":"Accountability","m":"Trách nhiệm giải trình","t":"n","ex":"Ensure financial accountability across teams"},
+    {"w":"Benchmark","m":"Tiêu chuẩn đánh giá","t":"n","ex":"Set an industry quality benchmark"},
+    {"w":"Discretion","m":"Quyết định tùy nghi / Sự thấu đáo","t":"n","ex":"At the manager's sole discretion"},
+    {"w":"Empower","m":"Trao quyền","t":"v","ex":"Empower staff to handle customer issues"},
+    {"w":"Initiative","m":"Sáng kiến chiến lược","t":"n","ex":"Launch a green energy corporate initiative"},
+    {"w":"Mandate","m":"Chỉ thị, yêu cầu bắt buộc","t":"n","ex":"A corporate mandate for remote work safety"},
+    {"w":"Optimize","m":"Tối ưu hóa","t":"v","ex":"Optimize logistical workflow efficiency"},
+    {"w":"Restructure","m":"Tái cấu trúc bộ máy","t":"v","ex":"Restructure the marketing division"},
+    {"w":"Succession","m":"Sự kế thừa, nối tiếp","t":"n","ex":"Plan for executive succession"},
+  ] },
+];
 // Flatten
 const LC_ALL = [];
 LC_TESTS.forEach((test,ti) => test.forEach((w,wi) => LC_ALL.push({...w, test:ti+1, idx:wi, section:'lc'})));
 const RC_ALL = [];
 RC_TESTS.forEach((test,ti) => test.forEach((w,wi) => RC_ALL.push({...w, test:ti+1, idx:wi, section:'rc'})));
-const ALL = [...LC_ALL, ...RC_ALL];
+
+// Ghép từ vựng bổ sung với bộ 1600 từ:
+// - trùng từ + cùng loại từ: giữ 1 thẻ, bổ sung ví dụ ngữ cảnh vào thẻ cũ
+// - trùng từ nhưng khác loại từ (nghĩa khác): giữ thành thẻ riêng
+// - từ mới hoàn toàn: thêm vào bộ "Bổ sung"
+const CORE_BY_WORD = new Map();
+[...LC_ALL, ...RC_ALL].forEach(it => {
+  const k = it.w.toLowerCase();
+  if (!CORE_BY_WORD.has(k)) CORE_BY_WORD.set(k, []);
+  CORE_BY_WORD.get(k).push(it);
+});
+function viTokens(s) {
+  return new Set(String(s).toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(Boolean));
+}
+function viOverlap(a, b) {
+  const A = viTokens(a), B = viTokens(b);
+  if (!A.size || !B.size) return 1;
+  let inter = 0;
+  A.forEach(x => { if (B.has(x)) inter++; });
+  return inter / new Set([...A, ...B]).size;
+}
+function viRelated(a, b) {
+  const al = String(a).toLowerCase(), bl = String(b).toLowerCase();
+  return viOverlap(a, b) >= 0.30 || al.includes(bl) || bl.includes(al);
+}
+const EXTRA_ALL = [];
+const EXTRA_SEEN = new Set();
+EXTRA_TOPICS.forEach((topic, ti) => {
+  topic.words.forEach(w => {
+    const item = { ...w, test: ti + 1, idx: 0, section: 'extra', topic: topic.en, topicVi: topic.vi };
+    const samePos = (CORE_BY_WORD.get(item.w.toLowerCase()) || []).filter(d => d.t === item.t);
+    let best = null, bestOv = 0;
+    samePos.forEach(d => {
+      const ov = viOverlap(d.m, item.m);
+      if (viRelated(d.m, item.m) && ov > bestOv) { best = d; bestOv = ov; }
+    });
+    if (best) {
+      if (!best.ex) best.ex = item.ex;
+      if (item.m && !best.m.includes(item.m) && viOverlap(best.m, item.m) < 0.30) best.m = best.m + ' / ' + item.m;
+      return;
+    }
+    const sig = item.w.toLowerCase() + '|' + item.t;
+    if (EXTRA_SEEN.has(sig)) return;
+    EXTRA_SEEN.add(sig);
+    EXTRA_ALL.push(item);
+  });
+});
+const EXTRA_COUNTS = {};
+EXTRA_ALL.forEach(e => { EXTRA_COUNTS[e.test] = EXTRA_COUNTS[e.test] || 0; e.idx = EXTRA_COUNTS[e.test]++; });
+const ALL = [...LC_ALL, ...RC_ALL, ...EXTRA_ALL];
 
 // ═══════════════════════════════════════════════
 //  STATE
 // ═══════════════════════════════════════════════
 let state = { type:'all', test:0, q:'', starred:new Set(), section:'lc' };
+let page = 1;
+const PAGE_SIZE = 50;
+let pronState = null;
+let pronSeq = 0;
 
 // ═══════════════════════════════════════════════
 //  SECTION TOGGLE
@@ -2067,12 +3272,15 @@ let state = { type:'all', test:0, q:'', starred:new Set(), section:'lc' };
 function setSection(sec) {
   state.section = sec;
   state.test = 0;
+  page = 1;
   document.getElementById('btn-lc').className = 'sec-btn' + (sec==='lc' ? ' active-lc' : '');
   document.getElementById('btn-rc').className = 'sec-btn' + (sec==='rc' ? ' active-rc' : '');
+  document.getElementById('btn-extra').className = 'sec-btn' + (sec==='extra' ? ' active-extra' : '');
   document.getElementById('btn-all').className = 'sec-btn' + (sec==='all' ? ' active-rc' : '');
-  // rebuild test tabs
+  // rebuild test / topic tabs
   const wrap = document.getElementById('test-tabs');
   wrap.innerHTML = '';
+  wrap.classList.toggle('extra-tabs', sec === 'extra');
   const allBtn = document.createElement('button');
   allBtn.className = 'ttab on';
   allBtn.dataset.test = 0;
@@ -2080,13 +3288,25 @@ function setSection(sec) {
   allBtn.style.background = COLORS[0];
   allBtn.onclick = function(){ setTest(0,this); };
   wrap.appendChild(allBtn);
-  for(let i=1;i<=10;i++){
-    const btn = document.createElement('button');
-    btn.className = 'ttab';
-    btn.dataset.test = i;
-    btn.textContent = 'Test '+i;
-    btn.onclick = function(){ setTest(i,this); };
-    wrap.appendChild(btn);
+  if (sec === 'extra') {
+    EXTRA_TOPICS.forEach((tp, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'ttab';
+      btn.dataset.test = i + 1;
+      btn.textContent = 'CĐ ' + (i + 1);
+      btn.title = tp.en + ' — ' + tp.vi;
+      btn.onclick = function(){ setTest(i + 1, this); };
+      wrap.appendChild(btn);
+    });
+  } else {
+    for(let i=1;i<=10;i++){
+      const btn = document.createElement('button');
+      btn.className = 'ttab';
+      btn.dataset.test = i;
+      btn.textContent = 'Test '+i;
+      btn.onclick = function(){ setTest(i,this); };
+      wrap.appendChild(btn);
+    }
   }
   updateTitle();
   render();
@@ -2122,6 +3342,7 @@ function buildTabs(){
 
 function setTest(t,el){
   state.test = t;
+  page = 1;
   document.querySelectorAll('.ttab').forEach(b => { b.classList.remove('on'); b.style.background=''; });
   el.classList.add('on');
   el.style.background = t===0 ? COLORS[0] : COLORS[(t-1)%COLORS.length];
@@ -2134,6 +3355,7 @@ function setTest(t,el){
 // ═══════════════════════════════════════════════
 function setType(tp,el){
   state.type = tp;
+  page = 1;
   document.querySelectorAll('#type-chips .chip').forEach(b => b.classList.remove('on'));
   el.classList.add('on');
   render();
@@ -2145,6 +3367,7 @@ function setType(tp,el){
 function getPool() {
   if(state.section==='lc') return LC_ALL;
   if(state.section==='rc') return RC_ALL;
+  if(state.section==='extra') return EXTRA_ALL;
   return ALL;
 }
 
@@ -2154,6 +3377,8 @@ function getFiltered(){
   return pool.filter(item => {
     if(state.test!==0 && item.test!==state.test) return false;
     if(state.type==='starred') return state.starred.has(item.section+'-'+item.test+'-'+item.idx);
+    if(state.type==='due') return typeof SRS !== 'undefined' && SRS.isDue(item);
+    if(state.type==='new') return typeof SRS !== 'undefined' && SRS.isNew(item);
     if(state.type!=='all' && item.t!==state.type) return false;
     if(q) return item.w.toLowerCase().includes(q) || item.m.toLowerCase().includes(q);
     return true;
@@ -2162,13 +3387,80 @@ function getFiltered(){
 
 const TYPE_LABELS = {v:'Động từ', n:'Danh từ', adj:'Tính từ', adv:'Trạng từ', ph:'Cụm từ'};
 
-function playPron(encodedWord){
+function setPronIdle(btn) {
+  if (!btn) return;
+  btn.textContent = '▶';
+  btn.classList.remove('speaking', 'paused');
+  const label = btn.dataset.pronLabel || 'Phát âm';
+  btn.setAttribute('aria-label', label);
+  btn.title = 'Phát âm';
+}
+function setPronPlaying(btn) {
+  if (!btn) return;
+  if (!btn.dataset.pronLabel) btn.dataset.pronLabel = btn.getAttribute('aria-label') || 'Phát âm';
+  btn.innerHTML = '<span class="pron-bars" aria-hidden="true"><i></i><i></i></span>';
+  btn.classList.add('speaking');
+  btn.classList.remove('paused');
+  btn.setAttribute('aria-label', 'Tạm dừng phát âm');
+  btn.title = 'Tạm dừng';
+}
+function setPronPaused(btn) {
+  if (!btn) return;
+  btn.textContent = '▶';
+  btn.classList.remove('speaking');
+  btn.classList.add('paused');
+  btn.setAttribute('aria-label', 'Tiếp tục phát âm');
+  btn.title = 'Tiếp tục';
+}
+function stopPron() {
+  if (!('speechSynthesis' in window)) return;
+  const state = pronState;
+  pronState = null;
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+  if (state) setPronIdle(state.btn);
+}
+function playPron(encodedWord, btn) {
   const word = decodeURIComponent(encodedWord);
-  if(!('speechSynthesis' in window)){alert('Trình duyệt chưa hỗ trợ phát âm.');return;}
-  window.speechSynthesis.cancel();
+  if (!('speechSynthesis' in window)) { alert('Trình duyệt chưa hỗ trợ phát âm.'); return; }
+  const synth = window.speechSynthesis;
+  if (pronState && pronState.btn === btn && (synth.speaking || synth.paused)) {
+    if (pronState.paused) {
+      synth.resume();
+      pronState.paused = false;
+      setPronPlaying(btn);
+    } else {
+      synth.pause();
+      pronState.paused = true;
+      setPronPaused(btn);
+    }
+    return;
+  }
+  if (pronState) {
+    const old = pronState;
+    pronState = null;
+    try { synth.cancel(); } catch (e) {}
+    setPronIdle(old.btn);
+  } else if (synth.speaking || synth.paused) {
+    try { synth.cancel(); } catch (e) {}
+  }
+  const token = ++pronSeq;
   const u = new SpeechSynthesisUtterance(word);
-  u.lang='en-US'; u.rate=0.92; u.pitch=1;
-  window.speechSynthesis.speak(u);
+  u.lang = 'en-US'; u.rate = 0.92; u.pitch = 1;
+  const state = { btn: btn || null, token, paused: false };
+  pronState = state;
+  if (btn) setPronPlaying(btn);
+  const done = () => {
+    if (!pronState || pronState.token !== token) return;
+    pronState = null;
+    setPronIdle(btn);
+  };
+  u.onend = done;
+  u.onerror = done;
+  const watchdog = setInterval(() => {
+    if (!pronState || pronState.token !== token) { clearInterval(watchdog); return; }
+    if (!synth.speaking && !synth.paused) { clearInterval(watchdog); done(); }
+  }, 500);
+  synth.speak(u);
 }
 
 function getPhonetic(word) {
@@ -2178,53 +3470,134 @@ function getPhonetic(word) {
 }
 
 function render(){
+  stopPron();
   const data = getFiltered();
   const tbody = document.getElementById('tbody');
   const nr = document.getElementById('no-results');
-  document.getElementById('g-showing').textContent = data.length;
   document.getElementById('g-starred').textContent = state.starred.size;
+  const si = document.getElementById('showing-info');
+  if (si) si.textContent = 'Hiển thị ' + data.length + ' từ';
 
-  if(!data.length){ tbody.innerHTML=''; nr.style.display='block'; return; }
+  const pages = Math.max(1, Math.ceil(data.length / PAGE_SIZE));
+  if (page > pages) page = pages;
+  if (page < 1) page = 1;
+  const start = (page - 1) * PAGE_SIZE;
+  const pageData = data.slice(start, start + PAGE_SIZE);
+
+  if(!data.length){
+    tbody.innerHTML='';
+    nr.style.display='block';
+    renderPager(0, 1, 0, 0);
+    updateSectionTools();
+    return;
+  }
   nr.style.display='none';
 
-  tbody.innerHTML = data.map((item,i) => {
+  tbody.innerHTML = pageData.map((item,i) => {
     const key = item.section+'-'+item.test+'-'+item.idx;
     const isS = state.starred.has(key);
-    const secLabel = item.section==='lc' ? '🎧LC' : '📖RC';
+    const secLabel = item.section==='lc' ? 'LC' : item.section==='rc' ? 'RC' : 'Bổ sung';
+    const unit = item.section==='extra' ? 'CĐ '+item.test : 'Test '+item.test;
+    const pron = encodeURIComponent(item.w).replace(/'/g, '%27');
     return `<tr style="animation-delay:${Math.min(i*8,300)}ms">
-      <td>${i+1}</td>
+      <td>${start+i+1}</td>
       <td>
         <span class="word">${item.w}</span>
-        <button class="speak-btn" onclick="playPron('${encodeURIComponent(item.w)}')" title="Phát âm">🔊</button>
-        <br><small style="color:var(--muted);font-size:11px">${secLabel} · Test ${item.test} · #${item.idx+1}</small>
+        <button class="speak-btn" onclick="playPron('${pron}', this)" title="Phát âm" aria-label="Phát âm ${item.w}">▶</button>
+        <br><small style="color:var(--muted);font-size:11px">${secLabel} · ${unit} · #${item.idx+1}</small><span class="srs-state" data-key="${key}"></span>
       </td>
-      <td><span class="meaning">${item.m}</span></td>
+      <td><span class="meaning">${item.m}</span>${item.ex?'<small class="ex-line">“'+item.ex+'”</small>':''}</td>
       <td><span class="tag ${item.t}">${TYPE_LABELS[item.t]||item.t}</span></td>
-      <td><button class="star-btn ${isS?'on':''}" onclick="toggleStar('${key}',this)">${isS?'⭐':'☆'}</button></td>
+      <td><button class="star-btn ${isS?'on':''}" onclick="toggleStar('${key}',this)" aria-label="${isS?'Bỏ đánh dấu':'Đánh dấu'} ${item.w}" aria-pressed="${isS}">${isS?'★':'☆'}</button></td>
     </tr>`;
   }).join('');
+  renderPager(data.length, pages, start + 1, start + pageData.length);
+  updateSectionTools();
+  if (typeof SRS !== 'undefined') SRS.paintStates();
+}
+
+function pagerList(cur, pages){
+  const set = new Set([1, pages, cur, cur-1, cur+1, cur-2, cur+2]);
+  const nums = [...set].filter(n => n >= 1 && n <= pages).sort((a,b) => a-b);
+  const out = []; let prev = 0;
+  nums.forEach(n => { if (prev && n - prev > 1) out.push('...'); out.push(n); prev = n; });
+  return out;
+}
+
+function renderPager(total, pages, from, to){
+  const el = document.getElementById('pager');
+  if(!el) return;
+  if(!total){ el.innerHTML = ''; el.style.display = 'none'; return; }
+  el.style.display = 'flex';
+  const list = pagerList(page, pages);
+  el.innerHTML = `<div class="pager-info">Hiển thị <b style="color:var(--text)">${from}–${to}</b> / ${total} từ</div>
+    <div class="pager-btns">
+      <button class="pbtn" onclick="goPage(${page-1})" ${page <= 1 ? 'disabled' : ''}>‹</button>
+      ${list.map(n => n === '...' ? '<span class="pager-dots">…</span>' : `<button class="pbtn ${n === page ? 'on' : ''}" onclick="goPage(${n})">${n}</button>`).join('')}
+      <button class="pbtn" onclick="goPage(${page+1})" ${page >= pages ? 'disabled' : ''}>›</button>
+    </div>`;
+}
+
+function goPage(n){
+  page = n;
+  render();
+  const sec = document.querySelector('.table-section');
+  if(sec) sec.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function updateSectionTools(){
+  const btn = document.getElementById('study-section-btn');
+  if(!btn) return;
+  const show = state.test > 0;
+  btn.style.display = show ? 'inline-flex' : 'none';
+  btn.textContent = state.section === 'extra' ? 'Học chủ đề này' : (state.section === 'all' ? 'Học phần này' : 'Học test này');
+}
+
+function updateCorpusCounts(){
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  set('hero-total', ALL.length);
+  set('g-total', ALL.length);
+  set('g-lc', LC_ALL.length);
+  set('g-rc', RC_ALL.length);
+  set('g-extra', EXTRA_ALL.length);
+  set('total-n', ALL.length);
+  const ec = document.getElementById('extra-count');
+  if (ec) ec.textContent = EXTRA_TOPICS.length + ' chủ đề · ' + EXTRA_ALL.length + ' từ';
+  const ac = document.getElementById('all-count');
+  if (ac) ac.textContent = ALL.length + ' từ';
 }
 
 function updateTitle(){
   const t = state.test;
-  const secName = state.section==='lc'?'🎧 LISTENING':state.section==='rc'?'📖 READING':'📚 Tất cả';
-  const total = state.section==='all' ? 1600 : 800;
-  const perTest = state.section==='all' ? 160 : 80;
+  if (state.section === 'extra') {
+    if (t === 0) {
+      document.getElementById('sec-title').innerHTML = 'Bổ sung <span id="sec-sub">'+EXTRA_TOPICS.length+' chủ đề · '+EXTRA_ALL.length+' từ</span>';
+    } else {
+      const tp = EXTRA_TOPICS[t-1];
+      const count = EXTRA_COUNTS[t] || 0;
+      document.getElementById('sec-title').innerHTML = 'Chủ đề '+t+' · '+tp.en+' <span id="sec-sub">'+count+' từ</span>';
+    }
+    return;
+  }
+  const secName = state.section==='lc'?'Listening':state.section==='rc'?'Reading':'Tất cả';
+  const total = state.section==='all' ? ALL.length : state.section==='lc' ? LC_ALL.length : RC_ALL.length;
+  const perTest = state.section==='lc' ? LC_ALL.length/10 : state.section==='rc' ? RC_ALL.length/10 : Math.round(ALL.length/10);
   document.getElementById('sec-title').innerHTML = t===0
-    ? secName+' <span id="sec-sub">10 Tests · '+total+' từ</span>'
+    ? secName+' <span id="sec-sub">'+total+' từ</span>'
     : secName+' · TEST '+String(t).padStart(2,'0')+' <span id="sec-sub">'+perTest+' từ</span>';
 }
 
-document.getElementById('search').addEventListener('input', e => { state.q = e.target.value; render(); });
+document.getElementById('search').addEventListener('input', e => { state.q = e.target.value; page = 1; render(); });
 
 // ═══════════════════════════════════════════════
 //  STAR
 // ═══════════════════════════════════════════════
 function toggleStar(key,btn){
   if(state.starred.has(key)){ state.starred.delete(key); btn.classList.remove('on'); btn.textContent='☆'; }
-  else { state.starred.add(key); btn.classList.add('on'); btn.textContent='⭐'; }
+  else { state.starred.add(key); btn.classList.add('on'); btn.textContent='★'; }
   document.getElementById('g-starred').textContent = state.starred.size;
   if(state.type==='starred') render();
+  if (typeof SRS !== 'undefined') SRS.persistStars();
 }
 
 // ═══════════════════════════════════════════════
@@ -2249,10 +3622,10 @@ function showQ(){
   const opts = shuffle([item,...wrongs]);
   const pct = Math.round(Q.idx/Q.data.length*100);
   document.getElementById('qcard').innerHTML = `
-    <div class="qprogress">Câu ${Q.idx+1} / ${Q.data.length} · ✅ ${Q.score}</div>
+    <div class="qprogress">Câu ${Q.idx+1} / ${Q.data.length} · ${Q.score}</div>
     <div class="qbar"><div class="qbar-fill" style="width:${pct}%"></div></div>
     <div class="qword">${item.w}</div>
-    <div class="qhint">${item.section==='lc'?'🎧 LC':'📖 RC'} · Test ${item.test} · Chọn nghĩa đúng</div>
+    <div class="qhint">${item.section==='lc'?'LC':item.section==='rc'?'RC':'Bổ sung'} · ${item.section==='extra'?'CĐ '+item.test:'Test '+item.test} · Chọn nghĩa đúng</div>
     <div class="qopts">${opts.map(o => `<button class="qopt" onclick="answer(this,'${o.w.replace(/'/g,"\\'")}','${item.w.replace(/'/g,"\\'")}')">${o.m}</button>`).join('')}</div>`;
 }
 
@@ -2271,16 +3644,14 @@ function answer(btn,chosen,correct){
 
 function showResult(){
   const pct = Math.round(Q.score/Q.data.length*100);
-  const e = pct>=80?'🎉':pct>=60?'💪':'📚';
   const msg = pct>=80?'Xuất sắc!':pct>=60?'Tốt lắm!':'Cần ôn thêm!';
   document.getElementById('qcard').innerHTML = `
-    <div style="font-size:52px">${e}</div>
-    <div style="font-family:'Lexend',sans-serif;font-size:22px;font-weight:800;margin:12px 0 4px">${msg}</div>
+    <div style="font-family:'Manrope','Be Vietnam Pro',sans-serif;font-size:22px;font-weight:800;margin:12px 0 4px">${msg}</div>
     <div class="result-score">${Q.score}/${Q.data.length}</div>
     <div style="color:var(--muted);margin-bottom:24px">${pct}% chính xác</div>
     <div class="qbtn-row">
-      <button class="qbtn primary" onclick="startQuiz()">🔁 Chơi lại</button>
-      <button class="qbtn" onclick="closeQuiz()">✕ Đóng</button>
+      <button class="qbtn primary" onclick="startQuiz()">Chơi lại</button>
+      <button class="qbtn" onclick="closeQuiz()">Đóng</button>
     </div>`;
 }
 
@@ -2306,17 +3677,18 @@ function showFlash(){
   const item = FC.data[FC.idx];
   const card = document.getElementById('flashcard');
   card.classList.remove('flipped');
-  const secLabel = item.section==='lc'?'🎧 Listening':'📖 Reading';
+  const secLabel = item.section==='lc'?'Listening':item.section==='rc'?'Reading':'Bổ sung';
+  const unit = item.section==='extra' ? 'CĐ '+item.test : 'Test '+item.test;
   document.getElementById('flash-progress').textContent =
-    'Thẻ '+(FC.idx+1)+' / '+FC.data.length+' · 😓'+FC.hard.length+' 🤔'+FC.ok.length+' ✅'+FC.easy.length;
+    'Thẻ '+(FC.idx+1)+' / '+FC.data.length+' · Khó '+FC.hard.length+' · Ổn '+FC.ok.length+' · Dễ '+FC.easy.length;
   document.getElementById('flash-front').innerHTML = `
     <div class="flash-word">${item.w}</div>
-    <div class="flash-type">${TYPE_LABELS[item.t]||item.t} · ${secLabel} · Test ${item.test}</div>
+    <div class="flash-type">${TYPE_LABELS[item.t]||item.t} · ${secLabel} · ${unit}</div>
     <div class="flash-hint">Nhấn để lật thẻ</div>`;
   document.getElementById('flash-back').innerHTML = `
     <div class="flash-meaning">${item.m}</div>
     <div class="flash-word" style="font-size:22px;color:var(--text);margin-bottom:4px">${item.w}</div>
-    <div class="flash-test-info">${TYPE_LABELS[item.t]||item.t} · ${secLabel} · Test ${item.test} · #${item.idx+1}</div>`;
+    <div class="flash-test-info">${TYPE_LABELS[item.t]||item.t} · ${secLabel} · ${unit} · #${item.idx+1}</div>`;
 }
 
 function flipCard(){
@@ -2338,17 +3710,16 @@ function showFlashResult(){
   document.getElementById('flash-progress').textContent = 'Hoàn tất!';
   document.getElementById('flashcard').classList.remove('flipped');
   document.getElementById('flash-front').innerHTML = `
-    <div style="font-size:48px;margin-bottom:16px">${pct>=70?'🎉':'📚'}</div>
-    <div style="font-family:'Lexend',sans-serif;font-size:22px;font-weight:800;margin-bottom:16px">${pct>=70?'Tuyệt vời!':'Cần ôn thêm!'}</div>
+    <div style="font-family:'Manrope','Be Vietnam Pro',sans-serif;font-size:22px;font-weight:800;margin-bottom:16px">${pct>=70?'Tuyệt vời!':'Cần ôn thêm!'}</div>
     <div style="display:flex;gap:24px;font-size:18px;font-weight:700">
-      <div>😓 <span style="color:var(--accent2)">${FC.hard.length}</span></div>
-      <div>🤔 <span style="color:var(--gold)">${FC.ok.length}</span></div>
-      <div>✅ <span style="color:var(--accent3)">${FC.easy.length}</span></div>
+      <div>Khó <span style="color:var(--accent2)">${FC.hard.length}</span></div>
+      <div>Ổn <span style="color:var(--gold)">${FC.ok.length}</span></div>
+      <div>Dễ <span style="color:var(--accent3)">${FC.easy.length}</span></div>
     </div>
     <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
       ${FC.hard.length>0?'<button class="flash-btn danger" onclick="reviewHard()">Ôn lại từ khó</button>':''}
-      <button class="flash-btn primary" onclick="startFlashcard()">🔁 Ôn lại</button>
-      <button class="flash-btn" onclick="closeFlash()">✕ Đóng</button>
+      <button class="flash-btn primary" onclick="startFlashcard()">Ôn lại</button>
+      <button class="flash-btn" onclick="closeFlash()">Đóng</button>
     </div>`;
   document.getElementById('flash-back').innerHTML = '';
 }
@@ -2368,10 +3739,1044 @@ document.getElementById('flash-overlay').addEventListener('click',e=>{if(e.targe
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 
 // ═══════════════════════════════════════════════
+//  SRS · DAILY SESSION · PROGRESS · REMINDER
+// ═══════════════════════════════════════════════
+const SRS = (() => {
+  const KEY_DB = 'toeic2026.srs.v1';
+  const KEY_PREFS = 'toeic2026.prefs.v1';
+  const KEY_STARS = 'toeic2026.stars.v1';
+  const DAY = 86400000;
+  const INTERVALS = [0, 1, 2, 4, 7, 14, 30];
+  const MAX_BOX = 6;
+  const REVIEW_CAP = 120;
+  const DEFAULTS = { examDate: '2026-12-28', newPerDay: 25, reminder: false, reminderTime: '20:00', triageBatch: 50, newOrder: 'mix' };
+  const RATE_MAP = { '1': 'again', '2': 'hard', '3': 'good', '4': 'easy' };
+
+  let db = { v: 1, words: {}, meta: {} };
+  let prefs = { ...DEFAULTS };
+  let session = null;
+  let saveWarned = false;
+  let syncTimer = null;
+  let syncing = false;
+  const byKey = new Map(ALL.map(it => [keyOf(it), it]));
+
+  // ── helpers ──────────────────────────────────
+  function keyOf(it) { return it.section + '-' + it.test + '-' + it.idx; }
+  function startOfDay(d = new Date()) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); }
+  function today() { return startOfDay(); }
+  function addDays(ts, n) { const d = new Date(ts); d.setDate(d.getDate() + n); return startOfDay(d); }
+  function parseDateInput(s) {
+    if (!s) return today();
+    const p = String(s).split('-').map(Number);
+    if (!p[0] || !p[1] || !p[2]) return today();
+    return new Date(p[0], p[1] - 1, p[2]).getTime();
+  }
+  function fmtShort(ts) { const d = new Date(ts); return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0'); }
+  function fmtLong(d = new Date()) { return d.toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit' }); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  function setText(id, v) { const el = document.getElementById(id); if (el) el.textContent = v; }
+
+  // ── persistence ──────────────────────────────
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY_DB);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && typeof p === 'object') db = { v: 1, words: p.words || {}, meta: p.meta || {} };
+      }
+    } catch (e) { console.warn('SRS load failed', e); }
+    try {
+      const raw = localStorage.getItem(KEY_PREFS);
+      if (raw) prefs = { ...DEFAULTS, ...JSON.parse(raw) };
+    } catch (e) {}
+    try {
+      const raw = localStorage.getItem(KEY_STARS);
+      if (raw) state.starred = new Set(JSON.parse(raw));
+    } catch (e) {}
+  }
+  function saveLocal() {
+    try { localStorage.setItem(KEY_DB, JSON.stringify(db)); }
+    catch (e) {
+      if (!saveWarned) { saveWarned = true; toast('Không lưu được tiến độ (trình duyệt đang chặn localStorage).'); }
+    }
+  }
+  function save() { saveLocal(); scheduleSync(); }
+  function savePrefs() { try { localStorage.setItem(KEY_PREFS, JSON.stringify(prefs)); } catch (e) {} scheduleSync(); }
+  function persistStars() { try { localStorage.setItem(KEY_STARS, JSON.stringify([...state.starred])); } catch (e) {} scheduleSync(); }
+  function persistStarsLocal() { try { localStorage.setItem(KEY_STARS, JSON.stringify([...state.starred])); } catch (e) {} }
+
+  // ── server sync ──────────────────────────────
+  function statePayload() {
+    return { words: db.words, meta: db.meta, prefs, stars: [...state.starred] };
+  }
+  function scheduleSync(delay) {
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(pushState, delay || 1200);
+  }
+  async function pushState() {
+    syncTimer = null;
+    if (syncing) { scheduleSync(1600); return; }
+    syncing = true;
+    try {
+      await fetch(BACKEND_BASE + '/api/state', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ state: statePayload() })
+      });
+    } catch (e) { /* server not running: local mode */ }
+    syncing = false;
+  }
+  function mergeRemoteState(remote) {
+    if (!remote || typeof remote !== 'object') return;
+    const remoteWords = remote.words || {};
+    const merged = { ...remoteWords };
+    Object.entries(db.words || {}).forEach(([k, v]) => {
+      const r = merged[k];
+      if (!r || (v.last || 0) >= (r.last || 0)) merged[k] = v;
+    });
+    db.words = merged;
+    if (Array.isArray(remote.stars)) state.starred = new Set([...state.starred, ...remote.stars]);
+    if (remote.prefs && typeof remote.prefs === 'object') prefs = { ...prefs, ...remote.prefs };
+    const rm = remote.meta || {};
+    const lm = db.meta || {};
+    if (rm.daily && lm.daily && rm.daily.day === lm.daily.day) {
+      ['answered', 'correct', 'newLearned', 'reviewDone'].forEach(k => {
+        lm.daily[k] = Math.max(+lm.daily[k] || 0, +rm.daily[k] || 0);
+      });
+    } else if (rm.daily && (!lm.daily || (+rm.daily.day || 0) > (+lm.daily.day || 0))) {
+      lm.daily = rm.daily;
+    }
+    lm.streak = Math.max(+lm.streak || 0, +rm.streak || 0);
+    if ((+rm.streakDay || 0) > (+lm.streakDay || 0)) lm.streakDay = rm.streakDay;
+    if ((+rm.remindDay || 0) > (+lm.remindDay || 0)) lm.remindDay = rm.remindDay;
+    db.meta = lm;
+    saveLocal();
+    persistStarsLocal();
+    scheduleSync(300);
+  }
+  async function pullState() {
+    try {
+      const res = await fetch(BACKEND_BASE + '/api/state', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && data.state) {
+        mergeRemoteState(data.state);
+        render();
+        refreshDash();
+      } else {
+        scheduleSync(300);
+      }
+    } catch (e) { /* backend not running: local mode */ }
+  }
+
+  // ── word state ───────────────────────────────
+  function recOf(it) { return db.words[keyOf(it)]; }
+  function isNew(it) { return !recOf(it); }
+  function isDue(it) { const r = recOf(it); return !!r && typeof r.due === 'number' && r.due <= today(); }
+  function dueCount() { let n = 0; for (const it of ALL) if (isDue(it)) n++; return n; }
+  function unseenList() { return ALL.filter(isNew); }
+  function learnedCount() { return Object.keys(db.words).length; }
+  function masteredCount() { return Object.values(db.words).filter(r => (r.b || 0) >= 5).length; }
+
+  function daily() {
+    const t = today();
+    let d = db.meta.daily;
+    if (!d || d.day !== t) {
+      d = { day: t, answered: 0, correct: 0, newLearned: 0, reviewDone: 0 };
+      db.meta.daily = d;
+    }
+    d.answered = +d.answered || 0; d.correct = +d.correct || 0;
+    d.newLearned = +d.newLearned || 0; d.reviewDone = +d.reviewDone || 0;
+    return d;
+  }
+  function streak() { return +db.meta.streak || 0; }
+  function touchStreak() {
+    const t = today();
+    if (db.meta.streakDay === t) return;
+    db.meta.streak = db.meta.streakDay === addDays(t, -1) ? streak() + 1 : 1;
+    db.meta.streakDay = t;
+  }
+  function newGoalCount() { return Math.min(Math.max(0, (+prefs.newPerDay || 25) - daily().newLearned), unseenList().length); }
+
+  // ── ordering ─────────────────────────────────
+  function planOrder(a, b) {
+    const rank = s => s === 'lc' ? 0 : s === 'rc' ? 1 : 2;
+    if (a.test !== b.test) return a.test - b.test;
+    if (a.section !== b.section) return rank(a.section) - rank(b.section);
+    return a.idx - b.idx;
+  }
+  function newBatch(limit) {
+    if (!(limit > 0)) return [];
+    const starred = [], extra = [], core = [];
+    for (const it of unseenList()) {
+      if (state.starred.has(keyOf(it))) starred.push(it);
+      else if (it.section === 'extra') extra.push(it);
+      else core.push(it);
+    }
+    starred.sort(planOrder); extra.sort(planOrder); core.sort(planOrder);
+    const ordered = [...starred];
+    const mode = prefs.newOrder || 'mix';
+    if (mode === 'extra') {
+      ordered.push(...extra, ...core);
+    } else if (mode === 'core') {
+      ordered.push(...core, ...extra);
+    } else {
+      // mix: 2 từ bổ sung : 1 từ LC/RC — vừa ưu tiên tài liệu mới, vừa giữ nền cũ
+      let i = 0, j = 0;
+      while (i < extra.length || j < core.length) {
+        for (let k = 0; k < 2 && i < extra.length; k++) ordered.push(extra[i++]);
+        if (j < core.length) ordered.push(core[j++]);
+      }
+    }
+    return ordered.slice(0, limit);
+  }
+  function interleave(a, b) {
+    const out = [];
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+      if (i < a.length) out.push(a[i]);
+      if (i < b.length) out.push(b[i]);
+    }
+    return out;
+  }
+
+  // ── session ──────────────────────────────────
+  function openOverlay() {
+    document.getElementById('study-overlay').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function launchSession(queue, label) {
+    session = {
+      mode: 'study', label: label || '',
+      queue: queue.map(it => ({ item: it, isNew: isNew(it), requeued: false })),
+      idx: 0, revealed: false, token: Date.now(),
+      results: { again: 0, hard: 0, good: 0, easy: 0 }
+    };
+    openOverlay();
+    renderCard();
+  }
+  function startSession() {
+    if (session && session.mode === 'study' && session.idx < session.queue.length) return;
+    const due = ALL.filter(isDue);
+    shuffle(due);
+    let news = newBatch(newGoalCount());
+    if (!due.length && !news.length) news = newBatch(Math.min(10, unseenList().length));
+    const queue = interleave(due.slice(0, REVIEW_CAP), news);
+    if (!queue.length) { toast('Bạn đã đi qua toàn bộ bộ từ. Hãy quay lại khi có từ đến hạn ôn!'); return; }
+    launchSession(queue, 'Hôm nay');
+  }
+  function startCurrentSection() {
+    if (state.test === 0) { toast('Chọn một chủ đề hoặc test cụ thể trước nhé.'); return; }
+    if (session && session.mode === 'study' && session.idx < session.queue.length) return;
+    const pool = (state.section === 'extra' ? EXTRA_ALL : getPool()).filter(x => x.test === state.test);
+    if (!pool.length) { toast('Phần này không có từ để học.'); return; }
+    const due = pool.filter(isDue);
+    shuffle(due);
+    const unseen = pool.filter(isNew);
+    const cap = Math.max(10, newGoalCount());
+    const news = unseen.slice(0, Math.min(cap, unseen.length));
+    const queue = interleave(due.slice(0, REVIEW_CAP), news);
+    if (!queue.length) { toast('Phần này đã học hết và chưa có từ đến hạn ôn.'); return; }
+    launchSession(queue, state.section === 'extra' ? 'CĐ ' + state.test : 'Test ' + state.test);
+  }
+  function startAnother() {
+    session = null;
+    startSession();
+    if (!session) closeSession();
+  }
+  function closeSession() {
+    stopPron();
+    session = null;
+    document.getElementById('study-overlay').classList.remove('show');
+    document.body.style.overflow = '';
+    refreshDash();
+    if (state.type === 'due' || state.type === 'new') render();
+  }
+  function renderCard() {
+    if (!session) return;
+    stopPron();
+    if (session.idx >= session.queue.length) return renderSummary();
+    const entry = session.queue[session.idx];
+    const it = entry.item;
+    const card = document.getElementById('study-card');
+    const bottom = document.getElementById('study-bottom');
+    const typeLabel = TYPE_LABELS[it.t] || it.t;
+    const secLabel = it.section === 'lc' ? 'Listening' : it.section === 'rc' ? 'Reading' : 'Bổ sung';
+    const unit = it.section === 'extra' ? 'CĐ ' + it.test : 'Test ' + String(it.test).padStart(2, '0');
+    const metaLine = typeLabel + ' · ' + secLabel + ' · ' + unit;
+    const exHtml = it.ex ? `<div class="study-ex">“${esc(it.ex)}”</div>` : '';
+
+    if (session.mode === 'triage') {
+      card.innerHTML = `
+        <span class="study-badge badge-new">Sàng lọc nhanh</span>
+        <div class="study-word">${esc(it.w)}</div>
+        <div class="study-type">${metaLine}</div>
+        <button class="study-sound" onclick="event.stopPropagation();SRS.speakCurrent()" title="Phát âm" aria-label="Phát âm">▶</button>
+        ${session.revealed
+          ? `<div class="study-divider"></div><div class="study-meaning">${esc(it.m)}</div>${exHtml}`
+          : `<div class="study-hint">Bạn đã biết nghĩa của từ này chưa?</div>`}`;
+      bottom.innerHTML = session.revealed ? '' : `
+        <button class="rate-btn rate-easy" onclick="SRS.triageAnswer(true)">Biết rồi <span class="rate-key">1</span></button>
+        <button class="rate-btn rate-again" onclick="SRS.triageAnswer(false)">Chưa biết <span class="rate-key">2</span></button>`;
+      card.onclick = () => {};
+      session.revealed ? (document.getElementById('study-bar-fill').style.width = Math.round(session.idx / session.queue.length * 100) + '%') : updateTop();
+      return;
+    }
+
+    const r = recOf(it);
+    card.innerHTML = `
+      <span class="study-badge ${entry.isNew ? 'badge-new' : 'badge-review'}">${entry.isNew ? 'Từ mới' : 'Ôn tập · Box ' + ((r && r.b) || 1)}</span>
+      <div class="study-word">${esc(it.w)}</div>
+      <div class="study-type">${metaLine}</div>
+      <button class="study-sound" onclick="event.stopPropagation();SRS.speakCurrent()" title="Phát âm" aria-label="Phát âm">▶</button>
+      ${session.revealed
+        ? `<div class="study-divider"></div><div class="study-meaning">${esc(it.m)}</div>${exHtml}`
+        : `<div class="study-hint">Nhấn <kbd>Space</kbd> hoặc bấm thẻ để xem nghĩa</div>`}`;
+    card.onclick = () => reveal();
+    if (!session.revealed) {
+      bottom.innerHTML = `<button class="rate-btn rate-good" onclick="SRS.reveal()">Hiện đáp án <span class="rate-key">Space</span></button>`;
+    } else {
+      bottom.innerHTML = `
+        <button class="rate-btn rate-again" onclick="SRS.rate('again')">Quên <span class="rate-key">1</span></button>
+        <button class="rate-btn rate-hard" onclick="SRS.rate('hard')">Khó <span class="rate-key">2</span></button>
+        <button class="rate-btn rate-good" onclick="SRS.rate('good')">Được <span class="rate-key">3</span></button>
+        <button class="rate-btn rate-easy" onclick="SRS.rate('easy')">Dễ <span class="rate-key">4</span></button>`;
+    }
+    updateTop();
+  }
+  function updateTop() {
+    if (!session) return;
+    const total = session.queue.length;
+    setText('study-count', Math.min(session.idx + 1, total) + ' / ' + total);
+    const bar = document.getElementById('study-bar-fill');
+    if (bar) bar.style.width = Math.round(session.idx / total * 100) + '%';
+    setText('study-streak', 'Chuỗi ' + streak() + ' ngày');
+  }
+  function reveal() {
+    if (!session || session.mode !== 'study' || session.revealed) return;
+    if (session.idx >= session.queue.length) return;
+    session.revealed = true;
+    renderCard();
+  }
+  function rate(level) {
+    if (!session || session.mode !== 'study' || !session.revealed) return;
+    stopPron();
+    const entry = session.queue[session.idx];
+    if (!entry) return;
+    const it = entry.item;
+    const key = keyOf(it);
+    const wasNew = !db.words[key];
+    const r = db.words[key] || { b: 0, due: today(), seen: 0, ok: 0, bad: 0, first: Date.now() };
+
+    if (level === 'again') { r.b = 1; r.bad = (r.bad || 0) + 1; r.due = addDays(today(), 1); }
+    else if (level === 'hard') { r.b = Math.max(1, r.b); r.ok = (r.ok || 0) + 1; r.due = addDays(today(), Math.max(1, Math.round(INTERVALS[r.b] * 0.6))); }
+    else if (level === 'good') { r.b = Math.min(MAX_BOX, Math.max(1, r.b) + 1); r.ok = (r.ok || 0) + 1; r.due = addDays(today(), INTERVALS[r.b]); }
+    else { r.b = Math.min(MAX_BOX, Math.max(1, r.b) + 2); r.ok = (r.ok || 0) + 1; r.due = addDays(today(), INTERVALS[r.b]); }
+    r.seen = (r.seen || 0) + 1; r.last = Date.now();
+    db.words[key] = r;
+
+    const d = daily();
+    d.answered++; if (wasNew) d.newLearned++; else d.reviewDone++;
+    if (level !== 'again') d.correct++;
+    touchStreak();
+    session.results[level]++;
+
+    if (level === 'again' && !entry.requeued) {
+      entry.requeued = true;
+      session.queue.push({ item: it, isNew: false, requeued: true });
+    }
+    session.idx++;
+    session.revealed = false;
+    save();
+    renderCard();
+    refreshDash();
+  }
+  function renderSummary() {
+    const r = session.results;
+    const total = r.again + r.hard + r.good + r.easy;
+    const goodPct = total ? Math.round((r.good + r.easy) / total * 100) : 0;
+    const dueLeft = dueCount();
+    const newsLeft = unseenList().length;
+    const nextDue = Object.values(db.words).map(x => x.due).filter(x => typeof x === 'number' && x > today()).sort((a, b) => a - b)[0];
+    document.getElementById('study-card').innerHTML = `
+      <div class="summary-title">Hoàn thành phiên học</div>
+      <div class="summary-score">${total} lượt</div>
+      <div class="summary-grid">
+        <div><b style="color:var(--accent2)">${r.again}</b><span>Quên</span></div>
+        <div><b style="color:#f59e0b">${r.hard}</b><span>Khó</span></div>
+        <div><b style="color:var(--accent)">${r.good}</b><span>Được</span></div>
+        <div><b style="color:var(--accent3)">${r.easy}</b><span>Dễ</span></div>
+      </div>
+      <div class="summary-word">
+        ${dueLeft ? 'Còn <b>' + dueLeft + '</b> từ đến hạn hôm nay.' : 'Hết từ đến hạn hôm nay.'}
+        ${nextDue ? ' Lịch ôn gần nhất: ' + fmtShort(nextDue) + '.' : ''}
+        ${newsLeft ? ' Còn <b>' + newsLeft + '</b> từ chưa học trong bộ.' : ' Bạn đã đi qua toàn bộ bộ từ!'}
+      </div>`;
+    document.getElementById('study-card').onclick = () => {};
+    document.getElementById('study-bottom').innerHTML = `
+      <button class="btn-primary" onclick="SRS.closeSession()">Xong</button>
+      <button class="btn-ghost" onclick="SRS.startAnother()">Học thêm</button>
+      <button class="btn-ghost" onclick="SRS.startTriage()">Sàng lọc</button>`;
+    const bar = document.getElementById('study-bar-fill');
+    if (bar) bar.style.width = '100%';
+    setText('study-count', total + ' lượt');
+    setText('study-streak', 'Chuỗi ' + streak() + ' ngày');
+  }
+
+  // ── triage ───────────────────────────────────
+  function startTriage() {
+    const pool = unseenList();
+    if (!pool.length) { toast('Không còn từ mới để sàng lọc — bạn đã đi qua toàn bộ bộ từ!'); return; }
+    const batch = shuffle([...pool]).slice(0, Math.min(+prefs.triageBatch || 50, pool.length));
+    session = { mode: 'triage', queue: batch.map(it => ({ item: it })), idx: 0, revealed: false, token: Date.now(), triage: { know: 0, skip: 0 } };
+    openOverlay();
+    renderCard();
+  }
+  function triageAnswer(know) {
+    if (!session || session.mode !== 'triage' || session.revealed) return;
+    const entry = session.queue[session.idx];
+    if (!entry) return;
+    const it = entry.item;
+    const t = today();
+    db.words[keyOf(it)] = {
+      b: know ? 4 : 1,
+      due: know ? addDays(t, 7) : t,
+      seen: 0, ok: 0, bad: 0, first: Date.now(), last: Date.now(), triaged: true
+    };
+    if (know) session.triage.know++; else session.triage.skip++;
+    session.revealed = true;
+    save();
+    renderCard();
+    const token = session.token;
+    setTimeout(() => {
+      if (!session || session.token !== token) return;
+      session.idx++;
+      session.revealed = false;
+      if (session.idx >= session.queue.length) { renderTriageSummary(); refreshDash(); }
+      else renderCard();
+    }, 750);
+  }
+  function renderTriageSummary() {
+    const know = session.triage.know, skip = session.triage.skip;
+    document.getElementById('study-card').innerHTML = `
+      
+      <div class="summary-title">Sàng lọc xong</div>
+      <div class="summary-score">${know + skip} từ</div>
+      <div class="summary-grid">
+        <div><b style="color:var(--accent3)">${know}</b><span>Đã biết</span></div>
+        <div><b style="color:var(--accent2)">${skip}</b><span>Cần học</span></div>
+      </div>
+      <div class="summary-word">${skip ? 'Những từ “chưa biết” đã được đưa vào phiên học hôm nay.' : 'Tuyệt vời — bạn đã biết hết nhóm này!'}</div>`;
+    document.getElementById('study-card').onclick = () => {};
+    document.getElementById('study-bottom').innerHTML = `
+      <button class="btn-primary" onclick="SRS.startAnother()">Học từ chưa biết</button>
+      <button class="btn-ghost" onclick="SRS.closeSession()">Đóng</button>
+      <button class="btn-ghost" onclick="SRS.startTriage()">Sàng lọc tiếp</button>`;
+    const bar = document.getElementById('study-bar-fill');
+    if (bar) bar.style.width = '100%';
+    setText('study-count', know + skip + ' từ');
+  }
+
+  // ── dashboard ────────────────────────────────
+  function refreshDash() {
+    const d = daily();
+    const due = dueCount();
+    const unseen = unseenList().length;
+    const newToday = Math.min(Math.max(0, (+prefs.newPerDay || 25) - d.newLearned), unseen);
+    const goal = d.answered + due + newToday;
+    const pct = goal > 0 ? Math.min(100, Math.round(d.answered / goal * 100)) : 100;
+
+    setText('d-due', due);
+    setText('d-new', newToday);
+    setText('d-done', d.answered);
+    setText('ring-pct', pct + '%');
+    setText('streak-n', streak());
+    setText('learned-n', learnedCount());
+    setText('mastered-n', masteredCount());
+    setText('g-due', due);
+    const ring = document.getElementById('ring-fill');
+    if (ring) ring.style.strokeDashoffset = String(326.7 * (1 - pct / 100));
+    const dateEl = document.getElementById('dash-date');
+    if (dateEl) dateEl.textContent = fmtLong();
+
+    let title;
+    if (!unseen && !due) title = 'Bạn đã phủ hết bộ từ';
+    else if (due) title = 'Phiên học hôm nay';
+    else if (newToday === 0) title = 'Đã xong mục tiêu hôm nay';
+    else title = 'Sẵn sàng học từ mới';
+    setText('dash-title', title);
+
+    let sub;
+    if (!unseen && !due) sub = 'Bạn đã đi qua toàn bộ 1600 từ. Duy trì ôn tập để giữ trí nhớ.';
+    else if (due) sub = 'Có ' + due + ' từ đến hạn ôn' + (newToday ? ' và ' + newToday + ' từ mới đang chờ. Ưu tiên ôn trước nhé.' : '.');
+    else if (newToday === 0) sub = 'Bạn đã đạt mục tiêu hôm nay. Có thể học thêm nếu muốn — hoặc quay lại vào mai.';
+    else sub = 'Không còn từ đến hạn. Học ' + newToday + ' từ mới để tiến về đích.';
+    setText('dash-sub', sub);
+
+    const cta = document.getElementById('dash-cta');
+    if (cta) cta.textContent = (!due && newToday === 0 && unseen > 0) ? 'Học thêm 10 từ' : 'Bắt đầu phiên học';
+
+    const examEl = document.getElementById('dash-exam');
+    if (examEl) {
+      const days = Math.ceil((parseDateInput(prefs.examDate) - today()) / DAY);
+      if (days > 0) { examEl.textContent = 'Còn ' + days + ' ngày tới thi'; examEl.className = 'dash-exam' + (days <= 7 ? ' urgent' : ''); }
+      else if (days === 0) { examEl.textContent = 'Hôm nay thi — chúc may mắn!'; examEl.className = 'dash-exam urgent'; }
+      else { examEl.textContent = 'Đã qua ngày thi'; examEl.className = 'dash-exam'; }
+    }
+
+    document.title = (due ? '(' + due + ') ' : '') + 'TOEIC Vol.5 – LC · RC · Bổ sung · ' + ALL.length + ' từ';
+    renderNotice(due, unseen);
+  }
+  function renderNotice(due, unseen) {
+    const el = document.getElementById('notice');
+    if (!el) return;
+    const d = daily();
+    const newLeft = Math.min(Math.max(0, (+prefs.newPerDay || 25) - d.newLearned), unseen);
+    if (!due && !newLeft) { el.style.display = 'none'; return; }
+    const msg = due
+      ? '<b>' + due + ' từ</b> đang đến hạn ôn hôm nay.'
+      : 'Hôm nay bạn còn <b>' + newLeft + ' từ mới</b> trong mục tiêu.';
+    el.innerHTML = '<span>' + msg + ' Học 15–20 phút là đủ.</span><button class="notice-link" onclick="SRS.startSession()">Học ngay →</button>';
+    el.style.display = 'flex';
+  }
+  function paintStates() {
+    document.querySelectorAll('.srs-state').forEach(el => {
+      const key = el.dataset.key;
+      const it = byKey.get(key);
+      if (!it) return;
+      const r = db.words[key];
+      if (!r) { el.textContent = '🆕 Mới'; el.className = 'srs-state new'; }
+      else if (typeof r.due === 'number' && r.due <= today()) { el.textContent = 'Đến hạn'; el.className = 'srs-state due'; }
+      else if ((r.b || 0) >= 5) { el.textContent = 'Thuộc'; el.className = 'srs-state ok'; }
+      else { el.textContent = 'Ôn ' + fmtShort(r.due); el.className = 'srs-state later'; }
+    });
+  }
+
+  // ── settings ─────────────────────────────────
+  function openSettings() {
+    document.getElementById('set-exam').value = prefs.examDate || DEFAULTS.examDate;
+    document.getElementById('set-new').value = String(prefs.newPerDay || 25);
+    document.getElementById('set-order').value = prefs.newOrder || 'mix';
+    document.getElementById('set-remind').checked = !!prefs.reminder;
+    document.getElementById('set-remind-time').value = prefs.reminderTime || '20:00';
+    const hint = document.getElementById('notify-hint');
+    if (hint) {
+      if (!('Notification' in window)) hint.textContent = 'Trình duyệt này không hỗ trợ thông báo hệ thống — trang sẽ nhắc bằng hộp thư trong tab.';
+      else if (Notification.permission === 'granted') hint.textContent = 'Đã cấp quyền thông báo. Nhắc học sẽ hiện cả ngoài tab khi trang còn mở.';
+      else if (Notification.permission === 'denied') hint.textContent = 'Thông báo đang bị chặn trong cài đặt trình duyệt. Trang vẫn nhắc trong tab.';
+      else hint.textContent = 'Bấm Lưu để trình duyệt xin quyền thông báo. Lưu ý: thông báo hệ thống cần chạy trên https hoặc localhost.';
+    }
+    document.getElementById('settings-overlay').classList.add('show');
+  }
+  function closeSettings() { document.getElementById('settings-overlay').classList.remove('show'); }
+  function saveSettings() {
+    const exam = document.getElementById('set-exam').value;
+    if (exam) prefs.examDate = exam;
+    prefs.newPerDay = Math.max(5, +document.getElementById('set-new').value || 25);
+    prefs.newOrder = document.getElementById('set-order').value || 'mix';
+    prefs.reminder = document.getElementById('set-remind').checked;
+    prefs.reminderTime = document.getElementById('set-remind-time').value || '20:00';
+    savePrefs();
+    if (prefs.reminder) askNotify();
+    closeSettings();
+    refreshDash();
+    if (state.type === 'due' || state.type === 'new') render();
+    toast('Đã lưu cài đặt.');
+  }
+  function askNotify() {
+    if (!('Notification' in window)) { toast('Trình duyệt không hỗ trợ thông báo hệ thống — vẫn có nhắc trong tab.'); return; }
+    if (Notification.permission === 'granted') return;
+    if (Notification.permission === 'denied') { toast('Thông báo đang bị chặn. Bật lại trong cài đặt trình duyệt nếu muốn.'); return; }
+    Notification.requestPermission().then(p => {
+      toast(p === 'granted' ? 'Đã bật thông báo nhắc học.' : 'Chưa cấp quyền thông báo — trang sẽ nhắc trong tab.');
+    }).catch(() => {});
+  }
+  function checkReminder() {
+    if (!prefs.reminder) return;
+    const now = new Date();
+    const hm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    if (hm < (prefs.reminderTime || '20:00')) return;
+    if (db.meta.remindDay === today()) return;
+    const due = dueCount();
+    const newLeft = newGoalCount();
+    if (!due && !newLeft) return;
+    db.meta.remindDay = today();
+    save();
+    const body = [due ? due + ' từ đến hạn ôn' : '', newLeft ? newLeft + ' từ mới trong mục tiêu' : ''].filter(Boolean).join(' · ');
+    if ('Notification' in window && Notification.permission === 'granted') {
+      try { new Notification('TOEIC 2026 · Đến giờ ôn từ vựng', { body, tag: 'toeic-daily' }); } catch (e) {}
+    }
+    toast(body + '. Học 15 phút nhé!');
+  }
+
+  // ── backup ───────────────────────────────────
+  function exportProgress() {
+    const payload = { app: 'toeic2026', exportedAt: new Date().toISOString(), words: db.words, meta: db.meta, prefs, stars: [...state.starred] };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'toeic-progress-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast('Đã xuất file tiến độ.');
+  }
+  function importProgress(file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(reader.result);
+        if (!data || typeof data !== 'object' || typeof data.words !== 'object') throw new Error('bad');
+        if (!confirm('Nhập tiến độ sẽ thay thế dữ liệu hiện tại. Tiếp tục?')) return;
+        db = { v: 1, words: data.words || {}, meta: data.meta || {} };
+        if (data.prefs) { prefs = { ...DEFAULTS, ...data.prefs }; savePrefs(); }
+        if (Array.isArray(data.stars)) { state.starred = new Set(data.stars); persistStars(); }
+        save(); refreshDash(); render(); toast('Đã nhập tiến độ học.');
+      } catch (e) { alert('File không hợp lệ hoặc bị hỏng.'); }
+    };
+    reader.readAsText(file);
+  }
+  function resetProgress() {
+    if (!confirm('Xoá toàn bộ tiến độ ôn tập (giữ nguyên từ vựng và từ đánh dấu)?')) return;
+    db = { v: 1, words: {}, meta: {} };
+    save(); refreshDash(); render(); toast('Đã xoá tiến độ học.');
+  }
+
+  // ── input ────────────────────────────────────
+  function onKey(e) {
+    const overlay = document.getElementById('study-overlay');
+    if (!overlay || !overlay.classList.contains('show') || !session) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeSession(); return; }
+    if (session.mode === 'triage') {
+      if (session.revealed) return;
+      if (e.key === '1') { e.preventDefault(); triageAnswer(true); }
+      if (e.key === '2') { e.preventDefault(); triageAnswer(false); }
+      return;
+    }
+    if (session.idx >= session.queue.length) return;
+    if (e.code === 'Space' || e.key === 'Enter') { e.preventDefault(); if (!session.revealed) reveal(); }
+    else if (session.revealed && RATE_MAP[e.key]) { e.preventDefault(); rate(RATE_MAP[e.key]); }
+  }
+  function toast(msg) {
+    let wrap = document.getElementById('toast-wrap');
+    if (!wrap) {
+      wrap = document.createElement('div');
+      wrap.id = 'toast-wrap';
+      wrap.className = 'toast-wrap';
+      wrap.setAttribute('role', 'status');
+      wrap.setAttribute('aria-live', 'polite');
+      document.body.appendChild(wrap);
+    }
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.textContent = msg;
+    wrap.appendChild(t);
+    setTimeout(() => {
+      t.style.opacity = '0';
+      t.style.transform = 'translateX(20px)';
+      setTimeout(() => t.remove(), 320);
+    }, 3400);
+  }
+  function speakCurrent() {
+    if (!session) return;
+    const entry = session.queue[session.idx];
+    const btn = document.querySelector('#study-card .study-sound');
+    if (entry) playPron(encodeURIComponent(entry.item.w), btn);
+  }
+  function boot() {
+    load();
+    const input = document.getElementById('import-file');
+    if (input) input.addEventListener('change', e => { const f = e.target.files && e.target.files[0]; if (f) importProgress(f); e.target.value = ''; });
+    const so = document.getElementById('settings-overlay');
+    if (so) so.addEventListener('click', e => { if (e.target === so) closeSettings(); });
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      const so = document.getElementById('settings-overlay');
+      if (so && so.classList.contains('show')) closeSettings();
+    });
+    setInterval(checkReminder, 60000);
+    setTimeout(checkReminder, 2500);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { refreshDash(); checkReminder(); } });
+    window.addEventListener('pagehide', () => {
+      if (!syncTimer) return;
+      clearTimeout(syncTimer); syncTimer = null;
+      try {
+        fetch(BACKEND_BASE + '/api/state', {
+          method: 'PUT', keepalive: true,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ state: statePayload() })
+        });
+      } catch (e) {}
+    });
+    refreshDash();
+    setTimeout(pullState, 600);
+  }
+
+  return {
+    boot, startSession, startCurrentSection, startAnother, closeSession, reveal, rate, triageAnswer,
+    startTriage, openSettings, closeSettings, saveSettings, speakCurrent,
+    exportProgress, importProgress, resetProgress, persistStars, paintStates,
+    isNew, isDue
+  };
+})();
+
+// ═══════════════════════════════════════════════
 //  INIT
 // ═══════════════════════════════════════════════
+updateCorpusCounts();
+SRS.boot();
 buildTabs();
+updateTitle();
 render();
+    </script>
+    <script>
+// ═══════════════════════════════════════════════
+//  READING EXAM MODULE
+// ═══════════════════════════════════════════════
+const READING = (() => {
+  const $ = id => document.getElementById(id);
+  let meta = null;
+  let attempts = [];
+  let exam = null;
+  let timer = null;
+  let submitting = false;
+
+  function apiUrl(path) { return (typeof BACKEND_BASE !== 'undefined' ? BACKEND_BASE : '') + path; }
+  async function api(path, options) {
+    const res = await fetch(apiUrl(path), options);
+    if (!res.ok) {
+      let detail = '';
+      try { const j = await res.json(); detail = j.detail || ''; } catch (e) {}
+      throw new Error(detail || ('HTTP ' + res.status));
+    }
+    return res.json();
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function fmtClock(sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+  }
+  function fmtDate(iso) {
+    try {
+      return new Date(iso).toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    } catch (e) { return iso; }
+  }
+
+  function open() {
+    $('reading-overlay').classList.add('show');
+    document.body.style.overflow = 'hidden';
+    $('reading-timer').textContent = fmtClock(meta ? meta.time_limit_sec : 4500);
+    $('reading-timer').classList.remove('warn');
+    $('reading-submit').style.display = 'none';
+    loadPicker();
+  }
+
+  function close() {
+    if (submitting) { alert('Đang chấm bài, vui lòng đợi…'); return; }
+    if (exam && !exam.submitted) {
+      if (!confirm('Bài thi chưa nộp. Thoát và bỏ bài làm?')) return;
+    }
+    stopTimer();
+    exam = null;
+    $('reading-overlay').classList.remove('show');
+    $('reading-page-img').removeAttribute('src');
+    document.body.style.overflow = '';
+    refreshHub();
+  }
+
+  async function loadPicker() {
+    $('reading-title').textContent = 'TOEIC Reading';
+    $('reading-timer').textContent = fmtClock(meta ? meta.time_limit_sec : 4500);
+    $('reading-timer').classList.remove('warn');
+    $('reading-submit').style.display = 'none';
+    $('reading-exam').style.display = 'none';
+    $('reading-result').style.display = 'none';
+    const picker = $('reading-picker');
+    picker.style.display = 'block';
+    picker.innerHTML = '<div class="reading-picker-head"><h2>Đang tải đề…</h2><p>Kết nối backend để lấy 10 đề Reading.</p></div>';
+    try {
+      if (!meta) meta = await api('/api/reading/meta');
+      attempts = (await api('/api/reading/attempts?limit=50')).attempts || [];
+      renderPicker();
+    } catch (e) {
+      picker.innerHTML = '<div class="reading-picker-head"><h2>Chưa kết nối được backend</h2></div>' +
+        '<div class="reading-error">Phần thi Reading cần server để phục vụ ảnh đề và chấm bài.<br>' +
+        'Chạy <code>run-server.bat</code> (hoặc <code>python server.py</code>), sau đó mở <code>http://127.0.0.1:8123</code>.<br>' +
+        'Chi tiết: ' + esc(e.message) + '</div>';
+    }
+  }
+
+  function renderPicker() {
+    const picker = $('reading-picker');
+    picker.style.display = 'block';
+    const cards = meta.tests.map(t => {
+      const forTest = attempts.filter(a => a.test === t.id);
+      const best = forTest.reduce((m, a) => Math.max(m, a.score), -1);
+      return '<div class="test-card" data-test="' + t.id + '" title="Bắt đầu ' + esc(t.title) + '">' +
+        '<div class="test-no">' + String(t.id).padStart(2, '0') + '</div>' +
+        '<div class="test-sub">100 câu · 75 phút<br>Part 5–7</div>' +
+        '<div class="test-best ' + (best < 0 ? 'none' : '') + '">' + (best < 0 ? 'Chưa làm' : 'Cao nhất ' + best + '/100') + '</div>' +
+        '</div>';
+    }).join('');
+    const hist = attempts.slice(0, 10).map(a =>
+      '<div class="history-row"><b>Test ' + String(a.test).padStart(2, '0') + '</b>' +
+      '<span>' + a.score + '/100</span>' +
+      '<span class="h-date">' + fmtDate(a.created_at) + '</span></div>'
+    ).join('');
+    picker.innerHTML =
+      '<div class="reading-picker-head"><h2>Chọn đề Reading</h2><p>Đề thật ETS 2026 · làm trên trang scan · trả lời 101–200 · hết 75 phút tự nộp.</p></div>' +
+      '<div class="test-grid">' + cards + '</div>' +
+      '<div class="reading-history"><h3>Lịch sử làm bài</h3>' + (hist || '<div class="result-empty">Chưa có lượt thi nào.</div>') + '</div>';
+    picker.querySelectorAll('.test-card').forEach(card => {
+      card.addEventListener('click', () => startTest(+card.dataset.test));
+    });
+  }
+
+  function startTest(testId) {
+    if (!meta) return;
+    const t = meta.tests.find(x => x.id === testId);
+    if (!t) return;
+    stopTimer();
+    exam = {
+      test: testId,
+      pages: t.pages,
+      answers: {},
+      page: 1,
+      zoom: 1,
+      start: Date.now(),
+      duration: meta.time_limit_sec,
+      submitted: false
+    };
+    $('reading-picker').style.display = 'none';
+    $('reading-result').style.display = 'none';
+    $('reading-exam').style.display = 'flex';
+    $('reading-title').textContent = 'Reading Test ' + String(testId).padStart(2, '0');
+    const btn = $('reading-submit');
+    btn.style.display = 'inline-flex';
+    btn.disabled = false;
+    btn.textContent = 'Nộp bài';
+    renderSheet();
+    setZoom(1);
+    loadPage(1);
+    updateAnswered();
+    startTimer();
+  }
+
+  function renderSheet() {
+    const parts = meta.parts;
+    $('sheet-col-1').innerHTML = parts.filter(p => p.id !== 'p7').map(partBlock).join('');
+    $('sheet-col-2').innerHTML = parts.filter(p => p.id === 'p7').map(partBlock).join('');
+  }
+
+  function partBlock(part) {
+    let rows = '';
+    for (let q = part.from; q <= part.to; q++) {
+      rows += '<div class="ans-row" data-q="' + q + '"><span class="ans-no">' + q + '</span>' +
+        ['A', 'B', 'C', 'D'].map(a => '<button class="ans-opt" type="button" data-q="' + q + '" data-a="' + a + '" aria-label="Câu ' + q + ' đáp án ' + a + '" aria-pressed="false">' + a + '</button>').join('') +
+        '</div>';
+    }
+    return '<div class="part-block"><div class="part-title"><span>' + part.name + '</span><span>' + part.from + '–' + part.to + '</span></div>' +
+      '<div class="part-body">' + rows + '</div></div>';
+  }
+
+  function onSheetClick(e) {
+    const btn = e.target.closest('.ans-opt');
+    if (!btn || !exam || exam.submitted) return;
+    const q = +btn.dataset.q, a = btn.dataset.a;
+    if (exam.answers[q] === a) delete exam.answers[q];
+    else exam.answers[q] = a;
+    document.querySelectorAll('.ans-opt[data-q="' + q + '"]').forEach(b => {
+      const on = exam.answers[q] === b.dataset.a;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    updateAnswered();
+  }
+
+  function updateAnswered() {
+    const n = exam ? Object.keys(exam.answers).length : 0;
+    $('reading-answered').textContent = n + ' / 100';
+  }
+
+  function loadPage(n) {
+    if (!exam) return;
+    exam.page = Math.max(1, Math.min(exam.pages, n));
+    const img = $('reading-page-img');
+    const err = $('page-load-error');
+    img.classList.remove('loaded');
+    img.style.display = 'block';
+    err.style.display = 'none';
+    img.onload = () => {
+      img.classList.add('loaded');
+      err.style.display = 'none';
+    };
+    img.onerror = () => {
+      img.classList.remove('loaded');
+      img.style.display = 'none';
+      err.style.display = 'block';
+    };
+    img.alt = 'Trang ' + exam.page + ' đề Reading Test ' + exam.test;
+    img.src = apiUrl('/api/reading/page/' + exam.test + '/' + exam.page);
+    $('reading-page-label').textContent = 'Trang ' + exam.page + ' / ' + exam.pages;
+    $('reading-prev').disabled = exam.page <= 1;
+    $('reading-next').disabled = exam.page >= exam.pages;
+    $('page-scroll').scrollTop = 0;
+    $('page-scroll').scrollLeft = 0;
+    if (exam.page < exam.pages) {
+      const pre = new Image();
+      pre.src = apiUrl('/api/reading/page/' + exam.test + '/' + (exam.page + 1));
+    }
+  }
+
+  function setZoom(z) {
+    if (!exam) return;
+    exam.zoom = Math.max(0.6, Math.min(2.2, Math.round(z * 10) / 10));
+    $('reading-zoom-label').textContent = Math.round(exam.zoom * 100) + '%';
+    $('reading-page-img').style.width = (exam.zoom * 100) + '%';
+  }
+
+  function startTimer() {
+    stopTimer();
+    const tick = () => {
+      if (!exam || exam.submitted) return;
+      const left = Math.max(0, exam.duration - Math.floor((Date.now() - exam.start) / 1000));
+      const el = $('reading-timer');
+      el.textContent = fmtClock(left);
+      el.classList.toggle('warn', left <= 300);
+      if (left <= 0) {
+        stopTimer();
+        submit(true);
+      }
+    };
+    tick();
+    timer = setInterval(tick, 1000);
+  }
+
+  function stopTimer() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  async function submit(auto) {
+    if (!exam || submitting || exam.submitted) return;
+    const answered = Object.keys(exam.answers).length;
+    if (!auto && answered < 100 && !confirm('Bạn còn ' + (100 - answered) + ' câu chưa trả lời. Nộp bài ngay?')) return;
+    submitting = true;
+    stopTimer();
+    const btn = $('reading-submit');
+    btn.disabled = true;
+    btn.textContent = 'Đang chấm…';
+    const duration = Math.min(exam.duration, Math.floor((Date.now() - exam.start) / 1000));
+    try {
+      const res = await api('/api/reading/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ test: exam.test, answers: exam.answers, duration_sec: duration })
+      });
+      if (!exam) return;
+      exam.submitted = true;
+      attempts.unshift({
+        id: res.attempt_id, test: res.test, score: res.score, total: res.total,
+        parts: res.parts, duration_sec: res.duration_sec, created_at: res.created_at
+      });
+      submitting = false;
+      showResult(res);
+      refreshHub();
+    } catch (e) {
+      submitting = false;
+      btn.disabled = false;
+      btn.textContent = 'Nộp bài';
+      alert('Chấm bài thất bại: ' + e.message + '\nKiểm tra server rồi thử lại.');
+      if (exam && !exam.submitted) {
+        const left = exam.duration - Math.floor((Date.now() - exam.start) / 1000);
+        if (left > 0) startTimer();
+      }
+    }
+  }
+
+  function showResult(res) {
+    $('reading-exam').style.display = 'none';
+    $('reading-picker').style.display = 'none';
+    $('reading-submit').style.display = 'none';
+    $('reading-timer').textContent = fmtClock(res.duration_sec || 0);
+    $('reading-timer').classList.remove('warn');
+    $('reading-title').textContent = 'Kết quả Test ' + String(res.test).padStart(2, '0');
+    const partHtml = meta.parts.map(p => {
+      const x = (res.parts && res.parts[p.id]) || { score: 0, total: 0 };
+      const pct = x.total ? Math.round(x.score / x.total * 100) : 0;
+      return '<div class="part-card"><span>' + (x.name || p.name) + '</span><b>' + x.score + '/' + x.total + '</b><span>' + pct + '%</span></div>';
+    }).join('');
+    const wrong = res.wrong || [];
+    const wrongHtml = wrong.length
+      ? '<div class="wrong-list"><div class="wrong-row head"><span>Câu</span><span>Bạn chọn</span><span>Đáp án</span><span>Ghi chú</span></div>' +
+        wrong.map(w => '<div class="wrong-row"><span>' + w.q + '</span><span class="bad">' + (w.your || '—') + '</span><span class="good">' + (w.correct || '—') + '</span><span>' + (w.your ? 'Sai' : 'Chưa làm') + '</span></div>').join('') +
+        '</div>'
+      : '<div class="result-empty">Không có câu sai. Tuyệt vời!</div>';
+    const el = $('reading-result');
+    el.style.display = 'block';
+    el.innerHTML = '<div class="result-card">' +
+      '<div class="result-head"><div class="result-score">' + res.score + '<small>/100</small></div>' +
+      '<div class="result-meta"><h3>' + (res.score >= 80 ? 'Rất tốt' : res.score >= 60 ? 'Khá ổn' : 'Cần ôn thêm') + '</h3>' +
+      '<p>Thời gian: ' + fmtClock(res.duration_sec) + ' · ' + wrong.length + ' câu sai · ' + (res.unanswered ? res.unanswered.length : 0) + ' câu bỏ trống</p></div></div>' +
+      '<div class="part-grid">' + partHtml + '</div>' + wrongHtml +
+      '<div class="result-actions">' +
+      '<button class="btn-primary" onclick="READING.startTest(' + res.test + ')">Làm lại đề này</button>' +
+      '<button class="btn-ghost" onclick="READING.picker()">Chọn đề khác</button>' +
+      '<button class="btn-ghost" onclick="READING.close()">Đóng</button>' +
+      '</div></div>';
+    el.scrollTop = 0;
+  }
+
+  function picker() {
+    stopTimer();
+    exam = null;
+    loadPicker();
+  }
+
+  async function refreshHub() {
+    const el = $('reading-hub-meta');
+    if (!el) return;
+    try {
+      const data = await api('/api/reading/attempts?limit=50');
+      const ats = data.attempts || [];
+      if (!ats.length) {
+        el.textContent = 'Chưa có lượt thi nào. Bắt đầu với Test 01 — 75 phút cho 100 câu.';
+        return;
+      }
+      const last = ats[0];
+      const best = ats.reduce((m, a) => Math.max(m, a.score), 0);
+      el.textContent = 'Lần gần nhất: Test ' + String(last.test).padStart(2, '0') + ' · ' + last.score + '/100 · ' +
+        fmtDate(last.created_at) + ' · Cao nhất ' + best + '/100';
+    } catch (e) {
+      el.textContent = 'Chạy run-server.bat để mở phần thi Reading và lưu lịch sử.';
+    }
+  }
+
+  function init() {
+    $('reading-close').addEventListener('click', close);
+    $('reading-submit').addEventListener('click', () => submit(false));
+    $('reading-prev').addEventListener('click', () => { if (exam) loadPage(exam.page - 1); });
+    $('reading-next').addEventListener('click', () => { if (exam) loadPage(exam.page + 1); });
+    $('reading-zoom-in').addEventListener('click', () => { if (exam) setZoom(exam.zoom + 0.2); });
+    $('reading-zoom-out').addEventListener('click', () => { if (exam) setZoom(exam.zoom - 0.2); });
+    $('sheet-scroll').addEventListener('click', onSheetClick);
+    document.addEventListener('keydown', e => {
+      if (!$('reading-overlay').classList.contains('show')) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (!exam || exam.submitted) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); loadPage(exam.page - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); loadPage(exam.page + 1); }
+    });
+    refreshHub();
+  }
+
+  return { open, close, startTest, picker, submit, refreshHub, init };
+})();
+
+READING.init();
+
     </script>
   </body>
 </html>
