@@ -930,9 +930,12 @@
       #ws-dialog-root *,
       #ws-dialog-root *::before,
       #ws-dialog-root *::after { box-sizing: border-box; }
-      #ws p,
-      #ws-toast p,
-      #ws-dialog-root p { margin: 0; }
+      #ws :where(p),
+      #ws-toast :where(p),
+      #ws-dialog-root :where(p) { margin: 0; }
+      /* The reset above must not win over view-level spacing; keep class margins
+         in the #ws scope so the reset's id specificity cannot override them. */
+      #ws .ws-view-subtitle { margin: 0 0 16px; }
       body.ws-mode::after,
       body.ws-mode .glow-orb { display: none !important; }
       body.ws-mode #legacy,
@@ -1076,28 +1079,38 @@
       }
       .ws-tab {
         display: flex;
-        align-items: center;
-        gap: 4px;
-        padding: 0 6px 0 12px;
+        align-items: stretch;
         background: var(--bg-tab);
         border-right: 1px solid var(--border);
         border-top: 1px solid transparent;
         color: var(--muted);
         font-size: 13px;
         white-space: nowrap;
-        cursor: default;
       }
-      .ws-tab[aria-selected="true"] {
+      .ws-tab:hover { background: var(--list-hover); }
+      .ws-tab.is-active {
         background: var(--bg);
         border-top-color: var(--accent);
-        color: var(--text-strong);
       }
+      .ws-tab.is-active:hover { background: var(--bg); }
+      .ws-tab-button {
+        height: 100%;
+        padding: 0 4px 0 12px;
+        background: transparent;
+        border: 0;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      .ws-tab.is-active .ws-tab-button { color: var(--text-strong); }
       .ws-tab-close {
         display: inline-flex;
+        align-self: center;
         align-items: center;
         justify-content: center;
         width: 20px;
         height: 20px;
+        margin-right: 4px;
         padding: 0;
         background: transparent;
         border: 0;
@@ -1115,6 +1128,7 @@
       .ws-editor-view { flex: 1; min-height: 0; overflow: auto; }
 
       .ws-view { padding: 24px; max-width: 980px; }
+      /* Titles may be h1/h2 once views are real; author rules beat UA margins. */
       .ws-view-title {
         margin: 0 0 8px;
         font-family: "Segoe UI", system-ui, sans-serif;
@@ -1124,7 +1138,96 @@
         color: var(--text-strong);
       }
       .ws-view-subtitle { margin: 0 0 16px; color: var(--muted); }
+      /* Legacy theme (removed in Task 12) forces h1/h2/th typography with
+         !important; keep workspace view titles stable until then. */
+      #ws .ws-view-title,
+      #ws .ws-section-title {
+        font-family: "Segoe UI", system-ui, sans-serif !important;
+        font-weight: 600 !important;
+        letter-spacing: 0 !important;
+      }
+      #ws .ws-view-title { font-size: 24px !important; line-height: 1.2 !important; }
       .ws-muted { color: var(--muted); }
+
+      /* ── Today view (spec §10.1) ──────────────────────────────────────── */
+      #ws .ws-view-eyebrow {
+        margin: 0 0 4px;
+        color: var(--muted);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .ws-stat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        margin: 0 0 16px;
+        background: var(--border);
+        border: 1px solid var(--border);
+      }
+      .ws-stat { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; background: var(--bg); }
+      .ws-stat-label { color: var(--muted); font-size: 11px; }
+      .ws-stat-value {
+        color: var(--text-strong);
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+      .ws-stat-unit { color: var(--muted); font-size: 11px; }
+      .ws-goal { margin: 0 0 20px; }
+      .ws-goal-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 4px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .ws-progress { height: 6px; background: var(--bg-tab); border: 1px solid var(--border); }
+      .ws-progress-fill { display: block; height: 100%; background: var(--accent); }
+      .ws-view-actions { display: flex; align-items: center; gap: 8px; margin: 0 0 24px; }
+      #ws .ws-section-title {
+        margin: 0 0 8px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-strong);
+      }
+      .ws-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px; }
+      .ws-table th,
+      .ws-table td { padding: 5px 8px; border: 1px solid var(--border); text-align: left; }
+      .ws-table th { color: var(--muted); font-size: 11px; font-weight: 600; }
+      .ws-table td { color: var(--text); font-size: 12px; }
+      .ws-table th:nth-child(1) { width: 34%; }
+      .ws-table th:nth-child(2) { width: 16%; }
+      .ws-table th:nth-child(3) { width: 22%; }
+      .ws-table th:nth-child(4) { width: 28%; }
+      /* Reset legacy table skin (beige header/hover) until Task 12 removes it. */
+      #ws .ws-table thead tr { background: transparent; border-bottom: 0; }
+      #ws .ws-table tbody tr { border-bottom: 0; }
+      #ws .ws-table tbody tr:hover { background: var(--list-hover); }
+      #ws .ws-table th {
+        font-family: "Segoe UI", system-ui, sans-serif !important;
+        font-size: 11px;
+        letter-spacing: 0 !important;
+      }
+      .ws-mono { font-family: "Cascadia Code", Consolas, "Courier New", monospace; }
+
+      /* ── Sidebar blocks ───────────────────────────────────────────────── */
+      .ws-side-block { padding: 8px 12px 12px; }
+      .ws-side-label {
+        margin-bottom: 6px;
+        color: var(--muted);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .ws-side-list { margin: 0 0 8px; padding: 0; list-style: none; }
+      .ws-side-list li { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; }
+      .ws-side-list b { color: var(--text-strong); font-family: "Cascadia Code", Consolas, monospace; }
+      .ws-side-streak { margin-bottom: 10px; color: var(--muted); }
+      .ws-side-streak b { color: var(--text-strong); }
+      .ws-side-cta { width: 100%; }
 
       .ws-empty {
         display: flex;
@@ -1138,6 +1241,7 @@
         text-align: center;
       }
       .ws-empty-title { font-size: 20px; color: var(--text); }
+      .ws-editor > .ws-empty { flex: 1 1 auto; height: auto; min-height: 0; }
       .ws-empty kbd {
         padding: 0 4px;
         background: var(--bg-activity);
@@ -4286,6 +4390,7 @@ const SRS = (() => {
     saveLocal();
     persistStarsLocal();
     scheduleSync(300);
+    emit();
   }
   async function pullState() {
     try {
@@ -4423,6 +4528,7 @@ const SRS = (() => {
     document.body.style.overflow = '';
     refreshDash();
     if (state.type === 'due' || state.type === 'new') render();
+    emit();
   }
   function renderCard() {
     if (!session) return;
@@ -4607,6 +4713,63 @@ const SRS = (() => {
     const bar = document.getElementById('study-bar-fill');
     if (bar) bar.style.width = '100%';
     setText('study-count', know + skip + ' từ');
+  }
+
+  // ── workspace bridge (Task 2) ────────────────
+  // The workspace renders from these snapshots instead of reaching into SRS
+  // internals. Legacy keeps using refreshDash/render below.
+  const subscribers = new Set();
+
+  function snapshot() {
+    if (!session) return null;
+    const entry = session.queue[session.idx];
+    return {
+      mode: session.mode,
+      label: session.label || '',
+      idx: session.idx,
+      total: session.queue.length,
+      revealed: !!session.revealed,
+      item: entry ? entry.item : null,
+      isNew: entry ? !!entry.isNew : false,
+      results: session.results ? { ...session.results } : null,
+      triage: session.triage ? { ...session.triage } : null,
+      finished: session.idx >= session.queue.length
+    };
+  }
+
+  function emit() {
+    const snap = snapshot();
+    subscribers.forEach(fn => {
+      try { fn(snap); } catch (e) { console.error(e); }
+    });
+  }
+
+  function subscribe(fn) {
+    if (typeof fn !== 'function') return () => {};
+    subscribers.add(fn);
+    try { fn(snapshot()); } catch (e) { console.error(e); }
+    return () => { subscribers.delete(fn); };
+  }
+
+  function getStats() {
+    const d = daily();
+    const due = dueCount();
+    const unseen = unseenList().length;
+    const newToday = Math.min(Math.max(0, (+prefs.newPerDay || 25) - d.newLearned), unseen);
+    const goal = d.answered + due + newToday;
+    const pct = goal > 0 ? Math.min(100, Math.round(d.answered / goal * 100)) : 100;
+    return {
+      due,
+      newToday,
+      doneToday: d.answered,
+      streak: streak(),
+      learned: learnedCount(),
+      mastered: masteredCount(),
+      total: ALL.length,
+      unseen,
+      pct,
+      daysToExam: Math.ceil((parseDateInput(prefs.examDate) - today()) / DAY)
+    };
   }
 
   // ── dashboard ────────────────────────────────
@@ -4850,7 +5013,8 @@ const SRS = (() => {
     boot, startSession, startCurrentSection, startAnother, closeSession, reveal, rate, triageAnswer,
     startTriage, openSettings, closeSettings, saveSettings, speakCurrent,
     exportProgress, importProgress, resetProgress, persistStars, paintStates,
-    isNew, isDue
+    isNew, isDue,
+    getStats, subscribe, snapshot
   };
 })();
 
@@ -5273,28 +5437,15 @@ READING.init();
         <div class="ws-sidebar-header">
           <span data-testid="sidebar-title">Hôm nay</span>
         </div>
-        <div class="ws-sidebar-body">
-          <p class="ws-sidebar-note" data-testid="sidebar-note">Mục tiêu hôm nay, đến hạn và chuỗi học.</p>
-        </div>
+        <div class="ws-sidebar-body"></div>
       </div>
 
       <div class="ws-editor" data-testid="editor">
-        <div class="ws-tabstrip" data-testid="tabstrip" role="tablist" aria-label="Tab đang mở">
-          <div class="ws-tab" data-testid="tab" data-key="today" role="tab" aria-selected="true" aria-controls="ws-editor-view" tabindex="0">
-            <span class="ws-tab-label">Hôm nay</span>
-            <button class="ws-tab-close" type="button" aria-label="Đóng tab" title="Đóng tab">×</button>
-          </div>
-        </div>
-        <div class="ws-editor-view" id="ws-editor-view" role="tabpanel" aria-label="Hôm nay">
-          <section class="ws-view" data-testid="today">
-            <div class="ws-view-title">Hôm nay</div>
-            <p class="ws-view-subtitle">Khung workspace đã sẵn sàng. Nội dung Hôm nay được dựng ở bước tiếp theo.</p>
-            <p class="ws-muted">Dùng <kbd>Ctrl</kbd>+<kbd>B</kbd> để ẩn/hiện sidebar.</p>
-          </section>
-          <div class="ws-empty" data-testid="empty-state" hidden>
-            <p class="ws-empty-title">Chưa mở mục nào</p>
-            <p>Nhấn <kbd>Ctrl</kbd>+<kbd>P</kbd> để mở nhanh.</p>
-          </div>
+        <div class="ws-tabstrip" data-testid="tabstrip" role="tablist" aria-label="Tab đang mở" tabindex="-1"></div>
+        <div class="ws-editor-view" id="ws-editor-view" role="tabpanel" aria-label="Hôm nay"></div>
+        <div class="ws-empty" data-testid="empty-state" tabindex="-1" hidden>
+          <p class="ws-empty-title">Chưa mở mục nào</p>
+          <p>Nhấn <kbd>Ctrl</kbd>+<kbd>P</kbd> để mở nhanh.</p>
         </div>
       </div>
 
@@ -5328,11 +5479,32 @@ const WS = (() => {
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
   const rootEl = () => document.getElementById('ws');
 
+  const KEY = 'toeic2026.ws.v1';
+  const ACTIVITY_IDS = ['today', 'vocab', 'practice', 'exam', 'settings'];
+  const ACTIVITY_BY_TYPE = {
+    today: 'today',
+    vocab: 'vocab',
+    session: 'practice',
+    triage: 'practice',
+    quiz: 'practice',
+    flashcard: 'practice',
+    exam: 'exam',
+    result: 'exam',
+    review: 'exam',
+    settings: 'settings'
+  };
+
+  // Shared Contracts state shape (plan §Shared Contracts). `tabs` stays empty
+  // until load()/defaultState() so the persisted state is the source of truth.
   const state = {
+    v: 1,
     activity: 'today',
+    tabs: [],
+    activeKey: null,
     sidebarCollapsed: false,
-    tabs: [{ key: 'today', type: 'today', params: {}, title: 'Hôm nay', ephemeral: false }],
-    activeKey: 'today'
+    vocab: {},
+    session: null,
+    reading: null
   };
 
   const ACTIVITY = {
@@ -5344,19 +5516,250 @@ const WS = (() => {
   };
 
   let dialogClose = null;
+  let started = false;
+  let storageBroken = false;
+  let persistWarned = false;
+  let tabSig = null;
+  let renderedViewKey = null;
+  let recentAttempts = null;
+  let lastSyncText = '';
 
-  // ── activity bar / sidebar ────────────────────────────────────────────
-  function setActivity(id) {
-    if (!ACTIVITY[id]) return;
-    state.activity = id;
-    $$('.ws-activity-btn').forEach(btn => {
-      if (btn.dataset.activity === id) btn.setAttribute('aria-current', 'page');
+  // ── helpers ───────────────────────────────────────────────────────────
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+  function setText(sel, value) {
+    const el = $(sel);
+    if (el) el.textContent = value;
+  }
+  function tabButtonId(key) { return 'ws-tab-' + String(key).replace(/[^a-zA-Z0-9_-]+/g, '-'); }
+
+  /**
+   * Derive the canonical tab record from its key (Shared Contracts keys).
+   * Returns null for unknown keys so corrupt storage cannot create ghost tabs.
+   */
+  function tabMeta(key, extra) {
+    const parts = String(key || '').split(':');
+    const head = parts[0];
+    const a = parts[1];
+    const b = parts[2];
+    const base = { params: {}, ephemeral: false };
+    switch (head) {
+      case 'today':
+        return { ...base, type: 'today', title: 'Hôm nay' };
+      case 'vocab': {
+        const section = a || 'all';
+        const unit = b == null ? '' : b;
+        let title = 'Tất cả từ';
+        if (section === 'lc') title = 'Listening · Test ' + pad2(unit);
+        else if (section === 'rc') title = 'Reading · Test ' + pad2(unit);
+        else if (section === 'extra') {
+          const topic = (typeof EXTRA_TOPICS !== 'undefined' && EXTRA_TOPICS[+unit - 1]) || null;
+          title = 'Bổ sung · ' + (topic ? (topic.vi || topic.en) : unit);
+        } else if (section === 'filter') {
+          const labels = { starred: 'Đã đánh dấu', due: 'Đến hạn', new: 'Chưa học' };
+          title = labels[b] || 'Bộ lọc';
+        }
+        return { ...base, type: 'vocab', params: { section, unit }, title };
+      }
+      case 'session':
+        return { ...base, type: 'session', title: 'Phiên học' };
+      case 'triage':
+        return { ...base, type: 'triage', title: 'Sàng lọc' };
+      case 'quiz':
+        return { ...base, type: 'quiz', title: 'Quiz', ephemeral: true };
+      case 'flashcard':
+        return { ...base, type: 'flashcard', title: 'Flashcard', ephemeral: true };
+      case 'exam':
+        return { ...base, type: 'exam', params: { testId: +a }, title: 'Đề ' + pad2(a) };
+      case 'result':
+        return { ...base, type: 'result', params: { attemptId: a }, title: 'Kết quả', ephemeral: true };
+      case 'review':
+        return { ...base, type: 'review', params: { testId: +a }, title: 'Xem lại đề ' + pad2(a), ephemeral: true };
+      case 'settings':
+        return { ...base, type: 'settings', title: 'Cài đặt' };
+      default:
+        return null;
+    }
+  }
+
+  function normalizeTab(raw) {
+    if (!raw || typeof raw !== 'object' || typeof raw.key !== 'string') return null;
+    const meta = tabMeta(raw.key, raw);
+    if (!meta) return null;
+    return {
+      key: raw.key,
+      type: typeof raw.type === 'string' ? raw.type : meta.type,
+      params: raw.params && typeof raw.params === 'object' ? raw.params : meta.params,
+      title: typeof raw.title === 'string' && raw.title ? raw.title : meta.title,
+      ephemeral: meta.ephemeral || raw.ephemeral === true
+    };
+  }
+
+  function todayTab() { return normalizeTab({ key: 'today' }); }
+
+  function defaultState() {
+    return {
+      v: 1,
+      activity: 'today',
+      tabs: [todayTab()],
+      activeKey: 'today',
+      sidebarCollapsed: false,
+      vocab: {},
+      session: null,
+      reading: null
+    };
+  }
+
+  // ── persistence (spec §11) ────────────────────────────────────────────
+  function load() {
+    let parsed = null;
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) parsed = JSON.parse(raw);
+    } catch (e) {
+      parsed = null; // corrupt JSON, blocked storage or wrong shape → Today
+    }
+    const next = defaultState();
+    if (parsed && typeof parsed === 'object' && (parsed.v == null || parsed.v === 1)) {
+      const tabs = [];
+      const seen = new Set();
+      (Array.isArray(parsed.tabs) ? parsed.tabs : []).forEach(raw => {
+        const tab = normalizeTab(raw);
+        if (!tab || tab.ephemeral || seen.has(tab.key)) return;
+        seen.add(tab.key);
+        tabs.push(tab);
+      });
+      next.activity = ACTIVITY_IDS.includes(parsed.activity) ? parsed.activity : 'today';
+      next.sidebarCollapsed = parsed.sidebarCollapsed === true;
+      next.vocab = parsed.vocab && typeof parsed.vocab === 'object' && !Array.isArray(parsed.vocab) ? parsed.vocab : {};
+      next.session = parsed.session && typeof parsed.session === 'object' ? parsed.session : null;
+      next.reading = parsed.reading && typeof parsed.reading === 'object' ? parsed.reading : null;
+      next.tabs = tabs;
+      if (!tabs.length) {
+        // Closing the last tab persists an empty list; a fresh load starts Today.
+        next.tabs = [todayTab()];
+        next.activeKey = 'today';
+        next.activity = 'today';
+      } else if (tabs.some(t => t.key === parsed.activeKey)) {
+        next.activeKey = parsed.activeKey;
+      } else {
+        // Active tab could not be restored (e.g. a closed ephemeral one) → Today.
+        next.activeKey = 'today';
+        if (!tabs.some(t => t.key === 'today')) next.tabs = [todayTab(), ...tabs];
+      }
+    }
+    Object.assign(state, next);
+  }
+
+  function persist() {
+    if (storageBroken) return;
+    const tabs = state.tabs
+      .filter(t => !t.ephemeral)
+      .map(t => ({ key: t.key, type: t.type, params: t.params, title: t.title, ephemeral: false }));
+    const active = state.tabs.find(t => t.key === state.activeKey);
+    const payload = {
+      v: 1,
+      activity: state.activity,
+      tabs,
+      activeKey: active && !active.ephemeral ? active.key : null,
+      sidebarCollapsed: !!state.sidebarCollapsed,
+      vocab: state.vocab,
+      session: state.session,
+      reading: state.reading
+    };
+    try {
+      localStorage.setItem(KEY, JSON.stringify(payload));
+    } catch (e) {
+      storageBroken = true;
+      if (!persistWarned) {
+        persistWarned = true;
+        toast('Không lưu được trạng thái workspace (trình duyệt đang chặn localStorage).');
+      }
+    }
+  }
+
+  // ── activity bar / sidebar (spec §9) ──────────────────────────────────
+  function renderActivity() {
+    const root = rootEl();
+    if (!root) return;
+    $$('.ws-activity-btn', root).forEach(btn => {
+      if (btn.dataset.activity === state.activity) btn.setAttribute('aria-current', 'page');
       else btn.removeAttribute('aria-current');
     });
+  }
+
+  function countdownText(days) {
+    if (!Number.isFinite(days)) return 'Chưa đặt ngày thi';
+    if (days > 0) return 'Còn ' + days + ' ngày tới kỳ thi';
+    if (days === 0) return 'Hôm nay thi — chúc may mắn!';
+    return 'Đã qua ngày thi';
+  }
+
+  function countdownShort(days) {
+    if (!Number.isFinite(days)) return 'Chưa đặt ngày thi';
+    if (days > 0) return 'Còn ' + days + ' ngày';
+    if (days === 0) return 'Hôm nay thi';
+    return 'Đã qua ngày thi';
+  }
+
+  function stats() {
+    if (typeof SRS !== 'undefined' && SRS.getStats) return SRS.getStats();
+    return { due: 0, newToday: 0, doneToday: 0, streak: 0, learned: 0, mastered: 0, total: 0, unseen: 0, pct: 100, daysToExam: NaN };
+  }
+
+  function renderSidebar() {
     const title = $('[data-testid="sidebar-title"]');
-    const note = $('[data-testid="sidebar-note"]');
-    if (title) title.textContent = ACTIVITY[id].label;
-    if (note) note.textContent = ACTIVITY[id].note;
+    if (title) title.textContent = ACTIVITY[state.activity].label;
+    const body = $('.ws-sidebar-body');
+    if (!body) return;
+    if (state.activity === 'today') {
+      const s = stats();
+      body.innerHTML =
+        '<div class="ws-side-block">' +
+          '<div class="ws-side-label">Mục tiêu hôm nay</div>' +
+          '<ul class="ws-side-list">' +
+            '<li><span>Đến hạn</span><b data-testid="sidebar-due">' + s.due + '</b></li>' +
+            '<li><span>Từ mới</span><b>' + s.newToday + '</b></li>' +
+            '<li><span>Đã trả lời</span><b>' + s.doneToday + '</b></li>' +
+          '</ul>' +
+          '<div class="ws-side-streak">Chuỗi <b>' + s.streak + '</b> ngày</div>' +
+          '<button class="ws-btn ws-btn-primary ws-side-cta" type="button" data-ws-action="start-session">Bắt đầu phiên học</button>' +
+        '</div>';
+      return;
+    }
+    body.innerHTML = '<p class="ws-sidebar-note">' + esc(ACTIVITY[state.activity].note) + '</p>';
+  }
+
+  function setActivity(id) {
+    if (!ACTIVITY_IDS.includes(id)) return;
+    state.activity = id;
+    persist();
+    renderActivity();
+    renderSidebar();
+  }
+
+  function chooseActivity(id) {
+    if (!ACTIVITY_IDS.includes(id)) return;
+    setActivity(id);
+    if (id === 'today') {
+      openTab('today');
+      return;
+    }
+    if (id === 'vocab') {
+      const vocabTabs = state.tabs.filter(t => t.type === 'vocab');
+      if (vocabTabs.length) activateTab(vocabTabs[vocabTabs.length - 1].key);
+      else openTab('vocab:all:0');
+      return;
+    }
+    if (id === 'settings') {
+      openTab('settings');
+      return;
+    }
+    // practice/exam only switch the sidebar; they open tabs from their own lists.
   }
 
   function setSidebarCollapsed(collapsed) {
@@ -5374,6 +5777,7 @@ const WS = (() => {
 
   function toggleSidebar() {
     setSidebarCollapsed(!state.sidebarCollapsed);
+    persist();
   }
 
   // ── toast (spec §10.8) ────────────────────────────────────────────────
@@ -5539,60 +5943,406 @@ const WS = (() => {
     });
   }
 
-  // ── tab strip (static placeholder until Task 2) ───────────────────────
-  function updateEmptyState() {
-    const hasTab = !!$('.ws-tab');
-    const empty = $('[data-testid="empty-state"]');
-    const today = $('[data-testid="today"]');
-    if (empty) empty.hidden = hasTab;
-    if (today) today.hidden = !hasTab;
+  // ── router (Shared Contracts keys) ────────────────────────────────────
+  function openTab(tab) {
+    const normalized = normalizeTab(typeof tab === 'string' ? { key: tab } : tab);
+    if (!normalized) return null;
+    const existing = state.tabs.find(t => t.key === normalized.key);
+    if (existing) {
+      state.activeKey = existing.key;
+    } else {
+      state.tabs.push(normalized);
+      state.activeKey = normalized.key;
+    }
+    const activity = ACTIVITY_BY_TYPE[normalized.type];
+    if (activity) state.activity = activity;
+    persist();
+    refresh();
+    return normalized.key;
   }
 
-  function bindTabClose() {
-    $$('.ws-tab-close').forEach(btn => {
-      btn.addEventListener('click', e => {
-        e.stopPropagation();
-        const tab = btn.closest('.ws-tab');
-        if (!tab) return;
-        const key = tab.dataset.key;
-        state.tabs = state.tabs.filter(t => t.key !== key);
-        state.activeKey = state.tabs.length ? state.tabs[0].key : null;
-        tab.remove();
-        updateEmptyState();
+  function closeTab(key) {
+    const index = state.tabs.findIndex(t => t.key === key);
+    if (index < 0) return false;
+    state.tabs.splice(index, 1);
+    if (state.activeKey === key) {
+      const next = state.tabs[index] || state.tabs[index - 1] || null;
+      state.activeKey = next ? next.key : null;
+    }
+    persist();
+    refresh();
+    return true;
+  }
+
+  function activateTab(key) {
+    const tab = state.tabs.find(t => t.key === key);
+    if (!tab) return false;
+    state.activeKey = key;
+    const activity = ACTIVITY_BY_TYPE[tab.type];
+    if (activity) state.activity = activity;
+    persist();
+    refresh();
+    return true;
+  }
+
+  function focusTabAt(index) {
+    const strip = $('[data-testid="tabstrip"]');
+    if (!strip) return;
+    const wraps = $$('[data-testid="tab"]', strip);
+    if (!wraps.length) {
+      const empty = $('[data-testid="empty-state"]');
+      if (empty) empty.focus();
+      return;
+    }
+    const wrap = wraps[Math.max(0, Math.min(index, wraps.length - 1))];
+    const btn = $('.ws-tab-button', wrap);
+    if (btn) btn.focus();
+  }
+
+  // ── tab strip ─────────────────────────────────────────────────────────
+  function renderTabs() {
+    const strip = $('[data-testid="tabstrip"]');
+    if (!strip) return;
+    const sig = state.tabs.map(t => t.key + '\u0000' + t.title).join('\u0001') + '\u0002' + (state.activeKey || '');
+    if (sig !== tabSig) {
+      tabSig = sig;
+      strip.innerHTML = state.tabs.map(tab => {
+        const active = tab.key === state.activeKey;
+        return '<div class="ws-tab' + (active ? ' is-active' : '') + '" data-testid="tab" data-key="' + esc(tab.key) + '" data-type="' + esc(tab.type) + '">' +
+          '<button class="ws-tab-button" type="button" role="tab" id="' + esc(tabButtonId(tab.key)) + '" data-ws-tab="' + esc(tab.key) + '"' +
+          ' aria-selected="' + (active ? 'true' : 'false') + '" aria-controls="ws-editor-view"' +
+          ' tabindex="' + (active ? '0' : '-1') + '" title="' + esc(tab.title) + '">' + esc(tab.title) + '</button>' +
+          '<button class="ws-tab-close" type="button" data-ws-close="' + esc(tab.key) + '" aria-label="Đóng tab" title="Đóng tab">×</button>' +
+          '</div>';
+      }).join('');
+      const activeEl = $$('[data-testid="tab"]', strip).find(el => el.dataset.key === state.activeKey);
+      if (activeEl && typeof activeEl.scrollIntoView === 'function') {
+        activeEl.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+    } else {
+      $$('[data-testid="tab"]', strip).forEach(wrap => {
+        const active = wrap.dataset.key === state.activeKey;
+        wrap.classList.toggle('is-active', active);
+        const btn = $('.ws-tab-button', wrap);
+        if (btn) {
+          btn.setAttribute('aria-selected', String(active));
+          btn.tabIndex = active ? 0 : -1;
+        }
       });
-    });
+    }
+  }
+
+  // ── Today view (spec §10.1) ───────────────────────────────────────────
+  function todayShellHtml() {
+    return '<section class="ws-view ws-today" data-testid="today">' +
+      '<p class="ws-view-eyebrow" data-today="date">Hôm nay</p>' +
+      '<h1 class="ws-view-title">Hôm nay</h1>' +
+      '<p class="ws-view-subtitle" data-today="countdown">Đang tính ngày thi…</p>' +
+      '<div class="ws-stat-grid">' +
+        '<div class="ws-stat"><span class="ws-stat-label">Đến hạn</span><b class="ws-stat-value" data-today="due">0</b></div>' +
+        '<div class="ws-stat"><span class="ws-stat-label">Từ mới</span><b class="ws-stat-value" data-today="new">0</b></div>' +
+        '<div class="ws-stat"><span class="ws-stat-label">Đã trả lời</span><b class="ws-stat-value" data-today="done">0</b></div>' +
+        '<div class="ws-stat"><span class="ws-stat-label">Chuỗi</span><b class="ws-stat-value" data-today="streak">0</b><span class="ws-stat-unit">ngày</span></div>' +
+      '</div>' +
+      '<div class="ws-goal">' +
+        '<div class="ws-goal-head"><span>Mục tiêu hôm nay</span><span data-today="pct">0%</span></div>' +
+        '<div class="ws-progress" role="progressbar" aria-label="Tiến độ mục tiêu hôm nay"' +
+        ' aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-today="bar">' +
+        '<span class="ws-progress-fill" style="width:0%"></span></div>' +
+        '<p class="ws-muted" data-today="goal-text"></p>' +
+      '</div>' +
+      '<div class="ws-view-actions">' +
+        '<button class="ws-btn ws-btn-primary" type="button" data-testid="today-cta" data-ws-action="start-session">Bắt đầu phiên học</button>' +
+        '<button class="ws-btn" type="button" data-testid="today-triage" data-ws-action="triage">Sàng lọc nhanh</button>' +
+      '</div>' +
+      '<h2 class="ws-section-title">Đề gần đây</h2>' +
+      '<table class="ws-table" data-testid="today-recent">' +
+        '<thead><tr><th>Đề</th><th>Điểm</th><th>Thời gian</th><th>Ngày</th></tr></thead>' +
+        '<tbody data-today="recent"></tbody>' +
+      '</table>' +
+      '</section>';
+  }
+
+  function fmtToday() {
+    const d = new Date();
+    const w = d.toLocaleDateString('vi-VN', { weekday: 'long' });
+    const label = w ? w.charAt(0).toUpperCase() + w.slice(1) : '';
+    return (label ? label + ', ' : '') + pad2(d.getDate()) + '/' + pad2(d.getMonth() + 1);
+  }
+
+  function fmtAttemptDate(value) {
+    const s = String(value || '');
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+    return m ? m[3] + '/' + m[2] + '/' + m[1] : '—';
+  }
+
+  function fmtSeconds(sec) {
+    const n = Math.max(0, Math.round(+sec || 0));
+    return Math.floor(n / 60) + ':' + pad2(n % 60);
+  }
+
+  function paintRecent() {
+    const body = $('[data-today="recent"]');
+    if (!body) return;
+    if (recentAttempts == null) {
+      body.innerHTML = '<tr><td colspan="4" class="ws-muted">Đang tải lịch sử…</td></tr>';
+      return;
+    }
+    if (!recentAttempts.length) {
+      body.innerHTML = '<tr><td colspan="4" class="ws-muted">Chưa có lượt thi nào.</td></tr>';
+      return;
+    }
+    body.innerHTML = recentAttempts.map(a =>
+      '<tr><td>Test ' + pad2(a.test) + '</td>' +
+      '<td class="ws-mono">' + esc(a.score) + '/' + esc(a.total || 100) + '</td>' +
+      '<td class="ws-mono">' + esc(fmtSeconds(a.duration_sec)) + '</td>' +
+      '<td>' + esc(fmtAttemptDate(a.created_at)) + '</td></tr>'
+    ).join('');
+  }
+
+  function paintToday() {
+    const s = stats();
+    const view = document.getElementById('ws-editor-view');
+    if (!view) return;
+    const set = (name, value) => {
+      const el = $('[data-today="' + name + '"]', view);
+      if (el) el.textContent = value;
+    };
+    set('date', fmtToday());
+    set('countdown', countdownText(s.daysToExam));
+    set('due', String(s.due));
+    set('new', String(s.newToday));
+    set('done', String(s.doneToday));
+    set('streak', String(s.streak));
+    set('pct', s.pct + '%');
+    const goal = s.doneToday + s.due + s.newToday;
+    set('goal-text', s.doneToday + ' / ' + goal + ' lượt mục tiêu hôm nay');
+    const bar = $('[data-today="bar"]', view);
+    if (bar) {
+      bar.setAttribute('aria-valuenow', String(s.pct));
+      const fill = $('.ws-progress-fill', bar);
+      if (fill) fill.style.width = s.pct + '%';
+    }
+    paintRecent();
+  }
+
+  function placeholderHtml(tab) {
+    return '<section class="ws-view" data-testid="view-' + esc(tab.type) + '">' +
+      '<h1 class="ws-view-title">' + esc(tab.title) + '</h1>' +
+      '<p class="ws-view-subtitle">Khung ' + esc(tab.title) + ' sẽ được dựng ở bước tiếp theo.</p>' +
+      '<p class="ws-muted">Dùng <kbd>Ctrl</kbd>+<kbd>B</kbd> để ẩn/hiện sidebar.</p>' +
+      '</section>';
+  }
+
+  // ── editor view ───────────────────────────────────────────────────────
+  function renderView() {
+    const view = document.getElementById('ws-editor-view');
+    const empty = $('[data-testid="empty-state"]');
+    if (!view) return;
+    const tab = state.tabs.find(t => t.key === state.activeKey) || null;
+    if (empty) empty.hidden = !!tab;
+    view.hidden = !tab;
+    if (!tab) {
+      renderedViewKey = null;
+      view.innerHTML = '';
+      view.removeAttribute('aria-labelledby');
+      return;
+    }
+    view.setAttribute('aria-labelledby', tabButtonId(tab.key));
+    if (renderedViewKey !== tab.key) {
+      renderedViewKey = tab.key;
+      view.innerHTML = tab.type === 'today' ? todayShellHtml() : placeholderHtml(tab);
+    }
+    if (tab.type === 'today') paintToday();
+  }
+
+  // ── status bar (spec §10.7) ───────────────────────────────────────────
+  function setSync(text) {
+    lastSyncText = text;
+    const statusSync = $('[data-testid="status-sync"]');
+    const titleSync = $('[data-testid="title-sync"]');
+    if (statusSync) statusSync.textContent = text;
+    if (titleSync) titleSync.textContent = text;
+  }
+
+  function paintStatus() {
+    const s = stats();
+    setText('[data-testid="status-due"]', String(s.due));
+    setText('[data-testid="status-streak"]', String(s.streak));
+    setText('[data-testid="status-progress"]', s.learned + ' / ' + s.total);
+    const exam = $('[data-testid="status-exam"]');
+    if (exam) exam.textContent = countdownShort(s.daysToExam);
+    if (lastSyncText) setSync(lastSyncText);
+  }
+
+  function checkHealth() {
+    const base = typeof BACKEND_BASE !== 'undefined' ? BACKEND_BASE : '';
+    setSync('Đang kiểm tra…');
+    let timer = null;
+    try {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      if (ctrl) timer = setTimeout(() => ctrl.abort(), 4000);
+      fetch(base + '/api/health', ctrl ? { cache: 'no-store', signal: ctrl.signal } : { cache: 'no-store' })
+        .then(res => {
+          if (timer) clearTimeout(timer);
+          if (!res.ok) throw new Error('health ' + res.status);
+          setSync('Đã đồng bộ');
+        })
+        .catch(() => {
+          if (timer) clearTimeout(timer);
+          setSync('Offline · lưu trên máy này');
+        });
+    } catch (e) {
+      setSync('Offline · lưu trên máy này');
+    }
+  }
+
+  function loadRecent() {
+    const base = typeof BACKEND_BASE !== 'undefined' ? BACKEND_BASE : '';
+    fetch(base + '/api/reading/attempts?limit=5', { cache: 'no-store' })
+      .then(res => res.ok ? res.json() : Promise.reject(new Error('attempts ' + res.status)))
+      .then(data => {
+        recentAttempts = Array.isArray(data.attempts) ? data.attempts.slice(0, 5) : [];
+      })
+      .catch(() => { recentAttempts = []; })
+      .then(() => {
+        const tab = state.tabs.find(t => t.key === state.activeKey);
+        if (tab && tab.type === 'today') paintRecent();
+      });
+  }
+
+  // ── render ────────────────────────────────────────────────────────────
+  function refresh() {
+    if (!rootEl()) return;
+    renderActivity();
+    renderTabs();
+    renderSidebar();
+    renderView();
+    paintStatus();
+  }
+
+  // ── events (delegated: tabs/views re-render at runtime) ───────────────
+  function handleAction(action) {
+    if (action === 'start-session') {
+      toast('Phiên học sẽ được nối ở bước tiếp theo.');
+      return;
+    }
+    if (action === 'triage') {
+      toast('Sàng lọc sẽ được nối ở bước tiếp theo.');
+    }
+  }
+
+  function onRootClick(e) {
+    const target = e.target;
+    if (!target || typeof target.closest !== 'function') return;
+
+    const closeBtn = target.closest('[data-ws-close]');
+    if (closeBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      const key = closeBtn.dataset.wsClose;
+      const index = state.tabs.findIndex(t => t.key === key);
+      closeTab(key);
+      focusTabAt(index);
+      return;
+    }
+
+    const tabEl = target.closest('[data-testid="tab"]');
+    if (tabEl) {
+      e.preventDefault();
+      const key = tabEl.dataset.key;
+      const index = state.tabs.findIndex(t => t.key === key);
+      if (key && index >= 0 && key !== state.activeKey) {
+        activateTab(key);
+        focusTabAt(index);
+      }
+      return;
+    }
+
+    const activityBtn = target.closest('.ws-activity-btn');
+    if (activityBtn && activityBtn.dataset.activity) {
+      e.preventDefault();
+      chooseActivity(activityBtn.dataset.activity);
+      return;
+    }
+
+    const actionEl = target.closest('[data-ws-action]');
+    if (actionEl) {
+      e.preventDefault();
+      handleAction(actionEl.dataset.wsAction);
+      return;
+    }
+
+    if (target.closest('[data-testid="sidebar-toggle"]')) {
+      e.preventDefault();
+      toggleSidebar();
+      return;
+    }
+
+    if (target.closest('[data-testid="status-home"]')) {
+      e.preventDefault();
+      chooseActivity('today');
+    }
+  }
+
+  function onRootKeyDown(e) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Home' && e.key !== 'End') return;
+    const btn = e.target && typeof e.target.closest === 'function' ? e.target.closest('.ws-tab-button') : null;
+    if (!btn || !state.tabs.length) return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    let index = state.tabs.findIndex(t => t.key === btn.dataset.wsTab);
+    if (index < 0) index = state.tabs.findIndex(t => t.key === state.activeKey);
+    if (index < 0) index = 0;
+    if (e.key === 'Home') index = 0;
+    else if (e.key === 'End') index = state.tabs.length - 1;
+    else index = (index + (e.key === 'ArrowRight' ? 1 : -1) + state.tabs.length) % state.tabs.length;
+    activateTab(state.tabs[index].key);
+    focusTabAt(index);
+  }
+
+  function onDocKeyDown(e) {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+    if (e.key === 'b' || e.key === 'B') {
+      e.preventDefault();
+      toggleSidebar();
+    }
   }
 
   // ── init ──────────────────────────────────────────────────────────────
   function init() {
-    if (!rootEl()) return;
+    if (started) return;
+    const root = rootEl();
+    if (!root) return;
+    started = true;
 
-    const toggle = $('[data-testid="sidebar-toggle"]');
-    if (toggle) toggle.addEventListener('click', toggleSidebar);
-
-    $$('.ws-activity-btn').forEach(btn => {
-      btn.addEventListener('click', () => setActivity(btn.dataset.activity));
-    });
-
-    const home = $('[data-testid="status-home"]');
-    if (home) home.addEventListener('click', () => setActivity('today'));
-
-    bindTabClose();
-    setActivity(state.activity);
+    load();
     setSidebarCollapsed(state.sidebarCollapsed);
+    root.addEventListener('click', onRootClick);
+    root.addEventListener('keydown', onRootKeyDown);
+    document.addEventListener('keydown', onDocKeyDown);
+    window.addEventListener('online', checkHealth);
+    window.addEventListener('offline', () => setSync('Offline · lưu trên máy này'));
 
-    document.addEventListener('keydown', e => {
-      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
-      if (e.key === 'b' || e.key === 'B') {
-        e.preventDefault();
-        toggleSidebar();
-      }
-    });
+    if (typeof SRS !== 'undefined' && SRS.subscribe) SRS.subscribe(() => refresh());
 
+    refresh();
+    checkHealth();
+    loadRecent();
     window.__wsReady = true;
   }
 
-  return { init, toast, confirm: confirmDialog, state };
+  return {
+    init,
+    refresh,
+    openTab,
+    closeTab,
+    activateTab,
+    setActivity,
+    toast,
+    confirm: confirmDialog,
+    state
+  };
 })();
 
 window.WS = WS;
