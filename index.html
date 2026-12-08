@@ -5539,48 +5539,78 @@ const WS = (() => {
 
   /**
    * Derive the canonical tab record from its key (Shared Contracts keys).
-   * Returns null for unknown keys so corrupt storage cannot create ghost tabs.
+   * Returns null for unknown/malformed keys so corrupt storage cannot create
+   * ghost tabs or ghost view types (e.g. `today` with `type:"bogus"`).
    */
-  function tabMeta(key, extra) {
-    const parts = String(key || '').split(':');
+  function tabMeta(key) {
+    if (typeof key !== 'string' || !key) return null;
+    const parts = key.split(':');
     const head = parts[0];
-    const a = parts[1];
-    const b = parts[2];
     const base = { params: {}, ephemeral: false };
+
+    function simple(type, title, ephemeral) {
+      if (parts.length !== 1) return null;
+      return { ...base, type, title, ephemeral: !!ephemeral };
+    }
+
     switch (head) {
       case 'today':
-        return { ...base, type: 'today', title: 'Hôm nay' };
-      case 'vocab': {
-        const section = a || 'all';
-        const unit = b == null ? '' : b;
-        let title = 'Tất cả từ';
-        if (section === 'lc') title = 'Listening · Test ' + pad2(unit);
-        else if (section === 'rc') title = 'Reading · Test ' + pad2(unit);
-        else if (section === 'extra') {
-          const topic = (typeof EXTRA_TOPICS !== 'undefined' && EXTRA_TOPICS[+unit - 1]) || null;
-          title = 'Bổ sung · ' + (topic ? (topic.vi || topic.en) : unit);
-        } else if (section === 'filter') {
-          const labels = { starred: 'Đã đánh dấu', due: 'Đến hạn', new: 'Chưa học' };
-          title = labels[b] || 'Bộ lọc';
-        }
-        return { ...base, type: 'vocab', params: { section, unit }, title };
-      }
+        return simple('today', 'Hôm nay');
       case 'session':
-        return { ...base, type: 'session', title: 'Phiên học' };
+        return simple('session', 'Phiên học');
       case 'triage':
-        return { ...base, type: 'triage', title: 'Sàng lọc' };
+        return simple('triage', 'Sàng lọc');
       case 'quiz':
-        return { ...base, type: 'quiz', title: 'Quiz', ephemeral: true };
+        return simple('quiz', 'Quiz', true);
       case 'flashcard':
-        return { ...base, type: 'flashcard', title: 'Flashcard', ephemeral: true };
-      case 'exam':
-        return { ...base, type: 'exam', params: { testId: +a }, title: 'Đề ' + pad2(a) };
-      case 'result':
-        return { ...base, type: 'result', params: { attemptId: a }, title: 'Kết quả', ephemeral: true };
-      case 'review':
-        return { ...base, type: 'review', params: { testId: +a }, title: 'Xem lại đề ' + pad2(a), ephemeral: true };
+        return simple('flashcard', 'Flashcard', true);
       case 'settings':
-        return { ...base, type: 'settings', title: 'Cài đặt' };
+        return simple('settings', 'Cài đặt');
+      case 'vocab': {
+        if (parts.length !== 3) return null;
+        const section = parts[1];
+        const rawUnit = parts[2];
+        if (section === 'filter') {
+          const labels = { starred: 'Đã đánh dấu', due: 'Đến hạn', new: 'Chưa học' };
+          if (!Object.prototype.hasOwnProperty.call(labels, rawUnit)) return null;
+          if (key !== 'vocab:filter:' + rawUnit) return null;
+          return { ...base, type: 'vocab', params: { section, unit: rawUnit }, title: labels[rawUnit] };
+        }
+        if (!/^(0|[1-9]\d*)$/.test(rawUnit)) return null;
+        const unit = Number(rawUnit);
+        if (section === 'lc' || section === 'rc') {
+          if (unit < 1 || unit > 10) return null;
+          const label = section === 'lc' ? 'Listening' : 'Reading';
+          return { ...base, type: 'vocab', params: { section, unit }, title: label + ' · Test ' + pad2(unit) };
+        }
+        if (section === 'extra') {
+          const topics = typeof EXTRA_TOPICS !== 'undefined' ? EXTRA_TOPICS : [];
+          if (unit < 1 || unit > topics.length) return null;
+          const topic = topics[unit - 1];
+          return { ...base, type: 'vocab', params: { section, unit }, title: 'Bổ sung · ' + (topic ? (topic.vi || topic.en) : unit) };
+        }
+        if (section === 'all') {
+          if (unit !== 0) return null;
+          return { ...base, type: 'vocab', params: { section, unit: 0 }, title: 'Tất cả từ' };
+        }
+        return null;
+      }
+      case 'exam': {
+        if (parts.length !== 2 || !/^[1-9]\d*$/.test(parts[1])) return null;
+        const testId = Number(parts[1]);
+        if (testId > 10) return null;
+        return { ...base, type: 'exam', params: { testId }, title: 'Đề ' + pad2(testId) };
+      }
+      case 'result': {
+        if (parts.length !== 2 || !/^[1-9]\d*$/.test(parts[1])) return null;
+        return { ...base, type: 'result', params: { attemptId: Number(parts[1]) }, title: 'Kết quả', ephemeral: true };
+      }
+      case 'review': {
+        if (parts.length !== 2 || !/^[1-9]\d*$/.test(parts[1])) return null;
+        const testId = Number(parts[1]);
+        if (testId > 10) return null;
+        return { ...base, type: 'review', params: { testId }, title: 'Xem lại đề ' + pad2(testId), ephemeral: true };
+      }
       default:
         return null;
     }
@@ -5588,14 +5618,19 @@ const WS = (() => {
 
   function normalizeTab(raw) {
     if (!raw || typeof raw !== 'object' || typeof raw.key !== 'string') return null;
-    const meta = tabMeta(raw.key, raw);
+    const meta = tabMeta(raw.key);
     if (!meta) return null;
+    // Never trust persisted type/params/ephemeral: the validated key owns them.
+    // A title is safe display metadata (escaped on render), so keep short ones.
+    const title = typeof raw.title === 'string' && raw.title.trim() && raw.title.length <= 80
+      ? raw.title
+      : meta.title;
     return {
       key: raw.key,
-      type: typeof raw.type === 'string' ? raw.type : meta.type,
-      params: raw.params && typeof raw.params === 'object' ? raw.params : meta.params,
-      title: typeof raw.title === 'string' && raw.title ? raw.title : meta.title,
-      ephemeral: meta.ephemeral || raw.ephemeral === true
+      type: meta.type,
+      params: meta.params,
+      title,
+      ephemeral: meta.ephemeral
     };
   }
 
@@ -5643,13 +5678,14 @@ const WS = (() => {
         // Closing the last tab persists an empty list; a fresh load starts Today.
         next.tabs = [todayTab()];
         next.activeKey = 'today';
-        next.activity = 'today';
+        next.activity = activityForTab(next.tabs[0]);
       } else if (tabs.some(t => t.key === parsed.activeKey)) {
         next.activeKey = parsed.activeKey;
       } else {
         // Active tab could not be restored (e.g. a closed ephemeral one) → Today.
         next.activeKey = 'today';
         if (!tabs.some(t => t.key === 'today')) next.tabs = [todayTab(), ...tabs];
+        next.activity = activityForTab(next.tabs.find(t => t.key === 'today'));
       }
     }
     Object.assign(state, next);
@@ -5683,6 +5719,10 @@ const WS = (() => {
   }
 
   // ── activity bar / sidebar (spec §9) ──────────────────────────────────
+  function activityForTab(tab) {
+    return tab && ACTIVITY_BY_TYPE[tab.type] ? ACTIVITY_BY_TYPE[tab.type] : 'today';
+  }
+
   function renderActivity() {
     const root = rootEl();
     if (!root) return;
@@ -5964,10 +6004,14 @@ const WS = (() => {
   function closeTab(key) {
     const index = state.tabs.findIndex(t => t.key === key);
     if (index < 0) return false;
+    const wasActive = state.activeKey === key;
     state.tabs.splice(index, 1);
-    if (state.activeKey === key) {
+    if (wasActive) {
       const next = state.tabs[index] || state.tabs[index - 1] || null;
       state.activeKey = next ? next.key : null;
+      // Keep the sidebar/activity bar coherent with the newly selected tab.
+      // No tabs left → documented default is Today.
+      state.activity = activityForTab(next);
     }
     persist();
     refresh();
