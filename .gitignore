@@ -1,1 +1,8 @@
 *.pdf
+__pycache__/
+data/toeic.db
+data/page_cache/
+.superpowers/
+node_modules/
+test-results/
+playwright-report/
