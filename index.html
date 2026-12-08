@@ -908,6 +908,7 @@
 
       /* ── Mode flag ────────────────────────────────────────────────────── */
       body.ws-mode {
+        margin: 0;
         background: #1e1e1e;
         color: #cccccc;
         height: 100vh;
@@ -915,6 +916,23 @@
         font-family: "Segoe UI", system-ui, sans-serif;
         line-height: 1.4;
       }
+      /* Scoped reset: the shell must not depend on the legacy global reset
+         (`* { margin:0; padding:0; box-sizing:border-box }`) that Task 12 removes. */
+      #ws,
+      #ws *,
+      #ws *::before,
+      #ws *::after,
+      #ws-toast,
+      #ws-toast *,
+      #ws-toast *::before,
+      #ws-toast *::after,
+      #ws-dialog-root,
+      #ws-dialog-root *,
+      #ws-dialog-root *::before,
+      #ws-dialog-root *::after { box-sizing: border-box; }
+      #ws p,
+      #ws-toast p,
+      #ws-dialog-root p { margin: 0; }
       body.ws-mode::after,
       body.ws-mode .glow-orb { display: none !important; }
       body.ws-mode #legacy,
@@ -1009,7 +1027,7 @@
         border-left-color: var(--accent);
       }
       .ws-activity-btn svg { width: 16px; height: 16px; }
-      .ws-activity-btn:focus-visible { outline-offset: -2px; }
+      #ws .ws-activity-btn:focus-visible { outline-offset: -2px; }
 
       /* ── Sidebar (260px) ──────────────────────────────────────────────── */
       .ws-sidebar {
@@ -1277,7 +1295,7 @@
         outline: 2px solid var(--accent-text);
         outline-offset: 1px;
       }
-      .ws-statusbar :focus-visible { outline-color: #ffffff; }
+      #ws .ws-statusbar :focus-visible { outline-color: #ffffff; }
 
       @media (prefers-reduced-motion: reduce) {
         #ws *,
