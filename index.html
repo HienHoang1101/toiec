@@ -893,6 +893,10 @@
         --text: #cccccc;
         --text-strong: #e6e6e6;
         --muted: #858585;
+        /* Stronger muted tones for surfaces lighter than --bg (WCAG AA ≥ 4.5:1).
+           The Dark+ palette tokens above stay unchanged. */
+        --muted-strong: #9a9a9a;
+        --muted-title: #bdbdbd;
         --accent: #007acc;
         --accent-text: #3794ff;
         --list-hover: #2a2d2e;
@@ -947,7 +951,8 @@
         display: none;
         min-width: 1024px;
         height: 100vh;
-        grid-template-rows: 30px 1fr 22px;
+        /* auto row = the dismissible <1024 banner (0px when hidden). */
+        grid-template-rows: auto 30px 1fr 22px;
         grid-template-columns: 48px 260px 1fr;
         font-family: "Segoe UI", system-ui, sans-serif;
         font-size: 13px;
@@ -964,9 +969,51 @@
         body.ws-mode #ws.ws-sidebar-collapsed { grid-template-columns: 48px 0 1fr; }
       }
 
+      /* ── Narrow viewport banner (<1024px, spec §8) ────────────────────── */
+      .ws-narrow-banner {
+        grid-area: 1 / 1 / 2 / 4;
+        display: none;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        height: 28px;
+        padding: 0 8px;
+        background: var(--warning);
+        color: #1e1e1e;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .ws-narrow-banner > span {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .ws-narrow-banner-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 24px;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        border-radius: 2px;
+        color: #1e1e1e;
+        font: inherit;
+        font-size: 14px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .ws-narrow-banner-close:hover { background: rgba(0, 0, 0, 0.15); }
+      @media (max-width: 1023px) {
+        .ws-narrow-banner { display: flex; }
+      }
+
       /* ── Title bar (30px) ─────────────────────────────────────────────── */
       .ws-titlebar {
-        grid-area: 1 / 1 / 2 / 4;
+        grid-area: 2 / 1 / 3 / 4;
         display: flex;
         align-items: center;
         gap: 8px;
@@ -982,7 +1029,7 @@
       .ws-titlebar-icon svg { width: 16px; height: 16px; }
       .ws-titlebar-name { font-weight: 600; color: var(--text-strong); }
       .ws-titlebar-spacer { flex: 1; }
-      .ws-title-sync { color: var(--muted); font-size: 11px; }
+      .ws-title-sync { color: var(--muted-title); font-size: 11px; }
 
       .ws-icon-btn {
         display: inline-flex;
@@ -1002,7 +1049,7 @@
 
       /* ── Activity bar (48px) ──────────────────────────────────────────── */
       .ws-activitybar {
-        grid-area: 2 / 1 / 3 / 2;
+        grid-area: 3 / 1 / 4 / 2;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -1034,7 +1081,8 @@
 
       /* ── Sidebar (260px) ──────────────────────────────────────────────── */
       .ws-sidebar {
-        grid-area: 2 / 2 / 3 / 3;
+        grid-area: 3 / 2 / 4 / 3;
+        --muted: var(--muted-strong);
         display: flex;
         flex-direction: column;
         min-width: 0;
@@ -1059,7 +1107,7 @@
 
       /* ── Editor: tab strip + view ─────────────────────────────────────── */
       .ws-editor {
-        grid-area: 2 / 3 / 3 / 4;
+        grid-area: 3 / 3 / 4 / 4;
         display: flex;
         flex-direction: column;
         min-width: 0;
@@ -1083,7 +1131,7 @@
         background: var(--bg-tab);
         border-right: 1px solid var(--border);
         border-top: 1px solid transparent;
-        color: var(--muted);
+        color: var(--muted-strong);
         font-size: 13px;
         white-space: nowrap;
       }
@@ -1108,8 +1156,8 @@
         align-self: center;
         align-items: center;
         justify-content: center;
-        width: 20px;
-        height: 20px;
+        width: 24px;
+        height: 24px;
         margin-right: 4px;
         padding: 0;
         background: transparent;
@@ -1481,7 +1529,7 @@
         white-space: nowrap;
         color: var(--text-strong);
         font-family: "Cascadia Code", Consolas, "Courier New", monospace;
-        font-size: 12px;
+        font-size: 13px;
       }
       #ws .ws-vocab-meaning {
         overflow: hidden;
@@ -1489,7 +1537,7 @@
         text-overflow: ellipsis;
         white-space: nowrap;
         color: var(--word);
-        font-size: 12px;
+        font-size: 13px;
       }
       #ws .ws-vocab-type {
         color: var(--type);
@@ -1805,6 +1853,7 @@
         max-width: 480px;
         margin: 24px auto;
         padding: 12px;
+        --muted: var(--muted-strong);
         background: var(--bg-sidebar);
         border: 1px solid var(--border-strong);
         border-left: 3px solid var(--error);
@@ -1823,6 +1872,7 @@
         flex: 1 1 40%;
         min-width: 0;
         min-height: 0;
+        --muted: var(--muted-strong);
         background: var(--bg-sidebar);
       }
       #ws .ws-sheet-head {
@@ -1867,8 +1917,8 @@
         text-align: right;
       }
       #ws .ws-sheet-opt {
-        width: 24px;
-        height: 24px;
+        width: 28px;
+        height: 28px;
         padding: 0;
         background: var(--bg-tab);
         border: 1px solid var(--border-strong);
@@ -2055,7 +2105,7 @@
 
       /* ── Status bar (22px) ────────────────────────────────────────────── */
       .ws-statusbar {
-        grid-area: 3 / 1 / 4 / 4;
+        grid-area: 4 / 1 / 5 / 4;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -2103,6 +2153,7 @@
       #ws .ws-palette {
         width: 560px;
         max-width: 100%;
+        --muted: var(--muted-strong);
         background: var(--bg-sidebar);
         border: 1px solid var(--border-strong);
         border-radius: 2px;
@@ -2147,8 +2198,8 @@
       #ws .ws-palette-kind {
         flex: 0 0 auto;
         min-width: 42px;
-        color: var(--muted);
-        font-size: 10px;
+        color: var(--muted-strong);
+        font-size: 11px;
         letter-spacing: 0.06em;
         text-transform: uppercase;
       }
@@ -2167,7 +2218,7 @@
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
-        color: var(--muted);
+        color: var(--muted-strong);
         font-size: 12px;
       }
       #ws .ws-palette-item.is-active .ws-palette-meta { color: #d7e8f7; }
@@ -2238,8 +2289,8 @@
       .ws-toast-action:hover { border-color: var(--accent-text); }
       .ws-toast-close {
         flex: 0 0 auto;
-        width: 20px;
-        height: 20px;
+        width: 24px;
+        height: 24px;
         padding: 0;
         background: transparent;
         border: 0;
@@ -2259,15 +2310,18 @@
         inset: 0;
         z-index: 9100;
         display: flex;
-        align-items: flex-start;
+        align-items: center;
         justify-content: center;
-        padding: 15vh 16px 16px;
+        padding: 16px;
+        overflow: auto;
         background: rgba(0, 0, 0, 0.45);
       }
       .ws-dialog {
         width: 420px;
         max-width: 100%;
+        max-height: calc(100vh - 32px);
         padding: 16px;
+        overflow: auto;
         background: var(--bg-sidebar);
         border: 1px solid var(--border-strong);
         border-radius: 2px;
@@ -2296,7 +2350,7 @@
       }
       .ws-btn:hover { background: #45494e; }
       .ws-btn-primary { height: 30px; background: var(--accent); border-color: var(--accent); color: #ffffff; }
-      .ws-btn-primary:hover { background: #1a8ad4; }
+      .ws-btn-primary:hover { background: #0062a3; border-color: #0062a3; }
       .ws-btn-danger { height: 30px; background: var(--error); border-color: var(--error); color: #1e1e1e; font-weight: 600; }
       .ws-btn-danger:hover { background: #ff9b88; }
 
@@ -2364,6 +2418,17 @@
         outline-offset: 1px;
       }
       #ws .ws-statusbar :focus-visible { outline-color: #ffffff; }
+      #ws .ws-sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+      }
 
       @media (prefers-reduced-motion: reduce) {
         #ws *,
@@ -6530,6 +6595,10 @@ READING.init();
          WORKSPACE SHELL (Task 1) — static frame, shown only with ?ws=1
          ══════════════════════════════════════════════════════════════════ -->
     <div id="ws" data-testid="ws" aria-label="TOEIC-2026 workspace">
+      <div class="ws-narrow-banner" data-testid="narrow-banner" role="note" aria-label="Thông báo màn hình hẹp">
+        <span>Màn hình hẹp hơn 1024px — cuộn ngang để xem workspace.</span>
+        <button class="ws-narrow-banner-close" type="button" data-testid="narrow-banner-dismiss" aria-label="Ẩn thông báo màn hình hẹp" title="Ẩn thông báo">×</button>
+      </div>
       <div class="ws-titlebar" data-testid="titlebar" role="banner">
         <span class="ws-titlebar-icon" aria-hidden="true">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
@@ -6542,6 +6611,12 @@ READING.init();
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="2" y="2.5" width="12" height="11" rx="1" />
             <path d="M6 2.5v11" />
+          </svg>
+        </button>
+        <button class="ws-icon-btn" type="button" data-testid="palette-trigger" data-ws-action="palette-open" aria-label="Tìm nhanh (Ctrl+P)" title="Tìm nhanh (Ctrl+P)">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.5" />
+            <path d="M10.5 10.5L14 14" />
           </svg>
         </button>
         <span class="ws-titlebar-spacer"></span>
@@ -6606,10 +6681,10 @@ READING.init();
           <button class="ws-status-item" type="button" data-testid="status-session" data-ws-action="status-session" title="Phiên đang học" hidden>Phiên</button>
         </div>
         <div class="ws-status-group">
-          <span class="ws-status-item" title="Số từ đến hạn ôn">Đến hạn <b data-testid="status-due">0</b></span>
-          <span class="ws-status-item" title="Chuỗi ngày học">Chuỗi <b data-testid="status-streak">0</b></span>
-          <span class="ws-status-item" data-testid="status-progress" title="Đã thuộc / tổng số từ">0 / 0</span>
-          <span class="ws-status-item" data-testid="status-exam" title="Kỳ thi">Chưa đặt ngày thi</span>
+          <button class="ws-status-item" type="button" data-ws-action="status-due" title="Mở phiên học các từ đến hạn">Đến hạn <b data-testid="status-due">0</b></button>
+          <button class="ws-status-item" type="button" data-ws-action="status-today" title="Xem chuỗi ngày học trên Hôm nay">Chuỗi <b data-testid="status-streak">0</b></button>
+          <button class="ws-status-item" type="button" data-ws-action="status-progress" title="Mở danh sách từ vựng"><span data-testid="status-progress">0 / 0</span></button>
+          <button class="ws-status-item" type="button" data-testid="status-exam" data-ws-action="status-exam" title="Chưa đặt ngày thi — mở Cài đặt">Chưa đặt ngày thi</button>
         </div>
       </div>
 
@@ -6744,6 +6819,8 @@ const WS = (() => {
   let readingError = '';
   let readingPreload = null;
   let readingTimeUpKey = '';
+  // One screen-reader clock announcement per minute (spec §13).
+  let readingAnnounced = { key: '', minute: -1 };
   // Task 8: submitted results live in memory only (result/review tabs are
   // ephemeral and never persisted). Keyed by attempt id; review looks up the
   // latest result for a test id.
@@ -7167,6 +7244,8 @@ const WS = (() => {
   }
 
   function handleVocabTreeKey(e, node) {
+    // Browser/OS shortcuts (Alt+Left back, Ctrl+… etc.) must not expand the tree.
+    if (e.altKey || e.ctrlKey || e.metaKey) return false;
     const key = e.key;
     const nodes = visibleTreeNodes();
     if (!nodes.length) return false;
@@ -7614,6 +7693,8 @@ const WS = (() => {
     if (input) {
       input.value = '';
       input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      if (typeof input.blur === 'function') input.blur();
     }
     const restore = options.restore === false ? null : palettePreviousFocus;
     palettePreviousFocus = null;
@@ -7645,17 +7726,22 @@ const WS = (() => {
   function runPaletteIndex(index) {
     const item = paletteItems[index];
     if (!item) return;
-    // Opening a word ends on the detail pane; restoring the opener (often the
-    // vocab search) would leave a stale filter visible after clearFilters.
-    closePalette(item.kind === 'word' ? { restore: false } : undefined);
+    // Never restore focus to the opener: the view/tab behind the palette may
+    // have been replaced (spec §13). Each branch moves focus deliberately.
+    closePalette({ restore: false });
     if (item.kind === 'word') { openPaletteWord(item); return; }
-    if (item.kind === 'exam') { openReadingTest(item.testId); return; }
-    if (item.kind === 'tab') { activateTab(item.tabKey); return; }
-    if (item.kind === 'action' && typeof item.run === 'function') item.run();
+    if (item.kind === 'exam') { openReadingTest(item.testId); }
+    else if (item.kind === 'tab') { activateTab(item.tabKey); }
+    else if (item.kind === 'action' && typeof item.run === 'function') item.run();
+    // Actions such as quiz/flashcard open their tab in a microtask; wait one
+    // tick so focus lands on the destination, not the old view.
+    setTimeout(focusActiveTabOrView, 0);
   }
 
   function onPaletteKeyDown(e) {
     if (!paletteOpen) return false;
+    // Vietnamese IME: never treat composition keys (Enter/Esc/arrows) as commands.
+    if (e.isComposing || e.keyCode === 229) return true;
     const input = $('[data-testid="palette-input"]');
     if (e.key === 'Escape') {
       e.preventDefault();
@@ -7817,6 +7903,24 @@ const WS = (() => {
     const wrap = wraps[Math.max(0, Math.min(index, wraps.length - 1))];
     const btn = $('.ws-tab-button', wrap);
     if (btn) btn.focus();
+  }
+
+  /** Focus destination after palette/tab navigation: view for focused modes, tab otherwise. */
+  function focusActiveTabOrView() {
+    if (dialogClose) return;
+    const tab = state.tabs.find(t => t.key === state.activeKey);
+    if (!tab) {
+      const empty = $('[data-testid="empty-state"]');
+      if (empty) empty.focus();
+      return;
+    }
+    if (tab.type === 'session' || tab.type === 'triage' ||
+      tab.type === 'flashcard' || tab.type === 'quiz') {
+      focusView();
+      return;
+    }
+    const index = state.tabs.findIndex(t => t.key === tab.key);
+    focusTabAt(index);
   }
 
   // ── tab strip ─────────────────────────────────────────────────────────
@@ -8479,7 +8583,7 @@ const WS = (() => {
         '<button class="ws-btn" type="button" data-ws-action="flash-rate" data-level="easy" data-testid="flash-easy">Dễ</button>' +
       '</div>' +
       '<div class="ws-session-summary" data-testid="flash-result" data-flash="result" hidden>' +
-        '<div class="ws-summary-title" data-flash="result-title"></div>' +
+        '<div class="ws-summary-title" data-flash="result-title" tabindex="-1"></div>' +
         '<div class="ws-summary-grid" data-flash="result-grid"></div>' +
         '<p class="ws-summary-note" data-flash="result-note"></p>' +
         '<div class="ws-card-actions" data-flash="result-actions"></div>' +
@@ -8686,6 +8790,7 @@ const WS = (() => {
       easy: [],
       flipped: false,
       finished: false,
+      focusPending: null,
       token: prevToken + 1,
       renderSig: ''
     };
@@ -8737,7 +8842,12 @@ const WS = (() => {
     flash.idx++;
     flash.flipped = false;
     flash.renderSig = '';
-    if (flash.idx >= flash.cards.length) flash.finished = true;
+    const audio = srs();
+    if (audio && audio.stopAudio) audio.stopAudio();
+    if (flash.idx >= flash.cards.length) {
+      flash.finished = true;
+      flash.focusPending = 'result';
+    }
     if (state.activeKey === 'flashcard') {
       paintFlash();
       // Keep Space-to-flip working for the next card without letting a focused
@@ -8797,6 +8907,10 @@ const WS = (() => {
           '<button class="ws-btn" type="button" data-ws-action="flash-close">Đóng</button>';
       }
       if (progress) progress.textContent = 'Hoàn tất · ' + total + ' thẻ';
+      if (flash.focusPending === 'result') {
+        flash.focusPending = null;
+        if (!dialogClose) focusEl($('[data-flash="result-title"]', view));
+      }
       return;
     }
 
@@ -9106,6 +9220,7 @@ const WS = (() => {
     }
     state.reading = { testId, status: 'ready', answers: {}, page: 1, zoom: 1 };
     readingTimeUpKey = '';
+    readingAnnounced = { key: '', minute: -1 };
     const key = 'exam:' + testId;
     readingPruneOtherExamTabs(testId);
     if (!state.tabs.some(t => t.key === key)) {
@@ -9147,6 +9262,7 @@ const WS = (() => {
       zoom: active && active.testId === testId ? readingZoom(active) : 1
     };
     readingTimeUpKey = '';
+    readingAnnounced = { key: '', minute: -1 };
     persist();
     // The tab key is unchanged (ready → active): force the editor to rebuild.
     renderedViewKey = null;
@@ -9272,9 +9388,20 @@ const WS = (() => {
         timer.classList.toggle('is-warn', left <= 300);
       }
     }
+    const live = document.querySelector('#ws-editor-view [data-testid="exam-timer-live"]');
+    if (live) {
+      // Update at most once per minute; the visible clock still ticks each second.
+      const key = reading.testId + ':' + reading.startedAt;
+      const minute = Math.ceil(left / 60);
+      if (readingAnnounced.key !== key || readingAnnounced.minute !== minute) {
+        readingAnnounced = { key, minute };
+        live.textContent = left <= 0 ? 'Hết giờ' : 'Còn ' + minute + ' phút';
+      }
+    }
     const status = $('[data-testid="status-exam"]');
     if (status) {
       status.textContent = 'ETS ' + pad2(reading.testId) + ' · ' + readingClockText(left);
+      status.title = 'Đề đang làm · ETS ' + pad2(reading.testId) + ' · bấm để mở';
       status.classList.toggle('is-warn', left <= 300);
     }
     if (left <= 0 && !reading.locked) {
@@ -9367,6 +9494,8 @@ const WS = (() => {
     return '<div class="ws-exam-toolbar">' +
       '<span class="ws-exam-title" data-testid="exam-title">Reading Test ' + pad2(testId) + '</span>' +
       '<span class="ws-exam-timer" data-testid="exam-timer" role="timer"></span>' +
+      // Screen readers get one update per minute, never one per second (spec §13).
+      '<span class="ws-sr-only" data-testid="exam-timer-live" aria-live="polite" aria-atomic="true"></span>' +
       '<button class="ws-btn ws-btn-primary" type="button" data-testid="exam-submit"' +
       ' data-ws-action="exam-submit">Nộp bài</button>' +
       '</div>';
@@ -9417,7 +9546,7 @@ const WS = (() => {
   function readingResultShellHtml(tab) {
     const snapshot = readingResults.get(Number(tab.params.attemptId));
     if (!snapshot) {
-      return '<section class="ws-view ws-result" data-testid="result">' +
+      return '<section class="ws-view ws-result" data-testid="result" tabindex="-1">' +
         '<p class="ws-view-eyebrow">Kết quả</p>' +
         '<p class="ws-muted">Kết quả không còn trong bộ nhớ. Kết quả chỉ tồn tại ngay sau khi nộp bài.</p>' +
         '</section>';
@@ -9464,7 +9593,7 @@ const WS = (() => {
           '</div>').join('')
       : '<p class="ws-muted ws-result-wrong-empty">Không có câu sai.</p>';
 
-    return '<section class="ws-view ws-result" data-testid="result">' +
+    return '<section class="ws-view ws-result" data-testid="result" tabindex="-1">' +
       '<p class="ws-view-eyebrow">Kết quả · Reading Test ' + pad2(testId) + '</p>' +
       '<div class="ws-result-head">' +
         '<div class="ws-result-score" data-testid="result-score">' +
@@ -9492,12 +9621,12 @@ const WS = (() => {
     const testId = Number(tab.params.testId);
     const snapshot = readingResultForTest(testId);
     if (!snapshot) {
-      return '<section class="ws-view ws-review" data-testid="review-view">' +
+      return '<section class="ws-view ws-review" data-testid="review-view" tabindex="-1">' +
         '<p class="ws-view-eyebrow">Xem lại</p>' +
         '<p class="ws-muted">Kết quả không còn trong bộ nhớ. Kết quả chỉ tồn tại ngay sau khi nộp bài.</p>' +
         '</section>';
     }
-    return '<section class="ws-view ws-exam ws-review" data-testid="review-view">' +
+    return '<section class="ws-view ws-exam ws-review" data-testid="review-view" tabindex="-1">' +
       '<div class="ws-exam-toolbar">' +
         '<span class="ws-exam-title" data-testid="review-title">Xem lại · Reading Test ' + pad2(testId) + '</span>' +
         '<span class="ws-exam-locked">Không tính giờ · không sửa đáp án</span>' +
@@ -9635,6 +9764,11 @@ const WS = (() => {
     readingTimeUpKey = '';
     const resultKey = readingOpenResult(readingResults.get(attemptId), !auto);
     readingLoad(true);
+    if (!auto) {
+      // Move focus into the result only for an explicit submit; timeout in the
+      // background must never steal focus (spec §10.4).
+      focusEl(document.querySelector('#ws-editor-view [data-testid="result"]'));
+    }
     if (auto) {
       const score = Number(result.score);
       toast('Hết giờ · đã nộp · ' + (Number.isFinite(score) ? score : 0) + ' điểm', {
@@ -9676,6 +9810,7 @@ const WS = (() => {
       return;
     }
     openTab('review:' + testId);
+    focusEl(document.querySelector('#ws-editor-view [data-testid="review-view"]'));
   }
 
   function reviewModel() {
@@ -9883,7 +10018,9 @@ const WS = (() => {
     const status = $('[data-testid="vocab-status"]', view);
     if (search) {
       search.value = s.query;
-      search.addEventListener('input', () => {
+      search.addEventListener('input', event => {
+        // Vietnamese IME: don't filter mid-composition.
+        if (event.isComposing || event.keyCode === 229) return;
         const current = activeVocabTab();
         if (!current) return;
         saveVocabState(current.key, { ...vocabStateFor(current.key), query: search.value });
@@ -10203,7 +10340,11 @@ const WS = (() => {
     const tab = activeVocabTab();
     if (!tab || !key) return;
     const s = vocabStateFor(tab.key);
-    if (s.selectedKey !== key) saveVocabState(tab.key, { ...s, selectedKey: key });
+    if (s.selectedKey !== key) {
+      const api = srs();
+      if (api && api.stopAudio) api.stopAudio();
+      saveVocabState(tab.key, { ...s, selectedKey: key });
+    }
     detailClosed[tab.key] = false;
     vocabCache.selectedKey = key;
     const view = document.getElementById('ws-editor-view');
@@ -10347,6 +10488,10 @@ const WS = (() => {
     if (!meta || meta.type !== 'vocab' || typeof wordKey !== 'string' || !wordKey) return false;
     if (!vocabBase(meta).some(it => vocabKey(it) === wordKey)) return false;
     let s = vocabStateFor(tabKey);
+    if (s.selectedKey !== wordKey) {
+      const api = srs();
+      if (api && api.stopAudio) api.stopAudio();
+    }
     if (opts && opts.clearFilters) s = { ...s, query: '', type: 'all', status: 'all' };
     saveVocabState(tabKey, { ...s, selectedKey: wordKey });
     // An explicit palette/selection entry point must not leave a closed pane
@@ -10361,6 +10506,7 @@ const WS = (() => {
 
   function onVocabKeyDown(e) {
     if (e.defaultPrevented) return false;
+    if (e.isComposing || e.keyCode === 229) return false;
     const tab = activeVocabTab();
     if (!tab || dialogClose) return false;
     if (e.ctrlKey || e.metaKey || e.altKey) return false;
@@ -10397,6 +10543,12 @@ const WS = (() => {
       // Let native buttons/links keep their activation behavior.
       if (target && target.closest && target.closest('button, a[href], [role="button"]')) return false;
       e.preventDefault();
+      const s = vocabStateFor(tab.key);
+      if (s.selectedKey && detailClosed[tab.key]) {
+        // A closed pane must reopen on Enter, not focus an empty aside.
+        detailClosed[tab.key] = false;
+        paintVocabDetail(tab);
+      }
       focusVocabDetail();
       return true;
     }
@@ -10437,6 +10589,9 @@ const WS = (() => {
     view.setAttribute('aria-labelledby', tabButtonId(tab.key));
     if (renderedViewKey !== tab.key) {
       renderedViewKey = tab.key;
+      // "Một audio tại một thời điểm": leaving a view stops speech (spec §11).
+      const audio = srs();
+      if (audio && audio.stopAudio) audio.stopAudio();
       if (tab.type === 'today') view.innerHTML = todayShellHtml();
       else if (tab.type === 'session' || tab.type === 'triage') view.innerHTML = cardShellHtml(tab.type);
       else if (tab.type === 'quiz') {
@@ -10509,6 +10664,8 @@ const WS = (() => {
         exam.classList.toggle('is-warn', left != null && left <= 300);
       } else {
         exam.textContent = countdownShort(s.daysToExam);
+        exam.title = 'Kỳ thi: ' + countdownShort(s.daysToExam) +
+          (Number.isFinite(s.daysToExam) ? ' — mở Cài đặt để đổi ngày' : ' — mở Cài đặt');
         exam.classList.remove('is-warn');
       }
     }
@@ -10709,6 +10866,21 @@ const WS = (() => {
 
   // ── events (delegated: tabs/views re-render at runtime) ───────────────
   function handleAction(action, el) {
+    if (action === 'palette-open') { openPalette(); return; }
+    if (action === 'status-due') { beginSession(); return; }
+    if (action === 'status-today') { chooseActivity('today'); return; }
+    if (action === 'status-progress') { openTab('vocab:all:0'); return; }
+    if (action === 'status-exam') {
+      const reading = readingActive();
+      if (reading) {
+        const key = 'exam:' + reading.testId;
+        if (state.tabs.some(t => t.key === key)) activateTab(key);
+        else openReadingTest(reading.testId);
+      } else {
+        openTab('settings');
+      }
+      return;
+    }
     if (action === 'reading-retry') {
       readingMeta = null;
       readingAttempts = null;
@@ -10783,6 +10955,13 @@ const WS = (() => {
   function onRootClick(e) {
     const target = e.target;
     if (!target || typeof target.closest !== 'function') return;
+
+    if (target.closest('[data-testid="narrow-banner-dismiss"]')) {
+      e.preventDefault();
+      const banner = target.closest('[data-testid="narrow-banner"]');
+      if (banner) banner.remove();
+      return;
+    }
 
     const paletteBackdrop = target.closest('[data-testid="palette-backdrop"]');
     if (paletteBackdrop && paletteOpen) {
@@ -10884,6 +11063,9 @@ const WS = (() => {
     if (vocabRow) {
       e.preventDefault();
       selectVocabRow(vocabRow.dataset.key);
+      // Keep keyboard arrows/S/P working right after a row click.
+      const scroll = document.querySelector('#ws-editor-view .ws-vocab-scroll');
+      if (scroll) focusEl(scroll);
       return;
     }
 
@@ -10955,6 +11137,8 @@ const WS = (() => {
   }
 
   function onDocKeyDown(e) {
+    // Never interpret IME composition keys as workspace shortcuts.
+    if (e.isComposing || e.keyCode === 229) return;
     if (onPaletteKeyDown(e)) return;
     if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'p' || e.key === 'P')) {
       e.preventDefault();
@@ -11027,7 +11211,9 @@ const WS = (() => {
     document.addEventListener('keydown', onDocKeyDown);
     const paletteInput = $('[data-testid="palette-input"]');
     if (paletteInput) {
-      paletteInput.addEventListener('input', () => {
+      paletteInput.addEventListener('input', event => {
+        // Skip IME composition updates; the final input event is not composing.
+        if (event.isComposing || event.keyCode === 229) return;
         paletteActive = 0;
         renderPaletteResults();
       });
