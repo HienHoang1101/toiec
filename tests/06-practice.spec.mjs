@@ -34,3 +34,29 @@ test('practice labels fall back to the due pool', async ({ page }) => {
   await page.getByTestId('activity-practice').click();
   await expect(page.getByTestId('practice-quiz')).toContainText('đến hạn');
 });
+
+test('quiz moves focus to the next question', async ({ page }) => {
+  await gotoApp(page, { ws: true });
+  await page.getByTestId('activity-vocab').click();
+  await page.getByTestId('tree-test-lc-1').click();
+  await page.getByTestId('activity-practice').click();
+  await page.getByTestId('practice-quiz').click();
+  await page.getByTestId('quiz-option').first().click();
+  await page.waitForTimeout(950);
+  await expect(page.getByTestId('quiz-option').first()).toBeFocused();
+});
+
+test('flashcard accessible name includes the back meaning', async ({ page }) => {
+  await gotoApp(page, { ws: true });
+  await page.getByTestId('activity-vocab').click();
+  await page.getByTestId('tree-test-lc-1').click();
+  await page.getByTestId('activity-practice').click();
+  await page.getByTestId('practice-flash').click();
+  const card = page.getByTestId('flashcard');
+  await card.click();
+  await expect(card).toHaveClass(/flipped/);
+  const meaning = (await page.getByTestId('flash-meaning').textContent()).trim();
+  expect(meaning).not.toBe('');
+  const escaped = meaning.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  await expect(card).toHaveAccessibleName(new RegExp(escaped));
+});

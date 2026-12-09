@@ -7357,18 +7357,20 @@ const WS = (() => {
       '<div class="ws-session-progress"><span class="ws-session-progress-fill" data-quiz="progress"></span></div>' +
       '<div class="ws-quiz-card" data-quiz="card">' +
         '<div class="ws-card-tag">Chọn nghĩa đúng</div>' +
-        '<div class="ws-quiz-word" data-testid="quiz-question" data-quiz="word"></div>' +
+        '<div class="ws-quiz-word" id="ws-quiz-question" data-testid="quiz-question" data-quiz="word"' +
+        ' aria-live="polite" aria-atomic="true"></div>' +
         '<div class="ws-quiz-meta" data-quiz="meta"></div>' +
-        '<div class="ws-quiz-options" data-quiz="options"></div>' +
+        '<div class="ws-quiz-options" data-quiz="options" role="group" aria-labelledby="ws-quiz-question"></div>' +
         '<p class="ws-quiz-feedback" data-testid="quiz-feedback" data-quiz="feedback" aria-live="polite"></p>' +
       '</div>' +
       '<div class="ws-session-summary" data-testid="quiz-result" data-quiz="result" hidden>' +
-        '<div class="ws-summary-title" data-quiz="result-title"></div>' +
-        '<div class="ws-summary-score" data-testid="quiz-score" data-quiz="score"></div>' +
+        '<div class="ws-summary-title" data-quiz="result-title" tabindex="-1"' +
+        ' aria-describedby="ws-quiz-score ws-quiz-note"></div>' +
+        '<div class="ws-summary-score" id="ws-quiz-score" data-testid="quiz-score" data-quiz="score"></div>' +
         '<div class="ws-summary-grid" data-quiz="result-grid"></div>' +
-        '<p class="ws-summary-note" data-quiz="result-note"></p>' +
+        '<p class="ws-summary-note" id="ws-quiz-note" data-quiz="result-note"></p>' +
         '<div class="ws-card-actions">' +
-          '<button class="ws-btn ws-btn-primary" type="button" data-ws-action="quiz-again">Chơi lại</button>' +
+          '<button class="ws-btn ws-btn-primary" type="button" data-ws-action="quiz-again" data-testid="quiz-again">Chơi lại</button>' +
           '<button class="ws-btn" type="button" data-ws-action="quiz-close">Đóng</button>' +
         '</div>' +
       '</div>' +
@@ -7417,6 +7419,11 @@ const WS = (() => {
     }
   }
 
+  function focusEl(el) {
+    if (!el || typeof el.focus !== 'function') return;
+    try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+  }
+
   function quizStart(pool) {
     quizDispose();
     const prevToken = quiz ? quiz.token : 0;
@@ -7452,6 +7459,7 @@ const WS = (() => {
       finished: false,
       timer: null,
       token: prevToken + 1,
+      focusPending: 'options',
       renderSig: ''
     };
   }
@@ -7509,7 +7517,12 @@ const WS = (() => {
       quiz.picked = null;
       quiz.locked = false;
       quiz.renderSig = '';
-      if (quiz.idx >= quiz.questions.length) quiz.finished = true;
+      if (quiz.idx >= quiz.questions.length) {
+        quiz.finished = true;
+        quiz.focusPending = 'result';
+      } else {
+        quiz.focusPending = 'options';
+      }
       if (state.activeKey === 'quiz') paintQuiz();
     }, 900);
   }
@@ -7548,6 +7561,10 @@ const WS = (() => {
       set('result-note', pct + '% chính xác · ' + total + ' câu');
       const progress = $('[data-testid="quiz-progress"]', view);
       if (progress) progress.textContent = quiz.score + ' / ' + total;
+      if (quiz.focusPending === 'result') {
+        quiz.focusPending = null;
+        if (!dialogClose) focusEl($('[data-quiz="result-title"]', view));
+      }
       return;
     }
 
@@ -7574,6 +7591,10 @@ const WS = (() => {
     const progress = $('[data-testid="quiz-progress"]', view);
     if (progress) {
       progress.textContent = 'Câu ' + (quiz.idx + 1) + ' / ' + total;
+    }
+    if (quiz.focusPending === 'options') {
+      quiz.focusPending = null;
+      if (!dialogClose) focusEl($('[data-testid="quiz-option"]', view));
     }
   }
 
@@ -7615,8 +7636,20 @@ const WS = (() => {
     const card = view ? $('[data-testid="flashcard"]', view) : null;
     if (card) {
       card.classList.toggle('flipped', !!flash.flipped);
-      card.setAttribute('aria-pressed', String(!!flash.flipped));
+      syncFlashCardA11y(card, flash.cards[flash.idx]);
     }
+  }
+
+  function flashCardAriaLabel(item, flipped) {
+    if (!item) return 'Thẻ flashcard';
+    if (flipped) return item.w + ' — ' + (item.m || '') + '. Nhấn để lật lại';
+    return 'Lật thẻ ' + item.w;
+  }
+
+  function syncFlashCardA11y(card, item) {
+    if (!card) return;
+    card.setAttribute('aria-pressed', String(!!flash.flipped));
+    card.setAttribute('aria-label', flashCardAriaLabel(item, !!flash.flipped));
   }
 
   function flashRate(level) {
@@ -7704,10 +7737,9 @@ const WS = (() => {
       set('meaning', item.m || '');
       set('example', item.ex ? '“' + item.ex + '”' : '');
       set('backmeta', itemMeta(item));
-      card.setAttribute('aria-label', 'Lật thẻ ' + item.w);
     }
     card.classList.toggle('flipped', !!flash.flipped);
-    card.setAttribute('aria-pressed', String(!!flash.flipped));
+    syncFlashCardA11y(card, item);
     if (progress) progress.textContent = 'Thẻ ' + (flash.idx + 1) + ' / ' + total;
     if (bar) bar.style.width = Math.round(flash.idx / total * 100) + '%';
   }
@@ -8400,7 +8432,10 @@ const WS = (() => {
       else if (tab.type === 'session' || tab.type === 'triage') view.innerHTML = cardShellHtml(tab.type);
       else if (tab.type === 'quiz') {
         view.innerHTML = quizShellHtml();
-        if (quiz) quiz.renderSig = '';
+        if (quiz) {
+          quiz.renderSig = '';
+          quiz.focusPending = quiz.finished ? 'result' : 'options';
+        }
       } else if (tab.type === 'flashcard') {
         view.innerHTML = flashShellHtml();
         if (flash) flash.renderSig = '';
@@ -8494,7 +8529,7 @@ const WS = (() => {
     paintStatus();
     const active = state.tabs.find(t => t.key === state.activeKey) || null;
     if (active && (active.type === 'session' || active.type === 'triage' ||
-      active.type === 'quiz' || active.type === 'flashcard')) {
+      active.type === 'flashcard')) {
       if (lastFocusedViewKey !== active.key) {
         lastFocusedViewKey = active.key;
         focusView();
