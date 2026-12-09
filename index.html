@@ -1316,6 +1316,216 @@
       .ws-summary-grid span { color: var(--muted); font-size: 11px; }
       .ws-summary-note { margin: 0 0 16px; color: var(--muted); }
 
+      /* ── Vocabulary explorer (spec §10.2) ────────────────────────────── */
+      #ws .ws-vocab {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        max-width: none;
+        padding: 0;
+      }
+      .ws-vocab-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 0 0 35px;
+        height: 35px;
+        padding: 0 8px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+      }
+      .ws-vocab-search,
+      .ws-vocab-select {
+        height: 28px;
+        padding: 0 6px;
+        background: var(--bg-title);
+        border: 1px solid var(--border-strong);
+        border-radius: 2px;
+        color: var(--text);
+        font: inherit;
+        font-size: 12px;
+        color-scheme: dark;
+      }
+      .ws-vocab-search { flex: 0 1 220px; min-width: 120px; }
+      .ws-vocab-search::placeholder { color: var(--muted); }
+      .ws-vocab-select { flex: 0 0 auto; }
+      .ws-vocab-count {
+        margin-left: auto;
+        color: var(--muted);
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      .ws-vocab-split {
+        display: grid;
+        grid-template-columns: 55fr 45fr;
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+      .ws-vocab-pane {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 0;
+      }
+      .ws-vocab-head,
+      .ws-vocab-row {
+        display: grid;
+        grid-template-columns: minmax(0, 32%) minmax(0, 1fr) 42px 16px 28px 28px;
+        align-items: center;
+        padding: 0 6px;
+      }
+      .ws-vocab-head {
+        flex: 0 0 24px;
+        height: 24px;
+        border-bottom: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 11px;
+        letter-spacing: 0.04em;
+      }
+      .ws-vocab-scroll {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: thin;
+      }
+      .ws-vocab-list { position: relative; }
+      .ws-vocab-spacer { pointer-events: none; }
+      .ws-vocab-row {
+        height: 28px;
+        border-bottom: 1px solid var(--border);
+        color: var(--text);
+        cursor: default;
+      }
+      .ws-vocab-row:hover { background: var(--list-hover); }
+      .ws-vocab-row.is-selected { background: var(--list-inactive); }
+      .ws-vocab-scroll:focus-within .ws-vocab-row.is-selected { background: var(--list-active); }
+      .ws-vocab-word {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--text-strong);
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+        font-size: 12px;
+      }
+      .ws-vocab-meaning {
+        overflow: hidden;
+        padding-right: 4px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--word);
+        font-size: 12px;
+      }
+      .ws-vocab-type {
+        color: var(--type);
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+        font-size: 11px;
+      }
+      .ws-vocab-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--muted);
+      }
+      .ws-vocab-dot.is-new { background: var(--accent-text); }
+      .ws-vocab-dot.is-due { background: var(--warning); }
+      .ws-vocab-dot.is-known { background: var(--success); }
+      .ws-vocab-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        border-radius: 2px;
+        color: var(--muted);
+        font: inherit;
+        cursor: pointer;
+      }
+      .ws-vocab-icon:hover { background: rgba(255, 255, 255, 0.1); color: var(--text-strong); }
+      .ws-vocab-star[aria-pressed="true"] { color: var(--star); }
+      .ws-vocab-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 24px;
+        color: var(--muted);
+        text-align: center;
+      }
+      #ws .ws-vocab-detail {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 0;
+        border-left: 1px solid var(--border);
+      }
+      .ws-vocab-detail-head {
+        display: flex;
+        align-items: center;
+        flex: 0 0 35px;
+        height: 35px;
+        padding: 0 12px;
+        border-bottom: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .ws-vocab-detail-body {
+        display: flex;
+        flex: 1 1 auto;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        color: var(--muted);
+        text-align: center;
+      }
+      .ws-vocab-detail-body p { margin: 0; }
+
+      /* Explorer tree */
+      .ws-tree { padding: 0; margin: 0; }
+      .ws-tree-group-btn,
+      .ws-tree-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: 100%;
+        height: 24px;
+        padding: 0 10px;
+        background: transparent;
+        border: 0;
+        color: var(--text);
+        font: inherit;
+        font-size: 12px;
+        text-align: left;
+        cursor: pointer;
+      }
+      .ws-tree-group-btn {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .ws-tree-item { padding-left: 28px; }
+      .ws-tree-group-btn:hover,
+      .ws-tree-item:hover { background: var(--list-hover); color: var(--text-strong); }
+      .ws-tree-item[aria-selected="true"] { background: var(--list-inactive); color: var(--text-strong); }
+      .ws-tree-chevron { flex: 0 0 10px; width: 10px; color: var(--muted); font-size: 10px; }
+      .ws-tree-label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .ws-tree-count {
+        flex: 0 0 auto;
+        color: var(--muted);
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+        font-size: 10px;
+      }
+      .ws-tree-children[hidden] { display: none; }
+
       .ws-empty {
         display: flex;
         flex-direction: column;
@@ -5800,6 +6010,20 @@ const WS = (() => {
   let lastFocusedViewKey = null;
   let closeGuardBusy = false;
 
+  // Vocabulary explorer (Task 4). Filters/selection are persisted per tab in
+  // state.vocab[key]; tree expand state is UI-only. The virtual list constants
+  // are also the contract for Task 6 (list source).
+  const VOCAB_TYPES = ['all', 'v', 'n', 'adj', 'adv', 'ph'];
+  const VOCAB_STATUS = ['all', 'starred', 'due', 'new'];
+  const VOCAB_ROW_H = 28;
+  const VOCAB_OVERSCAN = 10;
+  const VOCAB_HAY = new WeakMap();
+  const treeOpen = { lc: true, rc: true, extra: false, filter: true };
+  let vocabBoundKey = null;
+  let vocabRenderSig = '';
+  let vocabCache = { key: null, items: [], selectedKey: null };
+  let vocabDebounce = null;
+
   // ── helpers ───────────────────────────────────────────────────────────
   function pad2(n) { return String(n).padStart(2, '0'); }
   function esc(s) {
@@ -5812,6 +6036,43 @@ const WS = (() => {
     if (el) el.textContent = value;
   }
   function tabButtonId(key) { return 'ws-tab-' + String(key).replace(/[^a-zA-Z0-9_-]+/g, '-'); }
+
+  // ── vocabulary helpers (spec §10.2, §14) ──────────────────────────────
+  function vocabNorm(s) {
+    return String(s == null ? '' : s).toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  }
+  function vocabHay(it) {
+    let hay = VOCAB_HAY.get(it);
+    if (hay == null) {
+      hay = vocabNorm(it.w) + ' ' + vocabNorm(it.m);
+      VOCAB_HAY.set(it, hay);
+    }
+    return hay;
+  }
+  function vocabKey(it) {
+    const api = srs();
+    const key = api && api.getWordKey ? api.getWordKey(it) : '';
+    return key || (it.section + '-' + it.test + '-' + it.idx);
+  }
+  function vocabOptionId(key) {
+    return 'ws-vocab-opt-' + String(key == null ? '' : key).replace(/[^a-zA-Z0-9_-]+/g, '-');
+  }
+  function vocabStateFor(key) {
+    const raw = key && state.vocab ? state.vocab[key] : null;
+    const src = raw && typeof raw === 'object' ? raw : {};
+    return {
+      query: typeof src.query === 'string' ? src.query.slice(0, 200) : '',
+      type: VOCAB_TYPES.includes(src.type) ? src.type : 'all',
+      status: VOCAB_STATUS.includes(src.status) ? src.status : 'all',
+      selectedKey: typeof src.selectedKey === 'string' ? src.selectedKey : null
+    };
+  }
+  function saveVocabState(key, next) {
+    if (!key) return;
+    state.vocab[key] = next;
+    persist();
+  }
 
   /**
    * Derive the canonical tab record from its key (Shared Contracts keys).
@@ -6062,7 +6323,70 @@ const WS = (() => {
         '</div>';
       return;
     }
+    if (state.activity === 'vocab') {
+      // Keep the sidebar scroll position while filters/selection refresh it.
+      const prevScroll = body.scrollTop;
+      body.innerHTML = vocabTreeHtml();
+      body.scrollTop = prevScroll;
+      return;
+    }
     body.innerHTML = '<p class="ws-sidebar-note">' + esc(ACTIVITY[state.activity].note) + '</p>';
+  }
+
+  // ── vocabulary explorer tree (spec §9, §10.2) ─────────────────────────
+  function vocabTreeItem(testId, key, label, count) {
+    const active = state.activeKey === key;
+    return '<button class="ws-tree-item" type="button" role="treeitem" tabindex="-1"' +
+      ' data-testid="' + esc(testId) + '" data-vocab-open="' + esc(key) + '"' +
+      ' aria-selected="' + (active ? 'true' : 'false') + '">' +
+      '<span class="ws-tree-label">' + esc(label) + '</span>' +
+      '<span class="ws-tree-count">' + esc(count) + '</span>' +
+      '</button>';
+  }
+
+  function vocabTreeGroup(id, label, count, open, itemsHtml) {
+    const childrenId = 'ws-tree-group-' + id;
+    return '<button class="ws-tree-group-btn" type="button" role="treeitem" tabindex="0"' +
+      ' data-tree-toggle="' + esc(id) + '" data-testid="tree-group-' + esc(id) + '"' +
+      ' aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="' + esc(childrenId) + '">' +
+      '<span class="ws-tree-chevron" aria-hidden="true">' + (open ? '▾' : '▸') + '</span>' +
+      '<span class="ws-tree-label">' + esc(label) + '</span>' +
+      '<span class="ws-tree-count">' + esc(count) + '</span>' +
+      '</button>' +
+      '<div class="ws-tree-children" id="' + esc(childrenId) + '" role="group"' + (open ? '' : ' hidden') + '>' + itemsHtml + '</div>';
+  }
+
+  function vocabTreeHtml() {
+    const s = stats();
+    const starred = typeof SRS !== 'undefined' && SRS.isStarred
+      ? ALL.filter(it => SRS.isStarred(it)).length
+      : 0;
+    let lc = '';
+    for (let i = 1; i <= 10; i++) {
+      lc += vocabTreeItem('tree-test-lc-' + i, 'vocab:lc:' + i, 'Test ' + pad2(i),
+        LC_ALL.filter(it => it.test === i).length);
+    }
+    let rc = '';
+    for (let i = 1; i <= 10; i++) {
+      rc += vocabTreeItem('tree-test-rc-' + i, 'vocab:rc:' + i, 'Test ' + pad2(i),
+        RC_ALL.filter(it => it.test === i).length);
+    }
+    let extra = '';
+    for (let i = 1; i <= EXTRA_TOPICS.length; i++) {
+      const topic = EXTRA_TOPICS[i - 1] || {};
+      extra += vocabTreeItem('tree-topic-' + i, 'vocab:extra:' + i,
+        topic.vi || topic.en || ('Chủ đề ' + i), EXTRA_COUNTS[i] || 0);
+    }
+    const filters =
+      vocabTreeItem('tree-filter-starred', 'vocab:filter:starred', 'Đã đánh dấu', starred) +
+      vocabTreeItem('tree-filter-due', 'vocab:filter:due', 'Đến hạn', s.due) +
+      vocabTreeItem('tree-filter-new', 'vocab:filter:new', 'Chưa học', s.unseen);
+    return '<div class="ws-tree" role="tree" aria-label="Explorer từ vựng">' +
+      vocabTreeGroup('lc', 'Listening', LC_ALL.length, treeOpen.lc, lc) +
+      vocabTreeGroup('rc', 'Reading', RC_ALL.length, treeOpen.rc, rc) +
+      vocabTreeGroup('extra', 'Bổ sung', EXTRA_ALL.length, treeOpen.extra, extra) +
+      vocabTreeGroup('filter', 'Bộ lọc', '', treeOpen.filter, filters) +
+      '</div>';
   }
 
   function setActivity(id) {
@@ -6704,6 +7028,442 @@ const WS = (() => {
     }
   }
 
+  // ── Vocabulary view (spec §10.2) ──────────────────────────────────────
+  function activeVocabTab() {
+    const tab = state.tabs.find(t => t.key === state.activeKey);
+    return tab && tab.type === 'vocab' ? tab : null;
+  }
+
+  function vocabBase(meta) {
+    const p = meta && meta.params ? meta.params : {};
+    const unit = Number(p.unit);
+    const api = srs();
+    if (p.section === 'lc') return LC_ALL.filter(it => it.test === unit);
+    if (p.section === 'rc') return RC_ALL.filter(it => it.test === unit);
+    if (p.section === 'extra') return EXTRA_ALL.filter(it => it.test === unit);
+    if (p.section === 'all') return ALL.slice();
+    if (p.section === 'filter') {
+      return ALL.filter(it => {
+        if (p.unit === 'starred') return !!api && api.isStarred(it);
+        if (p.unit === 'due') return !!api && api.isDue(it);
+        if (p.unit === 'new') return !!api && api.isNew(it);
+        return false;
+      });
+    }
+    return [];
+  }
+
+  /**
+   * Public list source for Task 6 (quiz/flashcard) and the explorer. Applies
+   * section/test/topic (or filter) plus the tab's query/type/status. Returns a
+   * fresh array; invalid keys yield [].
+   */
+  function getVocabItems(tabKey) {
+    const meta = tabMeta(tabKey);
+    if (!meta || meta.type !== 'vocab') return [];
+    const s = vocabStateFor(tabKey);
+    const q = vocabNorm(s.query).trim();
+    const api = srs();
+    return vocabBase(meta).filter(it => {
+      if (s.type !== 'all' && it.t !== s.type) return false;
+      if (s.status === 'starred' && !(api && api.isStarred(it))) return false;
+      if (s.status === 'due' && !(api && api.isDue(it))) return false;
+      if (s.status === 'new' && !(api && api.isNew(it))) return false;
+      if (!q) return true;
+      return vocabHay(it).indexOf(q) >= 0;
+    });
+  }
+
+  function vocabShellHtml(tab) {
+    const p = tab.params || {};
+    const canStart = p.section === 'lc' || p.section === 'rc' || p.section === 'extra';
+    return '<section class="ws-view ws-vocab" data-testid="vocab-view">' +
+      '<div class="ws-vocab-toolbar">' +
+        '<input class="ws-vocab-search" type="search" data-testid="vocab-search"' +
+        ' aria-label="Tìm từ hoặc nghĩa" placeholder="Tìm từ hoặc nghĩa…" autocomplete="off" spellcheck="false">' +
+        '<select class="ws-vocab-select" data-testid="vocab-type" aria-label="Lọc theo loại từ">' +
+          '<option value="all">Loại từ</option>' +
+          '<option value="v">Động từ</option>' +
+          '<option value="n">Danh từ</option>' +
+          '<option value="adj">Tính từ</option>' +
+          '<option value="adv">Trạng từ</option>' +
+          '<option value="ph">Cụm từ</option>' +
+        '</select>' +
+        '<select class="ws-vocab-select" data-testid="vocab-status" aria-label="Lọc theo trạng thái">' +
+          '<option value="all">Trạng thái</option>' +
+          '<option value="starred">Đã đánh dấu</option>' +
+          '<option value="due">Đến hạn</option>' +
+          '<option value="new">Chưa học</option>' +
+        '</select>' +
+        '<span class="ws-vocab-count" data-testid="vocab-count" aria-live="polite"></span>' +
+        (canStart
+          ? '<button class="ws-btn ws-btn-primary" type="button" data-testid="vocab-start" data-vocab-action="start">Học test này</button>'
+          : '') +
+      '</div>' +
+      '<div class="ws-vocab-split">' +
+        '<div class="ws-vocab-pane">' +
+          '<div class="ws-vocab-head" aria-hidden="true">' +
+            '<span>Từ vựng</span><span>Nghĩa</span><span>Loại</span><span></span><span></span><span>★</span>' +
+          '</div>' +
+          '<div class="ws-vocab-scroll" role="listbox" aria-label="Danh sách từ vựng" tabindex="0">' +
+            '<div class="ws-vocab-list"></div>' +
+          '</div>' +
+        '</div>' +
+        '<aside class="ws-vocab-detail" data-testid="vocab-detail" tabindex="-1" aria-label="Chi tiết từ">' +
+          '<div class="ws-vocab-detail-head">Chi tiết</div>' +
+          '<div class="ws-vocab-detail-body"><p>Chọn một từ để xem chi tiết</p></div>' +
+        '</aside>' +
+      '</div>' +
+      '</section>';
+  }
+
+  function mountVocab(tab) {
+    const view = document.getElementById('ws-editor-view');
+    if (!view) return;
+    const s = vocabStateFor(tab.key);
+    const search = $('[data-testid="vocab-search"]', view);
+    const type = $('[data-testid="vocab-type"]', view);
+    const status = $('[data-testid="vocab-status"]', view);
+    if (search) {
+      search.value = s.query;
+      search.addEventListener('input', () => {
+        const current = activeVocabTab();
+        if (!current) return;
+        saveVocabState(current.key, { ...vocabStateFor(current.key), query: search.value });
+        if (vocabDebounce) clearTimeout(vocabDebounce);
+        // Spec §14: debounce search by 120ms.
+        vocabDebounce = setTimeout(() => {
+          vocabDebounce = null;
+          const active = activeVocabTab();
+          if (active && active.key === current.key) paintVocab(active);
+        }, 120);
+      });
+    }
+    if (type) {
+      type.value = s.type;
+      type.addEventListener('change', () => onVocabFilterChange(tab.key));
+    }
+    if (status) {
+      status.value = s.status;
+      status.addEventListener('change', () => onVocabFilterChange(tab.key));
+    }
+    const scroll = $('.ws-vocab-scroll', view);
+    if (scroll) {
+      scroll.addEventListener('scroll', () => {
+        const current = activeVocabTab();
+        if (current && vocabCache.key === current.key) {
+          renderVocabRows(vocabCache.items, vocabCache.selectedKey);
+        }
+      });
+    }
+    vocabBoundKey = tab.key;
+  }
+
+  function syncVocabControls(key, s) {
+    const view = document.getElementById('ws-editor-view');
+    if (!view) return;
+    const search = $('[data-testid="vocab-search"]', view);
+    const type = $('[data-testid="vocab-type"]', view);
+    const status = $('[data-testid="vocab-status"]', view);
+    if (type && type.value !== s.type) type.value = s.type;
+    if (status && status.value !== s.status) status.value = s.status;
+    // Never rewrite the input while it has focus: the caret would jump.
+    if (search && document.activeElement !== search && search.value !== s.query) search.value = s.query;
+  }
+
+  function onVocabFilterChange(key) {
+    const view = document.getElementById('ws-editor-view');
+    if (!view) return;
+    const type = $('[data-testid="vocab-type"]', view);
+    const status = $('[data-testid="vocab-status"]', view);
+    const next = { ...vocabStateFor(key) };
+    if (type) next.type = VOCAB_TYPES.includes(type.value) ? type.value : 'all';
+    if (status) next.status = VOCAB_STATUS.includes(status.value) ? status.value : 'all';
+    saveVocabState(key, next);
+    const tab = activeVocabTab();
+    if (tab && tab.key === key) paintVocab(tab);
+  }
+
+  function paintVocab(tab) {
+    const view = document.getElementById('ws-editor-view');
+    if (!view || !tab) return;
+    if (vocabBoundKey !== tab.key) mountVocab(tab);
+    const s = vocabStateFor(tab.key);
+    const items = getVocabItems(tab.key);
+    const keys = items.map(vocabKey);
+    let selected = s.selectedKey;
+    if (selected && keys.indexOf(selected) < 0) selected = null;
+    if (!selected && keys.length) selected = keys[0];
+    if (selected !== s.selectedKey) saveVocabState(tab.key, { ...s, selectedKey: selected });
+    const count = $('[data-testid="vocab-count"]', view);
+    if (count) {
+      const total = vocabBase(tabMeta(tab.key)).length;
+      count.textContent = items.length + ' / ' + total + ' từ';
+    }
+    vocabCache = { key: tab.key, items, selectedKey: selected };
+    syncVocabControls(tab.key, s);
+    renderVocabRows(items, selected, true);
+  }
+
+  function syncVocabActiveDescendant(scroll, list, selectedKey) {
+    if (!scroll || !list) return;
+    const id = selectedKey ? vocabOptionId(selectedKey) : '';
+    const el = id ? list.querySelector('#' + id) : null;
+    if (el) scroll.setAttribute('aria-activedescendant', id);
+    else scroll.removeAttribute('aria-activedescendant');
+  }
+
+  function renderVocabRows(items, selectedKey, force) {
+    const view = document.getElementById('ws-editor-view');
+    if (!view) return;
+    const scroll = $('.ws-vocab-scroll', view);
+    const list = $('.ws-vocab-list', view);
+    if (!scroll || !list) return;
+    const total = items.length;
+    if (!total) {
+      vocabRenderSig = 'empty';
+      list.innerHTML = '<div class="ws-vocab-empty" data-testid="vocab-empty">' +
+        '<p>Không có từ nào khớp</p>' +
+        '<button class="ws-btn" type="button" data-vocab-action="clear" data-testid="vocab-clear-filters">Xoá bộ lọc</button>' +
+        '</div>';
+      scroll.removeAttribute('aria-activedescendant');
+      return;
+    }
+    const activeEl = document.activeElement;
+    const focusedBtn = activeEl && activeEl.closest
+      ? activeEl.closest('[data-vocab-action="star"], [data-vocab-action="audio"]')
+      : null;
+    const focusedAction = focusedBtn ? focusedBtn.dataset.vocabAction : '';
+    const focusedKey = focusedBtn ? focusedBtn.dataset.key : '';
+
+    const viewport = scroll.clientHeight || 560;
+    const rawFirst = Math.max(0, Math.floor(scroll.scrollTop / VOCAB_ROW_H));
+    const first = Math.max(0, Math.min(total - 1, rawFirst - VOCAB_OVERSCAN));
+    const last = Math.min(total, first + Math.ceil(viewport / VOCAB_ROW_H) + 1 + VOCAB_OVERSCAN);
+    const sig = first + '|' + last + '|' + total + '|' + selectedKey;
+    if (!force && sig === vocabRenderSig && list.firstChild) {
+      syncVocabActiveDescendant(scroll, list, selectedKey);
+      return;
+    }
+    vocabRenderSig = sig;
+
+    let html = '<div class="ws-vocab-spacer" style="height:' + (first * VOCAB_ROW_H) + 'px"></div>';
+    for (let i = first; i < last; i++) html += vocabRowHtml(items[i], selectedKey, i, total);
+    html += '<div class="ws-vocab-spacer" style="height:' + ((total - last) * VOCAB_ROW_H) + 'px"></div>';
+    list.innerHTML = html;
+    syncVocabActiveDescendant(scroll, list, selectedKey);
+
+    if (focusedAction && focusedKey) {
+      const next = $$('[data-testid="vocab-row"]', list)
+        .map(row => $('[data-vocab-action="' + focusedAction + '"]', row))
+        .find(btn => btn && btn.dataset.key === focusedKey);
+      if (next) {
+        try { next.focus({ preventScroll: true }); } catch (e) { next.focus(); }
+      }
+    }
+  }
+
+  function vocabRowHtml(it, selectedKey, index, total) {
+    const key = vocabKey(it);
+    const api = srs();
+    const starred = !!(api && api.isStarred && api.isStarred(it));
+    const status = api && api.isDue && api.isDue(it)
+      ? 'due'
+      : (api && api.isNew && api.isNew(it) ? 'new' : 'known');
+    const statusLabel = status === 'due' ? 'Đến hạn' : status === 'new' ? 'Mới' : 'Thuộc';
+    const selected = key === selectedKey;
+    const typeLabel = (typeof TYPE_LABELS !== 'undefined' && TYPE_LABELS[it.t]) || it.t || '';
+    return '<div class="ws-vocab-row' + (selected ? ' is-selected' : '') + '" role="option"' +
+      ' data-testid="vocab-row" data-key="' + esc(key) + '" id="' + esc(vocabOptionId(key)) + '"' +
+      ' aria-selected="' + (selected ? 'true' : 'false') + '"' +
+      ' aria-posinset="' + (index + 1) + '" aria-setsize="' + total + '">' +
+      '<span class="ws-vocab-word" title="' + esc(it.w) + '">' + esc(it.w) + '</span>' +
+      '<span class="ws-vocab-meaning" title="' + esc(it.m) + '">' + esc(it.m) + '</span>' +
+      '<span class="ws-vocab-type" title="' + esc(typeLabel) + '">' + esc(it.t || '') + '</span>' +
+      '<span class="ws-vocab-dot is-' + status + '" role="img" title="' + statusLabel + '" aria-label="' + statusLabel + '"></span>' +
+      '<button class="ws-vocab-icon ws-vocab-audio" type="button" data-testid="vocab-audio"' +
+      ' data-vocab-action="audio" data-key="' + esc(key) + '" title="Phát âm" aria-label="Phát âm ' + esc(it.w) + '">▶</button>' +
+      '<button class="ws-vocab-icon ws-vocab-star" type="button" data-testid="vocab-star"' +
+      ' data-vocab-action="star" data-key="' + esc(key) + '" aria-pressed="' + (starred ? 'true' : 'false') + '"' +
+      ' title="' + (starred ? 'Bỏ đánh dấu' : 'Đánh dấu') + '"' +
+      ' aria-label="' + (starred ? 'Bỏ đánh dấu ' : 'Đánh dấu ') + esc(it.w) + '">' + (starred ? '★' : '☆') + '</button>' +
+      '</div>';
+  }
+
+  function selectVocabRow(key) {
+    const tab = activeVocabTab();
+    if (!tab || !key) return;
+    const s = vocabStateFor(tab.key);
+    if (s.selectedKey !== key) saveVocabState(tab.key, { ...s, selectedKey: key });
+    vocabCache.selectedKey = key;
+    const view = document.getElementById('ws-editor-view');
+    if (!view) return;
+    $$('[data-testid="vocab-row"]', view).forEach(row => {
+      const on = row.dataset.key === key;
+      row.classList.toggle('is-selected', on);
+      row.setAttribute('aria-selected', String(on));
+    });
+    const scroll = $('.ws-vocab-scroll', view);
+    if (scroll) scroll.setAttribute('aria-activedescendant', vocabOptionId(key));
+  }
+
+  function scrollVocabRowIntoView(index) {
+    const view = document.getElementById('ws-editor-view');
+    if (!view) return;
+    const scroll = $('.ws-vocab-scroll', view);
+    if (!scroll) return;
+    const top = index * VOCAB_ROW_H;
+    const bottom = top + VOCAB_ROW_H;
+    if (top < scroll.scrollTop) scroll.scrollTop = top;
+    else if (bottom > scroll.scrollTop + scroll.clientHeight) scroll.scrollTop = bottom - scroll.clientHeight;
+    else return;
+    renderVocabRows(vocabCache.items, vocabCache.selectedKey);
+  }
+
+  function moveVocabSelection(delta) {
+    const tab = activeVocabTab();
+    if (!tab) return;
+    const items = vocabCache.key === tab.key ? vocabCache.items : getVocabItems(tab.key);
+    if (!items.length) return;
+    const s = vocabStateFor(tab.key);
+    let index = items.findIndex(it => vocabKey(it) === s.selectedKey);
+    if (index < 0) index = 0;
+    else index = Math.max(0, Math.min(items.length - 1, index + delta));
+    const key = vocabKey(items[index]);
+    selectVocabRow(key);
+    scrollVocabRowIntoView(index);
+  }
+
+  function vocabAudioButtonFor(key) {
+    const view = document.getElementById('ws-editor-view');
+    if (!view) return null;
+    return $$('[data-testid="vocab-audio"]', view).find(btn => btn.dataset.key === key) || null;
+  }
+
+  function vocabToggleStar(key) {
+    const api = srs();
+    if (!api || !api.toggleStar || !key) return;
+    api.toggleStar(key); // emits → refresh → paintVocab (selection stays valid)
+    const tab = activeVocabTab();
+    if (tab) paintVocab(tab);
+  }
+
+  function vocabSpeak(key, btn) {
+    const api = srs();
+    if (!api || !api.speakWord || !key) return;
+    const item = (vocabCache.items || []).find(it => vocabKey(it) === key) ||
+      ALL.find(it => vocabKey(it) === key);
+    if (!item) return;
+    api.speakWord(item, btn || null);
+  }
+
+  function vocabStarSelected() {
+    const tab = activeVocabTab();
+    if (!tab) return;
+    const s = vocabStateFor(tab.key);
+    if (s.selectedKey) vocabToggleStar(s.selectedKey);
+  }
+
+  function vocabSpeakSelected() {
+    const tab = activeVocabTab();
+    if (!tab) return;
+    const s = vocabStateFor(tab.key);
+    if (s.selectedKey) vocabSpeak(s.selectedKey, vocabAudioButtonFor(s.selectedKey));
+  }
+
+  function focusVocabDetail() {
+    const detail = document.querySelector('#ws-editor-view [data-testid="vocab-detail"]');
+    if (!detail) return;
+    try { detail.focus({ preventScroll: true }); } catch (e) { detail.focus(); }
+  }
+
+  function vocabStart(tab) {
+    const api = srs();
+    if (!api || !api.startSection || !tab) return;
+    const p = tab.params || {};
+    if (p.section !== 'lc' && p.section !== 'rc' && p.section !== 'extra') return;
+    const start = () => {
+      api.startSection(p.section, p.unit);
+      const snap = sessionSnapshot();
+      if (snap && !snap.finished && snap.mode === 'study') openTab('session');
+    };
+    const snap = api.snapshot ? api.snapshot() : null;
+    if (snap && !snap.finished && snap.mode === 'triage') {
+      // One session at a time (spec §10.3): confirm before dropping triage.
+      discardActiveFor('study').then(ok => { if (ok) start(); });
+      return;
+    }
+    start();
+  }
+
+  function vocabClearFilters(tab) {
+    if (!tab) return;
+    saveVocabState(tab.key, { ...vocabStateFor(tab.key), query: '', type: 'all', status: 'all' });
+    const view = document.getElementById('ws-editor-view');
+    if (view) {
+      const search = $('[data-testid="vocab-search"]', view);
+      const type = $('[data-testid="vocab-type"]', view);
+      const status = $('[data-testid="vocab-status"]', view);
+      if (search) search.value = '';
+      if (type) type.value = 'all';
+      if (status) status.value = 'all';
+    }
+    paintVocab(tab);
+  }
+
+  function onVocabKeyDown(e) {
+    const tab = activeVocabTab();
+    if (!tab || dialogClose) return false;
+    if (e.ctrlKey || e.metaKey || e.altKey) return false;
+    const target = e.target;
+    const tag = target && target.tagName ? target.tagName : '';
+    const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' ||
+      (target && target.isContentEditable === true);
+    const view = document.getElementById('ws-editor-view');
+    const search = view ? $('[data-testid="vocab-search"]', view) : null;
+    if (e.key === 'Escape' && search && document.activeElement === search) {
+      e.preventDefault();
+      search.blur();
+      return true;
+    }
+    if (e.key === '/' && !typing) {
+      if (search) {
+        e.preventDefault();
+        search.focus();
+        if (typeof search.select === 'function') search.select();
+        return true;
+      }
+      return false;
+    }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (!typing || document.activeElement === search) {
+        e.preventDefault();
+        moveVocabSelection(e.key === 'ArrowDown' ? 1 : -1);
+        return true;
+      }
+      return false;
+    }
+    if (typing) return false;
+    if (e.key === 'Enter') {
+      // Let native buttons/links keep their activation behavior.
+      if (target && target.closest && target.closest('button, a[href], [role="button"]')) return false;
+      e.preventDefault();
+      focusVocabDetail();
+      return true;
+    }
+    if (e.key === 's' || e.key === 'S') {
+      e.preventDefault();
+      vocabStarSelected();
+      return true;
+    }
+    if (e.key === 'p' || e.key === 'P') {
+      e.preventDefault();
+      vocabSpeakSelected();
+      return true;
+    }
+    return false;
+  }
+
   function focusView() {
     const view = document.getElementById('ws-editor-view');
     if (!view) return;
@@ -6730,11 +7490,16 @@ const WS = (() => {
       renderedViewKey = tab.key;
       if (tab.type === 'today') view.innerHTML = todayShellHtml();
       else if (tab.type === 'session' || tab.type === 'triage') view.innerHTML = cardShellHtml(tab.type);
-      else view.innerHTML = placeholderHtml(tab);
+      else if (tab.type === 'vocab') {
+        vocabBoundKey = null;
+        vocabRenderSig = '';
+        view.innerHTML = vocabShellHtml(tab);
+      } else view.innerHTML = placeholderHtml(tab);
     }
     if (tab.type === 'today') paintToday();
     else if (tab.type === 'session') paintPractice('session');
     else if (tab.type === 'triage') paintPractice('triage');
+    else if (tab.type === 'vocab') paintVocab(tab);
   }
 
   // ── status bar (spec §10.7) ───────────────────────────────────────────
@@ -7005,6 +7770,49 @@ const WS = (() => {
       return;
     }
 
+    const treeToggle = target.closest('[data-tree-toggle]');
+    if (treeToggle) {
+      e.preventDefault();
+      const id = treeToggle.dataset.treeToggle;
+      if (Object.prototype.hasOwnProperty.call(treeOpen, id)) treeOpen[id] = !treeOpen[id];
+      renderSidebar();
+      const again = document.querySelector('[data-tree-toggle="' + id + '"]');
+      if (again) again.focus();
+      return;
+    }
+
+    const vocabOpen = target.closest('[data-vocab-open]');
+    if (vocabOpen) {
+      e.preventDefault();
+      openTab(vocabOpen.dataset.vocabOpen);
+      const list = document.querySelector('#ws-editor-view .ws-vocab-scroll');
+      if (list) {
+        try { list.focus({ preventScroll: true }); } catch (err) { list.focus(); }
+      }
+      return;
+    }
+
+    const vocabAction = target.closest('[data-vocab-action]');
+    if (vocabAction) {
+      e.preventDefault();
+      const tab = activeVocabTab();
+      if (!tab) return;
+      const action = vocabAction.dataset.vocabAction;
+      const key = vocabAction.dataset.key;
+      if (action === 'star') { vocabToggleStar(key); return; }
+      if (action === 'audio') { vocabSpeak(key, vocabAction); return; }
+      if (action === 'start') { vocabStart(tab); return; }
+      if (action === 'clear') { vocabClearFilters(tab); return; }
+      return;
+    }
+
+    const vocabRow = target.closest('[data-testid="vocab-row"]');
+    if (vocabRow) {
+      e.preventDefault();
+      selectVocabRow(vocabRow.dataset.key);
+      return;
+    }
+
     const activityBtn = target.closest('.ws-activity-btn');
     if (activityBtn && activityBtn.dataset.activity) {
       e.preventDefault();
@@ -7048,6 +7856,7 @@ const WS = (() => {
   }
 
   function onDocKeyDown(e) {
+    if (onVocabKeyDown(e)) return;
     if (!(e.ctrlKey || e.metaKey) && !e.altKey) {
       const tab = state.tabs.find(t => t.key === state.activeKey);
       if (tab && (tab.type === 'session' || tab.type === 'triage') && !dialogClose) {
@@ -7124,6 +7933,7 @@ const WS = (() => {
     closeTab,
     activateTab,
     setActivity,
+    getVocabItems,
     toast,
     confirm: confirmDialog,
     state
