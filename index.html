@@ -6341,7 +6341,8 @@ const WS = (() => {
           closeGuardBusy = false;
           if (!ok) return;
           if (api && api.snapshot()) api.closeSession();
-          removeTab(key);
+          const index = state.tabs.findIndex(t => t.key === key);
+          if (removeTab(key)) focusTabAt(index);
         });
       }
       return false;
@@ -6986,8 +6987,9 @@ const WS = (() => {
       e.stopPropagation();
       const key = closeBtn.dataset.wsClose;
       const index = state.tabs.findIndex(t => t.key === key);
-      closeTab(key);
-      focusTabAt(index);
+      // The guard dialog owns focus while it is open; only move focus to the
+      // tab strip once the tab was really removed.
+      if (closeTab(key)) focusTabAt(index);
       return;
     }
 

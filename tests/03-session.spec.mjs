@@ -33,3 +33,17 @@ test('triage starts from practice and advances', async ({ page }) => {
   await page.keyboard.press('1');
   await expect(page.getByTestId('session-count')).toHaveText(/^2 \/ \d+$/);
 });
+
+test('close-confirm dialog keeps focus inside the modal', async ({ page }) => {
+  await gotoApp(page, { ws: true, seed });
+  await page.getByTestId('today-cta').click();
+  await expect(page.getByTestId('session-word')).toHaveText('carry');
+  await page.locator('[data-testid="tab"][data-key="session"]').getByRole('button', { name: 'Đóng tab' }).click();
+  await expect(page.getByTestId('dialog')).toBeVisible();
+  expect(await page.evaluate(() =>
+    !!(document.activeElement && document.activeElement.closest('[data-testid="dialog"]'))
+  )).toBe(true);
+  await page.getByTestId('dialog-cancel').click();
+  await expect(page.getByTestId('session-word')).toHaveText('carry');
+  await expect(page.locator('[data-testid="tab"][data-key="session"]')).toHaveCount(1);
+});
