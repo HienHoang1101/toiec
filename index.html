@@ -1467,25 +1467,132 @@
       #ws .ws-vocab-detail-head {
         display: flex;
         align-items: center;
+        justify-content: space-between;
+        gap: 8px;
         flex: 0 0 35px;
         height: 35px;
-        padding: 0 12px;
+        padding: 0 6px 0 12px;
         border-bottom: 1px solid var(--border);
         color: var(--muted);
-        font-size: 11px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
+        font-size: 12px;
+        letter-spacing: 0;
       }
-      #ws .ws-vocab-detail-body {
-        display: flex;
-        flex: 1 1 auto;
+      #ws .ws-vocab-detail-title {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      #ws .ws-detail-close {
+        display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 24px;
+        flex: 0 0 24px;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        border-radius: 2px;
+        color: var(--muted);
+        font: inherit;
+        font-size: 16px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      #ws .ws-detail-close:hover { background: rgba(255, 255, 255, 0.1); color: var(--text-strong); }
+      #ws .ws-detail-close[hidden] { display: none; }
+      #ws .ws-detail-body {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        gap: 12px;
+        min-height: 0;
+        padding: 16px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        scrollbar-width: thin;
+      }
+      #ws .ws-detail-empty {
+        margin: auto;
         color: var(--muted);
         text-align: center;
       }
-      #ws .ws-vocab-detail-body p { margin: 0; }
+      #ws .ws-detail-top {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        min-width: 0;
+      }
+      #ws .ws-detail-word {
+        flex: 1 1 auto;
+        min-width: 0;
+        color: var(--word);
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+        font-size: 24px;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+      }
+      #ws .ws-detail-audio { flex: 0 0 24px; }
+      #ws .ws-detail-type {
+        align-self: flex-start;
+        padding: 0 4px;
+        background: var(--bg-tab);
+        border: 1px solid var(--border-strong);
+        border-radius: 2px;
+        color: var(--type);
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+        font-size: 11px;
+      }
+      #ws .ws-detail-meaning {
+        color: var(--text-strong);
+        font-size: 16px;
+        line-height: 1.45;
+      }
+      #ws .ws-detail-example {
+        color: var(--muted);
+        font-size: 13px;
+        font-style: italic;
+      }
+      #ws .ws-detail-topic { color: var(--muted); font-size: 11px; }
+      #ws .ws-detail-srs {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+      }
+      #ws .ws-detail-status {
+        align-self: flex-start;
+        font-size: 12px;
+      }
+      #ws .ws-detail-status.is-new { color: var(--accent-text); }
+      #ws .ws-detail-status.is-due { color: var(--warning); }
+      #ws .ws-detail-status.is-later { color: var(--muted); }
+      #ws .ws-detail-status.is-known { color: var(--success); }
+      #ws .ws-detail-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin: 0;
+      }
+      #ws .ws-detail-grid dt { color: var(--muted); font-size: 11px; }
+      #ws .ws-detail-grid dd {
+        margin: 0;
+        color: var(--text);
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+        font-size: 12px;
+      }
+      #ws .ws-detail-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 4px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+      }
+      #ws .ws-detail-star[aria-pressed="true"] { color: var(--star); }
 
       /* Explorer tree */
       #ws .ws-tree { padding: 0; margin: 0; }
@@ -6024,6 +6131,10 @@ const WS = (() => {
   let vocabRenderSig = '';
   let vocabCache = { key: null, items: [], selectedKey: null };
   let vocabDebounce = null;
+  // Detail pane (Task 5): the close button empties the pane without clearing
+  // the list selection, so keep a per-tab flag plus the last rendered item.
+  const detailClosed = {};
+  let detailRenderKey = null;
 
   // ── helpers ───────────────────────────────────────────────────────────
   function pad2(n) { return String(n).padStart(2, '0'); }
@@ -7197,9 +7308,15 @@ const WS = (() => {
             '<div class="ws-vocab-list"></div>' +
           '</div>' +
         '</div>' +
-        '<aside class="ws-vocab-detail" data-testid="vocab-detail" tabindex="-1" aria-label="Chi tiết từ">' +
-          '<div class="ws-vocab-detail-head">Chi tiết</div>' +
-          '<div class="ws-vocab-detail-body"><p>Chọn một từ để xem chi tiết</p></div>' +
+        '<aside class="ws-vocab-detail" data-testid="detail" tabindex="-1" aria-label="Chi tiết từ">' +
+          '<div class="ws-vocab-detail-head">' +
+            '<span class="ws-vocab-detail-title" data-testid="detail-head">Chi tiết</span>' +
+            '<button class="ws-detail-close" type="button" data-testid="detail-close"' +
+            ' data-detail-action="close" title="Đóng chi tiết" aria-label="Đóng chi tiết" hidden>×</button>' +
+          '</div>' +
+          '<div class="ws-detail-body" data-testid="detail-body">' +
+            '<div class="ws-detail-empty" data-testid="detail-empty">Chọn một từ để xem chi tiết</div>' +
+          '</div>' +
         '</aside>' +
       '</div>' +
       '</section>';
@@ -7295,6 +7412,7 @@ const WS = (() => {
     renderVocabRows(items, selected, true, {
       reveal: !wasBound || selectionChanged || !!(opts && opts.reveal)
     });
+    paintVocabDetail(tab);
   }
 
   function syncVocabActiveDescendant(scroll, list, selectedKey) {
@@ -7394,11 +7512,143 @@ const WS = (() => {
       '</div>';
   }
 
+  function vocabDetailStatus(item) {
+    const api = srs();
+    const record = api && api.getRecord ? api.getRecord(item) : null;
+    if (!record) return { kind: 'new', label: 'Mới' };
+    if (api && api.isDue && api.isDue(item)) return { kind: 'due', label: 'Đến hạn' };
+    if ((record.b || 0) >= 5) return { kind: 'known', label: 'Thuộc' };
+    return { kind: 'later', label: 'Ôn ' + fmtVocabDay(record.due, false) };
+  }
+
+  function fmtVocabDay(ts, withYear) {
+    if (typeof ts !== 'number' || !isFinite(ts)) return '—';
+    const d = new Date(ts);
+    const day = pad2(d.getDate()) + '/' + pad2(d.getMonth() + 1);
+    return withYear ? day + '/' + d.getFullYear() : day;
+  }
+
+  function vocabDetailBodyHtml(it) {
+    const typeLabel = (typeof TYPE_LABELS !== 'undefined' && TYPE_LABELS[it.t]) || it.t || '';
+    const ex = it.ex
+      ? '<p class="ws-detail-example" data-testid="detail-example">“' + esc(it.ex) + '”</p>'
+      : '';
+    const topicName = it.section === 'extra' ? (it.topicVi || it.topic || '') : '';
+    const topic = topicName
+      ? '<p class="ws-detail-topic" data-testid="detail-topic">Chủ đề: ' + esc(topicName) + '</p>'
+      : '';
+    return '<div class="ws-detail-top">' +
+        '<span class="ws-detail-word" data-testid="detail-word">' + esc(it.w) + '</span>' +
+        '<button class="ws-vocab-icon ws-detail-audio" type="button" data-testid="detail-audio"' +
+        ' data-detail-action="audio" title="Phát âm" aria-label="Phát âm ' + esc(it.w) + '">▶</button>' +
+      '</div>' +
+      '<span class="ws-detail-type" data-testid="detail-type">' + esc(typeLabel) + '</span>' +
+      '<p class="ws-detail-meaning" data-testid="detail-meaning">' + esc(it.m) + '</p>' +
+      ex + topic +
+      '<div class="ws-detail-srs">' +
+        '<span class="ws-detail-status" data-testid="detail-status"></span>' +
+        '<dl class="ws-detail-grid">' +
+          '<div><dt>Box</dt><dd data-detail-box>—</dd></div>' +
+          '<div><dt>Đã ôn</dt><dd data-detail-seen>—</dd></div>' +
+          '<div><dt>Đến hạn</dt><dd data-detail-due>—</dd></div>' +
+        '</dl>' +
+      '</div>' +
+      '<div class="ws-detail-actions">' +
+        '<button class="ws-btn ws-detail-star" type="button" data-testid="detail-star"' +
+        ' data-detail-action="star" aria-pressed="false" title="Đánh dấu"' +
+        ' aria-label="Đánh dấu ' + esc(it.w) + '">☆ Đánh dấu</button>' +
+        '<button class="ws-btn ws-btn-primary" type="button" data-testid="detail-study"' +
+        ' data-detail-action="study">Mở phiên học</button>' +
+      '</div>';
+  }
+
+  function updateVocabDetailState(body, item) {
+    const api = srs();
+    const record = api && api.getRecord ? api.getRecord(item) : null;
+    const status = vocabDetailStatus(item);
+    const statusEl = $('[data-testid="detail-status"]', body);
+    if (statusEl) {
+      statusEl.textContent = status.label;
+      statusEl.className = 'ws-detail-status is-' + status.kind;
+    }
+    const box = $('[data-detail-box]', body);
+    if (box) box.textContent = record ? String(record.b || 0) : '—';
+    const seen = $('[data-detail-seen]', body);
+    if (seen) seen.textContent = record ? (record.seen || 0) + ' lần' : '—';
+    const due = $('[data-detail-due]', body);
+    if (due) due.textContent = record ? fmtVocabDay(record.due, true) : '—';
+    const starred = !!(api && api.isStarred && api.isStarred(item));
+    const star = $('[data-testid="detail-star"]', body);
+    if (star) {
+      star.setAttribute('aria-pressed', starred ? 'true' : 'false');
+      star.textContent = starred ? '★ Bỏ đánh dấu' : '☆ Đánh dấu';
+      star.title = starred ? 'Bỏ đánh dấu' : 'Đánh dấu';
+      star.setAttribute('aria-label', (starred ? 'Bỏ đánh dấu ' : 'Đánh dấu ') + item.w);
+    }
+  }
+
+  function paintVocabDetail(tab) {
+    const view = document.getElementById('ws-editor-view');
+    const host = view ? $('[data-testid="detail"]', view) : null;
+    if (!host || !tab) return;
+    const body = $('[data-testid="detail-body"]', host);
+    const head = $('[data-testid="detail-head"]', host);
+    const close = $('[data-testid="detail-close"]', host);
+    if (!body) return;
+    const s = vocabStateFor(tab.key);
+    const items = vocabCache.key === tab.key ? vocabCache.items : getVocabItems(tab.key);
+    const item = s.selectedKey
+      ? items.find(it => vocabKey(it) === s.selectedKey) || null
+      : null;
+    const show = !!item && !detailClosed[tab.key];
+    if (!show) {
+      if (head) head.textContent = 'Chi tiết';
+      if (close) close.hidden = true;
+      const emptyKey = 'empty:' + tab.key;
+      if (detailRenderKey !== emptyKey) {
+        body.innerHTML = '<div class="ws-detail-empty" data-testid="detail-empty">Chọn một từ để xem chi tiết</div>';
+        detailRenderKey = emptyKey;
+      }
+      return;
+    }
+    if (head) head.textContent = item.w + ' · Chi tiết';
+    if (close) close.hidden = false;
+    const itemKey = 'item:' + tab.key + '\u0000' + vocabKey(item);
+    if (detailRenderKey !== itemKey) {
+      body.innerHTML = vocabDetailBodyHtml(item);
+      detailRenderKey = itemKey;
+    }
+    updateVocabDetailState(body, item);
+  }
+
+  function vocabDetailStudy() {
+    const api = srs();
+    if (!api || !api.startSession) return;
+    const snap = api.snapshot ? api.snapshot() : null;
+    if (!snap || snap.finished) { beginSession(); return; }
+    // One session at a time (spec §10.3): same guard as "Học test này".
+    confirmDialog({
+      title: 'Bỏ phiên đang học?',
+      message: 'Bạn đang có một phiên dở. Mở phiên học mới sẽ bỏ phiên hiện tại.',
+      confirmLabel: 'Bỏ phiên',
+      cancelLabel: 'Ở lại',
+      danger: true
+    }).then(ok => {
+      if (!ok) return;
+      api.closeSession();
+      ['session', 'triage'].forEach(key => {
+        if (state.tabs.some(t => t.key === key)) closeTab(key, { force: true });
+      });
+      beginSession();
+    });
+  }
+
   function selectVocabRow(key) {
     const tab = activeVocabTab();
     if (!tab || !key) return;
     const s = vocabStateFor(tab.key);
     if (s.selectedKey !== key) saveVocabState(tab.key, { ...s, selectedKey: key });
+    detailClosed[tab.key] = false;
     vocabCache.selectedKey = key;
     const view = document.getElementById('ws-editor-view');
     if (!view) return;
@@ -7409,6 +7659,7 @@ const WS = (() => {
     });
     const scroll = $('.ws-vocab-scroll', view);
     if (scroll) scroll.setAttribute('aria-activedescendant', vocabOptionId(key));
+    paintVocabDetail(tab);
   }
 
   function scrollVocabRowIntoView(index) {
@@ -7476,7 +7727,7 @@ const WS = (() => {
   }
 
   function focusVocabDetail() {
-    const detail = document.querySelector('#ws-editor-view [data-testid="vocab-detail"]');
+    const detail = document.querySelector('#ws-editor-view [data-testid="detail"]');
     if (!detail) return;
     try { detail.focus({ preventScroll: true }); } catch (e) { detail.focus(); }
   }
@@ -7632,6 +7883,7 @@ const WS = (() => {
       else if (tab.type === 'vocab') {
         vocabBoundKey = null;
         vocabRenderSig = '';
+        detailRenderKey = null;
         view.innerHTML = vocabShellHtml(tab);
       } else view.innerHTML = placeholderHtml(tab);
     }
@@ -7928,6 +8180,26 @@ const WS = (() => {
       if (list) {
         try { list.focus({ preventScroll: true }); } catch (err) { list.focus(); }
       }
+      return;
+    }
+
+    const detailAction = target.closest('[data-detail-action]');
+    if (detailAction) {
+      e.preventDefault();
+      const tab = activeVocabTab();
+      if (!tab) return;
+      const action = detailAction.dataset.detailAction;
+      const s = vocabStateFor(tab.key);
+      if (action === 'close') {
+        detailClosed[tab.key] = true;
+        paintVocabDetail(tab);
+        focusVocabDetail();
+        return;
+      }
+      if (!s.selectedKey) return;
+      if (action === 'star') { vocabToggleStar(s.selectedKey); return; }
+      if (action === 'audio') { vocabSpeak(s.selectedKey, detailAction); return; }
+      if (action === 'study') { vocabDetailStudy(); return; }
       return;
     }
 
