@@ -2089,6 +2089,108 @@
         font-weight: 600;
       }
 
+      /* ── Command palette (spec §10.6) ─────────────────────────────────── */
+      #ws .ws-palette-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 9200;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: min(15vh, 140px) 16px 16px;
+        background: rgba(0, 0, 0, 0.35);
+      }
+      #ws .ws-palette {
+        width: 560px;
+        max-width: 100%;
+        background: var(--bg-sidebar);
+        border: 1px solid var(--border-strong);
+        border-radius: 2px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        color: var(--text);
+        font-size: 13px;
+      }
+      #ws .ws-palette-input {
+        display: block;
+        width: 100%;
+        height: 32px;
+        margin: 0;
+        padding: 0 10px;
+        background: var(--bg-title);
+        border: 0;
+        border-bottom: 1px solid var(--border-strong);
+        border-radius: 0;
+        color: var(--text-strong);
+        font: inherit;
+      }
+      #ws .ws-palette-input::placeholder { color: var(--muted); }
+      #ws .ws-palette-list { max-height: 232px; overflow-y: auto; padding: 4px 0; }
+      #ws .ws-palette-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        height: 28px;
+        padding: 0 10px;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        color: var(--text);
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      #ws .ws-palette-item.is-active {
+        background: var(--list-active);
+        color: #ffffff;
+      }
+      #ws .ws-palette-kind {
+        flex: 0 0 auto;
+        min-width: 42px;
+        color: var(--muted);
+        font-size: 10px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      #ws .ws-palette-item.is-active .ws-palette-kind { color: #cfe6ff; }
+      #ws .ws-palette-label {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+      }
+      #ws .ws-palette-meta {
+        flex: 0 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      #ws .ws-palette-item.is-active .ws-palette-meta { color: #d7e8f7; }
+      #ws .ws-palette-empty { padding: 10px; color: var(--muted); }
+      #ws .ws-palette-hint {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 5px 10px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 11px;
+      }
+      #ws .ws-palette-hint kbd {
+        padding: 0 4px;
+        background: var(--bg-activity);
+        border: 1px solid var(--border-strong);
+        border-radius: 2px;
+        color: var(--text);
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+        font-size: 10px;
+      }
+
       /* ── Toast region ─────────────────────────────────────────────────── */
       #ws-toast {
         position: fixed;
@@ -6510,6 +6612,22 @@ READING.init();
           <span class="ws-status-item" data-testid="status-exam" title="Kỳ thi">Chưa đặt ngày thi</span>
         </div>
       </div>
+
+      <!-- Command palette (spec §10.6) — same 560px overlay in every view. -->
+      <div class="ws-palette-backdrop" data-testid="palette-backdrop" hidden>
+        <div class="ws-palette" data-testid="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+          <input class="ws-palette-input" type="text" data-testid="palette-input"
+            aria-label="Tìm từ vựng, đề thi, hành động hoặc tab" placeholder="Tìm từ, đề thi, hành động, tab…"
+            autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false"
+            aria-autocomplete="list" aria-controls="ws-palette-list" />
+          <div class="ws-palette-list" id="ws-palette-list" data-testid="palette-list" role="listbox" aria-label="Kết quả palette"></div>
+          <div class="ws-palette-hint" aria-hidden="true">
+            <span><kbd>↑</kbd><kbd>↓</kbd> chọn</span>
+            <span><kbd>Enter</kbd> mở</span>
+            <span><kbd>Esc</kbd> đóng</span>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div id="ws-toast" aria-live="polite"></div>
@@ -6574,6 +6692,14 @@ const WS = (() => {
   let lastSyncText = '';
   let lastFocusedViewKey = null;
   let closeGuardBusy = false;
+
+  // Command palette (Task 10). Entries are derived on demand; `paletteWords`
+  // memoises the normalised vocabulary index for the 1.819-word list.
+  let paletteOpen = false;
+  let palettePreviousFocus = null;
+  let paletteItems = [];
+  let paletteActive = 0;
+  let paletteWords = null;
 
   // Vocabulary explorer (Task 4). Filters/selection are persisted per tab in
   // state.vocab[key]; tree expand state is UI-only. The virtual list constants
@@ -7294,6 +7420,271 @@ const WS = (() => {
     });
   }
 
+  // ── command palette (spec §10.6, §12) ─────────────────────────────────
+  const PALETTE_ACTIONS = [
+    { id: 'start-session', label: 'Bắt đầu phiên', run: () => beginSession() },
+    { id: 'triage', label: 'Sàng lọc', run: () => beginTriage() },
+    { id: 'quiz', label: 'Quiz', run: () => startQuizFlow() },
+    { id: 'flashcard', label: 'Flashcard', run: () => startFlashFlow() },
+    { id: 'today', label: 'Hôm nay', run: () => openTab('today') },
+    { id: 'vocab', label: 'Từ vựng', run: () => chooseActivity('vocab') },
+    { id: 'exam', label: 'Đề thi', run: () => chooseActivity('exam') },
+    { id: 'settings', label: 'Cài đặt', run: () => openTab('settings') }
+  ];
+
+  function paletteWordEntries() {
+    if (paletteWords) return paletteWords;
+    paletteWords = ALL.map(it => {
+      const key = vocabKey(it);
+      return {
+        kind: 'word',
+        key,
+        wordKey: key,
+        section: it.section,
+        test: it.test,
+        label: it.w,
+        meta: it.m,
+        primary: vocabNorm(it.w),
+        metaNorm: vocabNorm(it.m),
+        hay: vocabHay(it)
+      };
+    });
+    return paletteWords;
+  }
+
+  function paletteActionEntries() {
+    return PALETTE_ACTIONS.map(action => ({
+      kind: 'action',
+      key: 'action:' + action.id,
+      label: action.label,
+      meta: 'Hành động',
+      primary: vocabNorm(action.label),
+      metaNorm: 'hanh dong',
+      run: action.run
+    }));
+  }
+
+  function paletteExamEntries() {
+    const list = [];
+    for (let id = 1; id <= 10; id++) {
+      const n = pad2(id);
+      list.push({
+        kind: 'exam',
+        key: 'exam:' + id,
+        testId: id,
+        label: 'Test ' + n,
+        meta: 'Đề thi Reading',
+        primary: vocabNorm('test ' + n + ' de ' + n),
+        metaNorm: 'de thi reading'
+      });
+    }
+    return list;
+  }
+
+  function paletteTabEntries() {
+    return state.tabs.map(tab => ({
+      kind: 'tab',
+      key: 'tab:' + tab.key,
+      tabKey: tab.key,
+      label: tab.title,
+      meta: 'Tab đang mở',
+      primary: vocabNorm(tab.title),
+      metaNorm: 'tab dang mo'
+    }));
+  }
+
+  function paletteSubsequence(text, token) {
+    if (!text || !token) return false;
+    let at = 0;
+    for (let i = 0; i < text.length && at < token.length; i++) {
+      if (text.charAt(i) === token.charAt(at)) at++;
+    }
+    return at === token.length;
+  }
+
+  function paletteScore(item, query) {
+    const tokens = query.split(/\s+/).filter(Boolean);
+    const meta = item.metaNorm || '';
+    const hay = item.hay || (item.primary + ' ' + meta);
+    const substring = tokens.every(token => hay.indexOf(token) >= 0);
+    const fuzzy = !substring && tokens.every(token =>
+      paletteSubsequence(item.primary, token) || paletteSubsequence(meta, token)
+    );
+    if (!substring && !fuzzy) return -1;
+    if (item.primary === query) return 0;
+    if (item.primary.indexOf(query) === 0) return 1;
+    if (item.primary.indexOf(query) >= 0) return 2;
+    if (meta === query) return 2;
+    if (meta.indexOf(query) === 0) return 2;
+    if (meta.indexOf(query) >= 0) return 3;
+    return fuzzy ? 5 : 4;
+  }
+
+  function paletteResults(value) {
+    const query = vocabNorm(value).trim();
+    if (!query) {
+      return paletteActionEntries()
+        .concat(paletteTabEntries(), paletteExamEntries(), paletteWordEntries().slice(0, 8))
+        .slice(0, 8);
+    }
+    const candidates = paletteWordEntries().concat(
+      paletteExamEntries(), paletteActionEntries(), paletteTabEntries()
+    );
+    const scored = [];
+    candidates.forEach((item, order) => {
+      const score = paletteScore(item, query);
+      if (score >= 0) scored.push({ item, score, order });
+    });
+    scored.sort((a, b) => a.score - b.score || a.order - b.order);
+    return scored.slice(0, 8).map(entry => entry.item);
+  }
+
+  function paletteKindLabel(kind) {
+    if (kind === 'word') return 'Từ';
+    if (kind === 'exam') return 'Đề';
+    if (kind === 'tab') return 'Tab';
+    return 'Lệnh';
+  }
+
+  function renderPaletteResults() {
+    const input = $('[data-testid="palette-input"]');
+    const list = $('[data-testid="palette-list"]');
+    if (!input || !list) return;
+    paletteItems = paletteResults(input.value);
+    if (!paletteItems.length) {
+      paletteActive = 0;
+      list.innerHTML = '<div class="ws-palette-empty" data-testid="palette-empty">Không có kết quả</div>';
+      input.removeAttribute('aria-activedescendant');
+      return;
+    }
+    if (paletteActive >= paletteItems.length) paletteActive = paletteItems.length - 1;
+    if (paletteActive < 0) paletteActive = 0;
+    list.innerHTML = paletteItems.map((item, index) => {
+      const active = index === paletteActive;
+      return '<button class="ws-palette-item' + (active ? ' is-active' : '') + '"' +
+        ' type="button" role="option" data-testid="palette-item"' +
+        ' data-palette-index="' + index + '" id="ws-palette-item-' + index + '"' +
+        ' aria-selected="' + (active ? 'true' : 'false') + '" tabindex="-1">' +
+        '<span class="ws-palette-kind">' + esc(paletteKindLabel(item.kind)) + '</span>' +
+        '<span class="ws-palette-label">' + esc(item.label) + '</span>' +
+        (item.meta ? '<span class="ws-palette-meta">' + esc(item.meta) + '</span>' : '') +
+        '</button>';
+    }).join('');
+    input.setAttribute('aria-activedescendant', 'ws-palette-item-' + paletteActive);
+    const activeEl = list.children[paletteActive];
+    if (activeEl && typeof activeEl.scrollIntoView === 'function') {
+      activeEl.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  function movePaletteActive(delta) {
+    if (!paletteItems.length) return;
+    paletteActive = (paletteActive + delta + paletteItems.length) % paletteItems.length;
+    renderPaletteResults();
+  }
+
+  function openPalette() {
+    if (!rootEl() || dialogClose) return;
+    const backdrop = $('[data-testid="palette-backdrop"]');
+    const input = $('[data-testid="palette-input"]');
+    if (!backdrop || !input) return;
+    if (paletteOpen) {
+      input.focus();
+      return;
+    }
+    paletteOpen = true;
+    palettePreviousFocus = document.activeElement;
+    paletteActive = 0;
+    input.value = '';
+    input.setAttribute('aria-expanded', 'true');
+    backdrop.hidden = false;
+    renderPaletteResults();
+    input.focus();
+  }
+
+  function closePalette(opts) {
+    if (!paletteOpen) return;
+    const options = opts || {};
+    const backdrop = $('[data-testid="palette-backdrop"]');
+    const input = $('[data-testid="palette-input"]');
+    paletteOpen = false;
+    paletteItems = [];
+    paletteActive = 0;
+    if (backdrop) backdrop.hidden = true;
+    if (input) {
+      input.value = '';
+      input.setAttribute('aria-expanded', 'false');
+    }
+    const restore = options.restore === false ? null : palettePreviousFocus;
+    palettePreviousFocus = null;
+    if (restore && restore.isConnected && typeof restore.focus === 'function') {
+      try { restore.focus({ preventScroll: true }); } catch (e) { restore.focus(); }
+    }
+  }
+
+  function paletteWordTabKey(item) {
+    const canonical = 'vocab:' + item.section + ':' + item.test;
+    if (state.tabs.some(t => t.key === canonical)) return canonical;
+    const holder = state.tabs.find(tab => tab.type === 'vocab' &&
+      vocabBase(tabMeta(tab.key)).some(it => vocabKey(it) === item.wordKey));
+    return holder ? holder.key : canonical;
+  }
+
+  function openPaletteWord(item) {
+    const tabKey = paletteWordTabKey(item);
+    if (state.tabs.some(t => t.key === tabKey)) {
+      if (!activateTab(tabKey)) return;
+    } else if (!openTab(tabKey)) {
+      return;
+    }
+    const visible = getVocabItems(tabKey).some(it => vocabKey(it) === item.wordKey);
+    selectVocabWord(tabKey, item.wordKey, { clearFilters: !visible });
+    focusVocabDetail();
+  }
+
+  function runPaletteIndex(index) {
+    const item = paletteItems[index];
+    if (!item) return;
+    // Opening a word ends on the detail pane; restoring the opener (often the
+    // vocab search) would leave a stale filter visible after clearFilters.
+    closePalette(item.kind === 'word' ? { restore: false } : undefined);
+    if (item.kind === 'word') { openPaletteWord(item); return; }
+    if (item.kind === 'exam') { openReadingTest(item.testId); return; }
+    if (item.kind === 'tab') { activateTab(item.tabKey); return; }
+    if (item.kind === 'action' && typeof item.run === 'function') item.run();
+  }
+
+  function onPaletteKeyDown(e) {
+    if (!paletteOpen) return false;
+    const input = $('[data-testid="palette-input"]');
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation();
+      closePalette();
+      return true;
+    }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      movePaletteActive(e.key === 'ArrowDown' ? 1 : -1);
+      return true;
+    }
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      runPaletteIndex(paletteActive);
+      return true;
+    }
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      if (input) input.focus();
+      return true;
+    }
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'p' || e.key === 'P')) {
+      e.preventDefault();
+      if (input) input.focus();
+    }
+    return true;
+  }
+
   // ── router (Shared Contracts keys) ────────────────────────────────────
   function openTab(tab) {
     const normalized = normalizeTab(typeof tab === 'string' ? { key: tab } : tab);
@@ -7370,6 +7761,32 @@ const WS = (() => {
     if (guard && guard.finished) {
       const api = srs();
       if (api && api.snapshot()) api.closeSession();
+    }
+    // A running exam owns the clock/answers (spec §11). Closing its tab is a
+    // destructive action; result/review/quiz/flashcard/settings close freely.
+    const reading = readingStatus();
+    if (tab.type === 'exam' && reading && reading.testId === tab.params.testId && !options.force) {
+      if (reading.status === 'active') {
+        if (!closeGuardBusy) {
+          closeGuardBusy = true;
+          confirmDialog({
+            title: 'Bỏ bài thi đang làm?',
+            message: 'Đồng hồ và đáp án của bài thi hiện tại sẽ bị xoá.',
+            confirmLabel: 'Bỏ bài',
+            cancelLabel: 'Ở lại',
+            danger: true
+          }).then(ok => {
+            closeGuardBusy = false;
+            if (!ok) return;
+            const index = state.tabs.findIndex(t => t.key === key);
+            state.reading = null;
+            if (removeTab(key)) focusTabAt(index);
+          });
+        }
+        return false;
+      }
+      state.reading = null;
+      persist();
     }
     // Quiz/Flashcard close freely (ephemeral tabs); drop their in-memory game.
     if (tab.type === 'quiz') { quizDispose(); quiz = null; }
@@ -10367,6 +10784,22 @@ const WS = (() => {
     const target = e.target;
     if (!target || typeof target.closest !== 'function') return;
 
+    const paletteBackdrop = target.closest('[data-testid="palette-backdrop"]');
+    if (paletteBackdrop && paletteOpen) {
+      const paletteItem = target.closest('[data-testid="palette-item"]');
+      if (paletteItem) {
+        e.preventDefault();
+        runPaletteIndex(Number(paletteItem.dataset.paletteIndex));
+        return;
+      }
+      if (target === paletteBackdrop) {
+        e.preventDefault();
+        closePalette();
+        return;
+      }
+      return;
+    }
+
     const closeBtn = target.closest('[data-ws-close]');
     if (closeBtn) {
       e.preventDefault();
@@ -10522,6 +10955,14 @@ const WS = (() => {
   }
 
   function onDocKeyDown(e) {
+    if (onPaletteKeyDown(e)) return;
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'p' || e.key === 'P')) {
+      e.preventDefault();
+      if (!dialogClose) openPalette();
+      return;
+    }
+    // A modal owns the keyboard; never drive the hidden view behind it.
+    if (dialogClose) return;
     if (onReadingKeyDown(e)) return;
     if (onVocabKeyDown(e)) return;
     if (!(e.ctrlKey || e.metaKey) && !e.altKey) {
@@ -10584,6 +11025,13 @@ const WS = (() => {
     root.addEventListener('focusin', onRootFocusIn);
     root.addEventListener('change', onRootChange);
     document.addEventListener('keydown', onDocKeyDown);
+    const paletteInput = $('[data-testid="palette-input"]');
+    if (paletteInput) {
+      paletteInput.addEventListener('input', () => {
+        paletteActive = 0;
+        renderPaletteResults();
+      });
+    }
     window.addEventListener('online', checkHealth);
     window.addEventListener('offline', () => setSync('Offline · lưu trên máy này'));
     window.addEventListener('focus', paintNotifyStatus);
