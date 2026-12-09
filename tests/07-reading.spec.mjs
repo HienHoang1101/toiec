@@ -39,6 +39,22 @@ test('reading shows actionable error when backend is down', async ({ page }) => 
   await expect(page.getByTestId('reading-sidebar')).toContainText('run-server.bat');
 });
 
+test('opening another ready exam keeps one exam tab', async ({ page }) => {
+  await mockReading(page);
+  await gotoApp(page, { ws: true });
+  await page.getByTestId('activity-exam').click();
+  await page.getByTestId('reading-test').nth(0).click();
+  await expect(page.getByTestId('exam-ready')).toBeVisible();
+  await page.getByTestId('reading-test').nth(1).click();
+  await expect(page.getByTestId('exam-ready')).toBeVisible();
+  await expect(page.locator('[data-testid="tab"][data-key="exam:1"]')).toHaveCount(0);
+  await expect(page.locator('[data-testid="tab"][data-key="exam:2"]')).toHaveCount(1);
+  await expect.poll(() => page.evaluate(() => WS.state.reading.testId)).toBe(2);
+  await page.getByTestId('exam-start').click();
+  await expect(page.getByTestId('exam-view')).toBeVisible();
+  await expect(page.getByTestId('exam-timer')).toHaveText(/^7[45]:\d{2}$/);
+});
+
 test('timer keeps running when switching tabs', async ({ page }) => {
   await mockReading(page);
   await gotoApp(page, { ws: true });

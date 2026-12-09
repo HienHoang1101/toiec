@@ -8257,6 +8257,15 @@ const WS = (() => {
   }
 
   // ── Reading flow ──────────────────────────────────────────────────────
+  /** One exam tab at a time: a stale ready tab would make its start a silent no-op. */
+  function readingPruneOtherExamTabs(testId) {
+    const key = 'exam:' + testId;
+    const next = state.tabs.filter(t => t.type !== 'exam' || t.key === key);
+    if (next.length === state.tabs.length) return false;
+    state.tabs = next;
+    return true;
+  }
+
   function openReadingTest(rawId) {
     const testId = Number(rawId);
     if (!Number.isInteger(testId) || testId < 1 || testId > 10) return;
@@ -8282,6 +8291,7 @@ const WS = (() => {
     state.reading = { testId, status: 'ready', answers: {}, page: 1, zoom: 1 };
     readingTimeUpKey = '';
     const key = 'exam:' + testId;
+    readingPruneOtherExamTabs(testId);
     if (!state.tabs.some(t => t.key === key)) {
       const tab = normalizeTab({ key });
       if (tab) state.tabs.push(tab);
@@ -8306,7 +8316,12 @@ const WS = (() => {
     const testId = Number(tab.params.testId);
     if (!Number.isInteger(testId) || testId < 1 || testId > 10) return;
     const active = readingActive();
-    if (active && active.testId !== testId) return;
+    if (active && active.testId !== testId) {
+      // Defensive: a stale ready tab from an old persisted state must ask
+      // instead of silently ignoring the primary button.
+      openReadingTest(testId);
+      return;
+    }
     state.reading = {
       testId,
       status: 'active',
@@ -8567,12 +8582,18 @@ const WS = (() => {
     const reading = readingStatus();
     if (!reading) return;
     const key = 'exam:' + reading.testId;
+    const pruned = readingPruneOtherExamTabs(reading.testId);
     let added = false;
     if (!state.tabs.some(t => t.key === key)) {
       const tab = normalizeTab({ key });
       if (tab) { state.tabs.push(tab); added = true; }
     }
-    if (added) persist();
+    if (!state.tabs.some(t => t.key === state.activeKey)) {
+      state.activeKey = key;
+      state.activity = 'exam';
+      added = true;
+    }
+    if (pruned || added) persist();
     readingLoad();
   }
 
