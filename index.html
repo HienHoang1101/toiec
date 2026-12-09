@@ -3,880 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TOEIC Vol.5 – LC · RC · Bổ sung</title>
+    <title>TOEIC 2026 — Workspace</title>
     <meta name="description" content="Ôn tập từ vựng TOEIC ETS Vol.5 phần Listening, Reading và 30 chủ đề từ vựng thông dụng với flashcard, phiên âm, quiz và lịch ôn tự động" />
-    <meta name="theme-color" content="#F4EFE5" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='12' fill='%23F4EFE5'/%3E%3Ctext x='50' y='72' font-family='Georgia,serif' font-size='60' text-anchor='middle' fill='%231F5A45'%3ET%3C/text%3E%3C/svg%3E" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --bg: #080b14;
-        --surface: #0f1221;
-        --card: #141828;
-        --border: #1e2540;
-        --border2: #262d4a;
-        --accent: #4f8fff;
-        --accent2: #ff6b6b;
-        --accent3: #43e97b;
-        --gold: #ffc947;
-        --purple: #a78bfa;
-        --text: #dde3f8;
-        --muted: #7480a8;
-        --muted2: #8892b8;
-        --lc-color: #ff6b6b;
-        --rc-color: #4f8fff;
-      }
-      * { margin:0; padding:0; box-sizing:border-box; }
-      html { scroll-behavior:smooth; }
-      body {
-        background: var(--bg);
-        color: var(--text);
-        font-family: "Be Vietnam Pro","Manrope",sans-serif;
-        font-size: 15px;
-        line-height: 1.5;
-        min-height: 100vh;
-        overflow-x: hidden;
-      }
-      .glow-orb {
-        position: fixed;
-        border-radius: 50%;
-        filter: blur(120px);
-        pointer-events: none;
-        z-index: 0;
-        opacity: 0.18;
-      }
-      .glow-orb.a { width:600px; height:600px; background:#4f8fff; top:-200px; left:-200px; }
-      .glow-orb.b { width:500px; height:500px; background:#7c3aed; top:50%; right:-200px; }
-      body::after {
-        content:"";
-        position:fixed;
-        inset:0;
-        background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-        pointer-events:none;
-        z-index:0;
-      }
-      .app { position:relative; z-index:1; max-width:1200px; margin:0 auto; padding:0 16px 80px; }
-
-      /* HEADER */
-      header { text-align:center; padding:56px 0 40px; animation:fadeDown 0.7s ease both; }
-      .eyebrow {
-        display:inline-flex; align-items:center; gap:8px;
-        background:linear-gradient(135deg,#4f8fff18,#a78bfa18);
-        border:1px solid #4f8fff33;
-        color:var(--accent);
-        font-size:11px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase;
-        padding:6px 18px; border-radius:999px; margin-bottom:20px;
-      }
-      .eyebrow::before { content:"◆"; font-size:8px; }
-      h1 { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:clamp(32px,6vw,64px); font-weight:800; letter-spacing:-1px; line-height:1.1; }
-      h1 em { font-style:normal; background:linear-gradient(135deg,#4f8fff,#a78bfa); background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-      .tagline { margin-top:14px; color:var(--muted2); font-size:16px; }
-
-      /* GLOBAL STATS */
-      .global-stats { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:36px; animation:fadeDown 0.7s 0.1s ease both; }
-      .gstat { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px 24px; text-align:center; min-width:100px; }
-      .gstat-n { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:26px; font-weight:800; }
-      .gstat-n.blue { color:var(--accent); }
-      .gstat-n.gold { color:var(--gold); }
-      .gstat-n.green { color:var(--accent3); }
-      .gstat-n.red { color:var(--accent2); }
-      .gstat-n.purple { color:var(--purple); }
-      .gstat-l { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-top:2px; }
-
-      /* SECTION TOGGLE (LC/RC) */
-      .section-toggle { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:28px; animation:fadeDown 0.7s 0.12s ease both; }
-      .sec-btn {
-        padding:14px 32px; border-radius:14px; border:2px solid var(--border2);
-        background:var(--card); color:var(--muted); font-family:"Manrope","Be Vietnam Pro",sans-serif;
-        font-size:15px; font-weight:700; cursor:pointer; transition:all 0.25s;
-        display:flex; align-items:center; gap:10px;
-      }
-      .sec-btn:hover { border-color:var(--accent); color:var(--text); }
-      .sec-btn.active-lc { background:linear-gradient(135deg,#ff6b6b,#f59e0b); border-color:transparent; color:#fff; }
-      .sec-btn.active-rc { background:linear-gradient(135deg,#4f8fff,#7c3aed); border-color:transparent; color:#fff; }
-      .sec-btn.active-extra { background:linear-gradient(135deg,#a78bfa,#ec4899); border-color:transparent; color:#fff; }
-      .sec-btn .sec-icon { font-size:20px; }
-      .sec-btn .sec-count { font-size:11px; opacity:0.8; font-weight:400; font-family:"Be Vietnam Pro","Manrope",sans-serif; }
-
-      /* CONTROLS */
-      .controls { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:32px; animation:fadeDown 0.7s 0.15s ease both; }
-      .search-wrap { position:relative; flex:1; min-width:240px; max-width:380px; }
-      .search-wrap svg { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; }
-      input[type="text"] {
-        width:100%; background:var(--card); border:1px solid var(--border2); color:var(--text);
-        font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:14px;
-        padding:12px 14px 12px 42px; border-radius:12px; outline:none; transition:border-color 0.2s;
-      }
-      input[type="text"]:focus { border-color:var(--accent); }
-      input[type="text"]::placeholder { color:var(--muted); }
-      .btn-row { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
-      .chip {
-        background:var(--card); border:1px solid var(--border2); color:var(--muted);
-        font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:12px; font-weight:600;
-        padding:9px 16px; border-radius:999px; cursor:pointer; transition:all 0.18s; white-space:nowrap;
-      }
-      .chip:hover { border-color:var(--accent); color:var(--accent); }
-      .chip.on { background:var(--accent); border-color:var(--accent); color:#fff; }
-      .chip.gold-chip.on { background:var(--gold); border-color:var(--gold); color:#000; }
-      .quiz-chip { background:linear-gradient(135deg,#4f8fff,#7c3aed); border:none; color:#fff; font-weight:700; }
-      .quiz-chip:hover { opacity:0.85; color:#fff; }
-      .flash-chip { background:linear-gradient(135deg,#43e97b,#38f9d7); border:none; color:#000; font-weight:700; }
-      .flash-chip:hover { opacity:0.85; color:#000; }
-
-      /* TEST TABS */
-      .test-tabs { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin-bottom:28px; animation:fadeDown 0.7s 0.2s ease both; }
-      .test-tabs.extra-tabs { flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; padding-bottom:8px; scrollbar-width:thin; scrollbar-color:var(--border2) transparent; }
-      .test-tabs.extra-tabs::-webkit-scrollbar { height:6px; }
-      .test-tabs.extra-tabs::-webkit-scrollbar-thumb { background:var(--border2); border-radius:99px; }
-      .test-tabs.extra-tabs .ttab { flex:0 0 auto; }
-      .ttab {
-        background:var(--card); border:1px solid var(--border); color:var(--muted);
-        font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:13px; font-weight:700;
-        padding:10px 18px; border-radius:10px; cursor:pointer; transition:all 0.2s;
-      }
-      .ttab:hover { border-color:var(--border2); color:var(--text); }
-      .ttab.on { color:#fff; border-color:transparent; }
-
-      /* TABLE */
-      .table-section { animation:fadeUp 0.5s 0.25s ease both; }
-      .section-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; flex-wrap:wrap; gap:10px; }
-      .section-title { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:22px; font-weight:800; }
-      .section-title span { font-size:14px; color:var(--muted); font-weight:400; font-family:"Be Vietnam Pro","Manrope",sans-serif; margin-left:8px; }
-      .section-tools { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
-      .showing-info { color:var(--muted); font-size:13px; }
-      .study-now-btn { background:linear-gradient(135deg,#ffc947,#f59e0b); border:none; color:#1a1300; font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:12.5px; font-weight:800; padding:10px 16px; border-radius:999px; cursor:pointer; transition:transform 0.15s, box-shadow 0.2s; }
-      .study-now-btn:hover { transform:translateY(-1px); box-shadow:0 8px 24px #ffc94733; }
-      .pager { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin:0 0 28px; }
-      .pager-info { color:var(--muted); font-size:12px; }
-      .pager-btns { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
-      .pbtn { min-width:34px; height:34px; padding:0 10px; border-radius:9px; border:1px solid var(--border); background:var(--card); color:var(--muted2); cursor:pointer; font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:12px; font-weight:700; transition:all 0.15s; }
-      .pbtn:hover:not(:disabled) { border-color:var(--accent); color:var(--accent); }
-      .pbtn.on { background:var(--accent); border-color:var(--accent); color:#fff; }
-      .pbtn:disabled { opacity:0.35; cursor:default; }
-      .pager-dots { color:var(--muted); padding:0 3px; font-size:12px; }
-      .table-wrap { background:var(--card); border:1px solid var(--border); border-radius:20px; overflow:hidden; margin-bottom:20px; }
-      table { width:100%; border-collapse:collapse; }
-      thead tr { background:linear-gradient(90deg,#161c30,#141828); border-bottom:1px solid var(--border); }
-      th { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:10px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--muted); padding:16px 20px; text-align:left; }
-      th:first-child { width:50px; text-align:center; }
-      th:last-child { width:60px; text-align:center; }
-      tbody tr { border-bottom:1px solid var(--border); transition:background 0.15s; animation:rowIn 0.3s ease both; }
-      tbody tr:last-child { border-bottom:none; }
-      tbody tr:hover { background:#1a2038; }
-      td { padding:13px 20px; font-size:14px; vertical-align:middle; }
-      td:first-child { text-align:center; color:var(--muted); font-size:11px; font-family:"Manrope","Be Vietnam Pro",sans-serif; font-weight:700; }
-      td:last-child { text-align:center; }
-      .word { font-weight:700; font-size:15px; color:#fff; letter-spacing:0.2px; }
-      .phonetic { color:var(--purple); font-size:12px; font-style:italic; margin-left:6px; opacity:0.85; }
-      .meaning { color:var(--gold); font-weight:500; }
-      .ex-line { display:block; color:var(--muted2); font-size:12px; font-style:italic; margin-top:3px; line-height:1.45; }
-      .speak-btn {
-        background:#1a2038; border:1px solid var(--border2); color:var(--text);
-        font-size:12px; line-height:1; padding:6px 8px; border-radius:8px;
-        cursor:pointer; transition:all 0.18s;
-      }
-      .speak-btn:hover { border-color:var(--accent); color:var(--accent); }
-      .tag { display:inline-block; font-size:10px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; padding:3px 8px; border-radius:6px; border:1px solid; }
-      .tag.v { color:#4f8fff; border-color:#4f8fff33; background:#4f8fff0d; }
-      .tag.n { color:#43e97b; border-color:#43e97b33; background:#43e97b0d; }
-      .tag.adj { color:#ffc947; border-color:#ffc94733; background:#ffc9470d; }
-      .tag.adv { color:#ff6b6b; border-color:#ff6b6b33; background:#ff6b6b0d; }
-      .tag.ph { color:#a78bfa; border-color:#a78bfa33; background:#a78bfa0d; }
-      .star-btn { background:none; border:none; cursor:pointer; font-size:17px; padding:4px 6px; border-radius:6px; transition:transform 0.15s; color:var(--border2); }
-      .star-btn:hover { transform:scale(1.3); }
-      .star-btn.on { color:var(--gold); }
-      .no-results { text-align:center; padding:60px 20px; color:var(--muted); display:none; }
-      .no-results span { font-size:36px; display:block; margin-bottom:12px; }
-
-      /* QUIZ OVERLAY */
-      #quiz-overlay {
-        display:none; position:fixed; inset:0; background:#080b14ee;
-        backdrop-filter:blur(12px); z-index:200; align-items:center; justify-content:center;
-        animation:fadeIn 0.3s ease;
-      }
-      #quiz-overlay.show { display:flex; }
-      .qcard {
-        background:var(--card); border:1px solid var(--border2); border-radius:28px;
-        padding:48px 40px; max-width:520px; width:92%; text-align:center;
-        box-shadow:0 40px 120px #00000090; animation:scaleIn 0.35s ease;
-      }
-      .qprogress { font-size:11px; color:var(--muted); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:14px; }
-      .qbar { height:4px; background:var(--border); border-radius:99px; margin-bottom:28px; overflow:hidden; }
-      .qbar-fill { height:100%; background:linear-gradient(90deg,#4f8fff,#a78bfa); border-radius:99px; transition:width 0.4s ease; }
-      .qword { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:clamp(28px,5vw,42px); font-weight:800; color:#fff; margin-bottom:6px; word-break:break-word; }
-      .qhint { font-size:13px; color:var(--muted); margin-bottom:28px; }
-      .qopts { display:grid; gap:10px; }
-      .qopt {
-        background:#1a2038; border:1px solid var(--border2); color:var(--text);
-        font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:14px; font-weight:500;
-        padding:14px 18px; border-radius:12px; cursor:pointer; transition:all 0.18s; text-align:left;
-      }
-      .qopt:hover { background:#202840; border-color:var(--accent); }
-      .qopt.correct { background:#43e97b15; border-color:var(--accent3); color:var(--accent3); }
-      .qopt.wrong { background:#ff6b6b15; border-color:var(--accent2); color:var(--accent2); }
-      .result-score { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:72px; font-weight:800; color:var(--accent3); margin:10px 0; }
-      .qbtn-row { display:flex; gap:12px; justify-content:center; margin-top:20px; flex-wrap:wrap; }
-      .qbtn {
-        background:var(--border); border:none; color:var(--muted2);
-        font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:14px; font-weight:600;
-        padding:13px 26px; border-radius:12px; cursor:pointer; transition:all 0.18s;
-      }
-      .qbtn:hover { background:var(--accent); color:#fff; }
-      .qbtn.primary { background:linear-gradient(135deg,#4f8fff,#7c3aed); color:#fff; }
-
-      /* FLASHCARD OVERLAY */
-      #flash-overlay {
-        display:none; position:fixed; inset:0; background:#080b14ee;
-        backdrop-filter:blur(12px); z-index:200; align-items:center; justify-content:center;
-        animation:fadeIn 0.3s ease; flex-direction:column; gap:20px;
-      }
-      #flash-overlay.show { display:flex; }
-      .flash-progress { color:var(--muted); font-size:13px; letter-spacing:1px; }
-      .flashcard-container { perspective:800px; width:92%; max-width:480px; height:320px; cursor:pointer; }
-      .flashcard {
-        position:relative; width:100%; height:100%; transition:transform 0.6s;
-        transform-style:preserve-3d;
-      }
-      .flashcard.flipped { transform:rotateY(180deg); }
-      .flash-face {
-        position:absolute; inset:0; backface-visibility:hidden;
-        border-radius:28px; display:flex; flex-direction:column;
-        align-items:center; justify-content:center; padding:40px;
-        border:1px solid var(--border2); box-shadow:0 40px 120px #00000090;
-      }
-      .flash-front {
-        background:linear-gradient(145deg,#141828,#1a2040);
-      }
-      .flash-back {
-        background:linear-gradient(145deg,#1a1830,#201840);
-        transform:rotateY(180deg);
-      }
-      .flash-word { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:clamp(28px,6vw,48px); font-weight:800; color:#fff; margin-bottom:8px; }
-      .flash-ipa { color:var(--purple); font-size:16px; margin-bottom:12px; }
-      .flash-type { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:1.5px; }
-      .flash-meaning { font-size:24px; font-weight:600; color:var(--gold); margin-bottom:12px; }
-      .flash-test-info { font-size:12px; color:var(--muted); }
-      .flash-hint { color:var(--muted); font-size:12px; margin-top:8px; }
-      .flash-controls { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
-      .flash-btn {
-        background:var(--card); border:1px solid var(--border2); color:var(--text);
-        font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:14px; font-weight:600;
-        padding:12px 24px; border-radius:12px; cursor:pointer; transition:all 0.18s;
-      }
-      .flash-btn:hover { border-color:var(--accent); color:var(--accent); }
-      .flash-btn.primary { background:linear-gradient(135deg,#43e97b,#38f9d7); border:none; color:#000; }
-      .flash-btn.danger { background:linear-gradient(135deg,#ff6b6b,#f59e0b); border:none; color:#fff; }
-
-      /* DAILY DASHBOARD */
-      .dash { position:relative; display:flex; align-items:center; justify-content:space-between; gap:32px; background:linear-gradient(135deg,#121833,#141828 55%,#171b34); border:1px solid var(--border2); border-radius:24px; padding:28px 32px; margin-bottom:24px; overflow:hidden; animation:fadeUp 0.5s 0.05s ease both; }
-      .dash::before { content:""; position:absolute; inset:0; background:radial-gradient(600px 220px at 0% 0%,#4f8fff1f,transparent 70%), radial-gradient(420px 220px at 100% 100%,#a78bfa14,transparent 70%); pointer-events:none; }
-      .dash-info { position:relative; min-width:0; }
-      .dash-eyebrow { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
-      .dash-date { font-size:11px; letter-spacing:1.6px; text-transform:uppercase; color:var(--muted); font-weight:700; }
-      .dash-exam { font-size:11px; font-weight:700; color:var(--gold); background:#ffc94712; border:1px solid #ffc94733; padding:4px 10px; border-radius:999px; }
-      .dash-exam.urgent { color:#ff8f8f; background:#ff6b6b14; border-color:#ff6b6b40; }
-      .dash-title { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:clamp(22px,3vw,30px); font-weight:800; letter-spacing:-0.6px; }
-      .dash-sub { color:var(--muted2); font-size:13px; margin-top:6px; max-width:540px; }
-      .dash-numbers { display:flex; gap:26px; margin:18px 0 20px; flex-wrap:wrap; }
-      .dnum b { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:26px; line-height:1.05; display:block; }
-      .dnum:nth-child(1) b { color:var(--accent2); }
-      .dnum:nth-child(2) b { color:var(--accent); }
-      .dnum:nth-child(3) b { color:var(--accent3); }
-      .dnum span { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.8px; }
-      .dash-actions { display:flex; gap:9px; flex-wrap:wrap; }
-      .dash-foot { margin-top:16px; font-size:12px; color:var(--muted); }
-      .dash-foot b { color:var(--text); }
-      .btn-primary { background:linear-gradient(135deg,#4f8fff,#7c3aed); border:none; color:#fff; font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:14px; font-weight:700; padding:13px 22px; border-radius:12px; cursor:pointer; transition:transform 0.15s, box-shadow 0.2s; }
-      .btn-primary:hover { transform:translateY(-1px); box-shadow:0 10px 30px #4f8fff40; }
-      .btn-ghost { background:#1a2038; border:1px solid var(--border2); color:var(--text); font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:14px; font-weight:600; padding:12px 18px; border-radius:12px; cursor:pointer; transition:all 0.15s; }
-      .btn-ghost:hover { border-color:var(--accent); color:var(--accent); }
-      .ring-wrap { position:relative; width:158px; height:158px; flex-shrink:0; }
-      .ring { width:100%; height:100%; transform:rotate(-90deg); }
-      .ring-bg { fill:none; stroke:#1e2540; stroke-width:9; }
-      .ring-fill { fill:none; stroke:url(#ringGrad); stroke-width:9; stroke-linecap:round; stroke-dasharray:326.7; stroke-dashoffset:326.7; transition:stroke-dashoffset 0.6s ease; filter:drop-shadow(0 0 10px #43e97b55); }
-      .ring-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
-      .ring-center b { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:26px; font-weight:800; }
-      .ring-center span { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-top:2px; }
-      .notice { display:flex; align-items:center; gap:12px; background:linear-gradient(135deg,#ffc94710,#ff6b6b08); border:1px solid #ffc94733; border-radius:14px; padding:12px 16px; margin-bottom:18px; font-size:13px; color:var(--text); animation:fadeUp 0.4s ease both; flex-wrap:wrap; }
-      .notice b { color:var(--gold); }
-      .notice .btn-primary { margin-left:auto; padding:9px 16px; font-size:13px; }
-
-      /* SRS STATE */
-      .srs-state { font-size:10px; color:var(--muted); margin-left:8px; white-space:nowrap; }
-      .srs-state.new { color:var(--accent); }
-      .srs-state.due { color:var(--gold); }
-      .srs-state.ok { color:var(--accent3); }
-
-      /* STUDY OVERLAY */
-      .study-overlay { display:none; position:fixed; inset:0; z-index:300; background:#070a12f2; backdrop-filter:blur(12px); flex-direction:column; align-items:center; justify-content:center; padding:76px 18px 30px; }
-      .study-overlay.show { display:flex; animation:fadeIn 0.25s ease; }
-      .study-top { position:absolute; top:0; left:0; right:0; display:flex; align-items:center; gap:14px; padding:16px 20px; }
-      .icon-btn { width:40px; height:40px; border-radius:50%; background:#141828; border:1px solid var(--border2); color:var(--muted2); font-size:15px; cursor:pointer; transition:all 0.15s; flex-shrink:0; }
-      .icon-btn:hover { color:#fff; border-color:var(--accent2); }
-      .study-progress { flex:1; display:flex; align-items:center; gap:12px; min-width:0; }
-      .study-bar { flex:1; height:6px; border-radius:99px; background:#1a2038; overflow:hidden; }
-      .study-bar > div { height:100%; width:0; background:linear-gradient(90deg,#4f8fff,#a78bfa); border-radius:99px; transition:width 0.3s ease; }
-      .study-count { font-size:12px; color:var(--muted2); white-space:nowrap; font-variant-numeric:tabular-nums; }
-      .study-streak { font-size:12px; color:var(--gold); white-space:nowrap; font-weight:700; }
-      .study-card { width:min(640px,94vw); min-height:390px; background:linear-gradient(160deg,#141828,#191e38); border:1px solid var(--border2); border-radius:28px; padding:48px 36px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; position:relative; cursor:pointer; box-shadow:0 40px 120px #000000a0; animation:scaleIn 0.3s ease; }
-      .study-badge { position:absolute; top:18px; left:20px; font-size:10px; letter-spacing:1.3px; text-transform:uppercase; font-weight:700; padding:5px 11px; border-radius:999px; }
-      .badge-new { color:var(--accent); background:#4f8fff14; border:1px solid #4f8fff38; }
-      .badge-review { color:var(--gold); background:#ffc94714; border:1px solid #ffc94738; }
-      .study-word { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:clamp(34px,6vw,54px); font-weight:800; color:#fff; letter-spacing:-1px; word-break:break-word; line-height:1.1; }
-      .study-type { color:var(--muted); font-size:11px; letter-spacing:1.6px; text-transform:uppercase; margin-top:12px; }
-      .study-sound { margin-top:18px; width:44px; height:44px; border-radius:50%; background:#1a2038; border:1px solid var(--border2); color:var(--accent); font-size:17px; cursor:pointer; transition:all 0.15s; }
-      .study-sound:hover { border-color:var(--accent); transform:scale(1.08); }
-      .study-divider { width:56px; height:2px; background:var(--border2); margin:24px 0 20px; }
-      .study-meaning { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:clamp(22px,3.4vw,30px); font-weight:700; color:var(--gold); line-height:1.3; }
-      .study-ex { font-size:13px; color:var(--muted2); font-style:italic; margin-top:12px; line-height:1.55; max-width:470px; }
-      .study-hint { color:var(--muted); font-size:12px; margin-top:24px; }
-      .study-hint kbd { background:#1a2038; border:1px solid var(--border2); border-bottom-width:2px; border-radius:5px; padding:1px 6px; font-size:11px; color:var(--muted2); font-family:inherit; }
-      .study-bottom { margin-top:20px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center; min-height:58px; align-items:center; }
-      .rate-btn { border:none; color:#fff; font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:14px; font-weight:700; padding:13px 20px; border-radius:14px; cursor:pointer; min-width:112px; transition:transform 0.15s, filter 0.15s; }
-      .rate-btn:hover { transform:translateY(-2px); filter:brightness(1.08); }
-      .rate-again { background:linear-gradient(135deg,#ff6b6b,#e63946); }
-      .rate-hard { background:linear-gradient(135deg,#f59e0b,#f97316); }
-      .rate-good { background:linear-gradient(135deg,#4f8fff,#6366f1); }
-      .rate-easy { background:linear-gradient(135deg,#43e97b,#22c55e); color:#052e16; }
-      .rate-key { display:block; font-size:10px; opacity:0.7; font-weight:600; margin-top:2px; }
-      .summary-title { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:24px; font-weight:800; margin-top:10px; }
-      .summary-score { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:42px; font-weight:800; color:var(--accent3); margin:6px 0; }
-      .summary-grid { display:flex; gap:20px; flex-wrap:wrap; justify-content:center; margin:8px 0 4px; }
-      .summary-grid span { display:block; font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.8px; }
-      .summary-grid b { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:20px; }
-      .summary-word { font-size:12px; color:var(--muted); margin-top:14px; max-width:380px; line-height:1.6; }
-      .summary-word b { color:var(--text); }
-
-      /* SETTINGS */
-      .modal-overlay { display:none; position:fixed; inset:0; z-index:350; background:#070a12e6; backdrop-filter:blur(10px); align-items:center; justify-content:center; padding:18px; }
-      .modal-overlay.show { display:flex; animation:fadeIn 0.2s ease; }
-      .modal { width:min(470px,94vw); max-height:90vh; overflow:auto; background:var(--card); border:1px solid var(--border2); border-radius:22px; padding:26px; box-shadow:0 40px 120px #00000090; animation:scaleIn 0.28s ease; }
-      .modal h3 { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:19px; font-weight:800; margin-bottom:20px; }
-      .field { margin-bottom:16px; }
-      .field > label { display:block; font-size:11px; color:var(--muted2); letter-spacing:0.6px; text-transform:uppercase; font-weight:700; margin-bottom:7px; }
-      .field input[type="date"], .field input[type="time"], .field select { width:100%; background:#1a2038; border:1px solid var(--border2); color:var(--text); font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:14px; padding:11px 12px; border-radius:10px; outline:none; }
-      .field input:focus, .field select:focus { border-color:var(--accent); }
-      .remind-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-      .remind-row input[type="time"] { width:auto; flex:1; min-width:120px; }
-      .switch-row { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text); white-space:nowrap; }
-      .switch-row input { width:17px; height:17px; accent-color:var(--accent); }
-      .modal-hint { font-size:11px; color:var(--muted); line-height:1.5; margin-top:8px; }
-      .modal-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:20px; }
-      .mbtn { background:#1a2038; border:1px solid var(--border2); color:var(--text); font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:12.5px; font-weight:600; padding:10px 14px; border-radius:10px; cursor:pointer; transition:all 0.15s; }
-      .mbtn:hover { border-color:var(--accent); color:var(--accent); }
-      .mbtn.primary { background:linear-gradient(135deg,#4f8fff,#7c3aed); border:none; color:#fff; margin-left:auto; }
-      .mbtn.danger { color:#ff8f8f; border-color:#ff6b6b35; }
-      .mbtn.danger:hover { border-color:var(--accent2); color:var(--accent2); }
-
-      /* TOAST */
-      .toast-wrap { position:fixed; right:18px; bottom:18px; z-index:400; display:flex; flex-direction:column; gap:10px; pointer-events:none; }
-      .toast { background:#141828; border:1px solid var(--border2); border-left:3px solid var(--accent3); border-radius:12px; padding:12px 16px; color:var(--text); font-size:13px; box-shadow:0 14px 40px #00000080; max-width:340px; animation:fadeUp 0.25s ease; transition:opacity 0.3s, transform 0.3s; }
-
-      /* READING HUB */
-      .reading-hub { display:flex; align-items:center; justify-content:space-between; gap:24px; background:linear-gradient(135deg,#101a2e,#141828 55%,#1b1730); border:1px solid #2b3558; border-radius:22px; padding:24px 28px; margin-bottom:24px; position:relative; overflow:hidden; animation:fadeUp 0.5s 0.08s ease both; }
-      .reading-hub::before { content:""; position:absolute; inset:0; background:radial-gradient(500px 200px at 100% 0%,#43e97b14,transparent 70%); pointer-events:none; }
-      .reading-hub-info { position:relative; min-width:0; }
-      .reading-hub-eyebrow { font-size:10px; letter-spacing:2px; font-weight:700; color:var(--accent3); margin-bottom:8px; }
-      .reading-hub h2 { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:clamp(20px,2.4vw,26px); font-weight:800; }
-      .reading-hub p { color:var(--muted2); font-size:13px; margin-top:5px; }
-      .reading-hub-meta { color:var(--muted) !important; font-size:12px !important; margin-top:10px !important; }
-      .reading-open-btn { position:relative; flex-shrink:0; }
-
-      /* READING OVERLAY */
-      .reading-overlay { display:none; position:fixed; inset:0; z-index:500; background:#070a12; flex-direction:column; }
-      .reading-overlay.show { display:flex; animation:fadeIn 0.2s ease; }
-      .reading-topbar { height:64px; flex-shrink:0; display:flex; align-items:center; gap:14px; padding:0 18px; background:#0b0f1c; border-bottom:1px solid var(--border); }
-      .reading-title { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:16px; font-weight:800; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-      .reading-timer { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:18px; font-weight:800; color:var(--accent3); font-variant-numeric:tabular-nums; }
-      .reading-timer.warn { color:var(--accent2); animation:pulse 1s infinite; }
-      .reading-picker { flex:1; overflow:auto; padding:28px 20px 60px; width:100%; max-width:1120px; margin:0 auto; }
-      .reading-picker-head { margin-bottom:20px; }
-      .reading-picker-head h2 { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:clamp(22px,3vw,30px); font-weight:800; }
-      .reading-picker-head p { color:var(--muted2); font-size:13px; margin-top:6px; }
-      .test-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:12px; margin-bottom:30px; }
-      .test-card { background:var(--card); border:1px solid var(--border2); border-radius:16px; padding:16px 18px; cursor:pointer; transition:all 0.18s; }
-      .test-card:hover { border-color:var(--accent); transform:translateY(-2px); box-shadow:0 12px 30px #4f8fff18; }
-      .test-card .test-no { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:30px; font-weight:800; color:#fff; line-height:1; }
-      .test-card .test-sub { font-size:11px; color:var(--muted); margin-top:4px; }
-      .test-card .test-best { font-size:11px; color:var(--gold); margin-top:10px; }
-      .test-card .test-best.none { color:var(--muted); }
-      .reading-history { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:8px 16px; }
-      .reading-history h3 { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:14px; margin:10px 0; }
-      .history-row { display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid var(--border); font-size:12.5px; }
-      .history-row:first-of-type { border-top:none; }
-      .history-row b { font-family:"Manrope","Be Vietnam Pro",sans-serif; color:var(--accent3); }
-      .history-row .h-date { margin-left:auto; color:var(--muted); font-size:11px; }
-      .reading-error { background:#ff6b6b0a; border:1px solid #ff6b6b33; border-radius:14px; padding:18px; color:var(--text); font-size:13px; line-height:1.6; }
-      .reading-error code { background:#1a2038; padding:2px 6px; border-radius:5px; color:var(--gold); }
-
-      /* READING EXAM */
-      .reading-exam { flex:1; display:flex; min-height:0; }
-      .reading-viewer { flex:1; display:flex; flex-direction:column; min-width:0; background:#0a0d18; }
-      .viewer-toolbar { height:44px; flex-shrink:0; display:flex; align-items:center; gap:8px; padding:0 12px; border-bottom:1px solid var(--border); background:#0b0f1c; }
-      .icon-btn.small { width:32px; height:32px; font-size:14px; }
-      .page-label { font-size:11px; color:var(--muted2); font-variant-numeric:tabular-nums; }
-      .viewer-spacer { flex:1; }
-      .page-scroll { flex:1; overflow:auto; padding:16px; display:block; }
-      #reading-page-img { display:block; margin:0 auto; width:100%; max-width:none; height:auto; background:#fff; border-radius:4px; box-shadow:0 12px 40px #000000aa; opacity:0; transition:opacity 0.18s; }
-      #reading-page-img.loaded { opacity:1; }
-      .page-load-error { padding:70px 20px; text-align:center; color:var(--muted2); font-size:13px; line-height:1.8; }
-      .page-load-error code { background:#1a2038; padding:2px 6px; border-radius:5px; color:var(--gold); }
-      .reading-sheet { width:460px; flex-shrink:0; display:flex; flex-direction:column; background:#0b0f1c; border-left:1px solid var(--border); }
-      .sheet-head { height:44px; flex-shrink:0; display:flex; align-items:center; justify-content:space-between; padding:0 14px; border-bottom:1px solid var(--border); font-size:12px; font-weight:700; color:var(--muted2); }
-      .sheet-head span:last-child { color:var(--accent); }
-      .sheet-scroll { flex:1; overflow:auto; padding:10px; }
-      .sheet-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:start; }
-      .sheet-col { min-width:0; }
-      .part-block { border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-bottom:10px; }
-      .part-title { position:sticky; top:0; z-index:1; background:#11162a; padding:7px 8px; font-size:10px; font-weight:800; letter-spacing:0.8px; text-transform:uppercase; color:var(--muted2); display:flex; justify-content:space-between; }
-      .part-body { padding:5px; }
-      .ans-row { display:grid; grid-template-columns:26px repeat(4,1fr); gap:3px; margin-bottom:3px; }
-      .ans-no { font-size:10px; color:var(--muted); text-align:right; padding-top:9px; font-variant-numeric:tabular-nums; }
-      .ans-opt { height:30px; border-radius:5px; border:1px solid var(--border); background:#141828; color:var(--muted2); font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:10px; font-weight:700; cursor:pointer; padding:0; transition:all 0.12s; }
-      .ans-opt:hover { border-color:var(--accent); color:var(--accent); }
-      .ans-opt.on { background:var(--accent); border-color:var(--accent); color:#fff; }
-
-      /* READING RESULT */
-      .reading-result { flex:1; overflow:auto; padding:26px 20px 60px; }
-      .result-card { max-width:900px; margin:0 auto; background:var(--card); border:1px solid var(--border2); border-radius:22px; padding:26px; }
-      .result-head { display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin-bottom:18px; }
-      .result-score { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:64px; font-weight:800; line-height:1; color:var(--accent3); }
-      .result-score small { font-size:20px; color:var(--muted); font-weight:600; }
-      .result-meta h3 { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:20px; }
-      .result-meta p { color:var(--muted2); font-size:13px; margin-top:4px; }
-      .part-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:18px 0; }
-      .part-card { background:#141a2e; border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
-      .part-card span { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.8px; }
-      .part-card b { display:block; font-family:"Manrope","Be Vietnam Pro",sans-serif; font-size:20px; margin-top:3px; }
-      .wrong-list { margin-top:18px; max-height:340px; overflow:auto; border:1px solid var(--border); border-radius:12px; }
-      .wrong-row { display:grid; grid-template-columns:60px 1fr 1fr 1fr; gap:8px; padding:8px 12px; border-top:1px solid var(--border); font-size:12px; }
-      .wrong-row:first-child { border-top:none; }
-      .wrong-row.head { background:#11162a; color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:0.6px; }
-      .wrong-row .bad { color:var(--accent2); }
-      .wrong-row .good { color:var(--accent3); }
-      .result-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
-      .result-empty { color:var(--muted2); font-size:13px; margin-top:12px; }
-
-      @media (max-width:900px) {
-        .reading-hub { flex-direction:column; align-items:flex-start; }
-        .reading-open-btn { width:100%; }
-        .reading-exam { flex-direction:column; }
-        .reading-viewer { height:56%; }
-        .reading-sheet { width:100%; height:44%; border-left:none; border-top:1px solid var(--border); }
-        .reading-topbar { height:56px; padding:0 10px; gap:8px; }
-        .reading-title { font-size:13px; }
-        .reading-timer { font-size:15px; }
-        .reading-picker { padding:18px 14px 50px; }
-        .result-head { gap:12px; }
-        .result-score { font-size:48px; }
-        .part-grid { grid-template-columns:1fr; }
-        .wrong-row { grid-template-columns:44px 1fr 1fr 1fr; font-size:11px; }
-      }
-      @media (max-width:520px) {
-        .sheet-grid { grid-template-columns:1fr; }
-        .reading-viewer { height:50%; }
-        .reading-sheet { height:50%; }
-        .reading-title { display:none; }
-        .reading-timer { display:block; font-size:14px; }
-        .ans-opt { height:36px; font-size:11px; }
-        .ans-no { padding-top:11px; font-size:10px; }
-      }
-
-      /* ANIMATIONS */
-      @keyframes fadeDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:none; } }
-      @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } }
-      @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
-      @keyframes scaleIn { from { opacity:0; transform:scale(0.9); } to { opacity:1; transform:scale(1); } }
-      @keyframes rowIn { from { opacity:0; transform:translateX(-6px); } to { opacity:1; transform:none; } }
-      @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.55; } }
-
-      /* ACCESSIBILITY */
-      button:focus-visible, a:focus-visible, input:focus-visible,
-      select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
-        outline:2px solid var(--accent);
-        outline-offset:2px;
-      }
-
-      /* RESPONSIVE */
-      @media (max-width:820px) {
-        .dash { flex-direction:column; align-items:stretch; gap:22px; padding:24px; }
-        .ring-wrap { align-self:center; width:140px; height:140px; }
-        .study-card { min-height:360px; padding:44px 24px; }
-        .rate-btn { min-width:calc(50% - 6px); }
-      }
-      @media (max-width:600px) {
-        th:nth-child(4), td:nth-child(4) { display:none; }
-        .qcard { padding:32px 24px; }
-        .flashcard-container { height:260px; }
-        .flash-word { font-size:28px; }
-        .sec-btn { padding:10px 20px; font-size:13px; }
-        .dash-numbers { gap:18px; }
-        .study-top { padding:12px 14px; }
-        .study-streak { display:none; }
-        .study-overlay { padding-top:66px; }
-        .notice .btn-primary { margin-left:0; width:100%; }
-        .study-card { min-height:330px; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-          animation-duration:0.001ms !important;
-          animation-iteration-count:1 !important;
-          transition-duration:0.001ms !important;
-          scroll-behavior:auto !important;
-        }
-      }
-
-      /* ═══════════════════════════════════════════════
-         PAPER THEME · exam-paper / study-desk direction
-         ═══════════════════════════════════════════════ */
-      :root {
-        --bg:#F4EFE5; --surface:#ECE5D8; --card:#FFFDF8;
-        --border:#DCD3C3; --border2:#C9BEAA;
-        --text:#211C16; --muted:#6D6456; --muted2:#4E463C;
-        --accent:#1F5A45; --accent2:#A23B2A; --accent3:#2F6B4F;
-        --gold:#8A5A1B; --purple:#6B4E71;
-        --lc-color:#A23B2A; --rc-color:#1F5A45;
-        --fs-caption:11px; --fs-meta:12px; --fs-body:14px; --fs-emphasis:16px;
-        --fs-h3:20px; --fs-h2:26px; --fs-num:32px; --fs-display:56px;
-      }
-      body { background:var(--bg); color:var(--text); font-family:"Be Vietnam Pro","Manrope",sans-serif; }
-      body::after, .glow-orb { display:none !important; }
-      *, *::before, *::after { animation:none !important; }
-      ::selection { background:#CFE0D6; color:var(--text); }
-      .app { max-width:1180px; }
-
-      header { text-align:left; padding:40px 0 24px; border-bottom:1px solid var(--border); margin-bottom:24px; }
-      .eyebrow { background:none; border:none; padding:0; color:var(--muted); letter-spacing:1.3px; font-size:10px; }
-      .eyebrow::before { content:none; }
-      h1 { font-family:"Manrope","Be Vietnam Pro",sans-serif; font-weight:600; font-size:clamp(38px,6vw,60px); letter-spacing:-0.4px; line-height:1.04; }
-      h1 em { background:none; -webkit-text-fill-color:currentColor; color:var(--accent); font-style:normal; }
-      .tagline { color:var(--muted); font-size:14px; margin-top:10px; }
-
-      h2, h3, .dash-title, .section-title, .gstat-n, .dnum b, .ring-center b,
-      .study-word, .study-meaning, .summary-title, .summary-score, .qword, .flash-word,
-      .result-score, .modal h3, .reading-hub h2, .reading-picker-head h2,
-      .test-card .test-no, .reading-history h3, .result-meta h3, .part-card b,
-      .summary-grid b {
-        font-family:"Manrope","Be Vietnam Pro",sans-serif !important;
-        font-weight:600 !important;
-        letter-spacing:0 !important;
-      }
-      .reading-title { font-family:"Manrope","Be Vietnam Pro",sans-serif !important; font-weight:600 !important; letter-spacing:0 !important; font-size:18px; }
-      .sec-btn, .ttab, .pbtn, th, td:first-child, .reading-timer,
-      .history-row b, .ans-opt, .gstat-l, .dnum span, .ring-center span, .tag,
-      .qbtn, .flash-btn, .mbtn, .chip, .btn-primary, .btn-ghost,
-      .speak-btn, .star-btn, .icon-btn {
-        font-family:"Be Vietnam Pro","Manrope",sans-serif !important;
-      }
-
-      .global-stats { display:flex; gap:0; background:var(--card); border:1px solid var(--border); border-radius:8px; overflow:hidden; margin-bottom:24px; }
-      .gstat { flex:1; min-width:0; background:transparent; border:none; border-right:1px solid var(--border); border-radius:0; padding:14px 10px; }
-      .gstat:last-child { border-right:none; }
-      .gstat-n, .gstat-n.blue, .gstat-n.red, .gstat-n.gold, .gstat-n.green, .gstat-n.purple { color:var(--text); font-size:26px; }
-      .gstat-l { color:var(--muted); font-size:10px; letter-spacing:0.8px; }
-
-      .section-toggle { gap:0; border-bottom:1px solid var(--border); margin-bottom:24px; justify-content:flex-start; }
-      .sec-btn { background:transparent !important; border:none; border-bottom:2px solid transparent; border-radius:0; color:var(--muted); padding:12px 18px; gap:10px; }
-      .sec-btn:hover { color:var(--text); border-bottom-color:var(--border2); }
-      .sec-btn.active-lc, .sec-btn.active-rc, .sec-btn.active-extra { background:transparent !important; color:var(--text); border-bottom-color:var(--accent) !important; }
-      .sec-btn .sec-icon { width:30px; height:30px; flex-shrink:0; border:1px solid var(--border2); border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:11px; line-height:1; font-weight:600; letter-spacing:0; color:var(--muted2); font-family:"Be Vietnam Pro","Manrope",sans-serif; }
-      .sec-btn.active-lc .sec-icon, .sec-btn.active-rc .sec-icon, .sec-btn.active-extra .sec-icon { border-color:var(--accent); color:var(--accent); }
-      .sec-btn strong { font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:12px; letter-spacing:0.6px; }
-      .sec-count { font-size:10px; color:var(--muted); }
-
-      .search-wrap svg { color:var(--muted); }
-      input[type="text"] { background:var(--card); border:1px solid var(--border2); color:var(--text); border-radius:5px; min-height:44px; }
-      input[type="text"]::placeholder { color:var(--muted); }
-      input[type="text"]:focus { border-color:var(--accent); }
-      .chip { background:transparent; border:1px solid var(--border); color:var(--muted2); border-radius:4px; padding:12px 14px; min-height:44px; }
-      .chip:hover { border-color:var(--accent); color:var(--accent); }
-      .chip.on { background:var(--text); border-color:var(--text); color:var(--card); }
-      .chip.gold-chip.on { background:var(--gold); border-color:var(--gold); color:#fff; }
-      .quiz-chip { background:transparent; border:1px solid var(--accent); color:var(--accent); border-radius:4px; }
-      .quiz-chip:hover { background:var(--accent); color:#fff; }
-      .flash-chip { background:transparent; border:1px solid var(--border2); color:var(--text); border-radius:4px; }
-      .flash-chip:hover { background:var(--text); color:var(--card); }
-
-      .test-tabs { gap:2px; justify-content:flex-start; border-bottom:1px solid var(--border); margin-bottom:24px; padding-bottom:0; }
-      .test-tabs.extra-tabs { padding-bottom:6px; }
-      .ttab { background:transparent !important; border:none; border-bottom:2px solid transparent; border-radius:0; color:var(--muted); padding:12px 14px; min-height:44px; font-size:12px; font-weight:600; }
-      .ttab:hover { color:var(--text); }
-      .ttab.on { background:transparent !important; color:var(--text); border-bottom-color:var(--accent); }
-
-      .table-wrap { background:var(--card); border:1px solid var(--border); border-radius:8px; }
-      thead tr { background:#F1EADD; border-bottom:1px solid var(--border2); }
-      th { color:var(--muted); font-size:10px; letter-spacing:0.8px; padding:12px 16px; }
-      tbody tr { border-bottom:1px solid var(--border); animation:none; }
-      tbody tr:hover { background:#F8F3E8; }
-      td { padding:11px 16px; font-size:14px; }
-      td:first-child { color:var(--muted); font-size:11px; font-weight:600; }
-      .word { color:var(--text); font-size:15px; font-weight:600; }
-      .meaning { color:var(--accent); font-weight:500; }
-      .ex-line { color:var(--muted2); font-size:12px; }
-      .speak-btn { background:transparent; border:1px solid var(--border); color:var(--muted2); width:30px; height:30px; border-radius:50%; font-size:10px; }
-      .speak-btn:hover { background:#F1EADD; border-color:var(--accent); color:var(--accent); }
-      .star-btn { color:var(--muted); font-size:18px; }
-      .star-btn:hover { transform:none; color:var(--accent); }
-      .star-btn.on { color:var(--gold); }
-      .tag { border-radius:3px; font-size:10px; letter-spacing:0.4px; }
-      .tag.v { color:#2F5D8A; border-color:#2F5D8A66; background:#2F5D8A0D; }
-      .tag.n { color:#2F6B4F; border-color:#2F6B4F66; background:#2F6B4F0D; }
-      .tag.adj { color:#8A5A1B; border-color:#8A5A1B66; background:#8A5A1B0D; }
-      .tag.adv { color:#A23B2A; border-color:#A23B2A66; background:#A23B2A0D; }
-      .tag.ph { color:#6B4E71; border-color:#6B4E7166; background:#6B4E710D; }
-      .srs-state { font-size:11px; color:var(--muted); }
-      .srs-state.new { color:var(--accent); }
-      .srs-state.due { color:var(--accent2); }
-      .srs-state.ok { color:var(--accent3); }
-      .no-results { color:var(--muted); }
-
-      .pager { border-top:1px solid var(--border); padding-top:14px; }
-      .pager-info { color:var(--muted); }
-      .pbtn { background:transparent; border:1px solid var(--border); color:var(--muted2); border-radius:4px; cursor:pointer; min-width:38px; height:38px; }
-      .pbtn:hover:not(:disabled) { border-color:var(--accent); color:var(--accent); }
-      .pbtn.on { background:var(--text); border-color:var(--text); color:var(--card); }
-      .pbtn:disabled { opacity:0.35; }
-
-      .dash { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:24px 26px; box-shadow:none; }
-      .dash::before { display:none; }
-      .dash-title { font-size:30px; }
-      .dash-sub { color:var(--muted2); font-size:14px; }
-      .dash-date { color:var(--muted); }
-      .dash-exam { background:#F3EADB; border:1px solid var(--border); color:var(--gold); border-radius:4px; font-weight:600; }
-      .dash-numbers { gap:32px; }
-      .dnum b { font-size:30px; }
-      .dnum span { color:var(--muted); }
-      .dash-foot { color:var(--muted); }
-      .btn-primary { background:var(--accent); color:#FFFDF8; border-radius:4px; box-shadow:none; font-weight:600; min-height:44px; }
-      .btn-primary:hover { background:#174634; transform:none; box-shadow:none; }
-      .btn-ghost { background:transparent; border:1px solid var(--border2); color:var(--text); border-radius:4px; min-height:44px; }
-      .btn-ghost:hover { background:#F5EFE4; border-color:var(--accent); color:var(--accent); }
-      .study-now-btn { background:var(--text); color:var(--card); border-radius:4px; font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:12px; font-weight:600; padding:9px 14px; }
-      .study-now-btn:hover { background:var(--accent); color:#fff; transform:none; box-shadow:none; }
-      .ring-wrap { width:132px; height:132px; }
-      .ring-bg { stroke:var(--border); stroke-width:6; }
-      .ring-fill { stroke:var(--accent); stroke-width:6; filter:none; }
-      .ring-center b { font-size:26px; }
-      .ring-center span { color:var(--muted); }
-
-      .notice { background:#F8F2E7; border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:0; color:var(--text); }
-      .notice b { color:var(--text); }
-      .notice-link { margin-left:auto; background:none; border:none; color:var(--accent); font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:14px; font-weight:600; cursor:pointer; text-decoration:none; padding:8px 4px; min-height:44px; display:inline-flex; align-items:center; }
-
-      .reading-hub { background:var(--card); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:10px; padding:22px 26px; }
-      .reading-hub::before { display:none; }
-      .reading-hub-eyebrow { color:var(--accent); letter-spacing:1.4px; }
-      .reading-hub h2 { font-size:28px; }
-      .reading-hub p { color:var(--muted2); }
-      .reading-hub-meta { color:var(--muted) !important; }
-
-      .study-overlay, #quiz-overlay, #flash-overlay { background:#211C16EE; backdrop-filter:none; }
-      .icon-btn { background:transparent; border:1px solid var(--border2); color:var(--muted2); }
-      .icon-btn:hover { color:var(--accent); border-color:var(--accent); }
-      .study-card { background:var(--card); border:1px solid var(--border); border-radius:10px; box-shadow:0 20px 60px #211C1633; }
-      .study-badge.badge-new { color:var(--accent); background:#E7F0EA; border:1px solid #B9D3C4; }
-      .study-badge.badge-review { color:var(--gold); background:#F5EBDD; border:1px solid #DCC5A3; }
-      .study-word { color:var(--text); font-size:clamp(36px,6vw,56px); }
-      .study-type { color:var(--muted); }
-      .study-sound { background:transparent; border:1px solid var(--border2); color:var(--accent); }
-      .study-divider { background:var(--border); }
-      .study-meaning { color:var(--accent); }
-      .study-ex { color:var(--muted2); }
-      .study-hint { color:var(--muted); }
-      .study-hint kbd { background:#F1EADD; border-color:var(--border); color:var(--muted2); }
-      .study-bar { background:#D9D0C0; }
-      .study-bar > div { background:var(--accent); }
-      .study-count { color:#D8D0C3; }
-      .study-streak { color:#D9A75A; }
-      .study-bar { background:#4A4136; }
-      .study-bar > div { background:#7FB89A; }
-      .flash-progress { color:#D8D0C3; }
-      .rate-btn { border-radius:4px; }
-      .rate-again { background:var(--accent2); }
-      .rate-hard { background:var(--gold); }
-      .rate-good { background:var(--accent); }
-      .rate-easy { background:var(--accent3); color:#fff; }
-      .summary-title { font-size:26px; }
-      .summary-score { color:var(--accent); }
-      .summary-grid b { font-size:22px; }
-      .summary-word { color:var(--muted2); }
-
-      .modal-overlay { background:#211C16AA; backdrop-filter:none; }
-      .modal { background:var(--card); border:1px solid var(--border); border-radius:10px; box-shadow:0 20px 60px #211C1633; }
-      .modal h3 { font-size:22px; }
-      .field > label { color:var(--muted); }
-      .field input[type="date"], .field input[type="time"], .field select { background:#F8F3E9; border:1px solid var(--border2); color:var(--text); border-radius:5px; }
-      .modal-hint { color:var(--muted); }
-      .mbtn { background:transparent; border:1px solid var(--border2); color:var(--text); border-radius:4px; }
-      .mbtn:hover { border-color:var(--accent); color:var(--accent); }
-      .mbtn.primary { background:var(--accent); color:#fff; border:none; }
-      .mbtn.danger { color:var(--accent2); border-color:#D8B3AA; }
-
-      .toast { background:var(--card); border:1px solid var(--border); border-left:3px solid var(--accent); color:var(--text); box-shadow:0 8px 24px #211C1622; }
-
-      .qcard { background:var(--card); border:1px solid var(--border); border-radius:10px; box-shadow:0 20px 60px #211C1633; }
-      .qprogress, .qhint, .flash-progress, .flash-type, .flash-test-info, .flash-hint { color:var(--muted); }
-      .qbar { background:var(--border); }
-      .qbar-fill { background:var(--accent); }
-      .qword { color:var(--text); }
-      .qopt { background:#F8F3E9; border:1px solid var(--border); color:var(--text); border-radius:4px; }
-      .qopt:hover { background:#F1EADD; border-color:var(--accent); color:var(--text); }
-      .qopt.correct { background:#E7F0EA; border-color:var(--accent3); color:var(--accent3); }
-      .qopt.wrong { background:#FBF1EE; border-color:var(--accent2); color:var(--accent2); }
-      .qbtn { background:transparent; border:1px solid var(--border2); color:var(--text); border-radius:4px; }
-      .qbtn:hover { background:var(--text); color:var(--card); }
-      .qbtn.primary { background:var(--accent); color:#fff; border:none; }
-      .flash-face { border:1px solid var(--border); border-radius:10px; box-shadow:0 20px 60px #211C1633; }
-      .flash-front { background:var(--card); }
-      .flash-back { background:#F8F3E9; }
-      .flash-word { color:var(--text); }
-      .flash-ipa { color:var(--purple); }
-      .flash-meaning { color:var(--accent); }
-      .flash-btn { background:var(--card); border:1px solid var(--border2); color:var(--text); border-radius:4px; }
-      .flash-btn:hover { border-color:var(--accent); color:var(--accent); }
-      .flash-btn.primary { background:var(--accent3); color:#fff; border:none; }
-      .flash-btn.danger { background:var(--accent2); color:#fff; border:none; }
-      .study-overlay, #quiz-overlay, #flash-overlay { background:#211C16; }
-      .flash-progress { color:#D8D0C3; }
-
-      .reading-overlay { background:var(--bg); }
-      .reading-topbar { background:var(--card); border-bottom:1px solid var(--border); }
-      .reading-timer { color:var(--accent); font-size:17px; font-weight:600; }
-      .reading-timer.warn { color:var(--accent2); animation:none; }
-      .reading-picker-head h2 { font-size:30px; }
-      .reading-picker-head p { color:var(--muted2); }
-      .test-grid { grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); }
-      .test-card { background:var(--card); border:1px solid var(--border); border-radius:6px; }
-      .test-card:hover { border-color:var(--accent); transform:none; box-shadow:none; }
-      .test-card .test-no { color:var(--text); font-size:32px; }
-      .test-card .test-sub { color:var(--muted); }
-      .test-card .test-best { color:var(--gold); }
-      .reading-history { background:var(--card); border:1px solid var(--border); border-radius:8px; }
-      .reading-history h3 { font-size:16px; }
-      .history-row { border-top:1px solid var(--border); color:var(--muted2); }
-      .history-row b { color:var(--accent); }
-      .reading-error { background:#FBF1EE; border:1px solid #D8B3AA; color:var(--text); border-radius:6px; }
-      .reading-error code { background:#F1E7DA; color:var(--gold); }
-      .reading-exam { background:var(--bg); }
-      .reading-viewer, .page-scroll { background:#E8E0D2; }
-      .viewer-toolbar { background:var(--card); border-bottom:1px solid var(--border); }
-      .page-label { color:var(--muted); }
-      #reading-page-img { box-shadow:0 8px 24px #4E463C26; border:1px solid var(--border2); border-radius:2px; }
-      .page-load-error { color:var(--muted2); }
-      .reading-sheet { background:var(--card); border-left:1px solid var(--border); }
-      .sheet-head { background:var(--card); border-bottom:1px solid var(--border); color:var(--muted2); }
-      .sheet-head span:last-child { color:var(--accent); }
-      .part-block { border:1px solid var(--border); border-radius:4px; }
-      .part-title { background:#F1EADD; color:var(--muted2); }
-      .ans-no { color:var(--muted); }
-      .ans-opt { background:var(--card); border:1px solid var(--border); color:var(--muted2); border-radius:3px; }
-      .ans-opt:hover { border-color:var(--accent); color:var(--accent); }
-      .ans-opt.on { background:var(--accent); border-color:var(--accent); color:#FFFDF8; }
-      .result-card { background:var(--card); border:1px solid var(--border); border-radius:10px; }
-      .result-score { color:var(--accent); }
-      .result-score small { color:var(--muted); }
-      .result-meta h3 { font-size:22px; }
-      .part-card { background:#F8F2E7; border:1px solid var(--border); border-radius:6px; }
-      .part-card span { color:var(--muted); }
-      .part-card b { font-size:22px; }
-      .wrong-list { border:1px solid var(--border); border-radius:6px; }
-      .wrong-row { border-top:1px solid var(--border); }
-      .wrong-row.head { background:#F1EADD; color:var(--muted); }
-      .wrong-row .bad { color:var(--accent2); }
-      .wrong-row .good { color:var(--accent3); }
-      .result-empty { color:var(--muted2); }
-
-      @media (max-width:700px) {
-        .global-stats { display:grid; grid-template-columns:repeat(3,1fr); }
-        .gstat { border-right:1px solid var(--border); border-bottom:1px solid var(--border); }
-        .gstat:nth-child(3n) { border-right:none; }
-        .gstat:nth-child(n+4) { border-bottom:none; }
-        .section-toggle { flex-wrap:wrap; overflow:visible; }
-        .sec-btn { flex:0 0 auto; padding:10px 10px; }
-        .sec-btn .sec-count, .sec-btn .sec-icon { display:none; }
-        .speak-btn { width:36px; height:36px; }
-        .star-btn { padding:8px; }
-      }
-
-      /* TYPE SCALE · 8 bước */
-      .eyebrow, .gstat-l, .dnum span, .ring-center span, .sec-count, .dash-date,
-      .dash-exam, .tag, .srs-state, .ans-no, .rate-key, .part-card span, .qprogress,
-      .study-type, .reading-hub-eyebrow, .study-badge, .part-title, .wrong-row.head,
-      .field > label, .flash-type, .flash-test-info, .sec-icon, .summary-grid span, th {
-        font-size:var(--fs-caption) !important;
-      }
-      .dash-foot, .study-count, .study-streak, .flash-progress, .ex-line, .pager-info,
-      .showing-info, .section-title span, .test-sub, .test-best, .page-label, .history-row,
-      .qhint, .flash-hint, .summary-word, .result-meta p, .wrong-row, .modal-hint,
-      .study-hint, .pbtn, .ttab, .ans-opt, .speak-btn, .mbtn, .study-now-btn, .sheet-head,
-      .reading-hub-meta {
-        font-size:var(--fs-meta) !important;
-      }
-      body, .dash-sub, .tagline, .reading-hub p, .reading-picker-head p, .notice,
-      .notice-link, .practice-link, .chip, .btn-primary, .btn-ghost, .qopt, .qbtn,
-      .flash-btn, .rate-btn, .field input, td, .meaning, .result-empty, .reading-error,
-      .toast, .sec-btn, .sec-btn strong, .study-ex {
-        font-size:var(--fs-body) !important;
-      }
-      .word, .reading-title, .reading-history h3 {
-        font-size:var(--fs-emphasis) !important;
-      }
-      .modal h3, .result-meta h3, .part-card b, .summary-grid b, .reading-timer,
-      .star-btn, .result-score small {
-        font-size:var(--fs-h3) !important;
-      }
-      .dash-title, .section-title, .reading-hub h2, .reading-picker-head h2,
-      .gstat-n, .gstat-n.blue, .gstat-n.red, .gstat-n.gold, .gstat-n.green, .gstat-n.purple,
-      .dnum b, .ring-center b, .study-meaning, .summary-title, .flash-meaning {
-        font-size:var(--fs-h2) !important;
-      }
-      .test-card .test-no, .summary-score, .qword, .flash-word {
-        font-size:var(--fs-num) !important;
-      }
-      h1, .study-word { font-size:clamp(36px,6vw,var(--fs-display)) !important; }
-      .result-score { font-size:var(--fs-display) !important; }
-
-      /* Hành động luyện thêm — không dùng style filter/chip */
-      .practice-row { display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; margin-top:2px; }
-      .practice-label { font-size:11px; letter-spacing:0.8px; text-transform:uppercase; color:var(--muted); }
-      .practice-link { background:none; border:none; color:var(--accent); font-family:"Be Vietnam Pro","Manrope",sans-serif; font-size:14px; font-weight:600; cursor:pointer; padding:8px 0; min-height:44px; }
-      .practice-link:hover { color:var(--text); }
-
-      /* Trạng thái filter thống nhất: mọi chip active đều nền mực */
-      .chip.gold-chip.on { background:var(--text); border-color:var(--text); color:var(--card); }
-
-      /* Nút đóng trên overlay tối: tương phản đủ cao */
-      .study-overlay .icon-btn, #quiz-overlay .icon-btn, #flash-overlay .icon-btn {
-        color:#F4EFE5; border-color:#8A7E6C; background:transparent;
-      }
-      .study-overlay .icon-btn:hover, #quiz-overlay .icon-btn:hover, #flash-overlay .icon-btn:hover {
-        background:var(--accent3); color:#F4EFE5; border-color:var(--accent3);
-      }
-      .study-overlay :focus-visible, #quiz-overlay :focus-visible, #flash-overlay :focus-visible {
-        outline-color:#F4EFE5;
-      }
-
-      /* Không gạch chân link hành động */
-      .notice-link { text-decoration:none !important; }
-      .notice-link:hover { color:var(--text); }
-
-      @media (max-width:520px) {
-        .reading-timer { font-size:var(--fs-emphasis) !important; }
-      }
-
-      /* Phát âm: play / pause / resume */
-      .pron-bars { display:inline-flex; align-items:center; justify-content:center; gap:3px; }
-      .pron-bars i { display:block; width:3px; height:12px; background:currentColor; border-radius:1px; }
-      .study-sound .pron-bars i { width:4px; height:16px; }
-      .speak-btn.speaking, .study-sound.speaking { border-color:var(--accent3); color:var(--accent3); }
-      .speak-btn.paused, .study-sound.paused { border-color:var(--gold); color:var(--gold); }
-    </style>
+    <meta name="theme-color" content="#1e1e1e" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='12' fill='%231e1e1e'/%3E%3Ctext x='50' y='72' font-family='Segoe UI,system-ui,sans-serif' font-size='60' font-weight='600' text-anchor='middle' fill='%23cccccc'%3ET%3C/text%3E%3C/svg%3E" />
     <!--
-      WORKSPACE SHELL (Task 1) — every rule is scoped to body.ws-mode / #ws so
-      the legacy paper theme above keeps working until Task 12 removes it.
+      WORKSPACE SHELL — every rule is scoped to body.ws-mode / #ws. The legacy
+      paper theme was removed in Task 12; the workspace is now the only UI.
     -->
     <style id="ws-style">
       /* ── Tokens (spec §7.1) ───────────────────────────────────────────── */
@@ -944,10 +77,6 @@
       /* The reset above must not win over view-level spacing; keep class margins
          in the #ws scope so the reset's id specificity cannot override them. */
       #ws .ws-view-subtitle { margin: 0 0 16px; }
-      body.ws-mode::after,
-      body.ws-mode .glow-orb { display: none !important; }
-      body.ws-mode #legacy,
-      body.ws-mode #toast-wrap { display: none !important; }
       body.ws-mode ::selection { background: #264f78; color: #ffffff; }
 
       /* ── Frame ────────────────────────────────────────────────────────── */
@@ -1192,8 +321,7 @@
         color: var(--text-strong);
       }
       .ws-view-subtitle { margin: 0 0 16px; color: var(--muted); }
-      /* Legacy theme (removed in Task 12) forces h1/h2/th typography with
-         !important; keep workspace view titles stable until then. */
+      /* Keep workspace view titles independent of UA heading defaults. */
       #ws .ws-view-title,
       #ws .ws-section-title {
         font-family: "Segoe UI", system-ui, sans-serif !important;
@@ -1256,7 +384,7 @@
       .ws-table th:nth-child(2) { width: 16%; }
       .ws-table th:nth-child(3) { width: 22%; }
       .ws-table th:nth-child(4) { width: 28%; }
-      /* Reset legacy table skin (beige header/hover) until Task 12 removes it. */
+      /* Workspace table skin. */
       #ws .ws-table thead tr { background: transparent; border-bottom: 0; }
       #ws .ws-table tbody tr { border-bottom: 0; }
       #ws .ws-table tbody tr:hover { background: var(--list-hover); }
@@ -2447,277 +1575,7 @@
       }
     </style>
   </head>
-  <body>
-    <!-- Legacy app UI stays intact until Task 12; hidden only in workspace mode. -->
-    <div id="legacy" data-testid="legacy">
-    <div class="glow-orb a"></div>
-    <div class="glow-orb b"></div>
-
-    <div class="app">
-      <header>
-        <div class="eyebrow">ETS TOEIC Vol. 5 · LC & RC</div>
-        <h1><span id="hero-total">1600</span> từ vựng<br /><em>Listening · Reading · Bổ sung</em></h1>
-        <p class="tagline">Theo chủ đề · Flashcard · Phiên âm · Quiz · Lịch ôn tự động</p>
-      </header>
-
-      <!-- TODAY DASHBOARD -->
-      <div class="notice" id="notice" style="display:none"></div>
-      <section class="dash" id="dash">
-        <div class="dash-info">
-          <div class="dash-eyebrow">
-            <span class="dash-date" id="dash-date">Hôm nay</span>
-            <span class="dash-exam" id="dash-exam">Đang tính ngày thi</span>
-          </div>
-          <h2 class="dash-title" id="dash-title">Phiên học hôm nay</h2>
-          <p class="dash-sub" id="dash-sub">Đang tính lịch ôn…</p>
-          <div class="dash-numbers">
-            <div class="dnum"><b id="d-due">0</b><span>Đến hạn ôn</span></div>
-            <div class="dnum"><b id="d-new">0</b><span>Từ mới hôm nay</span></div>
-            <div class="dnum"><b id="d-done">0</b><span>Đã trả lời</span></div>
-          </div>
-          <div class="dash-actions">
-            <button class="btn-primary" id="dash-cta" onclick="SRS.startSession()">Bắt đầu phiên học</button>
-            <button class="btn-ghost" onclick="SRS.startTriage()">Sàng lọc nhanh</button>
-            <button class="btn-ghost" onclick="SRS.openSettings()">Cài đặt</button>
-          </div>
-          <div class="dash-foot">Chuỗi <b id="streak-n">0</b> ngày · Đã học <b id="learned-n">0</b>/<span id="total-n">1600</span> từ · Thuộc <b id="mastered-n">0</b></div>
-        </div>
-        <div class="ring-wrap">
-          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
-            <defs>
-              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#43e97b" />
-                <stop offset="100%" stop-color="#4f8fff" />
-              </linearGradient>
-            </defs>
-            <circle class="ring-bg" cx="60" cy="60" r="52" />
-            <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="52" />
-          </svg>
-          <div class="ring-center"><b id="ring-pct">0%</b><span>mục tiêu ngày</span></div>
-        </div>
-      </section>
-
-      <!-- READING EXAM HUB -->
-      <section class="reading-hub" id="reading-hub">
-        <div class="reading-hub-info">
-          <div class="reading-hub-eyebrow">TOEIC READING · PART 5–7</div>
-          <h2>Luyện đề Reading trên đề thật</h2>
-          <p>10 đề ETS 2026 · 100 câu · 75 phút · chấm điểm và lưu lịch sử</p>
-          <p class="reading-hub-meta" id="reading-hub-meta">Đang kiểm tra backend…</p>
-        </div>
-        <button class="btn-ghost reading-open-btn" onclick="READING.open()">Vào thi Reading</button>
-      </section>
-
-      <!-- GLOBAL STATS -->
-      <div class="global-stats">
-        <div class="gstat"><div class="gstat-n blue" id="g-total">1600</div><div class="gstat-l">Tổng từ</div></div>
-        <div class="gstat"><div class="gstat-n red" id="g-lc">800</div><div class="gstat-l">LC · Nghe</div></div>
-        <div class="gstat"><div class="gstat-n blue" id="g-rc">800</div><div class="gstat-l">RC · Đọc</div></div>
-        <div class="gstat"><div class="gstat-n purple" id="g-extra">0</div><div class="gstat-l">Bổ sung</div></div>
-        <div class="gstat"><div class="gstat-n gold" id="g-starred">0</div><div class="gstat-l">Đã đánh dấu</div></div>
-        <div class="gstat"><div class="gstat-n red" id="g-due">0</div><div class="gstat-l">Đến hạn ôn</div></div>
-      </div>
-
-      <!-- LC / RC TOGGLE -->
-      <div class="section-toggle">
-        <button class="sec-btn active-lc" id="btn-lc" onclick="setSection('lc')">
-          <span class="sec-icon">L</span>
-          <div><strong>Listening</strong><br><span class="sec-count">800 từ · Phần nghe</span></div>
-        </button>
-        <button class="sec-btn" id="btn-rc" onclick="setSection('rc')">
-          <span class="sec-icon">R</span>
-          <div><strong>Reading</strong><br><span class="sec-count">800 từ · Phần đọc</span></div>
-        </button>
-        <button class="sec-btn" id="btn-extra" onclick="setSection('extra')">
-          <span class="sec-icon">B</span>
-          <div><strong>Bổ sung</strong><br><span class="sec-count" id="extra-count">30 chủ đề · từ thông dụng</span></div>
-        </button>
-        <button class="sec-btn" id="btn-all" onclick="setSection('all')">
-          <span class="sec-icon">A</span>
-          <div><strong>Tất cả</strong><br><span class="sec-count" id="all-count">1600 từ</span></div>
-        </button>
-      </div>
-
-      <!-- CONTROLS -->
-      <div class="controls">
-        <div class="search-wrap">
-          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
-          </svg>
-          <input type="text" id="search" placeholder="Tìm từ tiếng Anh hoặc nghĩa tiếng Việt…" />
-        </div>
-        <div class="btn-row" id="type-chips">
-          <button class="chip on" data-type="all" onclick="setType('all',this)">Tất cả</button>
-          <button class="chip" data-type="v" onclick="setType('v',this)">Động từ</button>
-          <button class="chip" data-type="n" onclick="setType('n',this)">Danh từ</button>
-          <button class="chip" data-type="adj" onclick="setType('adj',this)">Tính từ</button>
-          <button class="chip" data-type="adv" onclick="setType('adv',this)">Trạng từ</button>
-          <button class="chip" data-type="ph" onclick="setType('ph',this)">Cụm từ</button>
-          <button class="chip gold-chip" data-type="starred" onclick="setType('starred',this)">Đã đánh dấu</button>
-          <button class="chip" data-type="due" onclick="setType('due',this)">Đến hạn</button>
-          <button class="chip" data-type="new" onclick="setType('new',this)">Chưa học</button>
-        </div>
-        <div class="practice-row" aria-label="Luyện thêm">
-          <span class="practice-label">Luyện thêm</span>
-          <button class="practice-link" onclick="startQuiz()">Quiz luyện tập →</button>
-          <button class="practice-link" onclick="startFlashcard()">Flashcard ôn tập →</button>
-        </div>
-      </div>
-
-      <!-- TEST TABS -->
-      <div class="test-tabs" id="test-tabs">
-        <button class="ttab on" data-test="0" onclick="setTest(0,this)" style="background:linear-gradient(135deg,#4f8fff,#7c3aed)">Tất cả</button>
-      </div>
-
-      <!-- TABLE -->
-      <div class="table-section">
-        <div class="section-header">
-          <div class="section-title" id="sec-title">Tất cả <span id="sec-sub">10 Tests · 1600 từ</span></div>
-          <div class="section-tools">
-            <button class="study-now-btn" id="study-section-btn" style="display:none" onclick="SRS.startCurrentSection()">Học chủ đề này</button>
-            <div class="showing-info" id="showing-info">Hiển thị 1600 từ</div>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr>
-              <th>#</th>
-              <th>Từ vựng</th>
-              <th>Nghĩa tiếng Việt</th>
-              <th>Loại từ</th>
-              <th>Lưu</th>
-            </tr></thead>
-            <tbody id="tbody"></tbody>
-          </table>
-          <div class="no-results" id="no-results">Không tìm thấy từ nào phù hợp</div>
-        </div>
-        <div class="pager" id="pager"></div>
-      </div>
-    </div>
-
-    <!-- STUDY SESSION -->
-    <div id="study-overlay" class="study-overlay" role="dialog" aria-modal="true" aria-label="Phiên học từ vựng">
-      <div class="study-top">
-        <button class="icon-btn" onclick="SRS.closeSession()" title="Đóng (Esc)">✕</button>
-        <div class="study-progress">
-          <div class="study-bar"><div id="study-bar-fill"></div></div>
-          <span class="study-count" id="study-count">0 / 0</span>
-        </div>
-        <div class="study-streak" id="study-streak">Chuỗi 0</div>
-      </div>
-      <div class="study-card" id="study-card" onclick="SRS.reveal()"></div>
-      <div class="study-bottom" id="study-bottom"></div>
-    </div>
-
-    <!-- SETTINGS -->
-    <div id="settings-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Cài đặt học tập">
-      <div class="modal">
-        <h3>Cài đặt học tập</h3>
-        <div class="field">
-          <label>Ngày thi TOEIC</label>
-          <input type="date" id="set-exam" />
-        </div>
-        <div class="field">
-          <label>Từ mới mỗi ngày (mục tiêu)</label>
-          <select id="set-new">
-            <option value="10">10 từ · nhẹ nhàng</option>
-            <option value="15">15 từ</option>
-            <option value="20">20 từ</option>
-            <option value="25">25 từ · khuyến nghị</option>
-            <option value="30">30 từ</option>
-            <option value="40">40 từ</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Thứ tự học từ mới</label>
-          <select id="set-order">
-            <option value="mix">Trộn đều bổ sung + LC/RC (khuyến nghị)</option>
-            <option value="extra">Từ vựng bổ sung trước</option>
-            <option value="core">Bộ LC/RC trước</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Nhắc học mỗi ngày</label>
-          <div class="remind-row">
-            <label class="switch-row"><input type="checkbox" id="set-remind" /> Bật nhắc học</label>
-            <input type="time" id="set-remind-time" />
-          </div>
-          <p class="modal-hint" id="notify-hint">Thông báo hệ thống cần trang chạy trên https hoặc localhost. Khi mở bằng file, trang vẫn nhắc bằng thông báo trong tab.</p>
-        </div>
-        <div class="modal-actions">
-          <button class="mbtn" onclick="SRS.exportProgress()">Xuất tiến độ</button>
-          <button class="mbtn" onclick="document.getElementById('import-file').click()">Nhập</button>
-          <input type="file" id="import-file" accept="application/json" style="display:none" />
-          <button class="mbtn danger" onclick="SRS.resetProgress()">Xoá</button>
-          <button class="mbtn primary" onclick="SRS.saveSettings()">Lưu</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- READING EXAM -->
-    <div id="reading-overlay" class="reading-overlay" role="dialog" aria-modal="true" aria-label="Thi Reading">
-      <div class="reading-topbar">
-        <button class="icon-btn" id="reading-close" title="Đóng">✕</button>
-        <div class="reading-title" id="reading-title">TOEIC Reading</div>
-        <div class="reading-timer" id="reading-timer">75:00</div>
-        <button class="btn-primary" id="reading-submit" style="display:none">Nộp bài</button>
-      </div>
-      <div id="reading-picker" class="reading-picker"></div>
-      <div id="reading-exam" class="reading-exam" style="display:none">
-        <div class="reading-viewer">
-          <div class="viewer-toolbar">
-            <button class="icon-btn small" id="reading-prev" title="Trang trước">‹</button>
-            <span class="page-label" id="reading-page-label">Trang 1 / 28</span>
-            <button class="icon-btn small" id="reading-next" title="Trang sau">›</button>
-            <span class="viewer-spacer"></span>
-            <button class="icon-btn small" id="reading-zoom-out" title="Thu nhỏ">−</button>
-            <span class="page-label" id="reading-zoom-label">100%</span>
-            <button class="icon-btn small" id="reading-zoom-in" title="Phóng to">+</button>
-          </div>
-          <div class="page-scroll" id="page-scroll">
-            <img id="reading-page-img" alt="Trang đề Reading" />
-            <div class="page-load-error" id="page-load-error" style="display:none">Không tải được trang đề.<br />Chạy <code>run-server.bat</code> và thử lại.</div>
-          </div>
-        </div>
-        <aside class="reading-sheet">
-          <div class="sheet-head">
-            <span>Phiếu trả lời</span>
-            <span id="reading-answered" aria-live="polite">0 / 100</span>
-          </div>
-          <div class="sheet-scroll" id="sheet-scroll">
-            <div class="sheet-grid">
-              <div class="sheet-col" id="sheet-col-1"></div>
-              <div class="sheet-col" id="sheet-col-2"></div>
-            </div>
-          </div>
-        </aside>
-      </div>
-      <div id="reading-result" class="reading-result" style="display:none"></div>
-    </div>
-
-    <!-- QUIZ -->
-    <div id="quiz-overlay" role="dialog" aria-modal="true" aria-label="Quiz từ vựng"><div class="qcard" id="qcard"></div></div>
-
-    <!-- FLASHCARD -->
-    <div id="flash-overlay" role="dialog" aria-modal="true" aria-label="Flashcard từ vựng">
-      <div class="flash-progress" id="flash-progress"></div>
-      <div class="flashcard-container" onclick="flipCard()">
-        <div class="flashcard" id="flashcard">
-          <div class="flash-face flash-front" id="flash-front"></div>
-          <div class="flash-face flash-back" id="flash-back"></div>
-        </div>
-      </div>
-      <div class="flash-controls">
-        <button class="flash-btn danger" onclick="flashMark('hard')">Khó</button>
-        <button class="flash-btn" onclick="flashMark('ok')">Tạm ổn</button>
-        <button class="flash-btn primary" onclick="flashMark('easy')">Dễ</button>
-      </div>
-      <div class="flash-controls" style="margin-top:-8px">
-        <button class="flash-btn" onclick="closeFlash()" style="font-size:12px;padding:8px 18px">Đóng</button>
-      </div>
-    </div>
-
-    </div><!-- /#legacy -->
+  <body class="ws-mode">
 
     <script>
 const BACKEND_BASE = location.protocol === 'file:' ? 'http://127.0.0.1:8123' : '';
@@ -5046,6 +3904,8 @@ function getPhonetic(word) {
 }
 
 function render(){
+  // The legacy table is gone; workspace views render from SRS snapshots.
+  if (document.body.classList.contains('ws-mode')) return;
   stopPron();
   const data = getFiltered();
   const tbody = document.getElementById('tbody');
@@ -5163,8 +4023,6 @@ function updateTitle(){
     : secName+' · TEST '+String(t).padStart(2,'0')+' <span id="sec-sub">'+perTest+' từ</span>';
 }
 
-document.getElementById('search').addEventListener('input', e => { state.q = e.target.value; page = 1; render(); });
-
 // ═══════════════════════════════════════════════
 //  STAR
 // ═══════════════════════════════════════════════
@@ -5232,7 +4090,6 @@ function showResult(){
 }
 
 function closeQuiz(){document.getElementById('quiz-overlay').classList.remove('show');}
-document.getElementById('quiz-overlay').addEventListener('click',e=>{if(e.target.id==='quiz-overlay')closeQuiz();});
 
 // ═══════════════════════════════════════════════
 //  FLASHCARD
@@ -5307,7 +4164,6 @@ function reviewHard(){
 }
 
 function closeFlash(){document.getElementById('flash-overlay').classList.remove('show');}
-document.getElementById('flash-overlay').addEventListener('click',e=>{if(e.target.id==='flash-overlay')closeFlash();});
 
 // ═══════════════════════════════════════════════
 //  UTILS
@@ -5590,6 +4446,7 @@ const SRS = (() => {
   function closeSession() {
     stopPron();
     session = null;
+    if (host === 'workspace') { emit(); return; }
     if (host === 'legacy') {
       document.getElementById('study-overlay').classList.remove('show');
       document.body.style.overflow = '';
@@ -5599,6 +4456,7 @@ const SRS = (() => {
     emit();
   }
   function renderCard() {
+    if (host === 'workspace') return;
     if (!session) return;
     stopPron();
     if (session.idx >= session.queue.length) return renderSummary();
@@ -5700,6 +4558,7 @@ const SRS = (() => {
     emit();
   }
   function renderSummary() {
+    if (host === 'workspace') return;
     const r = session.results;
     const total = r.again + r.hard + r.good + r.easy;
     const goodPct = total ? Math.round((r.good + r.easy) / total * 100) : 0;
@@ -5767,6 +4626,7 @@ const SRS = (() => {
     }, 750);
   }
   function renderTriageSummary() {
+    if (host === 'workspace') return;
     const know = session.triage.know, skip = session.triage.skip;
     document.getElementById('study-card').innerHTML = `
       
@@ -5992,6 +4852,7 @@ const SRS = (() => {
 
   // ── dashboard ────────────────────────────────
   function refreshDash() {
+    if (host === 'workspace') return;
     const d = daily();
     const due = dueCount();
     const unseen = unseenList().length;
@@ -6053,6 +4914,7 @@ const SRS = (() => {
     el.style.display = 'flex';
   }
   function paintStates() {
+    if (host === 'workspace') return;
     document.querySelectorAll('.srs-state').forEach(el => {
       const key = el.dataset.key;
       const it = byKey.get(key);
@@ -6067,6 +4929,7 @@ const SRS = (() => {
 
   // ── settings ─────────────────────────────────
   function openSettings() {
+    if (host === 'workspace') return;
     document.getElementById('set-exam').value = prefs.examDate || DEFAULTS.examDate;
     document.getElementById('set-new').value = String(prefs.newPerDay || 25);
     document.getElementById('set-order').value = prefs.newOrder || 'mix';
@@ -6083,6 +4946,7 @@ const SRS = (() => {
   }
   function closeSettings() { document.getElementById('settings-overlay').classList.remove('show'); }
   function saveSettings() {
+    if (host === 'workspace') return;
     const exam = document.getElementById('set-exam').value;
     if (exam) prefs.examDate = exam;
     prefs.newPerDay = Math.max(5, +document.getElementById('set-new').value || 25);
@@ -6246,363 +5110,14 @@ const SRS = (() => {
 // ═══════════════════════════════════════════════
 //  INIT
 // ═══════════════════════════════════════════════
-updateCorpusCounts();
+// The workspace is the only host from Task 12 on; telling SRS before boot keeps
+// the legacy dashboard code from touching the removed DOM during startup.
+SRS.setHost('workspace');
 SRS.boot();
-buildTabs();
-updateTitle();
-render();
-    </script>
-    <script>
-// ═══════════════════════════════════════════════
-//  READING EXAM MODULE
-// ═══════════════════════════════════════════════
-const READING = (() => {
-  const $ = id => document.getElementById(id);
-  let meta = null;
-  let attempts = [];
-  let exam = null;
-  let timer = null;
-  let submitting = false;
-
-  function apiUrl(path) { return (typeof BACKEND_BASE !== 'undefined' ? BACKEND_BASE : '') + path; }
-  async function api(path, options) {
-    const res = await fetch(apiUrl(path), options);
-    if (!res.ok) {
-      let detail = '';
-      try { const j = await res.json(); detail = j.detail || ''; } catch (e) {}
-      throw new Error(detail || ('HTTP ' + res.status));
-    }
-    return res.json();
-  }
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  }
-  function fmtClock(sec) {
-    sec = Math.max(0, Math.floor(sec || 0));
-    return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
-  }
-  function fmtDate(iso) {
-    try {
-      return new Date(iso).toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
-    } catch (e) { return iso; }
-  }
-
-  function open() {
-    $('reading-overlay').classList.add('show');
-    document.body.style.overflow = 'hidden';
-    $('reading-timer').textContent = fmtClock(meta ? meta.time_limit_sec : 4500);
-    $('reading-timer').classList.remove('warn');
-    $('reading-submit').style.display = 'none';
-    loadPicker();
-  }
-
-  function close() {
-    if (submitting) { alert('Đang chấm bài, vui lòng đợi…'); return; }
-    if (exam && !exam.submitted) {
-      if (!confirm('Bài thi chưa nộp. Thoát và bỏ bài làm?')) return;
-    }
-    stopTimer();
-    exam = null;
-    $('reading-overlay').classList.remove('show');
-    $('reading-page-img').removeAttribute('src');
-    document.body.style.overflow = '';
-    refreshHub();
-  }
-
-  async function loadPicker() {
-    $('reading-title').textContent = 'TOEIC Reading';
-    $('reading-timer').textContent = fmtClock(meta ? meta.time_limit_sec : 4500);
-    $('reading-timer').classList.remove('warn');
-    $('reading-submit').style.display = 'none';
-    $('reading-exam').style.display = 'none';
-    $('reading-result').style.display = 'none';
-    const picker = $('reading-picker');
-    picker.style.display = 'block';
-    picker.innerHTML = '<div class="reading-picker-head"><h2>Đang tải đề…</h2><p>Kết nối backend để lấy 10 đề Reading.</p></div>';
-    try {
-      if (!meta) meta = await api('/api/reading/meta');
-      attempts = (await api('/api/reading/attempts?limit=50')).attempts || [];
-      renderPicker();
-    } catch (e) {
-      picker.innerHTML = '<div class="reading-picker-head"><h2>Chưa kết nối được backend</h2></div>' +
-        '<div class="reading-error">Phần thi Reading cần server để phục vụ ảnh đề và chấm bài.<br>' +
-        'Chạy <code>run-server.bat</code> (hoặc <code>python server.py</code>), sau đó mở <code>http://127.0.0.1:8123</code>.<br>' +
-        'Chi tiết: ' + esc(e.message) + '</div>';
-    }
-  }
-
-  function renderPicker() {
-    const picker = $('reading-picker');
-    picker.style.display = 'block';
-    const cards = meta.tests.map(t => {
-      const forTest = attempts.filter(a => a.test === t.id);
-      const best = forTest.reduce((m, a) => Math.max(m, a.score), -1);
-      return '<div class="test-card" data-test="' + t.id + '" title="Bắt đầu ' + esc(t.title) + '">' +
-        '<div class="test-no">' + String(t.id).padStart(2, '0') + '</div>' +
-        '<div class="test-sub">100 câu · 75 phút<br>Part 5–7</div>' +
-        '<div class="test-best ' + (best < 0 ? 'none' : '') + '">' + (best < 0 ? 'Chưa làm' : 'Cao nhất ' + best + '/100') + '</div>' +
-        '</div>';
-    }).join('');
-    const hist = attempts.slice(0, 10).map(a =>
-      '<div class="history-row"><b>Test ' + String(a.test).padStart(2, '0') + '</b>' +
-      '<span>' + a.score + '/100</span>' +
-      '<span class="h-date">' + fmtDate(a.created_at) + '</span></div>'
-    ).join('');
-    picker.innerHTML =
-      '<div class="reading-picker-head"><h2>Chọn đề Reading</h2><p>Đề thật ETS 2026 · làm trên trang scan · trả lời 101–200 · hết 75 phút tự nộp.</p></div>' +
-      '<div class="test-grid">' + cards + '</div>' +
-      '<div class="reading-history"><h3>Lịch sử làm bài</h3>' + (hist || '<div class="result-empty">Chưa có lượt thi nào.</div>') + '</div>';
-    picker.querySelectorAll('.test-card').forEach(card => {
-      card.addEventListener('click', () => startTest(+card.dataset.test));
-    });
-  }
-
-  function startTest(testId) {
-    if (!meta) return;
-    const t = meta.tests.find(x => x.id === testId);
-    if (!t) return;
-    stopTimer();
-    exam = {
-      test: testId,
-      pages: t.pages,
-      answers: {},
-      page: 1,
-      zoom: 1,
-      start: Date.now(),
-      duration: meta.time_limit_sec,
-      submitted: false
-    };
-    $('reading-picker').style.display = 'none';
-    $('reading-result').style.display = 'none';
-    $('reading-exam').style.display = 'flex';
-    $('reading-title').textContent = 'Reading Test ' + String(testId).padStart(2, '0');
-    const btn = $('reading-submit');
-    btn.style.display = 'inline-flex';
-    btn.disabled = false;
-    btn.textContent = 'Nộp bài';
-    renderSheet();
-    setZoom(1);
-    loadPage(1);
-    updateAnswered();
-    startTimer();
-  }
-
-  function renderSheet() {
-    const parts = meta.parts;
-    $('sheet-col-1').innerHTML = parts.filter(p => p.id !== 'p7').map(partBlock).join('');
-    $('sheet-col-2').innerHTML = parts.filter(p => p.id === 'p7').map(partBlock).join('');
-  }
-
-  function partBlock(part) {
-    let rows = '';
-    for (let q = part.from; q <= part.to; q++) {
-      rows += '<div class="ans-row" data-q="' + q + '"><span class="ans-no">' + q + '</span>' +
-        ['A', 'B', 'C', 'D'].map(a => '<button class="ans-opt" type="button" data-q="' + q + '" data-a="' + a + '" aria-label="Câu ' + q + ' đáp án ' + a + '" aria-pressed="false">' + a + '</button>').join('') +
-        '</div>';
-    }
-    return '<div class="part-block"><div class="part-title"><span>' + part.name + '</span><span>' + part.from + '–' + part.to + '</span></div>' +
-      '<div class="part-body">' + rows + '</div></div>';
-  }
-
-  function onSheetClick(e) {
-    const btn = e.target.closest('.ans-opt');
-    if (!btn || !exam || exam.submitted) return;
-    const q = +btn.dataset.q, a = btn.dataset.a;
-    if (exam.answers[q] === a) delete exam.answers[q];
-    else exam.answers[q] = a;
-    document.querySelectorAll('.ans-opt[data-q="' + q + '"]').forEach(b => {
-      const on = exam.answers[q] === b.dataset.a;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    updateAnswered();
-  }
-
-  function updateAnswered() {
-    const n = exam ? Object.keys(exam.answers).length : 0;
-    $('reading-answered').textContent = n + ' / 100';
-  }
-
-  function loadPage(n) {
-    if (!exam) return;
-    exam.page = Math.max(1, Math.min(exam.pages, n));
-    const img = $('reading-page-img');
-    const err = $('page-load-error');
-    img.classList.remove('loaded');
-    img.style.display = 'block';
-    err.style.display = 'none';
-    img.onload = () => {
-      img.classList.add('loaded');
-      err.style.display = 'none';
-    };
-    img.onerror = () => {
-      img.classList.remove('loaded');
-      img.style.display = 'none';
-      err.style.display = 'block';
-    };
-    img.alt = 'Trang ' + exam.page + ' đề Reading Test ' + exam.test;
-    img.src = apiUrl('/api/reading/page/' + exam.test + '/' + exam.page);
-    $('reading-page-label').textContent = 'Trang ' + exam.page + ' / ' + exam.pages;
-    $('reading-prev').disabled = exam.page <= 1;
-    $('reading-next').disabled = exam.page >= exam.pages;
-    $('page-scroll').scrollTop = 0;
-    $('page-scroll').scrollLeft = 0;
-    if (exam.page < exam.pages) {
-      const pre = new Image();
-      pre.src = apiUrl('/api/reading/page/' + exam.test + '/' + (exam.page + 1));
-    }
-  }
-
-  function setZoom(z) {
-    if (!exam) return;
-    exam.zoom = Math.max(0.6, Math.min(2.2, Math.round(z * 10) / 10));
-    $('reading-zoom-label').textContent = Math.round(exam.zoom * 100) + '%';
-    $('reading-page-img').style.width = (exam.zoom * 100) + '%';
-  }
-
-  function startTimer() {
-    stopTimer();
-    const tick = () => {
-      if (!exam || exam.submitted) return;
-      const left = Math.max(0, exam.duration - Math.floor((Date.now() - exam.start) / 1000));
-      const el = $('reading-timer');
-      el.textContent = fmtClock(left);
-      el.classList.toggle('warn', left <= 300);
-      if (left <= 0) {
-        stopTimer();
-        submit(true);
-      }
-    };
-    tick();
-    timer = setInterval(tick, 1000);
-  }
-
-  function stopTimer() {
-    if (timer) { clearInterval(timer); timer = null; }
-  }
-
-  async function submit(auto) {
-    if (!exam || submitting || exam.submitted) return;
-    const answered = Object.keys(exam.answers).length;
-    if (!auto && answered < 100 && !confirm('Bạn còn ' + (100 - answered) + ' câu chưa trả lời. Nộp bài ngay?')) return;
-    submitting = true;
-    stopTimer();
-    const btn = $('reading-submit');
-    btn.disabled = true;
-    btn.textContent = 'Đang chấm…';
-    const duration = Math.min(exam.duration, Math.floor((Date.now() - exam.start) / 1000));
-    try {
-      const res = await api('/api/reading/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ test: exam.test, answers: exam.answers, duration_sec: duration })
-      });
-      if (!exam) return;
-      exam.submitted = true;
-      attempts.unshift({
-        id: res.attempt_id, test: res.test, score: res.score, total: res.total,
-        parts: res.parts, duration_sec: res.duration_sec, created_at: res.created_at
-      });
-      submitting = false;
-      showResult(res);
-      refreshHub();
-    } catch (e) {
-      submitting = false;
-      btn.disabled = false;
-      btn.textContent = 'Nộp bài';
-      alert('Chấm bài thất bại: ' + e.message + '\nKiểm tra server rồi thử lại.');
-      if (exam && !exam.submitted) {
-        const left = exam.duration - Math.floor((Date.now() - exam.start) / 1000);
-        if (left > 0) startTimer();
-      }
-    }
-  }
-
-  function showResult(res) {
-    $('reading-exam').style.display = 'none';
-    $('reading-picker').style.display = 'none';
-    $('reading-submit').style.display = 'none';
-    $('reading-timer').textContent = fmtClock(res.duration_sec || 0);
-    $('reading-timer').classList.remove('warn');
-    $('reading-title').textContent = 'Kết quả Test ' + String(res.test).padStart(2, '0');
-    const partHtml = meta.parts.map(p => {
-      const x = (res.parts && res.parts[p.id]) || { score: 0, total: 0 };
-      const pct = x.total ? Math.round(x.score / x.total * 100) : 0;
-      return '<div class="part-card"><span>' + (x.name || p.name) + '</span><b>' + x.score + '/' + x.total + '</b><span>' + pct + '%</span></div>';
-    }).join('');
-    const wrong = res.wrong || [];
-    const wrongHtml = wrong.length
-      ? '<div class="wrong-list"><div class="wrong-row head"><span>Câu</span><span>Bạn chọn</span><span>Đáp án</span><span>Ghi chú</span></div>' +
-        wrong.map(w => '<div class="wrong-row"><span>' + w.q + '</span><span class="bad">' + (w.your || '—') + '</span><span class="good">' + (w.correct || '—') + '</span><span>' + (w.your ? 'Sai' : 'Chưa làm') + '</span></div>').join('') +
-        '</div>'
-      : '<div class="result-empty">Không có câu sai. Tuyệt vời!</div>';
-    const el = $('reading-result');
-    el.style.display = 'block';
-    el.innerHTML = '<div class="result-card">' +
-      '<div class="result-head"><div class="result-score">' + res.score + '<small>/100</small></div>' +
-      '<div class="result-meta"><h3>' + (res.score >= 80 ? 'Rất tốt' : res.score >= 60 ? 'Khá ổn' : 'Cần ôn thêm') + '</h3>' +
-      '<p>Thời gian: ' + fmtClock(res.duration_sec) + ' · ' + wrong.length + ' câu sai · ' + (res.unanswered ? res.unanswered.length : 0) + ' câu bỏ trống</p></div></div>' +
-      '<div class="part-grid">' + partHtml + '</div>' + wrongHtml +
-      '<div class="result-actions">' +
-      '<button class="btn-primary" onclick="READING.startTest(' + res.test + ')">Làm lại đề này</button>' +
-      '<button class="btn-ghost" onclick="READING.picker()">Chọn đề khác</button>' +
-      '<button class="btn-ghost" onclick="READING.close()">Đóng</button>' +
-      '</div></div>';
-    el.scrollTop = 0;
-  }
-
-  function picker() {
-    stopTimer();
-    exam = null;
-    loadPicker();
-  }
-
-  async function refreshHub() {
-    const el = $('reading-hub-meta');
-    if (!el) return;
-    try {
-      const data = await api('/api/reading/attempts?limit=50');
-      const ats = data.attempts || [];
-      if (!ats.length) {
-        el.textContent = 'Chưa có lượt thi nào. Bắt đầu với Test 01 — 75 phút cho 100 câu.';
-        return;
-      }
-      const last = ats[0];
-      const best = ats.reduce((m, a) => Math.max(m, a.score), 0);
-      el.textContent = 'Lần gần nhất: Test ' + String(last.test).padStart(2, '0') + ' · ' + last.score + '/100 · ' +
-        fmtDate(last.created_at) + ' · Cao nhất ' + best + '/100';
-    } catch (e) {
-      el.textContent = 'Chạy run-server.bat để mở phần thi Reading và lưu lịch sử.';
-    }
-  }
-
-  function init() {
-    $('reading-close').addEventListener('click', close);
-    $('reading-submit').addEventListener('click', () => submit(false));
-    $('reading-prev').addEventListener('click', () => { if (exam) loadPage(exam.page - 1); });
-    $('reading-next').addEventListener('click', () => { if (exam) loadPage(exam.page + 1); });
-    $('reading-zoom-in').addEventListener('click', () => { if (exam) setZoom(exam.zoom + 0.2); });
-    $('reading-zoom-out').addEventListener('click', () => { if (exam) setZoom(exam.zoom - 0.2); });
-    $('sheet-scroll').addEventListener('click', onSheetClick);
-    document.addEventListener('keydown', e => {
-      if (!$('reading-overlay').classList.contains('show')) return;
-      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
-      if (!exam || exam.submitted) return;
-      if (e.key === 'ArrowLeft') { e.preventDefault(); loadPage(exam.page - 1); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); loadPage(exam.page + 1); }
-    });
-    refreshHub();
-  }
-
-  return { open, close, startTest, picker, submit, refreshHub, init };
-})();
-
-READING.init();
-
     </script>
 
     <!-- ══════════════════════════════════════════════════════════════════
-         WORKSPACE SHELL (Task 1) — static frame, shown only with ?ws=1
+         WORKSPACE SHELL — the app's only UI (default since Task 12)
          ══════════════════════════════════════════════════════════════════ -->
     <div id="ws" data-testid="ws" aria-label="TOEIC-2026 workspace">
       <div class="ws-narrow-banner" data-testid="narrow-banner" role="note" aria-label="Thông báo màn hình hẹp">
@@ -6720,12 +5235,8 @@ READING.init();
 
     <script id="ws-app">
 // ═══════════════════════════════════════════════
-//  WORKSPACE SHELL (Task 1) — enabled by ?ws=1
-//  The legacy app above keeps running untouched; CSS hides its UI.
+//  WORKSPACE SHELL — the app's only UI (default since Task 12)
 // ═══════════════════════════════════════════════
-const wsMode = new URLSearchParams(location.search).has('ws');
-document.body.classList.toggle('ws-mode', wsMode);
-
 const WS = (() => {
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
@@ -11283,7 +9794,7 @@ const WS = (() => {
 })();
 
 window.WS = WS;
-if (wsMode) WS.init();
+WS.init();
     </script>
   </body>
 </html>
