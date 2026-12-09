@@ -7401,7 +7401,11 @@ const WS = (() => {
     if (selected && keys.indexOf(selected) < 0) selected = null;
     if (!selected && keys.length) selected = keys[0];
     const selectionChanged = selected !== s.selectedKey;
-    if (selectionChanged) saveVocabState(tab.key, { ...s, selectedKey: selected });
+    if (selectionChanged) {
+      saveVocabState(tab.key, { ...s, selectedKey: selected });
+      // Any real selection change reopens a pane the close button emptied.
+      detailClosed[tab.key] = false;
+    }
     const count = $('[data-testid="vocab-count"]', view);
     if (count) {
       const total = vocabBase(tabMeta(tab.key)).length;
@@ -7793,6 +7797,9 @@ const WS = (() => {
     let s = vocabStateFor(tabKey);
     if (opts && opts.clearFilters) s = { ...s, query: '', type: 'all', status: 'all' };
     saveVocabState(tabKey, { ...s, selectedKey: wordKey });
+    // An explicit palette/selection entry point must not leave a closed pane
+    // empty, even when it re-selects the current word.
+    detailClosed[tabKey] = false;
     if (state.activeKey === tabKey) {
       const tab = activeVocabTab();
       if (tab) paintVocab(tab, { reveal: true });

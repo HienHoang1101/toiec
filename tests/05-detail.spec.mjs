@@ -20,12 +20,41 @@ test('closing the detail pane clears it', async ({ page }) => {
   await gotoApp(page, { ws: true, seed: { 'toeic2026.srs.v1': { v:1, words:{ 'lc-1-0': dueRecord() }, meta:{} } }});
   await page.getByTestId('activity-vocab').click();
   await page.getByTestId('tree-test-lc-1').click();
+  const row = page.getByTestId('vocab-row').filter({ hasText: 'carry' });
+  await row.click();
+  await expect(page.getByTestId('detail-word')).toHaveText('carry');
+  await page.getByTestId('detail-close').click();
+  await expect(page.getByTestId('detail-empty')).toBeVisible();
+  await expect(row).toHaveAttribute('aria-selected', 'true');
+  await expect.poll(() => page.evaluate(() => WS.state.vocab['vocab:lc:1'].selectedKey)).toBe('lc-1-0');
+  await row.click();
+  await expect(page.getByTestId('detail-word')).toHaveText('carry');
+});
+
+test('filtering out the selected word reopens the detail pane', async ({ page }) => {
+  await gotoApp(page, { ws: true });
+  await page.getByTestId('activity-vocab').click();
+  await page.getByTestId('tree-test-lc-1').click();
   await page.getByTestId('vocab-row').filter({ hasText: 'carry' }).click();
   await expect(page.getByTestId('detail-word')).toHaveText('carry');
   await page.getByTestId('detail-close').click();
   await expect(page.getByTestId('detail-empty')).toBeVisible();
+  await page.getByTestId('vocab-search').fill('beverage');
+  await expect(page.getByTestId('vocab-row')).toHaveCount(1);
+  await expect(page.getByTestId('vocab-row')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByTestId('detail-word')).toHaveText('beverage');
+});
+
+test('palette-style selection reopens the detail pane', async ({ page }) => {
+  await gotoApp(page, { ws: true });
+  await page.getByTestId('activity-vocab').click();
+  await page.getByTestId('tree-test-lc-1').click();
   await page.getByTestId('vocab-row').filter({ hasText: 'carry' }).click();
-  await expect(page.getByTestId('detail-word')).toHaveText('carry');
+  await page.getByTestId('detail-close').click();
+  await expect(page.getByTestId('detail-empty')).toBeVisible();
+  await page.evaluate(() => WS.selectVocabWord('vocab:lc:1', 'lc-1-3'));
+  await expect(page.getByTestId('detail-word')).toHaveText('beverage');
+  await expect(page.locator('[data-testid="vocab-row"][data-key="lc-1-3"]')).toHaveAttribute('aria-selected', 'true');
 });
 
 test('detail star syncs the list row', async ({ page }) => {
@@ -37,4 +66,6 @@ test('detail star syncs the list row', async ({ page }) => {
   await page.getByTestId('detail-star').click();
   await expect(page.getByTestId('detail-star')).toHaveAttribute('aria-pressed', 'true');
   await expect(row.getByTestId('vocab-star')).toHaveAttribute('aria-pressed', 'true');
+  await row.getByTestId('vocab-star').click();
+  await expect(page.getByTestId('detail-star')).toHaveAttribute('aria-pressed', 'false');
 });
