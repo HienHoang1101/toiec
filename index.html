@@ -7,10 +7,7 @@
     <meta name="description" content="Ôn tập từ vựng TOEIC ETS Vol.5 phần Listening, Reading và 30 chủ đề từ vựng thông dụng với flashcard, phiên âm, quiz và lịch ôn tự động" />
     <meta name="theme-color" content="#1e1e1e" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='12' fill='%231e1e1e'/%3E%3Ctext x='50' y='72' font-family='Segoe UI,system-ui,sans-serif' font-size='60' font-weight='600' text-anchor='middle' fill='%23cccccc'%3ET%3C/text%3E%3C/svg%3E" />
-    <!--
-      WORKSPACE SHELL — every rule is scoped to body.ws-mode / #ws. The legacy
-      paper theme was removed in Task 12; the workspace is now the only UI.
-    -->
+    <!-- WORKSPACE SHELL — every rule is scoped to body.ws-mode / #ws. -->
     <style id="ws-style">
       /* ── Tokens (spec §7.1) ───────────────────────────────────────────── */
       #ws,
@@ -57,8 +54,8 @@
         font-family: "Segoe UI", system-ui, sans-serif;
         line-height: 1.4;
       }
-      /* Scoped reset: the shell must not depend on the legacy global reset
-         (`* { margin:0; padding:0; box-sizing:border-box }`) that Task 12 removes. */
+      /* Scoped reset: the shell carries its own reset instead of relying on a
+         global `*` rule. */
       #ws,
       #ws *,
       #ws *::before,
@@ -321,14 +318,6 @@
         color: var(--text-strong);
       }
       .ws-view-subtitle { margin: 0 0 16px; color: var(--muted); }
-      /* Keep workspace view titles independent of UA heading defaults. */
-      #ws .ws-view-title,
-      #ws .ws-section-title {
-        font-family: "Segoe UI", system-ui, sans-serif !important;
-        font-weight: 600 !important;
-        letter-spacing: 0 !important;
-      }
-      #ws .ws-view-title { font-size: 24px !important; line-height: 1.2 !important; }
       .ws-muted { color: var(--muted); }
 
       /* ── Today view (spec §10.1) ──────────────────────────────────────── */
@@ -384,15 +373,7 @@
       .ws-table th:nth-child(2) { width: 16%; }
       .ws-table th:nth-child(3) { width: 22%; }
       .ws-table th:nth-child(4) { width: 28%; }
-      /* Workspace table skin. */
-      #ws .ws-table thead tr { background: transparent; border-bottom: 0; }
-      #ws .ws-table tbody tr { border-bottom: 0; }
       #ws .ws-table tbody tr:hover { background: var(--list-hover); }
-      #ws .ws-table th {
-        font-family: "Segoe UI", system-ui, sans-serif !important;
-        font-size: 11px;
-        letter-spacing: 0 !important;
-      }
       .ws-mono { font-family: "Cascadia Code", Consolas, "Courier New", monospace; }
 
       /* ── Sidebar blocks ───────────────────────────────────────────────── */
@@ -659,6 +640,8 @@
       #ws .ws-vocab-scroll:focus-within .ws-vocab-row.is-selected { background: var(--list-active); }
       /* #c586c0 is only 3.50:1 on --list-active; use a lighter tone when selected. */
       #ws .ws-vocab-row.is-selected .ws-vocab-type { color: var(--type-selected); }
+      /* --muted is 2.65:1 on --list-active; icons need ≥ 3:1 (WCAG 1.4.11). */
+      #ws .ws-vocab-row.is-selected .ws-vocab-icon { color: var(--muted-selected); }
       #ws .ws-vocab-word {
         overflow: hidden;
         text-overflow: ellipsis;
@@ -1514,7 +1497,7 @@
       #ws .ws-settings-row:last-child { border-bottom: 0; }
       #ws .ws-settings-text { min-width: 0; }
       #ws .ws-settings-label { display: block; color: var(--text); }
-      #ws .ws-settings-hint { margin: 2px 0 0 !important; color: var(--muted); font-size: 11px; line-height: 1.5; }
+      #ws .ws-settings-hint { margin: 2px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
       #ws .ws-settings-control {
         flex: 0 0 auto;
         display: flex;
@@ -3694,130 +3677,9 @@ const ALL = [...LC_ALL, ...RC_ALL, ...EXTRA_ALL];
 // ═══════════════════════════════════════════════
 //  STATE
 // ═══════════════════════════════════════════════
-let state = { type:'all', test:0, q:'', starred:new Set(), section:'lc' };
-let page = 1;
-const PAGE_SIZE = 50;
+let state = { starred: new Set() };
 let pronState = null;
 let pronSeq = 0;
-
-// ═══════════════════════════════════════════════
-//  SECTION TOGGLE
-// ═══════════════════════════════════════════════
-function setSection(sec) {
-  state.section = sec;
-  state.test = 0;
-  page = 1;
-  document.getElementById('btn-lc').className = 'sec-btn' + (sec==='lc' ? ' active-lc' : '');
-  document.getElementById('btn-rc').className = 'sec-btn' + (sec==='rc' ? ' active-rc' : '');
-  document.getElementById('btn-extra').className = 'sec-btn' + (sec==='extra' ? ' active-extra' : '');
-  document.getElementById('btn-all').className = 'sec-btn' + (sec==='all' ? ' active-rc' : '');
-  // rebuild test / topic tabs
-  const wrap = document.getElementById('test-tabs');
-  wrap.innerHTML = '';
-  wrap.classList.toggle('extra-tabs', sec === 'extra');
-  const allBtn = document.createElement('button');
-  allBtn.className = 'ttab on';
-  allBtn.dataset.test = 0;
-  allBtn.textContent = 'Tất cả';
-  allBtn.style.background = COLORS[0];
-  allBtn.onclick = function(){ setTest(0,this); };
-  wrap.appendChild(allBtn);
-  if (sec === 'extra') {
-    EXTRA_TOPICS.forEach((tp, i) => {
-      const btn = document.createElement('button');
-      btn.className = 'ttab';
-      btn.dataset.test = i + 1;
-      btn.textContent = 'CĐ ' + (i + 1);
-      btn.title = tp.en + ' — ' + tp.vi;
-      btn.onclick = function(){ setTest(i + 1, this); };
-      wrap.appendChild(btn);
-    });
-  } else {
-    for(let i=1;i<=10;i++){
-      const btn = document.createElement('button');
-      btn.className = 'ttab';
-      btn.dataset.test = i;
-      btn.textContent = 'Test '+i;
-      btn.onclick = function(){ setTest(i,this); };
-      wrap.appendChild(btn);
-    }
-  }
-  updateTitle();
-  render();
-}
-
-// ═══════════════════════════════════════════════
-//  TABS
-// ═══════════════════════════════════════════════
-const COLORS = [
-  "linear-gradient(135deg,#4f8fff,#7c3aed)",
-  "linear-gradient(135deg,#ff6b6b,#f59e0b)",
-  "linear-gradient(135deg,#43e97b,#38f9d7)",
-  "linear-gradient(135deg,#fa8231,#f53b57)",
-  "linear-gradient(135deg,#a78bfa,#ec4899)",
-  "linear-gradient(135deg,#00b4d8,#0077b6)",
-  "linear-gradient(135deg,#f7971e,#ffd200)",
-  "linear-gradient(135deg,#11998e,#38ef7d)",
-  "linear-gradient(135deg,#ee0979,#ff6a00)",
-  "linear-gradient(135deg,#8e2de2,#4a00e0)",
-];
-
-function buildTabs(){
-  const wrap = document.getElementById('test-tabs');
-  for(let i=1;i<=10;i++){
-    const btn = document.createElement('button');
-    btn.className = 'ttab';
-    btn.dataset.test = i;
-    btn.textContent = 'Test '+i;
-    btn.onclick = function(){ setTest(i,this); };
-    wrap.appendChild(btn);
-  }
-}
-
-function setTest(t,el){
-  state.test = t;
-  page = 1;
-  document.querySelectorAll('.ttab').forEach(b => { b.classList.remove('on'); b.style.background=''; });
-  el.classList.add('on');
-  el.style.background = t===0 ? COLORS[0] : COLORS[(t-1)%COLORS.length];
-  updateTitle();
-  render();
-}
-
-// ═══════════════════════════════════════════════
-//  TYPE FILTER
-// ═══════════════════════════════════════════════
-function setType(tp,el){
-  state.type = tp;
-  page = 1;
-  document.querySelectorAll('#type-chips .chip').forEach(b => b.classList.remove('on'));
-  el.classList.add('on');
-  render();
-}
-
-// ═══════════════════════════════════════════════
-//  FILTER + RENDER
-// ═══════════════════════════════════════════════
-function getPool() {
-  if(state.section==='lc') return LC_ALL;
-  if(state.section==='rc') return RC_ALL;
-  if(state.section==='extra') return EXTRA_ALL;
-  return ALL;
-}
-
-function getFiltered(){
-  const q = state.q.toLowerCase();
-  const pool = getPool();
-  return pool.filter(item => {
-    if(state.test!==0 && item.test!==state.test) return false;
-    if(state.type==='starred') return state.starred.has(item.section+'-'+item.test+'-'+item.idx);
-    if(state.type==='due') return typeof SRS !== 'undefined' && SRS.isDue(item);
-    if(state.type==='new') return typeof SRS !== 'undefined' && SRS.isNew(item);
-    if(state.type!=='all' && item.t!==state.type) return false;
-    if(q) return item.w.toLowerCase().includes(q) || item.m.toLowerCase().includes(q);
-    return true;
-  });
-}
 
 const TYPE_LABELS = {v:'Động từ', n:'Danh từ', adj:'Tính từ', adv:'Trạng từ', ph:'Cụm từ'};
 
@@ -3897,273 +3759,6 @@ function playPron(encodedWord, btn) {
   synth.speak(u);
 }
 
-function getPhonetic(word) {
-  // Use a simple phonetic approximation via ResponsiveVoice or return empty
-  // We'll show IPA-like representation for common patterns
-  return '';
-}
-
-function render(){
-  // The legacy table is gone; workspace views render from SRS snapshots.
-  if (document.body.classList.contains('ws-mode')) return;
-  stopPron();
-  const data = getFiltered();
-  const tbody = document.getElementById('tbody');
-  const nr = document.getElementById('no-results');
-  document.getElementById('g-starred').textContent = state.starred.size;
-  const si = document.getElementById('showing-info');
-  if (si) si.textContent = 'Hiển thị ' + data.length + ' từ';
-
-  const pages = Math.max(1, Math.ceil(data.length / PAGE_SIZE));
-  if (page > pages) page = pages;
-  if (page < 1) page = 1;
-  const start = (page - 1) * PAGE_SIZE;
-  const pageData = data.slice(start, start + PAGE_SIZE);
-
-  if(!data.length){
-    tbody.innerHTML='';
-    nr.style.display='block';
-    renderPager(0, 1, 0, 0);
-    updateSectionTools();
-    return;
-  }
-  nr.style.display='none';
-
-  tbody.innerHTML = pageData.map((item,i) => {
-    const key = item.section+'-'+item.test+'-'+item.idx;
-    const isS = state.starred.has(key);
-    const secLabel = item.section==='lc' ? 'LC' : item.section==='rc' ? 'RC' : 'Bổ sung';
-    const unit = item.section==='extra' ? 'CĐ '+item.test : 'Test '+item.test;
-    const pron = encodeURIComponent(item.w).replace(/'/g, '%27');
-    return `<tr style="animation-delay:${Math.min(i*8,300)}ms">
-      <td>${start+i+1}</td>
-      <td>
-        <span class="word">${item.w}</span>
-        <button class="speak-btn" onclick="playPron('${pron}', this)" title="Phát âm" aria-label="Phát âm ${item.w}">▶</button>
-        <br><small style="color:var(--muted);font-size:11px">${secLabel} · ${unit} · #${item.idx+1}</small><span class="srs-state" data-key="${key}"></span>
-      </td>
-      <td><span class="meaning">${item.m}</span>${item.ex?'<small class="ex-line">“'+item.ex+'”</small>':''}</td>
-      <td><span class="tag ${item.t}">${TYPE_LABELS[item.t]||item.t}</span></td>
-      <td><button class="star-btn ${isS?'on':''}" onclick="toggleStar('${key}',this)" aria-label="${isS?'Bỏ đánh dấu':'Đánh dấu'} ${item.w}" aria-pressed="${isS}">${isS?'★':'☆'}</button></td>
-    </tr>`;
-  }).join('');
-  renderPager(data.length, pages, start + 1, start + pageData.length);
-  updateSectionTools();
-  if (typeof SRS !== 'undefined') SRS.paintStates();
-}
-
-function pagerList(cur, pages){
-  const set = new Set([1, pages, cur, cur-1, cur+1, cur-2, cur+2]);
-  const nums = [...set].filter(n => n >= 1 && n <= pages).sort((a,b) => a-b);
-  const out = []; let prev = 0;
-  nums.forEach(n => { if (prev && n - prev > 1) out.push('...'); out.push(n); prev = n; });
-  return out;
-}
-
-function renderPager(total, pages, from, to){
-  const el = document.getElementById('pager');
-  if(!el) return;
-  if(!total){ el.innerHTML = ''; el.style.display = 'none'; return; }
-  el.style.display = 'flex';
-  const list = pagerList(page, pages);
-  el.innerHTML = `<div class="pager-info">Hiển thị <b style="color:var(--text)">${from}–${to}</b> / ${total} từ</div>
-    <div class="pager-btns">
-      <button class="pbtn" onclick="goPage(${page-1})" ${page <= 1 ? 'disabled' : ''}>‹</button>
-      ${list.map(n => n === '...' ? '<span class="pager-dots">…</span>' : `<button class="pbtn ${n === page ? 'on' : ''}" onclick="goPage(${n})">${n}</button>`).join('')}
-      <button class="pbtn" onclick="goPage(${page+1})" ${page >= pages ? 'disabled' : ''}>›</button>
-    </div>`;
-}
-
-function goPage(n){
-  page = n;
-  render();
-  const sec = document.querySelector('.table-section');
-  if(sec) sec.scrollIntoView({ behavior:'smooth', block:'start' });
-}
-
-function updateSectionTools(){
-  const btn = document.getElementById('study-section-btn');
-  if(!btn) return;
-  const show = state.test > 0;
-  btn.style.display = show ? 'inline-flex' : 'none';
-  btn.textContent = state.section === 'extra' ? 'Học chủ đề này' : (state.section === 'all' ? 'Học phần này' : 'Học test này');
-}
-
-function updateCorpusCounts(){
-  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-  set('hero-total', ALL.length);
-  set('g-total', ALL.length);
-  set('g-lc', LC_ALL.length);
-  set('g-rc', RC_ALL.length);
-  set('g-extra', EXTRA_ALL.length);
-  set('total-n', ALL.length);
-  const ec = document.getElementById('extra-count');
-  if (ec) ec.textContent = EXTRA_TOPICS.length + ' chủ đề · ' + EXTRA_ALL.length + ' từ';
-  const ac = document.getElementById('all-count');
-  if (ac) ac.textContent = ALL.length + ' từ';
-}
-
-function updateTitle(){
-  const t = state.test;
-  if (state.section === 'extra') {
-    if (t === 0) {
-      document.getElementById('sec-title').innerHTML = 'Bổ sung <span id="sec-sub">'+EXTRA_TOPICS.length+' chủ đề · '+EXTRA_ALL.length+' từ</span>';
-    } else {
-      const tp = EXTRA_TOPICS[t-1];
-      const count = EXTRA_COUNTS[t] || 0;
-      document.getElementById('sec-title').innerHTML = 'Chủ đề '+t+' · '+tp.en+' <span id="sec-sub">'+count+' từ</span>';
-    }
-    return;
-  }
-  const secName = state.section==='lc'?'Listening':state.section==='rc'?'Reading':'Tất cả';
-  const total = state.section==='all' ? ALL.length : state.section==='lc' ? LC_ALL.length : RC_ALL.length;
-  const perTest = state.section==='lc' ? LC_ALL.length/10 : state.section==='rc' ? RC_ALL.length/10 : Math.round(ALL.length/10);
-  document.getElementById('sec-title').innerHTML = t===0
-    ? secName+' <span id="sec-sub">'+total+' từ</span>'
-    : secName+' · TEST '+String(t).padStart(2,'0')+' <span id="sec-sub">'+perTest+' từ</span>';
-}
-
-// ═══════════════════════════════════════════════
-//  STAR
-// ═══════════════════════════════════════════════
-function toggleStar(key,btn){
-  if(state.starred.has(key)){ state.starred.delete(key); btn.classList.remove('on'); btn.textContent='☆'; }
-  else { state.starred.add(key); btn.classList.add('on'); btn.textContent='★'; }
-  document.getElementById('g-starred').textContent = state.starred.size;
-  if(state.type==='starred') render();
-  if (typeof SRS !== 'undefined') SRS.persistStars();
-}
-
-// ═══════════════════════════════════════════════
-//  QUIZ
-// ═══════════════════════════════════════════════
-let Q = {data:[],idx:0,score:0,done:false};
-
-function startQuiz(){
-  const pool = getFiltered();
-  if(pool.length<4){alert('Cần ít nhất 4 từ!');return;}
-  Q.data = shuffle([...pool]).slice(0,Math.min(20,pool.length));
-  Q.idx=0; Q.score=0; Q.done=false;
-  document.getElementById('quiz-overlay').classList.add('show');
-  showQ();
-}
-
-function showQ(){
-  if(Q.idx>=Q.data.length){showResult();return;}
-  const item = Q.data[Q.idx];
-  const currentPool = getPool();
-  const wrongs = shuffle(currentPool.filter(v=>v.w!==item.w)).slice(0,3);
-  const opts = shuffle([item,...wrongs]);
-  const pct = Math.round(Q.idx/Q.data.length*100);
-  document.getElementById('qcard').innerHTML = `
-    <div class="qprogress">Câu ${Q.idx+1} / ${Q.data.length} · ${Q.score}</div>
-    <div class="qbar"><div class="qbar-fill" style="width:${pct}%"></div></div>
-    <div class="qword">${item.w}</div>
-    <div class="qhint">${item.section==='lc'?'LC':item.section==='rc'?'RC':'Bổ sung'} · ${item.section==='extra'?'CĐ '+item.test:'Test '+item.test} · Chọn nghĩa đúng</div>
-    <div class="qopts">${opts.map(o => `<button class="qopt" onclick="answer(this,'${o.w.replace(/'/g,"\\'")}','${item.w.replace(/'/g,"\\'")}')">${o.m}</button>`).join('')}</div>`;
-}
-
-function answer(btn,chosen,correct){
-  if(Q.done)return;
-  Q.done=true;
-  const pool = getPool();
-  document.querySelectorAll('.qopt').forEach(b => {
-    const word = pool.find(v=>v.m===b.textContent);
-    if(word && word.w===correct) b.classList.add('correct');
-  });
-  if(chosen===correct){btn.classList.add('correct');Q.score++;}
-  else btn.classList.add('wrong');
-  setTimeout(()=>{Q.idx++;Q.done=false;showQ();},900);
-}
-
-function showResult(){
-  const pct = Math.round(Q.score/Q.data.length*100);
-  const msg = pct>=80?'Xuất sắc!':pct>=60?'Tốt lắm!':'Cần ôn thêm!';
-  document.getElementById('qcard').innerHTML = `
-    <div style="font-family:'Manrope','Be Vietnam Pro',sans-serif;font-size:22px;font-weight:800;margin:12px 0 4px">${msg}</div>
-    <div class="result-score">${Q.score}/${Q.data.length}</div>
-    <div style="color:var(--muted);margin-bottom:24px">${pct}% chính xác</div>
-    <div class="qbtn-row">
-      <button class="qbtn primary" onclick="startQuiz()">Chơi lại</button>
-      <button class="qbtn" onclick="closeQuiz()">Đóng</button>
-    </div>`;
-}
-
-function closeQuiz(){document.getElementById('quiz-overlay').classList.remove('show');}
-
-// ═══════════════════════════════════════════════
-//  FLASHCARD
-// ═══════════════════════════════════════════════
-let FC = {data:[],idx:0,hard:[],ok:[],easy:[]};
-
-function startFlashcard(){
-  const pool = getFiltered();
-  if(pool.length<1){alert('Không có từ nào để ôn!');return;}
-  FC.data = shuffle([...pool]).slice(0,Math.min(30,pool.length));
-  FC.idx=0; FC.hard=[]; FC.ok=[]; FC.easy=[];
-  document.getElementById('flash-overlay').classList.add('show');
-  showFlash();
-}
-
-function showFlash(){
-  if(FC.idx>=FC.data.length){showFlashResult();return;}
-  const item = FC.data[FC.idx];
-  const card = document.getElementById('flashcard');
-  card.classList.remove('flipped');
-  const secLabel = item.section==='lc'?'Listening':item.section==='rc'?'Reading':'Bổ sung';
-  const unit = item.section==='extra' ? 'CĐ '+item.test : 'Test '+item.test;
-  document.getElementById('flash-progress').textContent =
-    'Thẻ '+(FC.idx+1)+' / '+FC.data.length+' · Khó '+FC.hard.length+' · Ổn '+FC.ok.length+' · Dễ '+FC.easy.length;
-  document.getElementById('flash-front').innerHTML = `
-    <div class="flash-word">${item.w}</div>
-    <div class="flash-type">${TYPE_LABELS[item.t]||item.t} · ${secLabel} · ${unit}</div>
-    <div class="flash-hint">Nhấn để lật thẻ</div>`;
-  document.getElementById('flash-back').innerHTML = `
-    <div class="flash-meaning">${item.m}</div>
-    <div class="flash-word" style="font-size:22px;color:var(--text);margin-bottom:4px">${item.w}</div>
-    <div class="flash-test-info">${TYPE_LABELS[item.t]||item.t} · ${secLabel} · ${unit} · #${item.idx+1}</div>`;
-}
-
-function flipCard(){
-  document.getElementById('flashcard').classList.toggle('flipped');
-}
-
-function flashMark(level){
-  const item = FC.data[FC.idx];
-  if(level==='hard') FC.hard.push(item);
-  else if(level==='ok') FC.ok.push(item);
-  else FC.easy.push(item);
-  FC.idx++;
-  showFlash();
-}
-
-function showFlashResult(){
-  const total = FC.hard.length+FC.ok.length+FC.easy.length;
-  const pct = Math.round(FC.easy.length/total*100);
-  document.getElementById('flash-progress').textContent = 'Hoàn tất!';
-  document.getElementById('flashcard').classList.remove('flipped');
-  document.getElementById('flash-front').innerHTML = `
-    <div style="font-family:'Manrope','Be Vietnam Pro',sans-serif;font-size:22px;font-weight:800;margin-bottom:16px">${pct>=70?'Tuyệt vời!':'Cần ôn thêm!'}</div>
-    <div style="display:flex;gap:24px;font-size:18px;font-weight:700">
-      <div>Khó <span style="color:var(--accent2)">${FC.hard.length}</span></div>
-      <div>Ổn <span style="color:var(--gold)">${FC.ok.length}</span></div>
-      <div>Dễ <span style="color:var(--accent3)">${FC.easy.length}</span></div>
-    </div>
-    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
-      ${FC.hard.length>0?'<button class="flash-btn danger" onclick="reviewHard()">Ôn lại từ khó</button>':''}
-      <button class="flash-btn primary" onclick="startFlashcard()">Ôn lại</button>
-      <button class="flash-btn" onclick="closeFlash()">Đóng</button>
-    </div>`;
-  document.getElementById('flash-back').innerHTML = '';
-}
-
-function reviewHard(){
-  FC.data = shuffle([...FC.hard]);
-  FC.idx=0; FC.hard=[]; FC.ok=[]; FC.easy=[];
-  showFlash();
-}
-
-function closeFlash(){document.getElementById('flash-overlay').classList.remove('show');}
 
 // ═══════════════════════════════════════════════
 //  UTILS
@@ -4182,7 +3777,6 @@ const SRS = (() => {
   const MAX_BOX = 6;
   const REVIEW_CAP = 120;
   const DEFAULTS = { examDate: '2026-12-28', newPerDay: 25, reminder: false, reminderTime: '20:00', triageBatch: 50, newOrder: 'mix' };
-  const RATE_MAP = { '1': 'again', '2': 'hard', '3': 'good', '4': 'easy' };
 
   let db = { v: 1, words: {}, meta: {} };
   let prefs = { ...DEFAULTS };
@@ -4205,10 +3799,7 @@ const SRS = (() => {
     if (!p[0] || !p[1] || !p[2]) return today();
     return new Date(p[0], p[1] - 1, p[2]).getTime();
   }
-  function fmtShort(ts) { const d = new Date(ts); return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0'); }
-  function fmtLong(d = new Date()) { return d.toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit' }); }
   function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-  function setText(id, v) { const el = document.getElementById(id); if (el) el.textContent = v; }
 
   // ── persistence ──────────────────────────────
   function load() {
@@ -4296,8 +3887,6 @@ const SRS = (() => {
       const data = await res.json();
       if (data && data.state) {
         mergeRemoteState(data.state);
-        render();
-        refreshDash();
       } else {
         scheduleSync(300);
       }
@@ -4381,11 +3970,6 @@ const SRS = (() => {
   }
 
   // ── session ──────────────────────────────────
-  function openOverlay() {
-    if (host !== 'legacy') return;
-    document.getElementById('study-overlay').classList.add('show');
-    document.body.style.overflow = 'hidden';
-  }
   function launchSession(queue, label) {
     session = {
       mode: 'study', label: label || '',
@@ -4393,8 +3977,6 @@ const SRS = (() => {
       idx: 0, revealed: false, token: Date.now(),
       results: { again: 0, hard: 0, good: 0, easy: 0 }
     };
-    openOverlay();
-    renderCard();
     emit();
   }
   function startSession() {
@@ -4407,22 +3989,7 @@ const SRS = (() => {
     if (!queue.length) { toast('Bạn đã đi qua toàn bộ bộ từ. Hãy quay lại khi có từ đến hạn ôn!'); return; }
     launchSession(queue, 'Hôm nay');
   }
-  function startCurrentSection() {
-    if (state.test === 0) { toast('Chọn một chủ đề hoặc test cụ thể trước nhé.'); return; }
-    if (session && session.mode === 'study' && session.idx < session.queue.length) return;
-    const pool = (state.section === 'extra' ? EXTRA_ALL : getPool()).filter(x => x.test === state.test);
-    if (!pool.length) { toast('Phần này không có từ để học.'); return; }
-    const due = pool.filter(isDue);
-    shuffle(due);
-    const unseen = pool.filter(isNew);
-    const cap = Math.max(10, newGoalCount());
-    const news = unseen.slice(0, Math.min(cap, unseen.length));
-    const queue = interleave(due.slice(0, REVIEW_CAP), news);
-    if (!queue.length) { toast('Phần này đã học hết và chưa có từ đến hạn ôn.'); return; }
-    launchSession(queue, state.section === 'extra' ? 'CĐ ' + state.test : 'Test ' + state.test);
-  }
-  // Bridge variant (Task 6 vocabulary toolbar): same queue rules as
-  // startCurrentSection but the section/test come from the caller.
+  // Vocabulary toolbar (Task 6): build a study queue for one section/test.
   function startSection(section, test) {
     if (!section || !test) { toast('Chọn một chủ đề hoặc test cụ thể trước nhé.'); return; }
     if (session && session.mode === 'study' && session.idx < session.queue.length) return;
@@ -4446,81 +4013,12 @@ const SRS = (() => {
   function closeSession() {
     stopPron();
     session = null;
-    if (host === 'workspace') { emit(); return; }
-    if (host === 'legacy') {
-      document.getElementById('study-overlay').classList.remove('show');
-      document.body.style.overflow = '';
-    }
-    refreshDash();
-    if (state.type === 'due' || state.type === 'new') render();
     emit();
-  }
-  function renderCard() {
-    if (host === 'workspace') return;
-    if (!session) return;
-    stopPron();
-    if (session.idx >= session.queue.length) return renderSummary();
-    const entry = session.queue[session.idx];
-    const it = entry.item;
-    const card = document.getElementById('study-card');
-    const bottom = document.getElementById('study-bottom');
-    const typeLabel = TYPE_LABELS[it.t] || it.t;
-    const secLabel = it.section === 'lc' ? 'Listening' : it.section === 'rc' ? 'Reading' : 'Bổ sung';
-    const unit = it.section === 'extra' ? 'CĐ ' + it.test : 'Test ' + String(it.test).padStart(2, '0');
-    const metaLine = typeLabel + ' · ' + secLabel + ' · ' + unit;
-    const exHtml = it.ex ? `<div class="study-ex">“${esc(it.ex)}”</div>` : '';
-
-    if (session.mode === 'triage') {
-      card.innerHTML = `
-        <span class="study-badge badge-new">Sàng lọc nhanh</span>
-        <div class="study-word">${esc(it.w)}</div>
-        <div class="study-type">${metaLine}</div>
-        <button class="study-sound" onclick="event.stopPropagation();SRS.speakCurrent()" title="Phát âm" aria-label="Phát âm">▶</button>
-        ${session.revealed
-          ? `<div class="study-divider"></div><div class="study-meaning">${esc(it.m)}</div>${exHtml}`
-          : `<div class="study-hint">Bạn đã biết nghĩa của từ này chưa?</div>`}`;
-      bottom.innerHTML = session.revealed ? '' : `
-        <button class="rate-btn rate-easy" onclick="SRS.triageAnswer(true)">Biết rồi <span class="rate-key">1</span></button>
-        <button class="rate-btn rate-again" onclick="SRS.triageAnswer(false)">Chưa biết <span class="rate-key">2</span></button>`;
-      card.onclick = () => {};
-      session.revealed ? (document.getElementById('study-bar-fill').style.width = Math.round(session.idx / session.queue.length * 100) + '%') : updateTop();
-      return;
-    }
-
-    const r = recOf(it);
-    card.innerHTML = `
-      <span class="study-badge ${entry.isNew ? 'badge-new' : 'badge-review'}">${entry.isNew ? 'Từ mới' : 'Ôn tập · Box ' + ((r && r.b) || 1)}</span>
-      <div class="study-word">${esc(it.w)}</div>
-      <div class="study-type">${metaLine}</div>
-      <button class="study-sound" onclick="event.stopPropagation();SRS.speakCurrent()" title="Phát âm" aria-label="Phát âm">▶</button>
-      ${session.revealed
-        ? `<div class="study-divider"></div><div class="study-meaning">${esc(it.m)}</div>${exHtml}`
-        : `<div class="study-hint">Nhấn <kbd>Space</kbd> hoặc bấm thẻ để xem nghĩa</div>`}`;
-    card.onclick = () => reveal();
-    if (!session.revealed) {
-      bottom.innerHTML = `<button class="rate-btn rate-good" onclick="SRS.reveal()">Hiện đáp án <span class="rate-key">Space</span></button>`;
-    } else {
-      bottom.innerHTML = `
-        <button class="rate-btn rate-again" onclick="SRS.rate('again')">Quên <span class="rate-key">1</span></button>
-        <button class="rate-btn rate-hard" onclick="SRS.rate('hard')">Khó <span class="rate-key">2</span></button>
-        <button class="rate-btn rate-good" onclick="SRS.rate('good')">Được <span class="rate-key">3</span></button>
-        <button class="rate-btn rate-easy" onclick="SRS.rate('easy')">Dễ <span class="rate-key">4</span></button>`;
-    }
-    updateTop();
-  }
-  function updateTop() {
-    if (!session) return;
-    const total = session.queue.length;
-    setText('study-count', Math.min(session.idx + 1, total) + ' / ' + total);
-    const bar = document.getElementById('study-bar-fill');
-    if (bar) bar.style.width = Math.round(session.idx / total * 100) + '%';
-    setText('study-streak', 'Chuỗi ' + streak() + ' ngày');
   }
   function reveal() {
     if (!session || session.mode !== 'study' || session.revealed) return;
     if (session.idx >= session.queue.length) return;
     session.revealed = true;
-    renderCard();
     emit();
   }
   function rate(level) {
@@ -4553,41 +4051,7 @@ const SRS = (() => {
     session.idx++;
     session.revealed = false;
     save();
-    renderCard();
-    refreshDash();
     emit();
-  }
-  function renderSummary() {
-    if (host === 'workspace') return;
-    const r = session.results;
-    const total = r.again + r.hard + r.good + r.easy;
-    const goodPct = total ? Math.round((r.good + r.easy) / total * 100) : 0;
-    const dueLeft = dueCount();
-    const newsLeft = unseenList().length;
-    const nextDue = Object.values(db.words).map(x => x.due).filter(x => typeof x === 'number' && x > today()).sort((a, b) => a - b)[0];
-    document.getElementById('study-card').innerHTML = `
-      <div class="summary-title">Hoàn thành phiên học</div>
-      <div class="summary-score">${total} lượt</div>
-      <div class="summary-grid">
-        <div><b style="color:var(--accent2)">${r.again}</b><span>Quên</span></div>
-        <div><b style="color:#f59e0b">${r.hard}</b><span>Khó</span></div>
-        <div><b style="color:var(--accent)">${r.good}</b><span>Được</span></div>
-        <div><b style="color:var(--accent3)">${r.easy}</b><span>Dễ</span></div>
-      </div>
-      <div class="summary-word">
-        ${dueLeft ? 'Còn <b>' + dueLeft + '</b> từ đến hạn hôm nay.' : 'Hết từ đến hạn hôm nay.'}
-        ${nextDue ? ' Lịch ôn gần nhất: ' + fmtShort(nextDue) + '.' : ''}
-        ${newsLeft ? ' Còn <b>' + newsLeft + '</b> từ chưa học trong bộ.' : ' Bạn đã đi qua toàn bộ bộ từ!'}
-      </div>`;
-    document.getElementById('study-card').onclick = () => {};
-    document.getElementById('study-bottom').innerHTML = `
-      <button class="btn-primary" onclick="SRS.closeSession()">Xong</button>
-      <button class="btn-ghost" onclick="SRS.startAnother()">Học thêm</button>
-      <button class="btn-ghost" onclick="SRS.startTriage()">Sàng lọc</button>`;
-    const bar = document.getElementById('study-bar-fill');
-    if (bar) bar.style.width = '100%';
-    setText('study-count', total + ' lượt');
-    setText('study-streak', 'Chuỗi ' + streak() + ' ngày');
   }
 
   // ── triage ───────────────────────────────────
@@ -4596,8 +4060,6 @@ const SRS = (() => {
     if (!pool.length) { toast('Không còn từ mới để sàng lọc — bạn đã đi qua toàn bộ bộ từ!'); return; }
     const batch = shuffle([...pool]).slice(0, Math.min(+prefs.triageBatch || 50, pool.length));
     session = { mode: 'triage', queue: batch.map(it => ({ item: it })), idx: 0, revealed: false, token: Date.now(), triage: { know: 0, skip: 0 } };
-    openOverlay();
-    renderCard();
     emit();
   }
   function triageAnswer(know) {
@@ -4614,42 +4076,18 @@ const SRS = (() => {
     if (know) session.triage.know++; else session.triage.skip++;
     session.revealed = true;
     save();
-    renderCard();
     const token = session.token;
     setTimeout(() => {
       if (!session || session.token !== token) return;
       session.idx++;
       session.revealed = false;
-      if (session.idx >= session.queue.length) { renderTriageSummary(); refreshDash(); }
-      else renderCard();
       emit();
     }, 750);
-  }
-  function renderTriageSummary() {
-    if (host === 'workspace') return;
-    const know = session.triage.know, skip = session.triage.skip;
-    document.getElementById('study-card').innerHTML = `
-      
-      <div class="summary-title">Sàng lọc xong</div>
-      <div class="summary-score">${know + skip} từ</div>
-      <div class="summary-grid">
-        <div><b style="color:var(--accent3)">${know}</b><span>Đã biết</span></div>
-        <div><b style="color:var(--accent2)">${skip}</b><span>Cần học</span></div>
-      </div>
-      <div class="summary-word">${skip ? 'Những từ “chưa biết” đã được đưa vào phiên học hôm nay.' : 'Tuyệt vời — bạn đã biết hết nhóm này!'}</div>`;
-    document.getElementById('study-card').onclick = () => {};
-    document.getElementById('study-bottom').innerHTML = `
-      <button class="btn-primary" onclick="SRS.startAnother()">Học từ chưa biết</button>
-      <button class="btn-ghost" onclick="SRS.closeSession()">Đóng</button>
-      <button class="btn-ghost" onclick="SRS.startTriage()">Sàng lọc tiếp</button>`;
-    const bar = document.getElementById('study-bar-fill');
-    if (bar) bar.style.width = '100%';
-    setText('study-count', know + skip + ' từ');
   }
 
   // ── workspace bridge (Task 2) ────────────────
   // The workspace renders from these snapshots instead of reaching into SRS
-  // internals. Legacy keeps using refreshDash/render below.
+  // internals; the legacy dashboard DOM is gone.
   const subscribers = new Set();
 
   function snapshot() {
@@ -4742,7 +4180,6 @@ const SRS = (() => {
       results,
       triage
     };
-    if (host === 'legacy') { openOverlay(); renderCard(); }
     emit();
     return true;
   }
@@ -4775,7 +4212,6 @@ const SRS = (() => {
     if (state.starred.has(key)) state.starred.delete(key);
     else state.starred.add(key);
     persistStars();
-    refreshDash();
     emit();
     return state.starred.has(key);
   }
@@ -4795,7 +4231,6 @@ const SRS = (() => {
     }
     prefs = next;
     savePrefs();
-    refreshDash();
     emit();
     return true;
   }
@@ -4815,16 +4250,12 @@ const SRS = (() => {
       persistStars();
     }
     save();
-    refreshDash();
-    render();
     emit();
     return true;
   }
   function clearProgress() {
     db = { v: 1, words: {}, meta: {} };
     save();
-    refreshDash();
-    render();
     emit();
   }
   function requestNotify() { askNotify(); }
@@ -4850,116 +4281,7 @@ const SRS = (() => {
     };
   }
 
-  // ── dashboard ────────────────────────────────
-  function refreshDash() {
-    if (host === 'workspace') return;
-    const d = daily();
-    const due = dueCount();
-    const unseen = unseenList().length;
-    const newToday = Math.min(Math.max(0, goalPerDay() - d.newLearned), unseen);
-    const goal = d.answered + due + newToday;
-    const pct = goal > 0 ? Math.min(100, Math.round(d.answered / goal * 100)) : 100;
-
-    setText('d-due', due);
-    setText('d-new', newToday);
-    setText('d-done', d.answered);
-    setText('ring-pct', pct + '%');
-    setText('streak-n', streak());
-    setText('learned-n', learnedCount());
-    setText('mastered-n', masteredCount());
-    setText('g-due', due);
-    const ring = document.getElementById('ring-fill');
-    if (ring) ring.style.strokeDashoffset = String(326.7 * (1 - pct / 100));
-    const dateEl = document.getElementById('dash-date');
-    if (dateEl) dateEl.textContent = fmtLong();
-
-    let title;
-    if (!unseen && !due) title = 'Bạn đã phủ hết bộ từ';
-    else if (due) title = 'Phiên học hôm nay';
-    else if (newToday === 0) title = 'Đã xong mục tiêu hôm nay';
-    else title = 'Sẵn sàng học từ mới';
-    setText('dash-title', title);
-
-    let sub;
-    if (!unseen && !due) sub = 'Bạn đã đi qua toàn bộ 1600 từ. Duy trì ôn tập để giữ trí nhớ.';
-    else if (due) sub = 'Có ' + due + ' từ đến hạn ôn' + (newToday ? ' và ' + newToday + ' từ mới đang chờ. Ưu tiên ôn trước nhé.' : '.');
-    else if (newToday === 0) sub = 'Bạn đã đạt mục tiêu hôm nay. Có thể học thêm nếu muốn — hoặc quay lại vào mai.';
-    else sub = 'Không còn từ đến hạn. Học ' + newToday + ' từ mới để tiến về đích.';
-    setText('dash-sub', sub);
-
-    const cta = document.getElementById('dash-cta');
-    if (cta) cta.textContent = (!due && newToday === 0 && unseen > 0) ? 'Học thêm 10 từ' : 'Bắt đầu phiên học';
-
-    const examEl = document.getElementById('dash-exam');
-    if (examEl) {
-      const days = Math.ceil((parseDateInput(prefs.examDate) - today()) / DAY);
-      if (days > 0) { examEl.textContent = 'Còn ' + days + ' ngày tới thi'; examEl.className = 'dash-exam' + (days <= 7 ? ' urgent' : ''); }
-      else if (days === 0) { examEl.textContent = 'Hôm nay thi — chúc may mắn!'; examEl.className = 'dash-exam urgent'; }
-      else { examEl.textContent = 'Đã qua ngày thi'; examEl.className = 'dash-exam'; }
-    }
-
-    document.title = (due ? '(' + due + ') ' : '') + 'TOEIC Vol.5 – LC · RC · Bổ sung · ' + ALL.length + ' từ';
-    renderNotice(due, unseen);
-  }
-  function renderNotice(due, unseen) {
-    const el = document.getElementById('notice');
-    if (!el) return;
-    const d = daily();
-    const newLeft = Math.min(Math.max(0, goalPerDay() - d.newLearned), unseen);
-    if (!due && !newLeft) { el.style.display = 'none'; return; }
-    const msg = due
-      ? '<b>' + due + ' từ</b> đang đến hạn ôn hôm nay.'
-      : 'Hôm nay bạn còn <b>' + newLeft + ' từ mới</b> trong mục tiêu.';
-    el.innerHTML = '<span>' + msg + ' Học 15–20 phút là đủ.</span><button class="notice-link" onclick="SRS.startSession()">Học ngay →</button>';
-    el.style.display = 'flex';
-  }
-  function paintStates() {
-    if (host === 'workspace') return;
-    document.querySelectorAll('.srs-state').forEach(el => {
-      const key = el.dataset.key;
-      const it = byKey.get(key);
-      if (!it) return;
-      const r = db.words[key];
-      if (!r) { el.textContent = '🆕 Mới'; el.className = 'srs-state new'; }
-      else if (typeof r.due === 'number' && r.due <= today()) { el.textContent = 'Đến hạn'; el.className = 'srs-state due'; }
-      else if ((r.b || 0) >= 5) { el.textContent = 'Thuộc'; el.className = 'srs-state ok'; }
-      else { el.textContent = 'Ôn ' + fmtShort(r.due); el.className = 'srs-state later'; }
-    });
-  }
-
-  // ── settings ─────────────────────────────────
-  function openSettings() {
-    if (host === 'workspace') return;
-    document.getElementById('set-exam').value = prefs.examDate || DEFAULTS.examDate;
-    document.getElementById('set-new').value = String(prefs.newPerDay || 25);
-    document.getElementById('set-order').value = prefs.newOrder || 'mix';
-    document.getElementById('set-remind').checked = !!prefs.reminder;
-    document.getElementById('set-remind-time').value = prefs.reminderTime || '20:00';
-    const hint = document.getElementById('notify-hint');
-    if (hint) {
-      if (!('Notification' in window)) hint.textContent = 'Trình duyệt này không hỗ trợ thông báo hệ thống — trang sẽ nhắc bằng hộp thư trong tab.';
-      else if (Notification.permission === 'granted') hint.textContent = 'Đã cấp quyền thông báo. Nhắc học sẽ hiện cả ngoài tab khi trang còn mở.';
-      else if (Notification.permission === 'denied') hint.textContent = 'Thông báo đang bị chặn trong cài đặt trình duyệt. Trang vẫn nhắc trong tab.';
-      else hint.textContent = 'Bấm Lưu để trình duyệt xin quyền thông báo. Lưu ý: thông báo hệ thống cần chạy trên https hoặc localhost.';
-    }
-    document.getElementById('settings-overlay').classList.add('show');
-  }
-  function closeSettings() { document.getElementById('settings-overlay').classList.remove('show'); }
-  function saveSettings() {
-    if (host === 'workspace') return;
-    const exam = document.getElementById('set-exam').value;
-    if (exam) prefs.examDate = exam;
-    prefs.newPerDay = Math.max(5, +document.getElementById('set-new').value || 25);
-    prefs.newOrder = document.getElementById('set-order').value || 'mix';
-    prefs.reminder = document.getElementById('set-remind').checked;
-    prefs.reminderTime = document.getElementById('set-remind-time').value || '20:00';
-    savePrefs();
-    if (prefs.reminder) askNotify();
-    closeSettings();
-    refreshDash();
-    if (state.type === 'due' || state.type === 'new') render();
-    toast('Đã lưu cài đặt.');
-  }
+  // ── reminder ─────────────────────────────────
   function askNotify() {
     if (!('Notification' in window)) { toast('Trình duyệt không hỗ trợ thông báo hệ thống — vẫn có nhắc trong tab.'); return; }
     if (Notification.permission === 'granted') return;
@@ -4986,55 +4308,6 @@ const SRS = (() => {
     toast(body + '. Học 15 phút nhé!');
   }
 
-  // ── backup ───────────────────────────────────
-  function exportProgress() {
-    const payload = { app: 'toeic2026', exportedAt: new Date().toISOString(), words: db.words, meta: db.meta, prefs, stars: [...state.starred] };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'toeic-progress-' + new Date().toISOString().slice(0, 10) + '.json';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    toast('Đã xuất file tiến độ.');
-  }
-  function importProgress(file) {
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const data = JSON.parse(reader.result);
-        if (!data || typeof data !== 'object' || typeof data.words !== 'object') throw new Error('bad');
-        if (!confirm('Nhập tiến độ sẽ thay thế dữ liệu hiện tại. Tiếp tục?')) return;
-        db = { v: 1, words: data.words || {}, meta: data.meta || {} };
-        if (data.prefs) { prefs = { ...DEFAULTS, ...data.prefs }; savePrefs(); }
-        if (Array.isArray(data.stars)) { state.starred = new Set(data.stars); persistStars(); }
-        save(); refreshDash(); render(); toast('Đã nhập tiến độ học.');
-      } catch (e) { alert('File không hợp lệ hoặc bị hỏng.'); }
-    };
-    reader.readAsText(file);
-  }
-  function resetProgress() {
-    if (!confirm('Xoá toàn bộ tiến độ ôn tập (giữ nguyên từ vựng và từ đánh dấu)?')) return;
-    db = { v: 1, words: {}, meta: {} };
-    save(); refreshDash(); render(); toast('Đã xoá tiến độ học.');
-  }
-
-  // ── input ────────────────────────────────────
-  function onKey(e) {
-    const overlay = document.getElementById('study-overlay');
-    if (!overlay || !overlay.classList.contains('show') || !session) return;
-    if (e.key === 'Escape') { e.preventDefault(); closeSession(); return; }
-    if (session.mode === 'triage') {
-      if (session.revealed) return;
-      if (e.key === '1') { e.preventDefault(); triageAnswer(true); }
-      if (e.key === '2') { e.preventDefault(); triageAnswer(false); }
-      return;
-    }
-    if (session.idx >= session.queue.length) return;
-    if (e.code === 'Space' || e.key === 'Enter') { e.preventDefault(); if (!session.revealed) reveal(); }
-    else if (session.revealed && RATE_MAP[e.key]) { e.preventDefault(); rate(RATE_MAP[e.key]); }
-  }
   function toast(msg) {
     if (toastHandler) {
       try { toastHandler(msg); } catch (e) { console.error(e); }
@@ -5059,27 +4332,11 @@ const SRS = (() => {
       setTimeout(() => t.remove(), 320);
     }, 3400);
   }
-  function speakCurrent() {
-    if (!session) return;
-    const entry = session.queue[session.idx];
-    const btn = document.querySelector('#study-card .study-sound');
-    if (entry) playPron(encodeURIComponent(entry.item.w), btn);
-  }
   function boot() {
     load();
-    const input = document.getElementById('import-file');
-    if (input) input.addEventListener('change', e => { const f = e.target.files && e.target.files[0]; if (f) importProgress(f); e.target.value = ''; });
-    const so = document.getElementById('settings-overlay');
-    if (so) so.addEventListener('click', e => { if (e.target === so) closeSettings(); });
-    document.addEventListener('keydown', onKey);
-    document.addEventListener('keydown', e => {
-      if (e.key !== 'Escape') return;
-      const so = document.getElementById('settings-overlay');
-      if (so && so.classList.contains('show')) closeSettings();
-    });
     setInterval(checkReminder, 60000);
     setTimeout(checkReminder, 2500);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) { refreshDash(); checkReminder(); } });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) checkReminder(); });
     window.addEventListener('pagehide', () => {
       if (!syncTimer) return;
       clearTimeout(syncTimer); syncTimer = null;
@@ -5091,14 +4348,12 @@ const SRS = (() => {
         });
       } catch (e) {}
     });
-    refreshDash();
     setTimeout(pullState, 600);
   }
 
   return {
-    boot, startSession, startCurrentSection, startSection, startAnother, closeSession, reveal, rate, triageAnswer,
-    startTriage, openSettings, closeSettings, saveSettings, speakCurrent,
-    exportProgress, importProgress, resetProgress, persistStars, paintStates,
+    boot, startSession, startSection, startAnother, closeSession, reveal, rate, triageAnswer,
+    startTriage, persistStars,
     isNew, isDue,
     getStats, subscribe, snapshot,
     setHost, setToastHandler, exportSession, restoreSession,
@@ -5110,8 +4365,8 @@ const SRS = (() => {
 // ═══════════════════════════════════════════════
 //  INIT
 // ═══════════════════════════════════════════════
-// The workspace is the only host from Task 12 on; telling SRS before boot keeps
-// the legacy dashboard code from touching the removed DOM during startup.
+// The workspace is the only host; tell SRS before boot so its bridge state is
+// ready before the first snapshot is emitted.
 SRS.setHost('workspace');
 SRS.boot();
     </script>
@@ -5916,11 +5171,6 @@ const WS = (() => {
     return new Promise(resolve => {
       const root = document.getElementById('ws-dialog-root');
       if (!root) { resolve(false); return; }
-      if (!document.body.classList.contains('ws-mode')) {
-        // No visible dialog surface in legacy mode: keep the native fallback.
-        resolve(window.confirm(options.message || options.title || ''));
-        return;
-      }
       if (dialogClose) dialogClose(false);
 
       const previousFocus = document.activeElement;

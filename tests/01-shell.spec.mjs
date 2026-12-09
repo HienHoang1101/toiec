@@ -2,10 +2,9 @@ import { test, expect } from '@playwright/test';
 
 import { gotoApp } from './helpers.mjs';
 
-test('shell renders at ?ws=1 and hides legacy', async ({ page }) => {
+test('shell renders title bar, activity and status bar', async ({ page }) => {
   await gotoApp(page, { ws: true });
   await expect(page.getByTestId('ws')).toBeVisible();
-  await expect(page.getByTestId('legacy')).toBeHidden();
   await expect(page.getByTestId('titlebar')).toContainText('TOEIC-2026');
   await expect(page.getByTestId('activity-today')).toHaveAttribute('aria-current', 'page');
   await expect(page.getByTestId('statusbar')).toBeVisible();

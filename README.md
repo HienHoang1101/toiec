@@ -1,27 +1,34 @@
-# TOEIC 2026 · Study App
+# TOEIC 2026 · Workspace
 
-Ứng dụng học từ vựng TOEIC + làm đề Reading trên đề scan ETS 2026.
+Ứng dụng học từ vựng TOEIC + làm đề Reading trên đề scan ETS 2026, dựng như một workspace kiểu VS Code (Dark+).
 
 ## Chạy nhanh
 
-- **Chỉ học từ vựng (offline):** mở `index.html`.
+- **Chỉ học từ vựng (offline):** mở `index.html` — mọi view từ vựng, phiên học, quiz, flashcard, cài đặt và palette vẫn chạy; riêng ảnh đề Reading cần server.
 - **Đầy đủ (Reading + đồng bộ SRS + thông báo):** chạy `run-server.bat`, mở `http://127.0.0.1:8123`.
 
-Backend dùng FastAPI + SQLite, bind `127.0.0.1` nên chỉ máy này truy cập được.
-
-Cài dependency (lần đầu):
+Backend FastAPI + SQLite, bind `127.0.0.1` nên chỉ máy này truy cập được. Cài dependency lần đầu:
 
 ```bash
 pip install -r requirements.txt
 ```
 
+## Giao diện workspace
+
+- **Activity bar + sidebar:** Hôm nay, Từ vựng, Luyện tập, Đề thi, Cài đặt; sidebar thu gọn bằng Ctrl+B.
+- **Tab:** mọi view mở thành tab (Hôm nay, danh sách từ, phiên học, quiz, flashcard, đề, kết quả, cài đặt). Mở lại tab cũ thì kích hoạt, không tạo trùng.
+- **Split editor:** danh sách từ + chi tiết từ; đề Reading + phiếu trả lời 101–200.
+- **Command palette (Ctrl+P):** tìm từ vựng (bỏ dấu tiếng Việt), đề thi, view/hành động và tab đang mở.
+- **Reload restore:** tab, bộ lọc từng tab từ vựng, phiên SRS và bài Reading đang làm (đáp án, trang, zoom, đồng hồ) được khôi phục từ `localStorage`.
+- **Status bar:** trạng thái đồng bộ, phiên đang chạy, đồng hồ đề, đến hạn, chuỗi, tiến độ, ngày thi.
+- **Desktop-only:** tối thiểu 1024×700; dưới ngưỡng giữ min-width và cuộn ngang kèm banner, không có layout mobile.
+
 ## Tính năng
 
-- Giao diện **giấy thi / bàn học**: Manrope + Be Vietnam Pro, một màu nhấn xanh rêu, không gradient/glow/emoji.
-- 1.819 thẻ từ vựng (LC/RC + 30 chủ đề bổ sung kèm ví dụ).
-- Phát âm play/pause/tạm dừng, dùng chung cho mọi nút loa (bảng từ vựng và thẻ học).
-- SRS tự xếp phiên học, streak, đếm ngược ngày thi, sàng lọc từ đã biết.
-- Thi Reading: 10 đề ETS, 28 trang đề/đề, phiếu trả lời 101–200, 75 phút, chấm điểm Part 5/6/7 và lưu lịch sử.
+- 1.819 từ vựng (LC/RC + 30 chủ đề bổ sung kèm ví dụ), danh sách virtual scroll, tìm/lọc/sao.
+- SRS tự xếp phiên học, streak, đếm ngược ngày thi, sàng lọc từ đã biết; quiz và flashcard lấy theo bộ lọc đang mở.
+- Phát âm play/pause/tạm dừng dùng chung một audio manager.
+- Thi Reading: 10 đề ETS, 28 trang/đề, phiếu 101–200, 75 phút, chấm điểm Part 5/6/7, xem lại đề sau khi nộp.
 - Tiến độ lưu `localStorage` và tự đồng bộ lên `data/toeic.db` khi backend chạy.
 
 ## Dữ liệu
@@ -33,7 +40,10 @@ pip install -r requirements.txt
 ## Kiểm thử / tái tạo
 
 ```bash
-# Tắt server trước khi chạy verify
+# E2E (Playwright; tự khởi động server nếu cổng 8123 trống)
+npx playwright test
+
+# Backend (cần cổng 8123 trống)
 python verify_backend.py
 
 # Tái tạo đáp án từ ĐÁP ÁN.pdf
@@ -42,6 +52,7 @@ python build_reading_answers.py
 
 ## Ghi chú
 
-- Phần Reading dùng chính trang scan trong `READING ETS 2026.pdf`, không OCR lại nội dung.
+- Reading dùng chính trang scan trong `READING ETS 2026.pdf`, không OCR lại nội dung.
 - Thông báo nhắc học chỉ hoạt động khi tab còn mở; muốn nhắc khi đã đóng trình duyệt cần PWA + push server.
 - Đáp án chỉ trả về sau khi nộp bài; route công khai `/api/reading/answers/...` đã được bỏ.
+- Quy ước thiết kế: `docs/UI-UX-RULES.md`.

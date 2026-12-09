@@ -35,8 +35,11 @@ export async function stubBackend(page) {
 }
 
 /**
- * Open the app (legacy by default, workspace with `ws: true`), optionally
- * seeding localStorage before the app boots.
+ * Open the workspace app, optionally seeding localStorage before it boots.
+ *
+ * The workspace has been the only UI since Task 12, so the `__wsReady` wait is
+ * always applied. `ws` is kept for URL compatibility: `?ws=1` still opens the
+ * workspace (the query flag is harmless).
  *
  * `seed` is a map of localStorage key -> JSON-serialisable value (strings are
  * stored as-is). Use `seedSrs()` for the SRS record.
@@ -52,9 +55,7 @@ export async function gotoApp(page, { ws = false, seed } = {}) {
     }, seed);
     await page.reload();
   }
-  if (ws) {
-    await page.waitForFunction(() => window.__wsReady === true);
-  }
+  await page.waitForFunction(() => window.__wsReady === true);
 }
 
 /**
