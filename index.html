@@ -8454,7 +8454,10 @@ const WS = (() => {
     if (!view) return;
     const answers = readingAnswers(reading);
     $$('.ws-sheet-opt[data-q][data-a]', view).forEach(btn => {
-      btn.setAttribute('aria-pressed', String(answers[Number(btn.dataset.q)] === btn.dataset.a));
+      const chosen = answers[Number(btn.dataset.q)] === btn.dataset.a;
+      btn.setAttribute('aria-pressed', String(chosen));
+      // `.on` is review-only; the edit/locked sheet styles [aria-pressed].
+      btn.classList.toggle('on', chosen && btn.classList.contains('ws-ans-opt'));
     });
     const answered = $('[data-testid="sheet-answered"]', view);
     if (answered) answered.textContent = Object.keys(answers).length + ' / ' + readingTotal();
@@ -8577,7 +8580,7 @@ const WS = (() => {
           '<span class="ws-sheet-no">' + q + '</span>' +
           ['A', 'B', 'C', 'D'].map(a => {
             const chosen = answers[q] === a;
-            return '<button class="ws-sheet-opt' + (review ? ' ws-ans-opt' : '') + (chosen ? ' on' : '') + '"' +
+            return '<button class="ws-sheet-opt' + (review ? ' ws-ans-opt' : '') + (review && chosen ? ' on' : '') + '"' +
               ' type="button"' + (readOnly ? ' disabled' : ' data-ws-action="sheet-answer"') +
               ' data-q="' + q + '" data-a="' + a + '" aria-pressed="' + (chosen ? 'true' : 'false') + '"' +
               ' aria-label="Câu ' + q + ' đáp án ' + a + '">' + a + '</button>';
@@ -8634,27 +8637,63 @@ const WS = (() => {
       '</div>';
   }
 
+  function readingExamToolbarHtml(testId, locked) {
+    if (locked) {
+      return '<div class="ws-exam-toolbar">' +
+        '<span class="ws-exam-title" data-testid="exam-title">Reading Test ' + pad2(testId) + '</span>' +
+        '<span class="ws-exam-locked" data-testid="exam-locked">Hết giờ · chưa nộp được</span>' +
+        '<button class="ws-btn" type="button" data-testid="exam-retry"' +
+        ' data-ws-action="exam-retry">Thử nộp lại</button>' +
+        '</div>';
+    }
+    return '<div class="ws-exam-toolbar">' +
+      '<span class="ws-exam-title" data-testid="exam-title">Reading Test ' + pad2(testId) + '</span>' +
+      '<span class="ws-exam-timer" data-testid="exam-timer" role="timer"></span>' +
+      '<button class="ws-btn ws-btn-primary" type="button" data-testid="exam-submit"' +
+      ' data-ws-action="exam-submit">Nộp bài</button>' +
+      '</div>';
+  }
+
   function readingExamShellHtml(testId) {
     const reading = readingActive();
     const answers = readingAnswers(reading);
     const locked = !!(reading && reading.locked);
-    const toolbar = locked
-      ? '<div class="ws-exam-toolbar">' +
-          '<span class="ws-exam-title" data-testid="exam-title">Reading Test ' + pad2(testId) + '</span>' +
-          '<span class="ws-exam-locked" data-testid="exam-locked">Hết giờ · chưa nộp được</span>' +
-          '<button class="ws-btn" type="button" data-testid="exam-retry"' +
-          ' data-ws-action="exam-retry">Thử nộp lại</button>' +
-        '</div>'
-      : '<div class="ws-exam-toolbar">' +
-          '<span class="ws-exam-title" data-testid="exam-title">Reading Test ' + pad2(testId) + '</span>' +
-          '<span class="ws-exam-timer" data-testid="exam-timer" role="timer"></span>' +
-          '<button class="ws-btn ws-btn-primary" type="button" data-testid="exam-submit"' +
-          ' data-ws-action="exam-submit">Nộp bài</button>' +
-        '</div>';
-    return '<section class="ws-view ws-exam" data-testid="exam-view">' + toolbar +
+    return '<section class="ws-view ws-exam" data-testid="exam-view">' +
+      readingExamToolbarHtml(testId, locked) +
       '<div class="ws-exam-split">' + readingViewerHtml(testId) +
       readingSheetHtml(answers, locked ? 'locked' : 'edit') + '</div>' +
       '</section>';
+  }
+
+  /**
+   * Timeout failure can happen while the exam tab is already rendered; the
+   * router skips innerHTML when the key is unchanged, so replace the toolbar
+   * and lock the sheet in place (keeping focus inside the view).
+   */
+  function readingApplyLocked() {
+    const reading = readingActive();
+    if (!reading || !reading.locked) return;
+    const view = document.getElementById('ws-editor-view');
+    if (!view) return;
+    const tab = state.tabs.find(t => t.key === state.activeKey);
+    if (!tab || tab.type !== 'exam' || Number(tab.params.testId) !== reading.testId) return;
+    const toolbar = $('.ws-exam-toolbar', view);
+    if (toolbar) {
+      const hadFocus = toolbar.contains(document.activeElement);
+      toolbar.outerHTML = readingExamToolbarHtml(reading.testId, true);
+      if (hadFocus) {
+        const retry = $('[data-testid="exam-retry"]', view);
+        if (retry) retry.focus();
+      }
+    }
+    $$('.ws-sheet-opt[data-q][data-a]', view).forEach(btn => {
+      btn.disabled = true;
+      btn.removeAttribute('data-ws-action');
+    });
+    const answered = $('[data-testid="sheet-answered"]', view);
+    if (answered) {
+      answered.textContent = Object.keys(readingAnswers(reading)).length + ' / ' + readingTotal();
+    }
   }
 
   function readingResultShellHtml(tab) {
@@ -8899,6 +8938,9 @@ const WS = (() => {
         current.locked = true;
         persist();
         refresh();
+        // The active tab key did not change, so the router did not rebuild the
+        // exam view; lock the already-rendered toolbar/sheet in place.
+        readingApplyLocked();
       }
       toast('Hết giờ nhưng nộp bài thất bại. Đáp án được giữ trên máy này.', { type: 'error' });
     } else {
