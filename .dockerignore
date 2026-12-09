@@ -1,0 +1,16 @@
+.git
+.gitignore
+.superpowers
+tests
+test-results
+playwright-report
+node_modules
+__pycache__
+*.pdf
+data/toeic.db
+data/page_cache
+README.md
+docs
+package.json
+package-lock.json
+playwright.config.mjs

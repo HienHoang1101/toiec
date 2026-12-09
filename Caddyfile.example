@@ -1,0 +1,7 @@
+136-67-191-16.sslip.io {
+    basic_auth {
+        hien __HASH__
+    }
+    encode zstd gzip
+    reverse_proxy app:8123
+}

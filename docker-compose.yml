@@ -1,0 +1,26 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    volumes:
+      - "./READING ETS 2026.pdf:/app/READING ETS 2026.pdf:ro"
+      - "./data:/app/data"
+    expose:
+      - "8123"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - "./Caddyfile:/etc/caddy/Caddyfile:ro"
+      - "caddy_data:/data"
+      - "caddy_config:/config"
+    depends_on:
+      - app
+
+volumes:
+  caddy_data:
+  caddy_config:

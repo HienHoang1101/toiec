@@ -6,3 +6,4 @@ data/page_cache/
 node_modules/
 test-results/
 playwright-report/
+Caddyfile
