@@ -90,3 +90,33 @@ test('changing an answer after reload clears the stale highlight', async ({ page
   await expect(a).not.toHaveClass(/(^|\s)on(\s|$)/);
   await expect(b).toHaveAttribute('aria-pressed', 'true');
 });
+test('submit refreshes Today recent attempts without a reload', async ({ page }) => {
+  await mockReading(page);
+  let submitted = false;
+  await page.route('**/api/reading/attempts**', route => {
+    const attempts = submitted ? [{
+      test: 1,
+      score: 85,
+      total: 100,
+      duration_sec: 120,
+      created_at: '2026-12-09T08:00:00'
+    }] : [];
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ attempts })
+    });
+  });
+  await gotoApp(page, { ws: true });
+  await page.getByTestId('activity-exam').click();
+  await page.getByTestId('reading-test').first().click();
+  await page.getByTestId('exam-start').click();
+  await page.locator('[data-testid="sheet"] [data-q="101"][data-a="A"]').click();
+  submitted = true;
+  await page.getByTestId('exam-submit').click();
+  await page.getByTestId('dialog-confirm').click();
+  await expect(page.getByTestId('result')).toBeVisible();
+  await page.getByTestId('activity-today').click();
+  await expect(page.getByTestId('today-recent')).toContainText('Test 01');
+  await expect(page.getByTestId('today-recent')).toContainText('85/100');
+});

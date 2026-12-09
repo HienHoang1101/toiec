@@ -3784,6 +3784,8 @@ const SRS = (() => {
   let saveWarned = false;
   let syncTimer = null;
   let syncing = false;
+  let syncHandler = null;
+  let lastSyncAt = 0;
   let host = 'legacy';
   let toastHandler = null;
   const byKey = new Map(ALL.map(it => [keyOf(it), it]));
@@ -3838,18 +3840,37 @@ const SRS = (() => {
     if (syncTimer) clearTimeout(syncTimer);
     syncTimer = setTimeout(pushState, delay || 1200);
   }
+  function notifySync(status, info) {
+    if (!syncHandler) return;
+    try { syncHandler(status, info || {}); } catch (e) { console.error(e); }
+  }
   async function pushState() {
     syncTimer = null;
     if (syncing) { scheduleSync(1600); return; }
     syncing = true;
+    notifySync('syncing');
+    let res = null;
+    let error = null;
     try {
-      await fetch(BACKEND_BASE + '/api/state', {
+      res = await fetch(BACKEND_BASE + '/api/state', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ state: statePayload() })
       });
-    } catch (e) { /* server not running: local mode */ }
+    } catch (e) {
+      // Server not running: local mode. Still report so the status bar does not
+      // claim the progress reached the DB.
+      error = e;
+    }
     syncing = false;
+    if (res && res.ok) {
+      lastSyncAt = Date.now();
+      notifySync('synced', { at: lastSyncAt });
+      return;
+    }
+    // A resolved fetch is not a successful write: a 500 from the state endpoint
+    // means the DB was not updated, so the UI must surface the failure.
+    notifySync(error ? 'offline' : 'error', { status: res ? res.status : 0 });
   }
   function mergeRemoteState(remote) {
     if (!remote || typeof remote !== 'object') return;
@@ -4124,6 +4145,13 @@ const SRS = (() => {
   // ── workspace bridge (Task 3) ─────────────────
   function setHost(next) { host = next === 'workspace' ? 'workspace' : 'legacy'; }
   function setToastHandler(fn) { toastHandler = typeof fn === 'function' ? fn : null; }
+  function setSyncHandler(fn) { syncHandler = typeof fn === 'function' ? fn : null; }
+  function getLastSyncAt() { return lastSyncAt; }
+  function retrySync() {
+    if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
+    if (syncing) { scheduleSync(400); return; }
+    pushState();
+  }
 
   function exportSession() {
     if (!session) return null;
@@ -4356,7 +4384,8 @@ const SRS = (() => {
     startTriage, persistStars,
     isNew, isDue,
     getStats, subscribe, snapshot,
-    setHost, setToastHandler, exportSession, restoreSession,
+    setHost, setToastHandler, setSyncHandler, getLastSyncAt, retrySync,
+    exportSession, restoreSession,
     getRecord, getWordKey, isStarred, toggleStar, speakWord, stopAudio,
     getPrefs, setPrefs, getExportPayload, applyImport, clearProgress, requestNotify
   };
@@ -4541,6 +4570,8 @@ const WS = (() => {
   let renderedViewKey = null;
   let recentAttempts = null;
   let lastSyncText = '';
+  let lastSyncAt = 0;
+  let syncErrorNotified = false;
   let lastFocusedViewKey = null;
   let closeGuardBusy = false;
 
@@ -5910,6 +5941,13 @@ const WS = (() => {
         '</div>' +
         '<div class="ws-settings-row">' +
           '<div class="ws-settings-text">' +
+            '<span class="ws-settings-label">Lần đồng bộ cuối</span>' +
+            '<p class="ws-settings-hint">Thời điểm tiến độ được ghi thành công lên máy chủ (data/toeic.db).</p>' +
+          '</div>' +
+          '<div class="ws-settings-control"><span class="ws-settings-status" data-settings="last-sync" data-testid="set-last-sync">Chưa đồng bộ</span></div>' +
+        '</div>' +
+        '<div class="ws-settings-row">' +
+          '<div class="ws-settings-text">' +
             '<span class="ws-settings-label">Sao lưu tiến độ</span>' +
             '<p class="ws-settings-hint">Xuất tiến độ SRS, cài đặt và từ đánh dấu ra JSON. Nhập tệp sẽ thay thế tiến độ hiện tại sau khi xác nhận.</p>' +
           '</div>' +
@@ -5961,6 +5999,7 @@ const WS = (() => {
       sync.textContent = lastSyncText || 'Đang kiểm tra…';
       sync.classList.toggle('is-offline', /offline/i.test(lastSyncText || ''));
     }
+    paintLastSync();
     paintNotifyStatus();
   }
 
@@ -7546,6 +7585,9 @@ const WS = (() => {
     readingTimeUpKey = '';
     const resultKey = readingOpenResult(readingResults.get(attemptId), !auto);
     readingLoad(true);
+    // The submit added an attempt to the server history. Refresh Today's
+    // "Đề gần đây" cache now so returning to Today never shows a stale table.
+    loadRecent();
     if (!auto) {
       // Move focus into the result only for an explicit submit; timeout in the
       // background must never steal focus (spec §10.4).
@@ -8419,6 +8461,48 @@ const WS = (() => {
   }
 
   // ── status bar (spec §10.7) ───────────────────────────────────────────
+  function fmtSyncTime(ts) {
+    if (!Number.isFinite(ts) || ts <= 0) return 'Chưa đồng bộ';
+    const d = new Date(ts);
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()) +
+      ' ' + pad2(d.getDate()) + '/' + pad2(d.getMonth() + 1) + '/' + d.getFullYear();
+  }
+  function paintLastSync() {
+    const el = $('[data-testid="set-last-sync"]');
+    if (el) el.textContent = fmtSyncTime(lastSyncAt);
+  }
+  // SRS reports every state PUT so the status bar can never claim "Đã đồng bộ"
+  // when the write actually failed (resolved 500 included). A single error toast
+  // with "Thử lại" is shown per failure streak; retry pushes immediately.
+  function onSyncState(status, info) {
+    if (status === 'syncing') {
+      setSync('Đang đồng bộ…');
+      return;
+    }
+    if (status === 'synced') {
+      syncErrorNotified = false;
+      lastSyncAt = Number(info && info.at) || Date.now();
+      setSync('Đã đồng bộ');
+      return;
+    }
+    const offline = status === 'offline';
+    setSync(offline ? 'Offline · lưu trên máy này' : 'Lỗi đồng bộ · chưa lưu lên máy chủ');
+    if (syncErrorNotified) return;
+    syncErrorNotified = true;
+    toast(offline
+      ? 'Không kết nối được máy chủ · tiến độ mới chỉ lưu trên máy này.'
+      : 'Đồng bộ tiến độ thất bại · chưa lưu lên máy chủ.', {
+      type: 'error',
+      action: {
+        label: 'Thử lại',
+        fn: () => {
+          syncErrorNotified = false;
+          if (typeof SRS !== 'undefined' && SRS.retrySync) SRS.retrySync();
+        }
+      }
+    });
+  }
+
   function setSync(text) {
     lastSyncText = text;
     const statusSync = $('[data-testid="status-sync"]');
@@ -8430,6 +8514,7 @@ const WS = (() => {
       settingsSync.textContent = text;
       settingsSync.classList.toggle('is-offline', /offline/i.test(text));
     }
+    paintLastSync();
   }
 
   function paintStatus() {
@@ -8475,7 +8560,10 @@ const WS = (() => {
         .then(res => {
           if (timer) clearTimeout(timer);
           if (!res.ok) throw new Error('health ' + res.status);
-          setSync('Đã đồng bộ');
+          // Health only proves the API answers; the status bar may claim a
+          // sync only after a state PUT actually succeeded, and must not
+          // overwrite a known write failure.
+          if (!syncErrorNotified) setSync(lastSyncAt ? 'Đã đồng bộ' : 'Đang đồng bộ…');
         })
         .catch(() => {
           if (timer) clearTimeout(timer);
@@ -8639,8 +8727,19 @@ const WS = (() => {
       const tab = normalizeTab({ key });
       if (tab) state.tabs.push(tab);
     }
-    state.activeKey = key;
-    state.activity = ACTIVITY_BY_TYPE[key];
+    // A live session must not steal the persisted active tab on reload
+    // (spec §11). Only activate the session/triage tab when the stored active
+    // tab is missing or is the session/triage tab itself; otherwise keep the
+    // user's tab (Settings, a vocabulary list, an active exam) and derive the
+    // activity from it.
+    const active = state.tabs.find(t => t.key === state.activeKey) || null;
+    const activeIsPractice = state.activeKey === 'session' || state.activeKey === 'triage';
+    if (!active || activeIsPractice) {
+      state.activeKey = key;
+      state.activity = ACTIVITY_BY_TYPE[key];
+    } else {
+      state.activity = activityForTab(active);
+    }
     state.session = api.exportSession();
     persist();
     return true;
@@ -9007,6 +9106,8 @@ const WS = (() => {
     if (typeof SRS !== 'undefined') {
       if (SRS.setHost) SRS.setHost('workspace');
       if (SRS.setToastHandler) SRS.setToastHandler(message => toast(message));
+      if (SRS.setSyncHandler) SRS.setSyncHandler(onSyncState);
+      if (SRS.getLastSyncAt) lastSyncAt = Number(SRS.getLastSyncAt()) || 0;
     }
     restoreStoredSession();
     restoreStoredReading();

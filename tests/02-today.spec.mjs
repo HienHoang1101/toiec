@@ -66,3 +66,33 @@ test('reload with active ephemeral tab falls back to Today activity', async ({ p
   expect(await page.evaluate(() => WS.state.tabs.map(t => t.key))).toContain('settings');
   expect(await page.evaluate(() => WS.state.tabs.map(t => t.key))).not.toContain('result:9');
 });
+test('state PUT failure is surfaced with a retry action', async ({ page }) => {
+  await gotoApp(page, { ws: true });
+  // Wait for the boot pull/push to complete so the failure below is the only
+  // failing write in this test.
+  await expect(page.getByTestId('status-sync')).toHaveText('Đã đồng bộ');
+  await page.getByTestId('activity-settings').click();
+  await expect(page.getByTestId('set-last-sync')).toHaveText(/^\d{2}:\d{2}:\d{2} \d{2}\/\d{2}\/\d{4}$/);
+  await page.route('**/api/state', async route => {
+    if (route.request().method() === 'PUT') {
+      await route.fulfill({ status: 500, body: '' });
+      return;
+    }
+    await route.fallback();
+  });
+  await page.getByTestId('set-exam').fill('2026-12-31');
+  await page.getByTestId('set-exam').dispatchEvent('change');
+  const errorToast = page.getByTestId('toast').filter({ hasText: 'Đồng bộ tiến độ thất bại' });
+  await expect(errorToast).toHaveCount(1);
+  await expect(page.getByTestId('status-sync')).toContainText('chưa lưu');
+  // A resolved fetch with 500 must not read as success; retry writes again.
+  await page.route('**/api/state', async route => {
+    if (route.request().method() === 'PUT') {
+      await route.fulfill({ status: 204, body: '' });
+      return;
+    }
+    await route.fallback();
+  });
+  await errorToast.getByRole('button', { name: 'Thử lại' }).click();
+  await expect(page.getByTestId('status-sync')).toHaveText('Đã đồng bộ');
+});
