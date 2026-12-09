@@ -1316,6 +1316,80 @@
       .ws-summary-grid span { color: var(--muted); font-size: 11px; }
       .ws-summary-note { margin: 0 0 16px; color: var(--muted); }
 
+      /* ── Quiz / Flashcard (spec §10.3) ───────────────────────────────── */
+      #ws .ws-quiz, #ws .ws-flash { max-width: 760px; }
+      #ws .ws-quiz-card,
+      #ws .ws-flashcard {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-width: 640px;
+        padding: 24px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+      }
+      #ws .ws-quiz-word {
+        color: var(--word);
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+        font-size: 32px;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+      }
+      #ws .ws-quiz-meta { color: var(--muted); font-size: 12px; }
+      #ws .ws-quiz-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      #ws .ws-quiz-option {
+        min-height: 40px;
+        padding: 8px 12px;
+        background: var(--bg-tab);
+        border: 1px solid var(--border-strong);
+        border-radius: 2px;
+        color: var(--text);
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      #ws .ws-quiz-option:hover:not([data-state]) { background: var(--list-hover); }
+      #ws .ws-quiz-option[data-state="correct"] {
+        border-color: var(--success);
+        color: var(--success);
+      }
+      #ws .ws-quiz-option[data-state="wrong"] {
+        border-color: var(--error);
+        color: var(--error);
+      }
+      #ws .ws-quiz-option[data-state="correct"]::before { content: "✓ "; }
+      #ws .ws-quiz-option[data-state="wrong"]::before { content: "✕ "; }
+      #ws .ws-quiz-feedback {
+        min-height: 18px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      #ws .ws-quiz-feedback.is-correct { color: var(--success); }
+      #ws .ws-quiz-feedback.is-wrong { color: var(--error); }
+
+      #ws .ws-flashcard {
+        justify-content: center;
+        min-height: 240px;
+        cursor: pointer;
+      }
+      #ws .ws-flashcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+      #ws .ws-flashcard.flipped { border-color: var(--accent); }
+      #ws .ws-flash-front,
+      #ws .ws-flash-back {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      #ws .ws-flashcard .ws-flash-back { display: none; }
+      #ws .ws-flashcard.flipped .ws-flash-front { display: none; }
+      #ws .ws-flashcard.flipped .ws-flash-back { display: flex; }
+      #ws .ws-flash-actions { max-width: 640px; }
+
       /* ── Vocabulary explorer (spec §10.2) ────────────────────────────── */
       #ws .ws-vocab {
         display: flex;
@@ -6136,6 +6210,13 @@ const WS = (() => {
   const detailClosed = {};
   let detailRenderKey = null;
 
+  // Quiz / Flashcard (Task 6). Both tabs are ephemeral, so their game state is
+  // memory-only and rebuilt whenever the tab is opened again.
+  const QUIZ_MAX = 20;
+  const FLASH_MAX = 30;
+  let quiz = null;
+  let flash = null;
+
   // ── helpers ───────────────────────────────────────────────────────────
   function pad2(n) { return String(n).padStart(2, '0'); }
   function esc(s) {
@@ -6422,6 +6503,7 @@ const WS = (() => {
     }
     if (state.activity === 'practice') {
       const s = stats();
+      const pool = practicePoolInfo();
       body.innerHTML =
         '<div class="ws-side-block">' +
           '<div class="ws-side-label">Luyện tập</div>' +
@@ -6429,8 +6511,10 @@ const WS = (() => {
             'Phiên hôm nay (' + s.due + ' đến hạn · ' + s.newToday + ' mới)</button>' +
           '<div class="ws-side-menu">' +
             '<button class="ws-btn" type="button" data-ws-action="triage" data-testid="practice-triage">Sàng lọc</button>' +
-            '<button class="ws-btn" type="button" data-ws-action="practice-quiz" data-testid="practice-quiz">Quiz</button>' +
-            '<button class="ws-btn" type="button" data-ws-action="practice-flash" data-testid="practice-flash">Flashcard</button>' +
+            '<button class="ws-btn" type="button" data-ws-action="practice-quiz" data-testid="practice-quiz"' +
+            ' title="Quiz · ' + esc(pool.phrase) + '">Quiz · ' + esc(pool.phrase) + '</button>' +
+            '<button class="ws-btn" type="button" data-ws-action="practice-flash" data-testid="practice-flash"' +
+            ' title="Flashcard · ' + esc(pool.phrase) + '">Flashcard · ' + esc(pool.phrase) + '</button>' +
           '</div>' +
         '</div>';
       return;
@@ -6874,6 +6958,9 @@ const WS = (() => {
       const api = srs();
       if (api && api.snapshot()) api.closeSession();
     }
+    // Quiz/Flashcard close freely (ephemeral tabs); drop their in-memory game.
+    if (tab.type === 'quiz') { quizDispose(); quiz = null; }
+    if (tab.type === 'flashcard') flash = null;
     return removeTab(key);
   }
 
@@ -7225,6 +7312,430 @@ const WS = (() => {
         '<button class="ws-btn" type="button" data-ws-action="session-again">Học thêm</button>' +
         '<button class="ws-btn" type="button" data-ws-action="triage-from-summary">Sàng lọc</button>';
     }
+  }
+
+  // ── Quiz / Flashcard (spec §10.3) ─────────────────────────────────────
+  function practiceFilterPhrase(unit) {
+    return ({ starred: 'đã đánh dấu', due: 'đến hạn', new: 'chưa học' })[unit] || '';
+  }
+
+  /**
+   * Pool for Quiz/Flashcard: the filtered list of the active vocabulary tab,
+   * otherwise every word that is due today. `phrase` carries the sidebar count
+   * and source ("80 từ của Test 01" / "12 từ đến hạn").
+   */
+  function practicePoolInfo() {
+    const tab = state.tabs.find(t => t.key === state.activeKey) || null;
+    const api = srs();
+    if (tab && tab.type === 'vocab') {
+      const items = getVocabItems(tab.key);
+      const p = tab.params || {};
+      let phrase;
+      if (p.section === 'lc' || p.section === 'rc') {
+        phrase = items.length + ' từ của Test ' + pad2(p.unit);
+      } else if (p.section === 'extra') {
+        const topic = typeof EXTRA_TOPICS !== 'undefined' ? EXTRA_TOPICS[p.unit - 1] : null;
+        const name = (topic && (topic.vi || topic.en)) || ('chủ đề ' + p.unit);
+        phrase = items.length + ' từ của ' + name;
+      } else if (p.section === 'filter') {
+        phrase = items.length + ' từ ' + practiceFilterPhrase(p.unit);
+      } else {
+        phrase = items.length + ' từ của tất cả bộ từ';
+      }
+      return { items, phrase, tab };
+    }
+    const due = api && api.isDue ? ALL.filter(it => api.isDue(it)) : [];
+    return { items: due, phrase: due.length + ' từ đến hạn', tab: null };
+  }
+
+  function quizShellHtml() {
+    return '<section class="ws-view ws-quiz" data-testid="quiz-view" tabindex="-1">' +
+      '<div class="ws-session-head">' +
+        '<span class="ws-session-title">Quiz</span>' +
+        '<span class="ws-session-count" data-testid="quiz-progress" aria-live="polite">0 / 0</span>' +
+      '</div>' +
+      '<div class="ws-session-progress"><span class="ws-session-progress-fill" data-quiz="progress"></span></div>' +
+      '<div class="ws-quiz-card" data-quiz="card">' +
+        '<div class="ws-card-tag">Chọn nghĩa đúng</div>' +
+        '<div class="ws-quiz-word" data-testid="quiz-question" data-quiz="word"></div>' +
+        '<div class="ws-quiz-meta" data-quiz="meta"></div>' +
+        '<div class="ws-quiz-options" data-quiz="options"></div>' +
+        '<p class="ws-quiz-feedback" data-testid="quiz-feedback" data-quiz="feedback" aria-live="polite"></p>' +
+      '</div>' +
+      '<div class="ws-session-summary" data-testid="quiz-result" data-quiz="result" hidden>' +
+        '<div class="ws-summary-title" data-quiz="result-title"></div>' +
+        '<div class="ws-summary-score" data-testid="quiz-score" data-quiz="score"></div>' +
+        '<div class="ws-summary-grid" data-quiz="result-grid"></div>' +
+        '<p class="ws-summary-note" data-quiz="result-note"></p>' +
+        '<div class="ws-card-actions">' +
+          '<button class="ws-btn ws-btn-primary" type="button" data-ws-action="quiz-again">Chơi lại</button>' +
+          '<button class="ws-btn" type="button" data-ws-action="quiz-close">Đóng</button>' +
+        '</div>' +
+      '</div>' +
+      '</section>';
+  }
+
+  function flashShellHtml() {
+    return '<section class="ws-view ws-flash" data-testid="flashcard-view" tabindex="-1">' +
+      '<div class="ws-session-head">' +
+        '<span class="ws-session-title">Flashcard</span>' +
+        '<span class="ws-session-count" data-testid="flash-progress" aria-live="polite">0 / 0</span>' +
+      '</div>' +
+      '<div class="ws-session-progress"><span class="ws-session-progress-fill" data-flash="progress"></span></div>' +
+      '<div class="ws-flashcard" data-testid="flashcard" data-flash="card" data-ws-action="flash-flip"' +
+      ' role="button" tabindex="0" aria-pressed="false">' +
+        '<div class="ws-flash-front">' +
+          '<div class="ws-card-tag">Flashcard</div>' +
+          '<div class="ws-card-word" data-testid="flash-word" data-flash="word"></div>' +
+          '<div class="ws-card-meta" data-flash="meta"></div>' +
+          '<div class="ws-card-hint">Nhấn Space hoặc bấm thẻ để lật</div>' +
+        '</div>' +
+        '<div class="ws-flash-back">' +
+          '<div class="ws-card-meaning" data-testid="flash-meaning" data-flash="meaning"></div>' +
+          '<div class="ws-card-example" data-flash="example"></div>' +
+          '<div class="ws-card-meta" data-flash="backmeta"></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ws-card-actions ws-flash-actions" data-flash="actions">' +
+        '<button class="ws-btn" type="button" data-ws-action="flash-rate" data-level="hard" data-testid="flash-hard">Khó</button>' +
+        '<button class="ws-btn" type="button" data-ws-action="flash-rate" data-level="ok" data-testid="flash-ok">Ổn</button>' +
+        '<button class="ws-btn" type="button" data-ws-action="flash-rate" data-level="easy" data-testid="flash-easy">Dễ</button>' +
+      '</div>' +
+      '<div class="ws-session-summary" data-testid="flash-result" data-flash="result" hidden>' +
+        '<div class="ws-summary-title" data-flash="result-title"></div>' +
+        '<div class="ws-summary-grid" data-flash="result-grid"></div>' +
+        '<p class="ws-summary-note" data-flash="result-note"></p>' +
+        '<div class="ws-card-actions" data-flash="result-actions"></div>' +
+      '</div>' +
+      '</section>';
+  }
+
+  function quizDispose() {
+    if (quiz && quiz.timer) {
+      clearTimeout(quiz.timer);
+      quiz.timer = null;
+    }
+  }
+
+  function quizStart(pool) {
+    quizDispose();
+    const prevToken = quiz ? quiz.token : 0;
+    const source = pool.slice();
+    const questions = shuffle(source.slice())
+      .slice(0, Math.min(QUIZ_MAX, source.length))
+      .map(item => {
+        const candidates = shuffle(source.filter(it => it !== item));
+        const wrongs = [];
+        const seen = new Set([item.m]);
+        // Prefer three different meanings; fill from the rest only if the pool
+        // is too small to offer three unique ones.
+        candidates.forEach(cand => {
+          if (wrongs.length >= 3 || seen.has(cand.m)) return;
+          wrongs.push(cand);
+          seen.add(cand.m);
+        });
+        candidates.forEach(cand => {
+          if (wrongs.length >= 3 || wrongs.indexOf(cand) >= 0) return;
+          wrongs.push(cand);
+        });
+        const options = shuffle([item].concat(wrongs))
+          .map(it => ({ m: it.m, correct: it === item }));
+        return { item, options };
+      });
+    quiz = {
+      source,
+      questions,
+      idx: 0,
+      score: 0,
+      picked: null,
+      locked: false,
+      finished: false,
+      timer: null,
+      token: prevToken + 1,
+      renderSig: ''
+    };
+  }
+
+  function quizRestart() {
+    if (!quiz) return;
+    quizStart(quiz.source);
+    if (state.activeKey === 'quiz') paintQuiz();
+  }
+
+  function quizApplyAnswer(view, question) {
+    if (!quiz || quiz.picked == null) return;
+    const picked = question.options[quiz.picked];
+    if (!picked) return;
+    $$('[data-testid="quiz-option"]', view).forEach((btn, i) => {
+      const option = question.options[i];
+      if (!option) return;
+      if (option.correct) btn.setAttribute('data-state', 'correct');
+      else if (i === quiz.picked) btn.setAttribute('data-state', 'wrong');
+    });
+    const feedback = $('[data-testid="quiz-feedback"]', view);
+    if (feedback) {
+      const correct = question.options.find(o => o.correct);
+      feedback.textContent = picked.correct
+        ? 'Chính xác'
+        : 'Sai — đáp án: ' + (correct ? correct.m : '');
+      feedback.classList.toggle('is-correct', !!picked.correct);
+      feedback.classList.toggle('is-wrong', !picked.correct);
+    }
+  }
+
+  function quizAnswer(index) {
+    if (!quiz || quiz.locked || quiz.finished) return;
+    const question = quiz.questions[quiz.idx];
+    if (!question) return;
+    const picked = question.options[index];
+    if (!picked) return;
+    quiz.locked = true;
+    quiz.picked = index;
+    if (picked.correct) quiz.score++;
+    const view = document.getElementById('ws-editor-view');
+    if (view) {
+      quizApplyAnswer(view, question);
+      const progress = $('[data-testid="quiz-progress"]', view);
+      if (progress) {
+        progress.textContent = 'Câu ' + (quiz.idx + 1) + ' / ' + quiz.questions.length +
+          ' · ' + quiz.score + ' đúng';
+      }
+    }
+    const token = quiz.token;
+    quiz.timer = setTimeout(() => {
+      if (!quiz || quiz.token !== token) return;
+      quiz.timer = null;
+      quiz.idx++;
+      quiz.picked = null;
+      quiz.locked = false;
+      quiz.renderSig = '';
+      if (quiz.idx >= quiz.questions.length) quiz.finished = true;
+      if (state.activeKey === 'quiz') paintQuiz();
+    }, 900);
+  }
+
+  function paintQuiz() {
+    const view = document.getElementById('ws-editor-view');
+    if (!view) return;
+    const card = $('[data-quiz="card"]', view);
+    const result = $('[data-testid="quiz-result"]', view);
+    const set = (name, value) => {
+      const el = $('[data-quiz="' + name + '"]', view);
+      if (el) el.textContent = value;
+    };
+    if (!card || !result) return;
+    if (!quiz || !quiz.questions.length) {
+      card.hidden = true;
+      result.hidden = true;
+      return;
+    }
+    const total = quiz.questions.length;
+    const bar = $('[data-quiz="progress"]', view);
+    if (bar) bar.style.width = (quiz.finished ? 100 : Math.round(quiz.idx / total * 100)) + '%';
+
+    if (quiz.finished) {
+      card.hidden = true;
+      result.hidden = false;
+      const pct = Math.round(quiz.score / total * 100);
+      set('result-title', pct >= 80 ? 'Xuất sắc!' : pct >= 60 ? 'Tốt lắm!' : 'Cần ôn thêm!');
+      set('score', quiz.score + ' / ' + total);
+      const grid = $('[data-quiz="result-grid"]', view);
+      if (grid) {
+        grid.innerHTML =
+          '<div><b>' + quiz.score + '</b><span>Đúng</span></div>' +
+          '<div><b>' + (total - quiz.score) + '</b><span>Sai</span></div>';
+      }
+      set('result-note', pct + '% chính xác · ' + total + ' câu');
+      const progress = $('[data-testid="quiz-progress"]', view);
+      if (progress) progress.textContent = quiz.score + ' / ' + total;
+      return;
+    }
+
+    card.hidden = false;
+    result.hidden = true;
+    const question = quiz.questions[quiz.idx];
+    const sig = quiz.token + '|' + quiz.idx + '|' + total;
+    if (quiz.renderSig !== sig) {
+      quiz.renderSig = sig;
+      set('word', question.item.w);
+      set('meta', itemMeta(question.item));
+      set('feedback', '');
+      const feedback = $('[data-quiz="feedback"]', view);
+      if (feedback) feedback.className = 'ws-quiz-feedback';
+      const options = $('[data-quiz="options"]', view);
+      if (options) {
+        options.innerHTML = question.options.map((opt, i) =>
+          '<button class="ws-quiz-option" type="button" data-testid="quiz-option"' +
+          ' data-ws-action="quiz-answer" data-option="' + i + '">' + esc(opt.m) + '</button>'
+        ).join('');
+      }
+      quizApplyAnswer(view, question);
+    }
+    const progress = $('[data-testid="quiz-progress"]', view);
+    if (progress) {
+      progress.textContent = 'Câu ' + (quiz.idx + 1) + ' / ' + total;
+    }
+  }
+
+  function flashStart(pool) {
+    const prevToken = flash ? flash.token : 0;
+    const source = pool.slice();
+    const cards = shuffle(source.slice()).slice(0, Math.min(FLASH_MAX, source.length));
+    flash = {
+      source,
+      cards,
+      idx: 0,
+      hard: [],
+      ok: [],
+      easy: [],
+      flipped: false,
+      finished: false,
+      token: prevToken + 1,
+      renderSig: ''
+    };
+  }
+
+  function flashRestart() {
+    if (!flash) return;
+    const source = flash.source;
+    flashStart(source);
+    if (state.activeKey === 'flashcard') paintFlash();
+  }
+
+  function flashReviewHard() {
+    if (!flash || !flash.hard.length) return;
+    flashStart(flash.hard.slice());
+    if (state.activeKey === 'flashcard') paintFlash();
+  }
+
+  function flashFlip() {
+    if (!flash || flash.finished) return;
+    flash.flipped = !flash.flipped;
+    const view = document.getElementById('ws-editor-view');
+    const card = view ? $('[data-testid="flashcard"]', view) : null;
+    if (card) {
+      card.classList.toggle('flipped', !!flash.flipped);
+      card.setAttribute('aria-pressed', String(!!flash.flipped));
+    }
+  }
+
+  function flashRate(level) {
+    if (!flash || flash.finished) return;
+    const item = flash.cards[flash.idx];
+    if (!item) return;
+    if (level === 'hard') flash.hard.push(item);
+    else if (level === 'easy') flash.easy.push(item);
+    else flash.ok.push(item);
+    flash.idx++;
+    flash.flipped = false;
+    flash.renderSig = '';
+    if (flash.idx >= flash.cards.length) flash.finished = true;
+    if (state.activeKey === 'flashcard') {
+      paintFlash();
+      // Keep Space-to-flip working for the next card without letting a focused
+      // rating button swallow the key.
+      if (!flash.finished) {
+        const card = document.querySelector('#ws-editor-view [data-testid="flashcard"]');
+        if (card) {
+          try { card.focus({ preventScroll: true }); } catch (e) { card.focus(); }
+        }
+      }
+    }
+  }
+
+  function paintFlash() {
+    const view = document.getElementById('ws-editor-view');
+    if (!view) return;
+    const card = $('[data-testid="flashcard"]', view);
+    const result = $('[data-testid="flash-result"]', view);
+    const actions = $('[data-flash="actions"]', view);
+    const bar = $('[data-flash="progress"]', view);
+    const set = (name, value) => {
+      const el = $('[data-flash="' + name + '"]', view);
+      if (el) el.textContent = value;
+    };
+    if (!card || !result) return;
+    if (!flash || !flash.cards.length) {
+      card.hidden = true;
+      result.hidden = true;
+      if (actions) actions.hidden = true;
+      return;
+    }
+    const total = flash.cards.length;
+    const progress = $('[data-testid="flash-progress"]', view);
+
+    if (flash.finished) {
+      card.hidden = true;
+      result.hidden = false;
+      if (actions) actions.hidden = true;
+      if (bar) bar.style.width = '100%';
+      const pct = Math.round(flash.easy.length / total * 100);
+      set('result-title', pct >= 70 ? 'Tuyệt vời!' : 'Cần ôn thêm!');
+      const grid = $('[data-flash="result-grid"]', view);
+      if (grid) {
+        grid.innerHTML =
+          '<div><b>' + flash.hard.length + '</b><span>Khó</span></div>' +
+          '<div><b>' + flash.ok.length + '</b><span>Ổn</span></div>' +
+          '<div><b>' + flash.easy.length + '</b><span>Dễ</span></div>';
+      }
+      set('result-note', 'Đã đánh dấu ' + total + ' thẻ · ' + pct + '% dễ.');
+      const resultActions = $('[data-flash="result-actions"]', view);
+      if (resultActions) {
+        resultActions.innerHTML =
+          (flash.hard.length
+            ? '<button class="ws-btn" type="button" data-ws-action="flash-hard-only" data-testid="flash-hard-only">Ôn lại từ khó (' + flash.hard.length + ')</button>'
+            : '') +
+          '<button class="ws-btn ws-btn-primary" type="button" data-ws-action="flash-again">Ôn lại</button>' +
+          '<button class="ws-btn" type="button" data-ws-action="flash-close">Đóng</button>';
+      }
+      if (progress) progress.textContent = 'Hoàn tất · ' + total + ' thẻ';
+      return;
+    }
+
+    card.hidden = false;
+    result.hidden = true;
+    if (actions) actions.hidden = false;
+    const item = flash.cards[flash.idx];
+    const sig = flash.token + '|' + flash.idx + '|' + total;
+    if (flash.renderSig !== sig) {
+      flash.renderSig = sig;
+      set('word', item.w);
+      set('meta', itemMeta(item));
+      set('meaning', item.m || '');
+      set('example', item.ex ? '“' + item.ex + '”' : '');
+      set('backmeta', itemMeta(item));
+      card.setAttribute('aria-label', 'Lật thẻ ' + item.w);
+    }
+    card.classList.toggle('flipped', !!flash.flipped);
+    card.setAttribute('aria-pressed', String(!!flash.flipped));
+    if (progress) progress.textContent = 'Thẻ ' + (flash.idx + 1) + ' / ' + total;
+    if (bar) bar.style.width = Math.round(flash.idx / total * 100) + '%';
+  }
+
+  function startQuizFlow() {
+    const pool = practicePoolInfo();
+    if (pool.items.length < 4) {
+      toast('Cần ít nhất 4 từ trong nguồn hiện tại để mở Quiz.');
+      return;
+    }
+    discardActiveFor('quiz').then(ok => {
+      if (!ok) return;
+      quizStart(pool.items);
+      openTab('quiz');
+    });
+  }
+
+  function startFlashFlow() {
+    const pool = practicePoolInfo();
+    if (!pool.items.length) {
+      toast('Không có từ nào trong nguồn hiện tại để mở Flashcard.');
+      return;
+    }
+    discardActiveFor('flashcard').then(ok => {
+      if (!ok) return;
+      flashStart(pool.items);
+      openTab('flashcard');
+    });
   }
 
   // ── Vocabulary view (spec §10.2) ──────────────────────────────────────
@@ -7887,7 +8398,13 @@ const WS = (() => {
       renderedViewKey = tab.key;
       if (tab.type === 'today') view.innerHTML = todayShellHtml();
       else if (tab.type === 'session' || tab.type === 'triage') view.innerHTML = cardShellHtml(tab.type);
-      else if (tab.type === 'vocab') {
+      else if (tab.type === 'quiz') {
+        view.innerHTML = quizShellHtml();
+        if (quiz) quiz.renderSig = '';
+      } else if (tab.type === 'flashcard') {
+        view.innerHTML = flashShellHtml();
+        if (flash) flash.renderSig = '';
+      } else if (tab.type === 'vocab') {
         vocabBoundKey = null;
         vocabRenderSig = '';
         detailRenderKey = null;
@@ -7897,6 +8414,8 @@ const WS = (() => {
     if (tab.type === 'today') paintToday();
     else if (tab.type === 'session') paintPractice('session');
     else if (tab.type === 'triage') paintPractice('triage');
+    else if (tab.type === 'quiz') paintQuiz();
+    else if (tab.type === 'flashcard') paintFlash();
     else if (tab.type === 'vocab') paintVocab(tab);
   }
 
@@ -7974,7 +8493,8 @@ const WS = (() => {
     renderView();
     paintStatus();
     const active = state.tabs.find(t => t.key === state.activeKey) || null;
-    if (active && (active.type === 'session' || active.type === 'triage')) {
+    if (active && (active.type === 'session' || active.type === 'triage' ||
+      active.type === 'quiz' || active.type === 'flashcard')) {
       if (lastFocusedViewKey !== active.key) {
         lastFocusedViewKey = active.key;
         focusView();
@@ -8114,8 +8634,16 @@ const WS = (() => {
   function handleAction(action, el) {
     if (action === 'start-session' || action === 'practice-session') { beginSession(); return; }
     if (action === 'triage' || action === 'practice-triage') { beginTriage(); return; }
-    if (action === 'practice-quiz') { toast('Quiz sẽ được nối ở bước tiếp theo.'); return; }
-    if (action === 'practice-flash') { toast('Flashcard sẽ được nối ở bước tiếp theo.'); return; }
+    if (action === 'practice-quiz') { startQuizFlow(); return; }
+    if (action === 'practice-flash') { startFlashFlow(); return; }
+    if (action === 'quiz-answer') { quizAnswer(Number(el && el.dataset ? el.dataset.option : NaN)); return; }
+    if (action === 'quiz-again') { quizRestart(); return; }
+    if (action === 'quiz-close') { closeTab('quiz'); return; }
+    if (action === 'flash-flip') { flashFlip(); return; }
+    if (action === 'flash-rate') { flashRate(el && el.dataset ? el.dataset.level : ''); return; }
+    if (action === 'flash-hard-only') { flashReviewHard(); return; }
+    if (action === 'flash-again') { flashRestart(); return; }
+    if (action === 'flash-close') { closeTab('flashcard'); return; }
     if (action === 'status-session') {
       const snap = sessionSnapshot();
       const key = snap && snap.mode === 'triage' ? 'triage' : 'session';
@@ -8292,11 +8820,11 @@ const WS = (() => {
     if (onVocabKeyDown(e)) return;
     if (!(e.ctrlKey || e.metaKey) && !e.altKey) {
       const tab = state.tabs.find(t => t.key === state.activeKey);
+      const target = e.target;
+      const tag = target && target.tagName ? target.tagName : '';
+      const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' ||
+        (target && target.isContentEditable === true);
       if (tab && (tab.type === 'session' || tab.type === 'triage') && !dialogClose) {
-        const target = e.target;
-        const tag = target && target.tagName ? target.tagName : '';
-        const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' ||
-          (target && target.isContentEditable === true);
         const snap = sessionSnapshot();
         if (!typing && snap && !snap.finished) {
           if (tab.type === 'session') {
@@ -8315,6 +8843,17 @@ const WS = (() => {
             srs().triageAnswer(e.key === '1');
             return;
           }
+        }
+      } else if (tab && tab.type === 'flashcard' && !dialogClose && !typing) {
+        // Only flip when the key is not meant to activate a real control; the
+        // card itself (role=button, not a <button>) is handled here.
+        const interactive = target && typeof target.closest === 'function'
+          ? target.closest('button, a[href], input, select, textarea, [role="tab"], [role="option"]')
+          : null;
+        if (!interactive && !e.repeat && (e.code === 'Space' || e.key === ' ')) {
+          e.preventDefault();
+          flashFlip();
+          return;
         }
       }
     }
