@@ -1228,6 +1228,93 @@
       .ws-side-streak { margin-bottom: 10px; color: var(--muted); }
       .ws-side-streak b { color: var(--text-strong); }
       .ws-side-cta { width: 100%; }
+      .ws-side-menu { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+      .ws-side-menu .ws-btn { width: 100%; text-align: left; }
+
+      /* ── Session / triage views (spec §10.3) ─────────────────────────── */
+      .ws-session-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        margin: 0 0 6px;
+      }
+      .ws-session-title { font-size: 15px; font-weight: 600; color: var(--text-strong); }
+      .ws-session-count {
+        color: var(--muted);
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+        font-size: 12px;
+      }
+      .ws-session-progress {
+        height: 2px;
+        margin: 0 0 24px;
+        background: var(--bg-tab);
+        border: 0;
+      }
+      .ws-session-progress-fill { display: block; height: 100%; width: 0; background: var(--accent); }
+      .ws-session-card {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-width: 640px;
+        padding: 24px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+      }
+      .ws-card-tag {
+        color: var(--muted);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .ws-card-word {
+        color: var(--word);
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+        font-size: 32px;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+      }
+      .ws-card-meta { color: var(--muted); font-size: 12px; }
+      .ws-card-meaning { color: var(--text-strong); font-size: 16px; }
+      .ws-card-example { color: var(--muted); font-size: 13px; }
+      .ws-card-hint { color: var(--muted); font-size: 12px; }
+      .ws-card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+      .ws-card-actions .ws-btn { min-width: 96px; }
+      .ws-session-summary {
+        max-width: 640px;
+        padding: 24px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+      }
+      .ws-summary-title { font-size: 20px; font-weight: 600; color: var(--text-strong); }
+      .ws-summary-score {
+        margin: 4px 0 12px;
+        color: var(--text-strong);
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+        font-size: 22px;
+      }
+      .ws-summary-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        margin: 0 0 12px;
+        background: var(--border);
+        border: 1px solid var(--border);
+      }
+      .ws-summary-grid > div {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 8px 12px;
+        background: var(--bg);
+      }
+      .ws-summary-grid b {
+        color: var(--text-strong);
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+        font-size: 20px;
+      }
+      .ws-summary-grid span { color: var(--muted); font-size: 11px; }
+      .ws-summary-note { margin: 0 0 16px; color: var(--muted); }
 
       .ws-empty {
         display: flex;
@@ -4295,6 +4382,8 @@ const SRS = (() => {
   let saveWarned = false;
   let syncTimer = null;
   let syncing = false;
+  let host = 'legacy';
+  let toastHandler = null;
   const byKey = new Map(ALL.map(it => [keyOf(it), it]));
 
   // ── helpers ──────────────────────────────────
@@ -4434,7 +4523,13 @@ const SRS = (() => {
     db.meta.streak = db.meta.streakDay === addDays(t, -1) ? streak() + 1 : 1;
     db.meta.streakDay = t;
   }
-  function newGoalCount() { return Math.min(Math.max(0, (+prefs.newPerDay || 25) - daily().newLearned), unseenList().length); }
+  function newGoalCount() { return Math.min(Math.max(0, goalPerDay() - daily().newLearned), unseenList().length); }
+  // A seeded `newPerDay: 0` means "no new words" (tests/03); the old `|| 25`
+  // fallback silently turned an explicit 0 into the default.
+  function goalPerDay() {
+    const n = Number(prefs.newPerDay);
+    return Number.isFinite(n) && n >= 0 ? n : 25;
+  }
 
   // ── ordering ─────────────────────────────────
   function planOrder(a, b) {
@@ -4479,6 +4574,7 @@ const SRS = (() => {
 
   // ── session ──────────────────────────────────
   function openOverlay() {
+    if (host !== 'legacy') return;
     document.getElementById('study-overlay').classList.add('show');
     document.body.style.overflow = 'hidden';
   }
@@ -4491,6 +4587,7 @@ const SRS = (() => {
     };
     openOverlay();
     renderCard();
+    emit();
   }
   function startSession() {
     if (session && session.mode === 'study' && session.idx < session.queue.length) return;
@@ -4516,6 +4613,23 @@ const SRS = (() => {
     if (!queue.length) { toast('Phần này đã học hết và chưa có từ đến hạn ôn.'); return; }
     launchSession(queue, state.section === 'extra' ? 'CĐ ' + state.test : 'Test ' + state.test);
   }
+  // Bridge variant (Task 6 vocabulary toolbar): same queue rules as
+  // startCurrentSection but the section/test come from the caller.
+  function startSection(section, test) {
+    if (!section || !test) { toast('Chọn một chủ đề hoặc test cụ thể trước nhé.'); return; }
+    if (session && session.mode === 'study' && session.idx < session.queue.length) return;
+    const base = section === 'extra' ? EXTRA_ALL : section === 'lc' ? LC_ALL : section === 'rc' ? RC_ALL : ALL;
+    const pool = base.filter(x => x.test === +test);
+    if (!pool.length) { toast('Phần này không có từ để học.'); return; }
+    const due = pool.filter(isDue);
+    shuffle(due);
+    const unseen = pool.filter(isNew);
+    const cap = Math.max(10, newGoalCount());
+    const news = unseen.slice(0, Math.min(cap, unseen.length));
+    const queue = interleave(due.slice(0, REVIEW_CAP), news);
+    if (!queue.length) { toast('Phần này đã học hết và chưa có từ đến hạn ôn.'); return; }
+    launchSession(queue, section === 'extra' ? 'CĐ ' + test : 'Test ' + test);
+  }
   function startAnother() {
     session = null;
     startSession();
@@ -4524,8 +4638,10 @@ const SRS = (() => {
   function closeSession() {
     stopPron();
     session = null;
-    document.getElementById('study-overlay').classList.remove('show');
-    document.body.style.overflow = '';
+    if (host === 'legacy') {
+      document.getElementById('study-overlay').classList.remove('show');
+      document.body.style.overflow = '';
+    }
     refreshDash();
     if (state.type === 'due' || state.type === 'new') render();
     emit();
@@ -4595,6 +4711,7 @@ const SRS = (() => {
     if (session.idx >= session.queue.length) return;
     session.revealed = true;
     renderCard();
+    emit();
   }
   function rate(level) {
     if (!session || session.mode !== 'study' || !session.revealed) return;
@@ -4628,6 +4745,7 @@ const SRS = (() => {
     save();
     renderCard();
     refreshDash();
+    emit();
   }
   function renderSummary() {
     const r = session.results;
@@ -4669,6 +4787,7 @@ const SRS = (() => {
     session = { mode: 'triage', queue: batch.map(it => ({ item: it })), idx: 0, revealed: false, token: Date.now(), triage: { know: 0, skip: 0 } };
     openOverlay();
     renderCard();
+    emit();
   }
   function triageAnswer(know) {
     if (!session || session.mode !== 'triage' || session.revealed) return;
@@ -4692,6 +4811,7 @@ const SRS = (() => {
       session.revealed = false;
       if (session.idx >= session.queue.length) { renderTriageSummary(); refreshDash(); }
       else renderCard();
+      emit();
     }, 750);
   }
   function renderTriageSummary() {
@@ -4751,11 +4871,157 @@ const SRS = (() => {
     return () => { subscribers.delete(fn); };
   }
 
+  // ── workspace bridge (Task 3) ─────────────────
+  function setHost(next) { host = next === 'workspace' ? 'workspace' : 'legacy'; }
+  function setToastHandler(fn) { toastHandler = typeof fn === 'function' ? fn : null; }
+
+  function exportSession() {
+    if (!session) return null;
+    return {
+      mode: session.mode,
+      label: session.label || '',
+      idx: session.idx,
+      revealed: !!session.revealed,
+      results: session.results ? { ...session.results } : null,
+      triage: session.triage ? { ...session.triage } : null,
+      queue: session.queue.map(entry => ({
+        key: keyOf(entry.item),
+        isNew: !!entry.isNew,
+        requeued: !!entry.requeued
+      }))
+    };
+  }
+
+  function restoreSession(data) {
+    if (!data || typeof data !== 'object') return false;
+    const mode = data.mode === 'triage' ? 'triage' : data.mode === 'study' ? 'study' : null;
+    if (!mode || !Array.isArray(data.queue)) return false;
+    const queue = [];
+    data.queue.forEach(entry => {
+      if (!entry || typeof entry.key !== 'string') return;
+      const item = byKey.get(entry.key);
+      if (!item) return;
+      queue.push({ item, isNew: !!entry.isNew, requeued: !!entry.requeued });
+    });
+    if (!queue.length) return false;
+    let idx = Math.floor(Number(data.idx));
+    if (!Number.isFinite(idx) || idx < 0) idx = 0;
+    if (idx > queue.length) idx = queue.length;
+    const results = mode === 'study' ? { again: 0, hard: 0, good: 0, easy: 0 } : null;
+    if (mode === 'study' && data.results && typeof data.results === 'object') {
+      ['again', 'hard', 'good', 'easy'].forEach(k => {
+        const n = Math.max(0, Math.floor(Number(data.results[k]) || 0));
+        results[k] = n;
+      });
+    }
+    const triage = mode === 'triage' ? { know: 0, skip: 0 } : null;
+    if (mode === 'triage' && data.triage && typeof data.triage === 'object') {
+      triage.know = Math.max(0, Math.floor(Number(data.triage.know) || 0));
+      triage.skip = Math.max(0, Math.floor(Number(data.triage.skip) || 0));
+    }
+    stopPron();
+    session = {
+      mode,
+      label: typeof data.label === 'string' ? data.label : '',
+      queue,
+      idx,
+      revealed: data.revealed === true,
+      token: Date.now(),
+      results,
+      triage
+    };
+    if (host === 'legacy') { openOverlay(); renderCard(); }
+    emit();
+    return true;
+  }
+
+  function resolveItem(itemOrKey) {
+    if (!itemOrKey) return null;
+    if (typeof itemOrKey === 'string') return byKey.get(itemOrKey) || null;
+    if (typeof itemOrKey === 'object' && itemOrKey.w) {
+      return byKey.get(keyOf(itemOrKey)) || itemOrKey;
+    }
+    return null;
+  }
+  function getWordKey(itemOrKey) {
+    const it = resolveItem(itemOrKey);
+    return it ? keyOf(it) : '';
+  }
+  function getRecord(itemOrKey) {
+    const it = resolveItem(itemOrKey);
+    if (!it) return null;
+    return db.words[keyOf(it)] || null;
+  }
+  function isStarred(itemOrKey) {
+    const it = resolveItem(itemOrKey);
+    return !!it && state.starred.has(keyOf(it));
+  }
+  function toggleStar(itemOrKey) {
+    const it = resolveItem(itemOrKey);
+    if (!it) return false;
+    const key = keyOf(it);
+    if (state.starred.has(key)) state.starred.delete(key);
+    else state.starred.add(key);
+    persistStars();
+    refreshDash();
+    emit();
+    return state.starred.has(key);
+  }
+  function speakWord(item, btn) {
+    const it = resolveItem(item);
+    if (!it) return;
+    playPron(encodeURIComponent(it.w), btn || null);
+  }
+  function stopAudio() { stopPron(); }
+
+  function getPrefs() { return { ...prefs }; }
+  function setPrefs(patch) {
+    if (!patch || typeof patch !== 'object') return false;
+    const next = { ...prefs, ...patch };
+    if (Object.prototype.hasOwnProperty.call(patch, 'newPerDay')) {
+      next.newPerDay = Math.max(0, Math.floor(Number(patch.newPerDay) || 0));
+    }
+    prefs = next;
+    savePrefs();
+    refreshDash();
+    emit();
+    return true;
+  }
+
+  function getExportPayload() {
+    return { app: 'toeic2026', exportedAt: new Date().toISOString(), words: db.words, meta: db.meta, prefs, stars: [...state.starred] };
+  }
+  function applyImport(data) {
+    if (!data || typeof data !== 'object' || typeof data.words !== 'object') return false;
+    db = { v: 1, words: data.words || {}, meta: data.meta || {} };
+    if (data.prefs && typeof data.prefs === 'object') {
+      prefs = { ...DEFAULTS, ...data.prefs };
+      savePrefs();
+    }
+    if (Array.isArray(data.stars)) {
+      state.starred = new Set(data.stars);
+      persistStars();
+    }
+    save();
+    refreshDash();
+    render();
+    emit();
+    return true;
+  }
+  function clearProgress() {
+    db = { v: 1, words: {}, meta: {} };
+    save();
+    refreshDash();
+    render();
+    emit();
+  }
+  function requestNotify() { askNotify(); }
+
   function getStats() {
     const d = daily();
     const due = dueCount();
     const unseen = unseenList().length;
-    const newToday = Math.min(Math.max(0, (+prefs.newPerDay || 25) - d.newLearned), unseen);
+    const newToday = Math.min(Math.max(0, goalPerDay() - d.newLearned), unseen);
     const goal = d.answered + due + newToday;
     const pct = goal > 0 ? Math.min(100, Math.round(d.answered / goal * 100)) : 100;
     return {
@@ -4777,7 +5043,7 @@ const SRS = (() => {
     const d = daily();
     const due = dueCount();
     const unseen = unseenList().length;
-    const newToday = Math.min(Math.max(0, (+prefs.newPerDay || 25) - d.newLearned), unseen);
+    const newToday = Math.min(Math.max(0, goalPerDay() - d.newLearned), unseen);
     const goal = d.answered + due + newToday;
     const pct = goal > 0 ? Math.min(100, Math.round(d.answered / goal * 100)) : 100;
 
@@ -4826,7 +5092,7 @@ const SRS = (() => {
     const el = document.getElementById('notice');
     if (!el) return;
     const d = daily();
-    const newLeft = Math.min(Math.max(0, (+prefs.newPerDay || 25) - d.newLearned), unseen);
+    const newLeft = Math.min(Math.max(0, goalPerDay() - d.newLearned), unseen);
     if (!due && !newLeft) { el.style.display = 'none'; return; }
     const msg = due
       ? '<b>' + due + ' từ</b> đang đến hạn ôn hôm nay.'
@@ -4954,6 +5220,10 @@ const SRS = (() => {
     else if (session.revealed && RATE_MAP[e.key]) { e.preventDefault(); rate(RATE_MAP[e.key]); }
   }
   function toast(msg) {
+    if (toastHandler) {
+      try { toastHandler(msg); } catch (e) { console.error(e); }
+      return;
+    }
     let wrap = document.getElementById('toast-wrap');
     if (!wrap) {
       wrap = document.createElement('div');
@@ -5010,11 +5280,14 @@ const SRS = (() => {
   }
 
   return {
-    boot, startSession, startCurrentSection, startAnother, closeSession, reveal, rate, triageAnswer,
+    boot, startSession, startCurrentSection, startSection, startAnother, closeSession, reveal, rate, triageAnswer,
     startTriage, openSettings, closeSettings, saveSettings, speakCurrent,
     exportProgress, importProgress, resetProgress, persistStars, paintStates,
     isNew, isDue,
-    getStats, subscribe, snapshot
+    getStats, subscribe, snapshot,
+    setHost, setToastHandler, exportSession, restoreSession,
+    getRecord, getWordKey, isStarred, toggleStar, speakWord, stopAudio,
+    getPrefs, setPrefs, getExportPayload, applyImport, clearProgress, requestNotify
   };
 })();
 
@@ -5453,6 +5726,7 @@ READING.init();
         <div class="ws-status-group">
           <button class="ws-status-item" type="button" data-testid="status-home" title="Về Hôm nay">TOEIC-2026</button>
           <span class="ws-status-item" data-testid="status-sync" title="Trạng thái đồng bộ">Đang kiểm tra…</span>
+          <button class="ws-status-item" type="button" data-testid="status-session" data-ws-action="status-session" title="Phiên đang học" hidden>Phiên</button>
         </div>
         <div class="ws-status-group">
           <span class="ws-status-item" title="Số từ đến hạn ôn">Đến hạn <b data-testid="status-due">0</b></span>
@@ -5523,6 +5797,8 @@ const WS = (() => {
   let renderedViewKey = null;
   let recentAttempts = null;
   let lastSyncText = '';
+  let lastFocusedViewKey = null;
+  let closeGuardBusy = false;
 
   // ── helpers ───────────────────────────────────────────────────────────
   function pad2(n) { return String(n).padStart(2, '0'); }
@@ -5771,6 +6047,21 @@ const WS = (() => {
         '</div>';
       return;
     }
+    if (state.activity === 'practice') {
+      const s = stats();
+      body.innerHTML =
+        '<div class="ws-side-block">' +
+          '<div class="ws-side-label">Luyện tập</div>' +
+          '<button class="ws-btn ws-side-cta" type="button" data-ws-action="start-session" data-testid="practice-session">' +
+            'Phiên hôm nay (' + s.due + ' đến hạn · ' + s.newToday + ' mới)</button>' +
+          '<div class="ws-side-menu">' +
+            '<button class="ws-btn" type="button" data-ws-action="triage" data-testid="practice-triage">Sàng lọc</button>' +
+            '<button class="ws-btn" type="button" data-ws-action="practice-quiz" data-testid="practice-quiz">Quiz</button>' +
+            '<button class="ws-btn" type="button" data-ws-action="practice-flash" data-testid="practice-flash">Flashcard</button>' +
+          '</div>' +
+        '</div>';
+      return;
+    }
     body.innerHTML = '<p class="ws-sidebar-note">' + esc(ACTIVITY[state.activity].note) + '</p>';
   }
 
@@ -6001,7 +6292,7 @@ const WS = (() => {
     return normalized.key;
   }
 
-  function closeTab(key) {
+  function removeTab(key) {
     const index = state.tabs.findIndex(t => t.key === key);
     if (index < 0) return false;
     const wasActive = state.activeKey === key;
@@ -6016,6 +6307,50 @@ const WS = (() => {
     persist();
     refresh();
     return true;
+  }
+
+  // A session/triage tab owns the live SRS session. Closing it while the
+  // session is still running must be an explicit choice (spec §11).
+  function practiceStateFor(tab) {
+    if (!tab || (tab.type !== 'session' && tab.type !== 'triage')) return null;
+    const api = srs();
+    const snap = api && api.snapshot ? api.snapshot() : null;
+    if (!snap) return { active: false, finished: false };
+    const matches = (tab.type === 'session' && snap.mode === 'study') ||
+      (tab.type === 'triage' && snap.mode === 'triage');
+    if (!matches) return { active: false, finished: false };
+    return { active: !snap.finished, finished: !!snap.finished };
+  }
+
+  function closeTab(key, opts) {
+    const tab = state.tabs.find(t => t.key === key);
+    if (!tab) return false;
+    const options = opts || {};
+    const guard = practiceStateFor(tab);
+    if (guard && guard.active && !options.force) {
+      if (!closeGuardBusy) {
+        closeGuardBusy = true;
+        const api = srs();
+        confirmDialog({
+          title: 'Bỏ phiên đang học?',
+          message: 'Tiến độ của phiên hiện tại sẽ không được lưu tiếp.',
+          confirmLabel: 'Bỏ phiên',
+          cancelLabel: 'Ở lại',
+          danger: true
+        }).then(ok => {
+          closeGuardBusy = false;
+          if (!ok) return;
+          if (api && api.snapshot()) api.closeSession();
+          removeTab(key);
+        });
+      }
+      return false;
+    }
+    if (guard && guard.finished) {
+      const api = srs();
+      if (api && api.snapshot()) api.closeSession();
+    }
+    return removeTab(key);
   }
 
   function activateTab(key) {
@@ -6178,6 +6513,203 @@ const WS = (() => {
       '</section>';
   }
 
+  // ── Session / triage views (spec §10.3) ───────────────────────────────
+  function srs() { return typeof SRS !== 'undefined' ? SRS : null; }
+  function sessionSnapshot() {
+    const api = srs();
+    return api && api.snapshot ? api.snapshot() : null;
+  }
+
+  function itemMeta(it) {
+    if (!it) return '';
+    const type = (typeof TYPE_LABELS !== 'undefined' && TYPE_LABELS[it.t]) || it.t || '';
+    const sec = it.section === 'lc' ? 'Listening' : it.section === 'rc' ? 'Reading' : 'Bổ sung';
+    const unit = it.section === 'extra' ? 'CĐ ' + it.test : 'Test ' + pad2(it.test);
+    return [type, sec, unit].filter(Boolean).join(' · ');
+  }
+
+  function cardShellHtml(kind) {
+    const triage = kind === 'triage';
+    const wordId = triage ? 'triage-word' : 'session-word';
+    const meaningId = triage ? 'triage-meaning' : 'session-meaning';
+    const summaryId = triage ? 'triage-summary' : 'session-summary';
+    const speakAction = triage ? 'triage-speak' : 'session-speak';
+    return '<section class="ws-view ws-session" data-testid="' + (triage ? 'triage' : 'session') + '" tabindex="-1">' +
+      '<div class="ws-session-head">' +
+        '<span class="ws-session-title">' + (triage ? 'Sàng lọc' : 'Phiên học') + '</span>' +
+        '<span class="ws-session-count" data-testid="session-count" aria-live="polite">0 / 0</span>' +
+      '</div>' +
+      '<div class="ws-session-progress"><span class="ws-session-progress-fill" data-session="progress"></span></div>' +
+      '<div class="ws-session-card" data-session="card">' +
+        '<div class="ws-card-tag" data-session="tag"></div>' +
+        '<div class="ws-card-word" data-session="word" data-testid="' + wordId + '"></div>' +
+        '<div class="ws-card-meta" data-session="meta"></div>' +
+        '<div class="ws-card-actions"><button class="ws-btn" type="button" data-ws-action="' + speakAction + '" title="Phát âm">Phát âm</button></div>' +
+        '<div class="ws-card-meaning" data-session="meaning" data-testid="' + meaningId + '" hidden></div>' +
+        '<div class="ws-card-example" data-session="example" hidden></div>' +
+        '<p class="ws-card-hint" data-session="hint"></p>' +
+        '<div class="ws-card-actions" data-session="actions"></div>' +
+      '</div>' +
+      '<div class="ws-session-summary" data-session="summary" data-testid="' + summaryId + '" hidden>' +
+        '<div class="ws-summary-title" data-session="summary-title"></div>' +
+        '<div class="ws-summary-score" data-session="summary-score"></div>' +
+        '<div class="ws-summary-grid" data-session="summary-grid"></div>' +
+        '<p class="ws-summary-note" data-session="summary-note"></p>' +
+        '<div class="ws-card-actions" data-session="summary-actions"></div>' +
+      '</div>' +
+      '</section>';
+  }
+
+  function paintPractice(kind) {
+    const view = document.getElementById('ws-editor-view');
+    if (!view) return;
+    const triage = kind === 'triage';
+    const snap = sessionSnapshot();
+    const card = $('[data-session="card"]', view);
+    const summary = $('[data-session="summary"]', view);
+    if (!card || !summary) return;
+
+    const total = snap ? snap.total : 0;
+    const idx = snap ? snap.idx : 0;
+    const finished = !!snap && !!snap.finished;
+    const set = (name, value) => {
+      const el = $('[data-session="' + name + '"]', view);
+      if (el) el.textContent = value;
+    };
+    const show = (el, visible) => { if (el) el.hidden = !visible; };
+
+    card.hidden = finished;
+    summary.hidden = !finished;
+
+    const progress = $('[data-session="progress"]', view);
+    if (progress) progress.style.width = (finished ? 100 : (total ? Math.round(idx / total * 100) : 0)) + '%';
+
+    if (!snap) {
+      set('tag', '');
+      set('word', triage ? 'Không có phiên sàng lọc' : 'Chưa có phiên học');
+      set('meta', '');
+      set('hint', triage ? 'Bấm “Sàng lọc” ở sidebar để bắt đầu.' : 'Bấm “Bắt đầu phiên học” để mở phiên mới.');
+      show($('[data-session="meaning"]', view), false);
+      show($('[data-session="example"]', view), false);
+      const countEl = $('[data-testid="session-count"]', view);
+      if (countEl) countEl.textContent = '0 / 0';
+      const actions = $('[data-session="actions"]', view);
+      if (actions) {
+        actions.innerHTML = '<button class="ws-btn ws-btn-primary" type="button" data-ws-action="' +
+          (triage ? 'triage' : 'start-session') + '">' + (triage ? 'Sàng lọc' : 'Bắt đầu phiên học') + '</button>';
+      }
+      return;
+    }
+
+    const countEl = $('[data-testid="session-count"]', view);
+    if (countEl) {
+      countEl.textContent = finished
+        ? (triage ? ((snap.triage ? snap.triage.know + snap.triage.skip : 0) + ' từ') : (total + ' lượt'))
+        : (Math.min(idx + 1, total) + ' / ' + total);
+    }
+
+    if (finished) { paintPracticeSummary(kind, snap, view); return; }
+
+    const it = snap.item;
+    const record = it && srs().getRecord ? srs().getRecord(it) : null;
+    set('tag', triage ? 'Sàng lọc nhanh' : (snap.isNew ? 'Từ mới' : 'Ôn tập · Box ' + ((record && record.b) || 1)));
+    set('word', it ? it.w : '');
+    set('meta', itemMeta(it));
+    const meaning = $('[data-session="meaning"]', view);
+    const example = $('[data-session="example"]', view);
+    if (!triage && snap.revealed && it) {
+      if (meaning) meaning.textContent = it.m || '';
+      if (example) example.textContent = it.ex ? '“' + it.ex + '”' : '';
+      show(meaning, true);
+      show(example, !!it.ex);
+      set('hint', '');
+    } else {
+      show(meaning, false);
+      show(example, false);
+      set('hint', triage
+        ? 'Bạn đã biết nghĩa của từ này chưa?'
+        : 'Nhấn Space hoặc bấm “Hiện đáp án” để xem nghĩa.');
+    }
+
+    const actions = $('[data-session="actions"]', view);
+    if (!actions) return;
+    if (triage) {
+      actions.innerHTML = snap.revealed
+        ? '<span class="ws-muted">Đã ghi nhận…</span>'
+        : '<button class="ws-btn ws-btn-primary" type="button" data-ws-action="triage-know">Biết rồi (1)</button>' +
+          '<button class="ws-btn" type="button" data-ws-action="triage-skip">Chưa biết (2)</button>';
+      return;
+    }
+    actions.innerHTML = snap.revealed
+      ? '<button class="ws-btn" type="button" data-ws-action="session-rate" data-rate="again">Quên (1)</button>' +
+        '<button class="ws-btn" type="button" data-ws-action="session-rate" data-rate="hard">Khó (2)</button>' +
+        '<button class="ws-btn" type="button" data-ws-action="session-rate" data-rate="good">Được (3)</button>' +
+        '<button class="ws-btn" type="button" data-ws-action="session-rate" data-rate="easy">Dễ (4)</button>'
+      : '<button class="ws-btn ws-btn-primary" type="button" data-ws-action="session-reveal">Hiện đáp án (Space)</button>';
+  }
+
+  function paintPracticeSummary(kind, snap, view) {
+    const triage = kind === 'triage';
+    const set = (name, value) => {
+      const el = $('[data-session="' + name + '"]', view);
+      if (el) el.textContent = value;
+    };
+    const grid = $('[data-session="summary-grid"]', view);
+    const actions = $('[data-session="summary-actions"]', view);
+    const s = stats();
+
+    if (triage) {
+      const know = snap.triage ? snap.triage.know : 0;
+      const skip = snap.triage ? snap.triage.skip : 0;
+      set('summary-title', 'Sàng lọc xong');
+      set('summary-score', (know + skip) + ' từ');
+      if (grid) {
+        grid.innerHTML =
+          '<div><b>' + know + '</b><span>Đã biết</span></div>' +
+          '<div><b>' + skip + '</b><span>Cần học</span></div>';
+      }
+      set('summary-note', skip
+        ? 'Những từ “chưa biết” đã được đưa vào phiên học hôm nay.'
+        : 'Tuyệt vời — bạn đã biết hết nhóm này!');
+      if (actions) {
+        actions.innerHTML =
+          '<button class="ws-btn ws-btn-primary" type="button" data-ws-action="triage-study">Học từ chưa biết</button>' +
+          '<button class="ws-btn" type="button" data-ws-action="triage-finish">Đóng</button>' +
+          '<button class="ws-btn" type="button" data-ws-action="triage-again">Sàng lọc tiếp</button>';
+      }
+      return;
+    }
+
+    const results = snap.results || { again: 0, hard: 0, good: 0, easy: 0 };
+    const done = results.again + results.hard + results.good + results.easy;
+    set('summary-title', 'Hoàn thành phiên học');
+    set('summary-score', done + ' lượt');
+    if (grid) {
+      grid.innerHTML =
+        '<div><b>' + results.again + '</b><span>Quên</span></div>' +
+        '<div><b>' + results.hard + '</b><span>Khó</span></div>' +
+        '<div><b>' + results.good + '</b><span>Được</span></div>' +
+        '<div><b>' + results.easy + '</b><span>Dễ</span></div>';
+    }
+    const parts = [];
+    parts.push(s.due ? 'Còn ' + s.due + ' từ đến hạn hôm nay.' : 'Hết từ đến hạn hôm nay.');
+    parts.push(s.unseen ? 'Còn ' + s.unseen + ' từ chưa học trong bộ.' : 'Bạn đã đi qua toàn bộ bộ từ!');
+    set('summary-note', parts.join(' '));
+    if (actions) {
+      actions.innerHTML =
+        '<button class="ws-btn ws-btn-primary" type="button" data-ws-action="session-done">Xong</button>' +
+        '<button class="ws-btn" type="button" data-ws-action="session-again">Học thêm</button>' +
+        '<button class="ws-btn" type="button" data-ws-action="triage-from-summary">Sàng lọc</button>';
+    }
+  }
+
+  function focusView() {
+    const view = document.getElementById('ws-editor-view');
+    if (!view) return;
+    view.setAttribute('tabindex', '-1');
+    try { view.focus({ preventScroll: true }); } catch (e) { view.focus(); }
+  }
+
   // ── editor view ───────────────────────────────────────────────────────
   function renderView() {
     const view = document.getElementById('ws-editor-view');
@@ -6195,9 +6727,13 @@ const WS = (() => {
     view.setAttribute('aria-labelledby', tabButtonId(tab.key));
     if (renderedViewKey !== tab.key) {
       renderedViewKey = tab.key;
-      view.innerHTML = tab.type === 'today' ? todayShellHtml() : placeholderHtml(tab);
+      if (tab.type === 'today') view.innerHTML = todayShellHtml();
+      else if (tab.type === 'session' || tab.type === 'triage') view.innerHTML = cardShellHtml(tab.type);
+      else view.innerHTML = placeholderHtml(tab);
     }
     if (tab.type === 'today') paintToday();
+    else if (tab.type === 'session') paintPractice('session');
+    else if (tab.type === 'triage') paintPractice('triage');
   }
 
   // ── status bar (spec §10.7) ───────────────────────────────────────────
@@ -6216,6 +6752,16 @@ const WS = (() => {
     setText('[data-testid="status-progress"]', s.learned + ' / ' + s.total);
     const exam = $('[data-testid="status-exam"]');
     if (exam) exam.textContent = countdownShort(s.daysToExam);
+    const snap = sessionSnapshot();
+    const sessionItem = $('[data-testid="status-session"]');
+    if (sessionItem) {
+      const active = !!snap && !snap.finished;
+      sessionItem.hidden = !active;
+      if (active) {
+        sessionItem.textContent = 'Phiên ' + Math.min(snap.idx + 1, snap.total) + ' / ' + snap.total;
+        sessionItem.dataset.key = snap.mode === 'triage' ? 'triage' : 'session';
+      }
+    }
     if (lastSyncText) setSync(lastSyncText);
   }
 
@@ -6263,17 +6809,171 @@ const WS = (() => {
     renderSidebar();
     renderView();
     paintStatus();
+    const active = state.tabs.find(t => t.key === state.activeKey) || null;
+    if (active && (active.type === 'session' || active.type === 'triage')) {
+      if (lastFocusedViewKey !== active.key) {
+        lastFocusedViewKey = active.key;
+        focusView();
+      }
+    } else {
+      lastFocusedViewKey = null;
+    }
+  }
+
+  // ── session / triage flows (spec §10.3) ───────────────────────────────
+  function discardActiveFor(nextMode) {
+    const api = srs();
+    const snap = api && api.snapshot ? api.snapshot() : null;
+    if (!snap || snap.finished || snap.mode === nextMode) return Promise.resolve(true);
+    if (closeGuardBusy) return Promise.resolve(false);
+    closeGuardBusy = true;
+    return confirmDialog({
+      title: 'Bỏ phiên đang học?',
+      message: 'Bạn đang có một phiên dở. Mở phiên mới sẽ bỏ phiên hiện tại.',
+      confirmLabel: 'Bỏ phiên',
+      cancelLabel: 'Ở lại',
+      danger: true
+    }).then(ok => {
+      closeGuardBusy = false;
+      if (!ok) return false;
+      const oldKey = snap.mode === 'triage' ? 'triage' : 'session';
+      api.closeSession();
+      if (state.tabs.some(t => t.key === oldKey)) closeTab(oldKey, { force: true });
+      return true;
+    });
+  }
+
+  function beginSession() {
+    const api = srs();
+    if (!api) return;
+    const snap = api.snapshot();
+    if (snap && snap.mode !== 'study') {
+      if (!snap.finished) {
+        discardActiveFor('study').then(ok => { if (ok) beginSession(); });
+        return;
+      }
+      api.closeSession();
+      if (state.tabs.some(t => t.key === 'triage')) removeTab('triage');
+    }
+    const current = api.snapshot();
+    if (!current || current.finished) api.startSession();
+    if (!api.snapshot()) {
+      if (state.tabs.some(t => t.key === 'session')) closeTab('session', { force: true });
+      return;
+    }
+    openTab('session');
+  }
+
+  function beginTriage() {
+    const api = srs();
+    if (!api) return;
+    const snap = api.snapshot();
+    if (snap && snap.mode === 'triage') {
+      if (!snap.finished) {
+        openTab('triage');
+        return;
+      }
+      api.closeSession();
+    } else if (snap && !snap.finished) {
+      discardActiveFor('triage').then(ok => { if (ok) beginTriage(); });
+      return;
+    } else if (snap && snap.finished) {
+      api.closeSession();
+      if (state.tabs.some(t => t.key === 'session')) removeTab('session');
+    }
+    api.startTriage();
+    if (!api.snapshot()) {
+      if (state.tabs.some(t => t.key === 'triage')) closeTab('triage', { force: true });
+      return;
+    }
+    openTab('triage');
+  }
+
+  function finishPractice() {
+    const api = srs();
+    const active = state.tabs.find(t => t.key === state.activeKey);
+    const key = active && (active.type === 'session' || active.type === 'triage')
+      ? active.key
+      : (state.tabs.some(t => t.key === 'session') ? 'session' : 'triage');
+    if (api && api.snapshot()) api.closeSession();
+    if (state.tabs.some(t => t.key === key)) closeTab(key, { force: true });
+    openTab('today');
+  }
+
+  function startAnotherFlow() {
+    const api = srs();
+    if (!api) return;
+    const active = state.tabs.find(t => t.key === state.activeKey);
+    const fromTriage = !!active && active.type === 'triage';
+    api.startAnother();
+    if (!api.snapshot()) {
+      if (state.tabs.some(t => t.key === (fromTriage ? 'triage' : 'session'))) {
+        closeTab(fromTriage ? 'triage' : 'session', { force: true });
+      }
+      openTab('today');
+      return;
+    }
+    if (fromTriage && state.tabs.some(t => t.key === 'triage')) closeTab('triage', { force: true });
+    openTab('session');
+  }
+
+  // Reload keeps the SRS session alive (spec §11). The stored queue stores
+  // word keys; SRS.restoreSession rebuilds entries through its byKey index.
+  function restoreStoredSession() {
+    const api = srs();
+    if (!api || !state.session || typeof api.restoreSession !== 'function') return false;
+    const data = state.session;
+    const key = data && data.mode === 'triage' ? 'triage' : 'session';
+    if (!api.restoreSession(data)) {
+      state.session = null;
+      state.tabs = state.tabs.filter(t => t.key !== 'session' && t.key !== 'triage');
+      if (state.activeKey === 'session' || state.activeKey === 'triage') {
+        if (!state.tabs.some(t => t.key === 'today')) state.tabs.unshift(todayTab());
+        state.activeKey = 'today';
+        state.activity = 'today';
+      }
+      persist();
+      return false;
+    }
+    if (!state.tabs.some(t => t.key === key)) {
+      const tab = normalizeTab({ key });
+      if (tab) state.tabs.push(tab);
+    }
+    state.activeKey = key;
+    state.activity = ACTIVITY_BY_TYPE[key];
+    state.session = api.exportSession();
+    persist();
+    return true;
   }
 
   // ── events (delegated: tabs/views re-render at runtime) ───────────────
-  function handleAction(action) {
-    if (action === 'start-session') {
-      toast('Phiên học sẽ được nối ở bước tiếp theo.');
+  function handleAction(action, el) {
+    if (action === 'start-session' || action === 'practice-session') { beginSession(); return; }
+    if (action === 'triage' || action === 'practice-triage') { beginTriage(); return; }
+    if (action === 'practice-quiz') { toast('Quiz sẽ được nối ở bước tiếp theo.'); return; }
+    if (action === 'practice-flash') { toast('Flashcard sẽ được nối ở bước tiếp theo.'); return; }
+    if (action === 'status-session') {
+      const snap = sessionSnapshot();
+      const key = snap && snap.mode === 'triage' ? 'triage' : 'session';
+      if (state.tabs.some(t => t.key === key)) activateTab(key);
+      else if (snap && !snap.finished) openTab(key);
       return;
     }
-    if (action === 'triage') {
-      toast('Sàng lọc sẽ được nối ở bước tiếp theo.');
+    if (!srs()) return;
+    if (action === 'session-reveal') { srs().reveal(); focusView(); return; }
+    if (action === 'session-rate') { srs().rate(el && el.dataset ? el.dataset.rate : ''); focusView(); return; }
+    if (action === 'session-speak' || action === 'triage-speak') {
+      const snap = sessionSnapshot();
+      if (snap && snap.item) srs().speakWord(snap.item, el);
+      return;
     }
+    if (action === 'session-done' || action === 'triage-finish') { finishPractice(); return; }
+    if (action === 'session-again') { startAnotherFlow(); return; }
+    if (action === 'triage-from-summary') { closeTab('session'); beginTriage(); return; }
+    if (action === 'triage-know') { srs().triageAnswer(true); focusView(); return; }
+    if (action === 'triage-skip') { srs().triageAnswer(false); focusView(); return; }
+    if (action === 'triage-again') { closeTab('triage'); beginTriage(); return; }
+    if (action === 'triage-study') { closeTab('triage'); beginSession(); return; }
   }
 
   function onRootClick(e) {
@@ -6313,7 +7013,7 @@ const WS = (() => {
     const actionEl = target.closest('[data-ws-action]');
     if (actionEl) {
       e.preventDefault();
-      handleAction(actionEl.dataset.wsAction);
+      handleAction(actionEl.dataset.wsAction, actionEl);
       return;
     }
 
@@ -6346,6 +7046,34 @@ const WS = (() => {
   }
 
   function onDocKeyDown(e) {
+    if (!(e.ctrlKey || e.metaKey) && !e.altKey) {
+      const tab = state.tabs.find(t => t.key === state.activeKey);
+      if (tab && (tab.type === 'session' || tab.type === 'triage') && !dialogClose) {
+        const target = e.target;
+        const tag = target && target.tagName ? target.tagName : '';
+        const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' ||
+          (target && target.isContentEditable === true);
+        const snap = sessionSnapshot();
+        if (!typing && snap && !snap.finished) {
+          if (tab.type === 'session') {
+            if ((e.code === 'Space' || e.key === ' ') && !snap.revealed) {
+              e.preventDefault();
+              srs().reveal();
+              return;
+            }
+            if (snap.revealed && /^[1-4]$/.test(e.key)) {
+              e.preventDefault();
+              srs().rate({ '1': 'again', '2': 'hard', '3': 'good', '4': 'easy' }[e.key]);
+              return;
+            }
+          } else if (!snap.revealed && (e.key === '1' || e.key === '2')) {
+            e.preventDefault();
+            srs().triageAnswer(e.key === '1');
+            return;
+          }
+        }
+      }
+    }
     if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
     if (e.key === 'b' || e.key === 'B') {
       e.preventDefault();
@@ -6368,7 +7096,18 @@ const WS = (() => {
     window.addEventListener('online', checkHealth);
     window.addEventListener('offline', () => setSync('Offline · lưu trên máy này'));
 
-    if (typeof SRS !== 'undefined' && SRS.subscribe) SRS.subscribe(() => refresh());
+    if (typeof SRS !== 'undefined') {
+      if (SRS.setHost) SRS.setHost('workspace');
+      if (SRS.setToastHandler) SRS.setToastHandler(message => toast(message));
+    }
+    restoreStoredSession();
+    if (typeof SRS !== 'undefined' && SRS.subscribe) {
+      SRS.subscribe(snap => {
+        state.session = snap && SRS.exportSession ? SRS.exportSession() : null;
+        persist();
+        refresh();
+      });
+    }
 
     refresh();
     checkHealth();
