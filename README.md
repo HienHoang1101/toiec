@@ -13,6 +13,13 @@ Backend FastAPI + SQLite, bind `127.0.0.1` nên chỉ máy này truy cập đư�
 pip install -r requirements.txt
 ```
 
+## GitHub Pages
+
+- `https://hienhoang1101.github.io/toiec/` — workspace tĩnh (Từ vựng, phiên SRS, quiz, flashcard, cài đặt, palette).
+- Reading và đồng bộ cần server; trên Pages API trả 404 nên status là Offline và mục Reading báo chạy `run-server.bat`.
+- Tiến độ trên Pages nằm trong localStorage của origin Pages, tách khỏi bản local/server; dùng Xuất/Nhập để chuyển.
+- Site Pages là public (repo public), gồm cả `data/reading_answers.json`; không dùng nếu bạn muốn nội dung riêng tư.
+
 ## Giao diện workspace
 
 - **Activity bar + sidebar:** Hôm nay, Từ vựng, Luyện tập, Đề thi, Cài đặt; sidebar thu gọn bằng Ctrl+B.
