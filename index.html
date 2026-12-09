@@ -1668,6 +1668,251 @@
       }
       #ws .ws-detail-star[aria-pressed="true"] { color: var(--star); }
 
+      /* ── Reading exam (spec §10.4) ────────────────────────────────────── */
+      #ws .ws-reading-error {
+        margin: 0 12px 8px;
+        padding: 8px;
+        background: var(--bg);
+        border: 1px solid var(--border-strong);
+        border-left: 3px solid var(--error);
+        font-size: 12px;
+      }
+      #ws .ws-reading-error p { margin: 0 0 6px; }
+      #ws .ws-reading-error code {
+        padding: 0 4px;
+        background: var(--bg-activity);
+        border-radius: 2px;
+        color: var(--text-strong);
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+      }
+      #ws .ws-reading-error-detail { color: var(--muted); font-size: 11px; }
+      #ws .ws-reading-error .ws-btn { margin-top: 2px; }
+      #ws .ws-reading-list { display: flex; flex-direction: column; gap: 1px; margin: 0 0 8px; }
+      #ws .ws-reading-test {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        height: 28px;
+        padding: 0 12px;
+        background: transparent;
+        border: 0;
+        color: var(--text);
+        font: inherit;
+        font-size: 12px;
+        text-align: left;
+        cursor: pointer;
+      }
+      #ws .ws-reading-test:hover { background: var(--list-hover); color: var(--text-strong); }
+      #ws .ws-reading-test.is-active { background: var(--list-inactive); color: var(--text-strong); }
+      #ws .ws-reading-test-best {
+        color: var(--muted);
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+        font-size: 10px;
+      }
+      #ws .ws-reading-empty { margin: 0; padding: 4px 12px; color: var(--muted); font-size: 11px; }
+      #ws .ws-side-label-gap { margin-top: 12px; }
+      #ws .ws-reading-history { margin: 0 12px; }
+      #ws .ws-reading-history-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 3px 0;
+        border-bottom: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 11px;
+      }
+      #ws .ws-reading-history-row span:first-child { color: var(--text); }
+
+      #ws .ws-exam {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 0;
+        max-width: none;
+        padding: 0;
+      }
+      #ws .ws-exam-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 0 0 35px;
+        height: 35px;
+        padding: 0 12px;
+        background: var(--bg-tab);
+        border-bottom: 1px solid var(--border);
+      }
+      #ws .ws-exam-title {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--text-strong);
+        font-size: 13px;
+        font-weight: 600;
+      }
+      #ws .ws-exam-timer {
+        flex: 0 0 auto;
+        color: var(--text-strong);
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      #ws .ws-exam-timer.is-warn { color: var(--error); }
+      #ws .ws-exam-split { display: flex; flex: 1 1 auto; min-height: 0; }
+      #ws .ws-exam-viewer {
+        display: flex;
+        flex-direction: column;
+        flex: 0 0 60%;
+        min-width: 0;
+        min-height: 0;
+        border-right: 1px solid var(--border);
+      }
+      #ws .ws-exam-tools {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex: 0 0 32px;
+        padding: 0 8px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+      }
+      #ws .ws-exam-tools-spacer { flex: 1 1 auto; }
+      #ws .ws-exam-page-label {
+        color: var(--muted);
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+        font-size: 11px;
+      }
+      #ws .ws-exam-page {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: auto;
+        padding: 12px;
+        background: var(--bg);
+      }
+      #ws .ws-exam-page img {
+        display: block;
+        margin: 0 auto;
+        height: auto;
+        background: #ffffff;
+        opacity: 0;
+        transition: opacity 120ms ease;
+      }
+      #ws .ws-exam-page img.is-loaded { opacity: 1; }
+      #ws .ws-exam-page-error {
+        max-width: 480px;
+        margin: 24px auto;
+        padding: 12px;
+        background: var(--bg-sidebar);
+        border: 1px solid var(--border-strong);
+        border-left: 3px solid var(--error);
+      }
+      #ws .ws-exam-page-error p { margin: 0 0 8px; }
+      #ws .ws-exam-page-error code {
+        padding: 0 4px;
+        background: var(--bg-activity);
+        border-radius: 2px;
+        color: var(--text-strong);
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+      }
+      #ws .ws-exam-sheet {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 40%;
+        min-width: 0;
+        min-height: 0;
+        background: var(--bg-sidebar);
+      }
+      #ws .ws-sheet-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex: 0 0 32px;
+        padding: 0 12px;
+        border-bottom: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 11px;
+      }
+      #ws .ws-sheet-answered {
+        color: var(--text-strong);
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+      }
+      #ws .ws-sheet-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 0 8px 16px; }
+      #ws .ws-sheet-cols { display: flex; align-items: flex-start; gap: 8px; }
+      #ws .ws-sheet-col { flex: 1 1 50%; min-width: 0; }
+      #ws .ws-sheet-part-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 4px;
+        background: var(--bg-sidebar);
+        border-bottom: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      #ws .ws-sheet-row { display: flex; align-items: center; gap: 4px; height: 28px; }
+      #ws .ws-sheet-no {
+        flex: 0 0 36px;
+        padding-right: 4px;
+        color: var(--muted);
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+        font-size: 11px;
+        text-align: right;
+      }
+      #ws .ws-sheet-opt {
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        background: var(--bg-tab);
+        border: 1px solid var(--border-strong);
+        border-radius: 2px;
+        color: var(--text);
+        font: inherit;
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+        font-size: 11px;
+        cursor: pointer;
+      }
+      #ws .ws-sheet-opt:hover { background: var(--list-hover); color: var(--text-strong); }
+      #ws .ws-sheet-opt[aria-pressed="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+        font-weight: 700;
+      }
+      #ws .ws-exam-ready { max-width: 720px; }
+      #ws .ws-exam-ready-meta {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1px;
+        margin: 0 0 16px;
+        background: var(--border);
+        border: 1px solid var(--border);
+      }
+      #ws .ws-exam-ready-meta > div {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 10px 12px;
+        background: var(--bg);
+      }
+      #ws .ws-exam-ready-meta span { color: var(--muted); font-size: 11px; }
+      #ws .ws-exam-ready-meta b {
+        color: var(--text-strong);
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+        font-size: 22px;
+        font-weight: 600;
+      }
+      @media (max-width: 1199px) {
+        #ws .ws-exam-viewer { flex-basis: 50%; }
+      }
+
       /* Explorer tree */
       #ws .ws-tree { padding: 0; margin: 0; }
       #ws .ws-tree-group-btn,
@@ -1760,6 +2005,11 @@
       button.ws-status-item { cursor: pointer; }
       .ws-status-item:hover { background: rgba(255, 255, 255, 0.14); }
       .ws-status-item b { font-weight: 600; }
+      #ws .ws-status-item.is-warn {
+        background: var(--error);
+        color: #1e1e1e;
+        font-weight: 600;
+      }
 
       /* ── Toast region ─────────────────────────────────────────────────── */
       #ws-toast {
@@ -6217,6 +6467,23 @@ const WS = (() => {
   let quiz = null;
   let flash = null;
 
+  // Reading exam (Task 7). The clock is global and derives the remaining time
+  // from `startedAt`, so it keeps running while another tab is active and
+  // survives reloads. `meta`/`attempts` are memoised for the sidebar/view.
+  const READING_LIMIT_SEC = 4500;
+  const READING_PAGES = 28;
+  const READING_PARTS = [
+    { id: 'p5', name: 'Part 5', from: 101, to: 130 },
+    { id: 'p6', name: 'Part 6', from: 131, to: 146 },
+    { id: 'p7', name: 'Part 7', from: 147, to: 200 }
+  ];
+  let readingMeta = null;
+  let readingAttempts = null;
+  let readingLoading = null;
+  let readingError = '';
+  let readingPreload = null;
+  let readingTimeUpKey = '';
+
   // ── helpers ───────────────────────────────────────────────────────────
   function pad2(n) { return String(n).padStart(2, '0'); }
   function esc(s) {
@@ -6402,7 +6669,7 @@ const WS = (() => {
       next.sidebarCollapsed = parsed.sidebarCollapsed === true;
       next.vocab = parsed.vocab && typeof parsed.vocab === 'object' && !Array.isArray(parsed.vocab) ? parsed.vocab : {};
       next.session = parsed.session && typeof parsed.session === 'object' ? parsed.session : null;
-      next.reading = parsed.reading && typeof parsed.reading === 'object' ? parsed.reading : null;
+      next.reading = readingSanitize(parsed.reading);
       next.tabs = tabs;
       if (!tabs.length) {
         // Closing the last tab persists an empty list; a fresh load starts Today.
@@ -6517,6 +6784,11 @@ const WS = (() => {
             ' title="Flashcard · ' + esc(pool.phrase) + '">Flashcard · ' + esc(pool.phrase) + '</button>' +
           '</div>' +
         '</div>';
+      return;
+    }
+    if (state.activity === 'exam') {
+      body.innerHTML = readingSidebarHtml();
+      if (!readingMeta && !readingError && !readingLoading) readingLoad();
       return;
     }
     if (state.activity === 'vocab') {
@@ -7770,6 +8042,555 @@ const WS = (() => {
     });
   }
 
+  // ── Reading exam (spec §10.4) ─────────────────────────────────────────
+  function readingApiUrl(path) {
+    return (typeof BACKEND_BASE !== 'undefined' ? BACKEND_BASE : '') + path;
+  }
+
+  function readingFetch(path) {
+    return fetch(readingApiUrl(path), { cache: 'no-store' }).then(res => {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    });
+  }
+
+  function readingClockText(sec) {
+    const n = Math.max(0, Math.floor(Number(sec) || 0));
+    return pad2(Math.floor(n / 60)) + ':' + pad2(n % 60);
+  }
+
+  /** Validate a persisted reading record; unknown shapes fall back to no exam. */
+  function readingSanitize(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const testId = Number(raw.testId);
+    if (!Number.isInteger(testId) || testId < 1 || testId > 10) return null;
+    let status = raw.status === 'active' ? 'active' : raw.status === 'ready' ? 'ready' : '';
+    if (!status) return null;
+    const answers = {};
+    const src = raw.answers && typeof raw.answers === 'object' && !Array.isArray(raw.answers)
+      ? raw.answers
+      : {};
+    Object.keys(src).forEach(q => {
+      const n = Number(q);
+      const a = typeof src[q] === 'string' ? src[q].toUpperCase() : '';
+      if (Number.isInteger(n) && n >= 101 && n <= 200 && ['A', 'B', 'C', 'D'].indexOf(a) >= 0) {
+        answers[n] = a;
+      }
+    });
+    const startedAt = Number(raw.startedAt);
+    // An active exam without a valid start time cannot keep a clock; show ready.
+    if (status === 'active' && (!Number.isFinite(startedAt) || startedAt <= 0)) status = 'ready';
+    const out = {
+      testId,
+      status,
+      answers,
+      page: Math.max(1, Math.min(READING_PAGES, Math.floor(Number(raw.page)) || 1)),
+      zoom: Math.max(0.6, Math.min(2.2, Math.round((Number(raw.zoom) || 1) * 10) / 10))
+    };
+    if (status === 'active') out.startedAt = startedAt;
+    return out;
+  }
+
+  function readingStatus() {
+    const reading = state.reading;
+    if (!reading || typeof reading !== 'object') return null;
+    const testId = Number(reading.testId);
+    if (!Number.isInteger(testId) || testId < 1 || testId > 10) return null;
+    if (reading.status !== 'ready' && reading.status !== 'active') return null;
+    return reading;
+  }
+
+  function readingActive() {
+    const reading = readingStatus();
+    if (!reading || reading.status !== 'active') return null;
+    return Number.isFinite(Number(reading.startedAt)) ? reading : null;
+  }
+
+  function readingAnswers(reading) {
+    if (reading && (!reading.answers || typeof reading.answers !== 'object')) reading.answers = {};
+    return reading ? reading.answers : {};
+  }
+
+  function readingTest(testId) {
+    const list = readingMeta && Array.isArray(readingMeta.tests) ? readingMeta.tests : [];
+    const found = list.find(t => Number(t.id) === Number(testId));
+    if (found) return found;
+    return { id: Number(testId), title: 'Test ' + pad2(testId), pages: READING_PAGES, questions: 100 };
+  }
+
+  function readingPages(testId) {
+    const n = Number(readingTest(testId).pages);
+    return Number.isFinite(n) && n > 0 ? Math.floor(n) : READING_PAGES;
+  }
+
+  function readingParts() {
+    const raw = readingMeta && Array.isArray(readingMeta.parts) && readingMeta.parts.length
+      ? readingMeta.parts
+      : READING_PARTS;
+    return raw
+      .filter(p => p && Number.isFinite(Number(p.from)) && Number.isFinite(Number(p.to)))
+      .map(p => ({ id: String(p.id || ''), name: String(p.name || ''), from: Number(p.from), to: Number(p.to) }));
+  }
+
+  function readingTotal() {
+    return readingParts().reduce((n, p) => n + Math.max(0, p.to - p.from + 1), 0) || 100;
+  }
+
+  function readingLimit() {
+    const n = Number(readingMeta && readingMeta.time_limit_sec);
+    return Number.isFinite(n) && n > 0 ? n : READING_LIMIT_SEC;
+  }
+
+  function readingPageNo(reading) {
+    const page = Number(reading && reading.page);
+    return Math.max(1, Math.min(readingPages(reading ? reading.testId : 0), Math.floor(page) || 1));
+  }
+
+  function readingZoom(reading) {
+    const z = Number(reading && reading.zoom);
+    return Math.max(0.6, Math.min(2.2, Math.round((Number.isFinite(z) && z > 0 ? z : 1) * 10) / 10));
+  }
+
+  function readingBest(testId) {
+    const scores = (readingAttempts || [])
+      .filter(a => Number(a.test) === Number(testId))
+      .map(a => Number(a.score))
+      .filter(n => Number.isFinite(n));
+    return scores.length ? Math.max.apply(null, scores) : null;
+  }
+
+  function readingRemaining(reading) {
+    if (!reading || reading.status !== 'active') return null;
+    const startedAt = Number(reading.startedAt);
+    if (!Number.isFinite(startedAt)) return null;
+    return Math.max(0, readingLimit() - Math.floor((Date.now() - startedAt) / 1000));
+  }
+
+  // ── Reading data + sidebar ────────────────────────────────────────────
+  function readingLoad(force) {
+    if (!force && readingMeta && readingAttempts != null) return Promise.resolve();
+    if (readingLoading) return readingLoading;
+    readingError = '';
+    readingLoading = (async () => {
+      try {
+        const meta = await readingFetch('/api/reading/meta');
+        if (!meta || !Array.isArray(meta.tests)) throw new Error('Dữ liệu đề không hợp lệ');
+        readingMeta = meta;
+        try {
+          const data = await readingFetch('/api/reading/attempts?limit=50');
+          readingAttempts = data && Array.isArray(data.attempts) ? data.attempts : [];
+        } catch (e) {
+          // The exam list is still usable without history.
+          readingAttempts = [];
+        }
+      } catch (e) {
+        readingAttempts = [];
+        readingError = e && e.message ? e.message : 'Không kết nối được backend';
+      } finally {
+        readingLoading = null;
+        readingLoaded();
+      }
+    })();
+    return readingLoading;
+  }
+
+  function readingLoaded() {
+    if (!rootEl()) return;
+    if (state.activity === 'exam') renderSidebar();
+    // Ready views show the best score; refresh it in place once data arrives.
+    const tab = state.tabs.find(t => t.key === state.activeKey);
+    if (tab && tab.type === 'exam' && !readingActive()) {
+      const best = $('[data-testid="exam-best"]');
+      if (best) best.textContent = readingBest(tab.params.testId) == null
+        ? 'Chưa làm'
+        : readingBest(tab.params.testId) + '/100';
+    }
+    paintStatus();
+  }
+
+  function readingSidebarHtml() {
+    let tests = '';
+    if (readingError) {
+      tests = '<div class="ws-reading-error" data-testid="reading-error">' +
+        '<p>Chạy <code>run-server.bat</code> để mở phần thi.</p>' +
+        '<p class="ws-reading-error-detail">' + esc(readingError) + '</p>' +
+        '<button class="ws-btn" type="button" data-ws-action="reading-retry" data-testid="reading-retry">Thử lại</button>' +
+        '</div>';
+    } else if (!readingMeta) {
+      tests = '<p class="ws-reading-empty">Đang tải đề…</p>';
+    } else {
+      tests = '<div class="ws-reading-list">' + readingMeta.tests.map(t => {
+        const id = Number(t.id);
+        if (!Number.isInteger(id) || id < 1 || id > 10) return '';
+        const best = readingBest(id);
+        const active = state.activeKey === 'exam:' + id;
+        return '<button class="ws-reading-test' + (active ? ' is-active' : '') + '" type="button"' +
+          ' data-testid="reading-test" data-ws-action="reading-open" data-reading-id="' + id + '">' +
+          '<span>Test ' + pad2(id) + '</span>' +
+          '<span class="ws-reading-test-best">' + (best == null ? 'Chưa làm' : 'Cao nhất ' + best + '/100') + '</span>' +
+          '</button>';
+      }).join('') + '</div>';
+    }
+
+    let history;
+    if (readingAttempts == null) {
+      history = '<p class="ws-reading-empty">Đang tải lịch sử…</p>';
+    } else if (!readingAttempts.length) {
+      history = '<p class="ws-reading-empty">Chưa có lượt thi nào.</p>';
+    } else {
+      history = readingAttempts.slice(0, 10).map(a =>
+        '<div class="ws-reading-history-row">' +
+          '<span>Test ' + pad2(a.test) + ' · ' + esc(a.score) + '/' + esc(a.total || 100) + '</span>' +
+          '<span>' + esc([
+            fmtAttemptDate(a.created_at),
+            Number(a.duration_sec) > 0 ? fmtSeconds(a.duration_sec) : ''
+          ].filter(Boolean).join(' · ')) + '</span>' +
+        '</div>'
+      ).join('');
+    }
+
+    return '<div class="ws-side-block" data-testid="reading-sidebar">' +
+      '<div class="ws-side-label">Đề thi Reading</div>' + tests +
+      '<div class="ws-side-label ws-side-label-gap">Lịch sử làm bài</div>' +
+      '<div class="ws-reading-history">' + history + '</div>' +
+      '</div>';
+  }
+
+  // ── Reading flow ──────────────────────────────────────────────────────
+  function openReadingTest(rawId) {
+    const testId = Number(rawId);
+    if (!Number.isInteger(testId) || testId < 1 || testId > 10) return;
+    const active = readingActive();
+    if (active && active.testId === testId) {
+      if (state.tabs.some(t => t.key === 'exam:' + testId)) activateTab('exam:' + testId);
+      return;
+    }
+    if (active) {
+      confirmDialog({
+        title: 'Đổi đề thi?',
+        message: 'Bạn đang làm Test ' + pad2(active.testId) + '. Mở đề mới sẽ bỏ bài làm hiện tại.',
+        confirmLabel: 'Bỏ và mở đề mới',
+        cancelLabel: 'Quay lại đề đang làm',
+        danger: true
+      }).then(ok => {
+        if (!ok) return;
+        readingDiscard(active.testId);
+        openReadingTest(testId);
+      });
+      return;
+    }
+    state.reading = { testId, status: 'ready', answers: {}, page: 1, zoom: 1 };
+    readingTimeUpKey = '';
+    const key = 'exam:' + testId;
+    if (!state.tabs.some(t => t.key === key)) {
+      const tab = normalizeTab({ key });
+      if (tab) state.tabs.push(tab);
+    }
+    state.activeKey = key;
+    state.activity = 'exam';
+    persist();
+    refresh();
+    readingLoad();
+  }
+
+  function readingDiscard(testId) {
+    state.reading = null;
+    const key = 'exam:' + testId;
+    if (state.tabs.some(t => t.key === key)) removeTab(key);
+    else persist();
+  }
+
+  function startReading() {
+    const tab = state.tabs.find(t => t.key === state.activeKey);
+    if (!tab || tab.type !== 'exam') return;
+    const testId = Number(tab.params.testId);
+    if (!Number.isInteger(testId) || testId < 1 || testId > 10) return;
+    const active = readingActive();
+    if (active && active.testId !== testId) return;
+    state.reading = {
+      testId,
+      status: 'active',
+      answers: active && active.testId === testId ? { ...readingAnswers(active) } : {},
+      startedAt: Date.now(),
+      page: active && active.testId === testId ? readingPageNo(active) : 1,
+      zoom: active && active.testId === testId ? readingZoom(active) : 1
+    };
+    readingTimeUpKey = '';
+    persist();
+    // The tab key is unchanged (ready → active): force the editor to rebuild.
+    renderedViewKey = null;
+    refresh();
+    readingTick();
+  }
+
+  function readingSelectAnswer(rawQ, rawA) {
+    const reading = readingActive();
+    if (!reading) return;
+    const q = Number(rawQ);
+    const a = String(rawA || '').toUpperCase();
+    if (!Number.isInteger(q) || q < 101 || q > 200 || ['A', 'B', 'C', 'D'].indexOf(a) < 0) return;
+    const answers = readingAnswers(reading);
+    if (answers[q] === a) delete answers[q];
+    else answers[q] = a;
+    persist();
+    readingPaintSheet(reading);
+  }
+
+  function readingPaintSheet(reading) {
+    const view = document.getElementById('ws-editor-view');
+    if (!view) return;
+    const answers = readingAnswers(reading);
+    $$('.ws-sheet-opt[data-q][data-a]', view).forEach(btn => {
+      btn.setAttribute('aria-pressed', String(answers[Number(btn.dataset.q)] === btn.dataset.a));
+    });
+    const answered = $('[data-testid="sheet-answered"]', view);
+    if (answered) answered.textContent = Object.keys(answers).length + ' / ' + readingTotal();
+  }
+
+  function readingGoPage(delta) {
+    const reading = readingActive();
+    if (!reading) return;
+    const pages = readingPages(reading.testId);
+    const current = readingPageNo(reading);
+    const next = Math.max(1, Math.min(pages, current + delta));
+    if (next === current) return;
+    reading.page = next;
+    persist();
+    readingPaintPage();
+  }
+
+  function readingZoomBy(delta) {
+    const reading = readingActive();
+    if (!reading) return;
+    reading.zoom = Math.max(0.6, Math.min(2.2, Math.round((readingZoom(reading) + delta) * 10) / 10));
+    persist();
+    readingPaintPage();
+  }
+
+  function readingPaintPage(forceLoad) {
+    const reading = readingActive();
+    if (!reading) return;
+    const view = document.getElementById('ws-editor-view');
+    if (!view) return;
+    const img = $('[data-testid="exam-page-img"]', view);
+    if (!img) return;
+    const page = readingPageNo(reading);
+    const pages = readingPages(reading.testId);
+    const zoom = readingZoom(reading);
+
+    const label = $('[data-testid="exam-page-label"]', view);
+    if (label) label.textContent = 'Trang ' + page + ' / ' + pages;
+    const prev = $('[data-testid="exam-prev"]', view);
+    const next = $('[data-testid="exam-next"]', view);
+    if (prev) prev.disabled = page <= 1;
+    if (next) next.disabled = page >= pages;
+    const zoomLabel = $('[data-testid="exam-zoom-label"]', view);
+    if (zoomLabel) zoomLabel.textContent = Math.round(zoom * 100) + '%';
+    img.style.width = (zoom * 100) + '%';
+    img.alt = 'Trang ' + page + ' đề Reading Test ' + pad2(reading.testId);
+
+    const error = $('[data-testid="exam-page-error"]', view);
+    const pageKey = reading.testId + ':' + page;
+    if (forceLoad || img.dataset.pageKey !== pageKey || !img.getAttribute('src')) {
+      img.dataset.pageKey = pageKey;
+      img.hidden = false;
+      img.classList.remove('is-loaded');
+      if (error) error.hidden = true;
+      const pageEl = $('.ws-exam-page', view);
+      if (pageEl) { pageEl.scrollTop = 0; pageEl.scrollLeft = 0; }
+      const url = readingApiUrl('/api/reading/page/' + reading.testId + '/' + page);
+      img.src = forceLoad ? url + '?retry=' + Date.now() : url;
+    }
+    if (page < pages) {
+      readingPreload = new Image();
+      readingPreload.src = readingApiUrl('/api/reading/page/' + reading.testId + '/' + (page + 1));
+    }
+  }
+
+  function readingPaint(tab) {
+    const view = document.getElementById('ws-editor-view');
+    if (!view) return;
+    const reading = readingActive();
+    if (reading && reading.testId === tab.params.testId) {
+      readingPaintSheet(reading);
+      readingPaintPage();
+      readingTick();
+      return;
+    }
+    const best = $('[data-testid="exam-best"]', view);
+    if (best) {
+      const score = readingBest(tab.params.testId);
+      best.textContent = score == null ? 'Chưa làm' : score + '/100';
+    }
+  }
+
+  function readingTick() {
+    const reading = readingActive();
+    if (!reading) return;
+    const left = readingRemaining(reading);
+    if (left == null) return;
+    const view = document.getElementById('ws-editor-view');
+    const tab = state.tabs.find(t => t.key === state.activeKey);
+    if (view && tab && tab.type === 'exam' && tab.params.testId === reading.testId) {
+      const timer = $('[data-testid="exam-timer"]', view);
+      if (timer) {
+        timer.textContent = readingClockText(left);
+        timer.classList.toggle('is-warn', left <= 300);
+      }
+    }
+    const status = $('[data-testid="status-exam"]');
+    if (status) {
+      status.textContent = 'ETS ' + pad2(reading.testId) + ' · ' + readingClockText(left);
+      status.classList.toggle('is-warn', left <= 300);
+    }
+    if (left <= 0) {
+      const key = reading.testId + ':' + reading.startedAt;
+      if (readingTimeUpKey !== key) {
+        readingTimeUpKey = key;
+        toast('Hết giờ làm bài. Nộp bài sẽ được bổ sung ở bước tiếp theo.', { type: 'error' });
+      }
+    }
+  }
+
+  function readingExamShellHtml(testId) {
+    const reading = readingActive();
+    const answers = readingAnswers(reading);
+    const total = readingTotal();
+    const partHtml = part => {
+      let rows = '';
+      for (let q = part.from; q <= part.to; q++) {
+        rows += '<div class="ws-sheet-row" data-q="' + q + '">' +
+          '<span class="ws-sheet-no">' + q + '</span>' +
+          ['A', 'B', 'C', 'D'].map(a =>
+            '<button class="ws-sheet-opt" type="button" data-ws-action="sheet-answer"' +
+            ' data-q="' + q + '" data-a="' + a + '" aria-pressed="' + (answers[q] === a ? 'true' : 'false') + '"' +
+            ' aria-label="Câu ' + q + ' đáp án ' + a + '">' + a + '</button>'
+          ).join('') +
+          '</div>';
+      }
+      return '<section class="ws-sheet-part" aria-label="' + esc(part.name) + '">' +
+        '<div class="ws-sheet-part-head"><span>' + esc(part.name) + '</span>' +
+        '<span>' + part.from + '–' + part.to + '</span></div>' +
+        rows + '</section>';
+    };
+    // Two columns: Part 5–6 on the left, Part 7 on the right (spec §10.4).
+    const parts = readingParts();
+    const splitAt = Math.max(1, parts.length - 1);
+    const sheet = '<div class="ws-sheet-cols">' +
+      '<div class="ws-sheet-col">' + parts.slice(0, splitAt).map(partHtml).join('') + '</div>' +
+      '<div class="ws-sheet-col">' + parts.slice(splitAt).map(partHtml).join('') + '</div>' +
+      '</div>';
+
+    return '<section class="ws-view ws-exam" data-testid="exam-view">' +
+      '<div class="ws-exam-toolbar">' +
+        '<span class="ws-exam-title" data-testid="exam-title">Reading Test ' + pad2(testId) + '</span>' +
+        '<span class="ws-exam-timer" data-testid="exam-timer" role="timer"></span>' +
+        '<button class="ws-btn ws-btn-primary" type="button" data-testid="exam-submit"' +
+        ' data-ws-action="exam-submit">Nộp bài</button>' +
+      '</div>' +
+      '<div class="ws-exam-split">' +
+        '<div class="ws-exam-viewer">' +
+          '<div class="ws-exam-tools">' +
+            '<button class="ws-btn" type="button" data-testid="exam-prev" data-ws-action="exam-prev"' +
+            ' title="Trang trước" aria-label="Trang trước">←</button>' +
+            '<span class="ws-exam-page-label" data-testid="exam-page-label">Trang 1 / ' + readingPages(testId) + '</span>' +
+            '<button class="ws-btn" type="button" data-testid="exam-next" data-ws-action="exam-next"' +
+            ' title="Trang sau" aria-label="Trang sau">→</button>' +
+            '<span class="ws-exam-tools-spacer"></span>' +
+            '<button class="ws-btn" type="button" data-testid="exam-zoom-out" data-ws-action="exam-zoom-out"' +
+            ' title="Thu nhỏ" aria-label="Thu nhỏ">−</button>' +
+            '<span class="ws-exam-page-label" data-testid="exam-zoom-label">100%</span>' +
+            '<button class="ws-btn" type="button" data-testid="exam-zoom-in" data-ws-action="exam-zoom-in"' +
+            ' title="Phóng to" aria-label="Phóng to">+</button>' +
+          '</div>' +
+          '<div class="ws-exam-page">' +
+            '<img data-testid="exam-page-img" alt="" />' +
+            '<div class="ws-exam-page-error" data-testid="exam-page-error" hidden>' +
+              '<p>Không tải được trang đề.</p>' +
+              '<p class="ws-muted">Kiểm tra server bằng <code>run-server.bat</code> rồi thử lại.</p>' +
+              '<button class="ws-btn" type="button" data-testid="exam-page-retry"' +
+              ' data-ws-action="exam-page-retry">Thử lại</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<aside class="ws-exam-sheet" aria-label="Phiếu trả lời">' +
+          '<div class="ws-sheet-head"><span>Phiếu trả lời · Part 5–7</span>' +
+            '<span class="ws-sheet-answered" data-testid="sheet-answered" aria-live="polite">' +
+            Object.keys(answers).length + ' / ' + total + '</span></div>' +
+          '<div class="ws-sheet-scroll" data-testid="sheet">' + sheet + '</div>' +
+        '</aside>' +
+      '</div>' +
+      '</section>';
+  }
+
+  function readingReadyHtml(testId) {
+    const best = readingBest(testId);
+    const total = readingTotal();
+    const minutes = Math.round(readingLimit() / 60);
+    return '<section class="ws-view ws-exam-ready" data-testid="exam-ready">' +
+      '<p class="ws-view-eyebrow">Đề thi Reading</p>' +
+      '<h1 class="ws-view-title">Test ' + pad2(testId) + '</h1>' +
+      '<p class="ws-view-subtitle">' + total + ' câu · Part 5–7 · ' + minutes + ' phút</p>' +
+      '<div class="ws-exam-ready-meta">' +
+        '<div><span>Số câu</span><b>' + total + '</b></div>' +
+        '<div><span>Thời gian</span><b>' + minutes + ' phút</b></div>' +
+        '<div><span>Phần thi</span><b>Part 5–7</b></div>' +
+      '</div>' +
+      '<p class="ws-muted">Đồng hồ chỉ bắt đầu khi bạn bấm Bắt đầu. Bài làm được lưu trên máy này.</p>' +
+      '<p class="ws-muted">Điểm cao nhất: <b data-testid="exam-best">' +
+        (best == null ? 'Chưa làm' : best + '/100') + '</b></p>' +
+      '<div class="ws-view-actions">' +
+        '<button class="ws-btn ws-btn-primary" type="button" data-testid="exam-start"' +
+        ' data-ws-action="exam-start">Bắt đầu (' + minutes + ' phút)</button>' +
+      '</div>' +
+      '</section>';
+  }
+
+  function mountReadingView() {
+    const view = document.getElementById('ws-editor-view');
+    const img = view ? $('[data-testid="exam-page-img"]', view) : null;
+    if (!img) return;
+    img.addEventListener('load', () => {
+      img.classList.add('is-loaded');
+      const error = $('[data-testid="exam-page-error"]', view);
+      if (error) error.hidden = true;
+    });
+    img.addEventListener('error', () => {
+      img.classList.remove('is-loaded');
+      img.hidden = true;
+      const error = $('[data-testid="exam-page-error"]', view);
+      if (error) error.hidden = false;
+    });
+  }
+
+  function restoreStoredReading() {
+    const reading = readingStatus();
+    if (!reading) return;
+    const key = 'exam:' + reading.testId;
+    let added = false;
+    if (!state.tabs.some(t => t.key === key)) {
+      const tab = normalizeTab({ key });
+      if (tab) { state.tabs.push(tab); added = true; }
+    }
+    if (added) persist();
+    readingLoad();
+  }
+
+  function onReadingKeyDown(e) {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return false;
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return false;
+    const tab = state.tabs.find(t => t.key === state.activeKey);
+    if (!tab || tab.type !== 'exam' || !readingActive()) return false;
+    const target = e.target;
+    const tag = target && target.tagName ? target.tagName : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return false;
+    if (target && typeof target.closest === 'function' &&
+      target.closest('[data-testid="sheet"], [data-testid="tabstrip"], [role="dialog"]')) return false;
+    e.preventDefault();
+    readingGoPage(e.key === 'ArrowRight' ? 1 : -1);
+    return true;
+  }
+
   // ── Vocabulary view (spec §10.2) ──────────────────────────────────────
   function activeVocabTab() {
     const tab = state.tabs.find(t => t.key === state.activeKey);
@@ -8444,6 +9265,14 @@ const WS = (() => {
         vocabRenderSig = '';
         detailRenderKey = null;
         view.innerHTML = vocabShellHtml(tab);
+      } else if (tab.type === 'exam') {
+        const reading = readingActive();
+        if (reading && reading.testId === tab.params.testId) {
+          view.innerHTML = readingExamShellHtml(tab.params.testId);
+          mountReadingView();
+        } else {
+          view.innerHTML = readingReadyHtml(tab.params.testId);
+        }
       } else view.innerHTML = placeholderHtml(tab);
     }
     if (tab.type === 'today') paintToday();
@@ -8452,6 +9281,7 @@ const WS = (() => {
     else if (tab.type === 'quiz') paintQuiz();
     else if (tab.type === 'flashcard') paintFlash();
     else if (tab.type === 'vocab') paintVocab(tab);
+    else if (tab.type === 'exam') readingPaint(tab);
   }
 
   // ── status bar (spec §10.7) ───────────────────────────────────────────
@@ -8469,7 +9299,17 @@ const WS = (() => {
     setText('[data-testid="status-streak"]', String(s.streak));
     setText('[data-testid="status-progress"]', s.learned + ' / ' + s.total);
     const exam = $('[data-testid="status-exam"]');
-    if (exam) exam.textContent = countdownShort(s.daysToExam);
+    if (exam) {
+      const reading = readingActive();
+      if (reading) {
+        const left = readingRemaining(reading);
+        exam.textContent = 'ETS ' + pad2(reading.testId) + ' · ' + readingClockText(left);
+        exam.classList.toggle('is-warn', left != null && left <= 300);
+      } else {
+        exam.textContent = countdownShort(s.daysToExam);
+        exam.classList.remove('is-warn');
+      }
+    }
     const snap = sessionSnapshot();
     const sessionItem = $('[data-testid="status-session"]');
     if (sessionItem) {
@@ -8667,6 +9507,26 @@ const WS = (() => {
 
   // ── events (delegated: tabs/views re-render at runtime) ───────────────
   function handleAction(action, el) {
+    if (action === 'reading-retry') {
+      readingMeta = null;
+      readingAttempts = null;
+      readingError = '';
+      readingLoad(true);
+      renderSidebar();
+      return;
+    }
+    if (action === 'reading-open') { openReadingTest(el && el.dataset ? el.dataset.readingId : ''); return; }
+    if (action === 'exam-start') { startReading(); return; }
+    if (action === 'exam-submit') { toast('Nộp bài sẽ được bổ sung ở bước tiếp theo.'); return; }
+    if (action === 'exam-prev') { readingGoPage(-1); return; }
+    if (action === 'exam-next') { readingGoPage(1); return; }
+    if (action === 'exam-zoom-in') { readingZoomBy(0.2); return; }
+    if (action === 'exam-zoom-out') { readingZoomBy(-0.2); return; }
+    if (action === 'exam-page-retry') { readingPaintPage(true); return; }
+    if (action === 'sheet-answer') {
+      readingSelectAnswer(el && el.dataset ? el.dataset.q : '', el && el.dataset ? el.dataset.a : '');
+      return;
+    }
     if (action === 'start-session' || action === 'practice-session') { beginSession(); return; }
     if (action === 'triage' || action === 'practice-triage') { beginTriage(); return; }
     if (action === 'practice-quiz') { startQuizFlow(); return; }
@@ -8852,6 +9712,7 @@ const WS = (() => {
   }
 
   function onDocKeyDown(e) {
+    if (onReadingKeyDown(e)) return;
     if (onVocabKeyDown(e)) return;
     if (!(e.ctrlKey || e.metaKey) && !e.altKey) {
       const tab = state.tabs.find(t => t.key === state.activeKey);
@@ -8920,6 +9781,7 @@ const WS = (() => {
       if (SRS.setToastHandler) SRS.setToastHandler(message => toast(message));
     }
     restoreStoredSession();
+    restoreStoredReading();
     if (typeof SRS !== 'undefined' && SRS.subscribe) {
       SRS.subscribe(snap => {
         state.session = snap && SRS.exportSession ? SRS.exportSession() : null;
@@ -8929,6 +9791,7 @@ const WS = (() => {
     }
 
     refresh();
+    setInterval(readingTick, 1000);
     checkHealth();
     loadRecent();
     window.__wsReady = true;
