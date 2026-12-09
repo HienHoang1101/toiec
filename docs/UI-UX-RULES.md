@@ -38,6 +38,8 @@ Token khai báo trong `#ws`, `#ws-toast`, `#ws-dialog-root` để mọi lớp ph
 | `--text-strong` | `#e6e6e6` | tiêu đề, từ đang chọn |
 | `--muted` | `#858585` | metadata trên `--bg`; placeholder |
 | `--muted-strong` / `--muted-title` | `#9a9a9a` / `#bdbdbd` | metadata nhỏ trên surface sáng hơn |
+| `--muted-selected` | `#bdbdbd` | metadata/icon trên dòng đang chọn |
+| `--type-selected` | `#d7a3d2` | loại từ trên dòng đang chọn |
 | `--accent` | `#007acc` | status bar, nút primary, focus |
 | `--accent-text` | `#3794ff` | link, chữ nhấn trên nền tối |
 | `--list-hover` | `#2a2d2e` | hover dòng |
@@ -69,7 +71,7 @@ Quy tắc contrast:
 
 ## 4. Spacing, radius, motion, icon
 
-- Spacing: 4 / 8 / 12 / 16 / 24. Không dùng khoảng lẻ 5/7/10/13.
+- Spacing: ưu tiên 4 / 8 / 12 / 16 / 24; một số control hiện có dùng 5/10px (nợ kỹ thuật đã chấp nhận, không thêm giá trị lẻ mới).
 - Hàng danh sách 28px; tab 35px; input/select/nút 28px; nút primary 30px; target tối thiểu 24×24.
 - Radius 2px cho control; panel, tab, bảng **vuông**. Không shadow, trừ palette (1 shadow nhẹ) và dialog.
 - Phân tầng bằng viền 1px `--border`, không bằng shadow/bo tròn.
@@ -90,7 +92,7 @@ Status bar 22px  TOEIC-2026 · Đã đồng bộ   Đến hạn · Chuỗi · ..
 - **Sidebar 260px** (220px ở 1024–1199): nền `--bg-sidebar`, nội dung đổi theo activity; thu gọn được, không kéo giãn trong bản này.
 - **Tab strip 35px:** một dải tab chung, không phải hai dải độc lập. Tab active nền `--bg` + vạch trên 1px `--accent`; tab thường nền `--bg-tab`; nút × hiện khi hover/focus; tràn thì scroll ngang. Tab là duy nhất theo khóa, mở lại tab đã có thì kích hoạt.
 - **Editor:** tab hiện tại quyết định split. Từ vựng 55/45, đề thi 60/40, divider 1px. Không có tab → empty state “Chưa mở mục nào” + gợi ý Ctrl+P. Không dựng hai editor group độc lập.
-- **Status bar 22px:** nền `--accent`, chữ trắng 11px; trái là app/sync/phiên/đồng hồ đề, phải là đến hạn/chuỗi/tiến độ/ngày thi. Mọi mục bấm được có `title` và focus-visible; không màu-only.
+- **Status bar 22px:** nền `--accent`, chữ trắng 11px; trái là app/sync/phiên/đồng hồ đề, phải là đến hạn/chuỗi/tiến độ/ngày thi. Các mục chính bấm được có `title` và focus-visible; sync là text trạng thái (retry qua toast); không màu-only.
 - **Palette:** giữa trên, rộng 560px, nền `--bg-sidebar`, input 32px, tối đa 8 dòng; fuzzy, ↑/↓, Enter, Esc, click; focus trap và trả focus về nơi mở.
 - **Toast:** góc phải dưới (trên status bar), rộng 360px, border-left 3px accent/error, `role="status"`, tự ẩn 4s.
 - **Dialog:** giữa màn hình 420px, nền `--bg-sidebar`, viền 1px, không blur; Esc huỷ, focus trap; nút huỷ thường, nút phá huỷ `--error`.
@@ -102,8 +104,8 @@ Status bar 22px  TOEIC-2026 · Đã đồng bộ   Đến hạn · Chuỗi · ..
 - **Input/select:** cao 28px, nền `--bg-title`, viền 1px `--border-strong`, radius 2, `color-scheme: dark`; focus outline 2px `--accent-text`, offset 1px.
 - **Danh sách từ:** header 24px (Từ vựng · Nghĩa · Loại · ★), hàng 28px, virtual scroll, không phân trang. Cột từ mono `--text-strong`; nghĩa `--word` cắt ellipsis; loại 3 ký tự `--type`; trạng thái = chấm 6px + `title`/aria; loa và sao là nút 24×24.
 - **Bảng (markdown preview):** header 11px màu muted, viền 1px, không zebra, hover `--list-hover`; số dùng mono. Không card lớn cho từng dòng.
-- **Settings:** hàng label trái / control phải / hint 11px dưới; control 28px; nhóm có tiêu đề 13px và divider; thay đổi áp dụng ngay, “Đã lưu” ở status bar.
-- **Reading:** viewer ảnh trái, phiếu 101–200 hai cột phải (nút 28px); toolbar 35px có tên đề, đồng hồ, `Nộp bài`; nhóm Part 5/6/7 có nhãn; ảnh có alt động, giữ khung ảnh, lỗi tải có nút thử lại + nhắc `run-server.bat`.
+- **Settings:** hàng label trái / control phải / hint 11px dưới; control 28px; nhóm có tiêu đề 13px và divider; thay đổi áp dụng ngay, toast “Đã lưu”.
+- **Reading:** viewer ảnh trái, phiếu 101–200 hai cột phải (nút 28px); toolbar 35px có tên đề, đồng hồ, `Nộp bài`; nhóm Part 5/6/7 có nhãn; ảnh có alt động, lỗi tải có nút thử lại + nhắc `run-server.bat`.
 - **Phiên học:** thanh tiến độ 2px trên cùng, `12 / 25`, thẻ tối đa 640px, từ 32px mono, hàng nút Quên/Khó/Được/Dễ với phím 1–4.
 - **Audio:** một audio tại một thời điểm; play → pause → resume giữ nguyên trạng thái; đổi từ/tab/view dừng audio cũ; `aria-label`/`title` đổi theo trạng thái.
 - **Mật độ:** ưu tiên hàng 28px và khoảng 8px giữa control; không thêm padding trang trí. Vùng nội dung rộng tối đa ~980–1180px; bảng và danh sách được phép full chiều rộng editor.
@@ -111,7 +113,7 @@ Status bar 22px  TOEIC-2026 · Đã đồng bộ   Đến hạn · Chuỗi · ..
 ## 7. Desktop-only, min-width và zoom
 
 - Kích thước tối thiểu 1024×700; đẹp ở 1280–1920.
-- 1024–1199: sidebar 220px, split 50/50.
+- 1024–1199: sidebar 220px; split giữ 55/45 (Từ vựng) / 60/40 (Đề thi).
 - Dưới 1024px (kể cả khi zoom): workspace giữ `min-width: 1024px` và cuộn ngang; hiện banner một dòng “Màn hình hẹp hơn 1024px — cuộn ngang để xem workspace.” có nút ẩn. Không chặn, không reflow thành layout mobile.
 - **Ngoại lệ WCAG 1.4.10 (reflow):** đây là ngoại lệ có chủ đích cho app desktop-only. Không chặn zoom; ở zoom 200% người dùng cuộn ngang thay vì nhận layout hẹp. Ngoại lệ này chỉ áp dụng cho khung workspace, không áp dụng cho nội dung văn bản trong editor (vẫn phải đọc được khi cuộn ngang).
 

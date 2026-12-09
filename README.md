@@ -4,7 +4,7 @@
 
 ## Chạy nhanh
 
-- **Chỉ học từ vựng (offline):** mở `index.html` — mọi view từ vựng, phiên học, quiz, flashcard, cài đặt và palette vẫn chạy; riêng ảnh đề Reading cần server.
+- **Chỉ học từ vựng (offline):** mở `index.html` — các view từ vựng, phiên học, quiz, flashcard, cài đặt và palette vẫn chạy; **mục Reading cần server** (danh sách đề, ảnh trang, nộp bài, đáp án).
 - **Đầy đủ (Reading + đồng bộ SRS + thông báo):** chạy `run-server.bat`, mở `http://127.0.0.1:8123`.
 
 Backend FastAPI + SQLite, bind `127.0.0.1` nên chỉ máy này truy cập được. Cài dependency lần đầu:
