@@ -2198,6 +2198,62 @@
       .ws-btn-danger { height: 30px; background: var(--error); border-color: var(--error); color: #1e1e1e; font-weight: 600; }
       .ws-btn-danger:hover { background: #ff9b88; }
 
+      /* ── Settings (spec §10.5) ────────────────────────────────────────── */
+      #ws .ws-settings { max-width: 860px; }
+      #ws .ws-settings-group { margin: 0 0 24px; }
+      #ws .ws-settings-group > .ws-section-title {
+        margin: 0 0 4px;
+        padding: 0 0 6px;
+        border-bottom: 1px solid var(--border);
+        color: var(--text-strong);
+        font-size: 13px;
+        font-weight: 600;
+      }
+      #ws .ws-settings-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      #ws .ws-settings-row:last-child { border-bottom: 0; }
+      #ws .ws-settings-text { min-width: 0; }
+      #ws .ws-settings-label { display: block; color: var(--text); }
+      #ws .ws-settings-hint { margin: 2px 0 0 !important; color: var(--muted); font-size: 11px; line-height: 1.5; }
+      #ws .ws-settings-control {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 28px;
+      }
+      #ws .ws-settings-input,
+      #ws .ws-settings-select {
+        height: 28px;
+        padding: 0 6px;
+        background: var(--bg-title);
+        border: 1px solid var(--border-strong);
+        border-radius: 2px;
+        color: var(--text);
+        font: inherit;
+        font-size: 13px;
+        color-scheme: dark;
+      }
+      #ws .ws-settings-input[type="date"],
+      #ws .ws-settings-input[type="time"] { width: 150px; }
+      #ws .ws-settings-select { min-width: 230px; }
+      #ws .ws-settings-check {
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        accent-color: var(--accent);
+      }
+      #ws .ws-settings-file { display: none; }
+      #ws .ws-settings-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      #ws .ws-settings-status { color: var(--text); font-size: 12px; }
+      #ws .ws-settings-status.is-offline { color: var(--warning); }
+
       /* ── Focus (spec §13) ─────────────────────────────────────────────── */
       #ws :focus-visible,
       #ws-toast :focus-visible,
@@ -7481,6 +7537,251 @@ const WS = (() => {
       '</section>';
   }
 
+  // ── Settings view (spec §10.5) ────────────────────────────────────────
+  function settingsRow(label, hint, control, labelFor) {
+    return '<div class="ws-settings-row">' +
+      '<div class="ws-settings-text">' +
+        (labelFor
+          ? '<label class="ws-settings-label" for="' + esc(labelFor) + '">' + esc(label) + '</label>'
+          : '<span class="ws-settings-label">' + esc(label) + '</span>') +
+        '<p class="ws-settings-hint">' + esc(hint) + '</p>' +
+      '</div>' +
+      '<div class="ws-settings-control">' + control + '</div>' +
+      '</div>';
+  }
+
+  function settingsShellHtml() {
+    const newOptions = [10, 15, 20, 25, 30, 35, 40].map(n =>
+      '<option value="' + n + '">' + n + ' từ' + (n === 25 ? ' · khuyến nghị' : '') + '</option>'
+    ).join('');
+    const orderOptions =
+      '<option value="mix">Trộn đều bổ sung + LC/RC</option>' +
+      '<option value="extra">Từ vựng bổ sung trước</option>' +
+      '<option value="core">Bộ LC/RC trước</option>';
+
+    return '<section class="ws-view ws-settings" data-testid="settings-view">' +
+      '<div data-testid="view-settings">' +
+      '<h1 class="ws-view-title">Cài đặt</h1>' +
+      '<p class="ws-view-subtitle">Thay đổi áp dụng ngay và được lưu trên máy này — không có trạng thái “chưa lưu”.</p>' +
+
+      '<section class="ws-settings-group" aria-labelledby="ws-settings-exam">' +
+        '<h2 class="ws-section-title" id="ws-settings-exam">Kỳ thi</h2>' +
+        settingsRow('Ngày thi TOEIC', 'Dùng để tính số ngày còn lại tới kỳ thi trên Hôm nay và status bar.',
+          '<input class="ws-settings-input" type="date" id="ws-set-exam" data-testid="set-exam" data-settings-field="examDate" />',
+          'ws-set-exam') +
+      '</section>' +
+
+      '<section class="ws-settings-group" aria-labelledby="ws-settings-study">' +
+        '<h2 class="ws-section-title" id="ws-settings-study">Phiên học</h2>' +
+        settingsRow('Từ mới mỗi ngày', 'Mục tiêu số từ mới trong một ngày học (10–40 từ).',
+          '<select class="ws-settings-select" id="ws-set-new" data-testid="set-new" data-settings-field="newPerDay">' +
+            newOptions + '</select>',
+          'ws-set-new') +
+        settingsRow('Thứ tự học từ mới', 'Cách trộn bộ từ bổ sung với bộ LC/RC trong phiên học.',
+          '<select class="ws-settings-select" id="ws-set-order" data-testid="set-order" data-settings-field="newOrder">' +
+            orderOptions + '</select>',
+          'ws-set-order') +
+      '</section>' +
+
+      '<section class="ws-settings-group" aria-labelledby="ws-settings-remind">' +
+        '<h2 class="ws-section-title" id="ws-settings-remind">Nhắc học</h2>' +
+        settingsRow('Bật nhắc học', 'Hiện toast nhắc khi tab đang mở; thông báo hệ thống nếu trình duyệt cho phép.',
+          '<input class="ws-settings-check" type="checkbox" id="ws-set-remind" data-testid="set-remind" data-settings-field="reminder" />',
+          'ws-set-remind') +
+        settingsRow('Giờ nhắc', 'Thời điểm nhắc học trong ngày.',
+          '<input class="ws-settings-input" type="time" id="ws-set-remind-time" data-testid="set-remind-time" data-settings-field="reminderTime" />',
+          'ws-set-remind-time') +
+        '<div class="ws-settings-row">' +
+          '<div class="ws-settings-text">' +
+            '<span class="ws-settings-label">Quyền thông báo</span>' +
+            '<p class="ws-settings-hint" data-settings="notify">Đang kiểm tra quyền thông báo…</p>' +
+          '</div>' +
+        '</div>' +
+      '</section>' +
+
+      '<section class="ws-settings-group" aria-labelledby="ws-settings-data">' +
+        '<h2 class="ws-section-title" id="ws-settings-data">Dữ liệu</h2>' +
+        '<div class="ws-settings-row">' +
+          '<div class="ws-settings-text">' +
+            '<span class="ws-settings-label">Backend / đồng bộ</span>' +
+            '<p class="ws-settings-hint">Khi offline, tiến độ vẫn được lưu trên máy này và tự đồng bộ lại khi có kết nối.</p>' +
+          '</div>' +
+          '<div class="ws-settings-control"><span class="ws-settings-status" data-settings="sync">Đang kiểm tra…</span></div>' +
+        '</div>' +
+        '<div class="ws-settings-row">' +
+          '<div class="ws-settings-text">' +
+            '<span class="ws-settings-label">Sao lưu tiến độ</span>' +
+            '<p class="ws-settings-hint">Xuất tiến độ SRS, cài đặt và từ đánh dấu ra JSON. Nhập tệp sẽ thay thế tiến độ hiện tại sau khi xác nhận.</p>' +
+          '</div>' +
+          '<div class="ws-settings-control ws-settings-actions">' +
+            '<button class="ws-btn" type="button" data-testid="set-export" data-ws-action="settings-export">Xuất tiến độ</button>' +
+            '<button class="ws-btn" type="button" data-testid="set-import-pick" data-ws-action="settings-import">Nhập tiến độ</button>' +
+            '<button class="ws-btn" type="button" data-testid="set-reset" data-ws-action="settings-reset">Xoá tiến độ</button>' +
+            '<input class="ws-settings-file" type="file" id="ws-set-import" data-testid="set-import" data-settings-file="import" accept="application/json,.json" />' +
+          '</div>' +
+        '</div>' +
+      '</section>' +
+      '</div>' +
+      '</section>';
+  }
+
+  function notifyStatusText() {
+    if (typeof Notification === 'undefined') {
+      return 'Trình duyệt không hỗ trợ thông báo hệ thống — vẫn nhắc bằng toast trong tab.';
+    }
+    if (Notification.permission === 'granted') return 'Đã cấp quyền thông báo hệ thống.';
+    if (Notification.permission === 'denied') return 'Thông báo đang bị chặn trong cài đặt trình duyệt. Trang vẫn nhắc bằng toast trong tab.';
+    return 'Chưa cấp quyền thông báo — bật nhắc học để trình duyệt hỏi quyền.';
+  }
+
+  function paintNotifyStatus() {
+    const el = $('[data-settings="notify"]');
+    if (!el) return;
+    const text = notifyStatusText();
+    if (el.textContent !== text) el.textContent = text;
+  }
+
+  function paintSettings() {
+    const view = document.getElementById('ws-editor-view');
+    if (!view) return;
+    const api = srs();
+    const prefs = api && api.getPrefs ? api.getPrefs() : {};
+    const setValue = (sel, value) => {
+      const el = $(sel, view);
+      if (el) el.value = value == null ? '' : String(value);
+    };
+    setValue('[data-testid="set-exam"]', prefs.examDate || '');
+    setValue('[data-testid="set-new"]', prefs.newPerDay || 25);
+    setValue('[data-testid="set-order"]', prefs.newOrder || 'mix');
+    const remind = $('[data-testid="set-remind"]', view);
+    if (remind) remind.checked = !!prefs.reminder;
+    setValue('[data-testid="set-remind-time"]', prefs.reminderTime || '20:00');
+    const sync = $('[data-settings="sync"]', view);
+    if (sync) {
+      sync.textContent = lastSyncText || 'Đang kiểm tra…';
+      sync.classList.toggle('is-offline', /offline/i.test(lastSyncText || ''));
+    }
+    paintNotifyStatus();
+  }
+
+  function applySettingsField(field, el) {
+    const api = srs();
+    if (!api || !api.setPrefs || !el) return;
+    const current = api.getPrefs ? api.getPrefs() : {};
+    const patch = {};
+    if (field === 'examDate') {
+      if (!el.value) { paintSettings(); return; }
+      patch.examDate = el.value;
+      if (patch.examDate === (current.examDate || '')) { paintSettings(); return; }
+    } else if (field === 'newPerDay') {
+      const n = Math.floor(Number(el.value));
+      patch.newPerDay = Number.isFinite(n) ? Math.max(10, Math.min(40, n)) : 25;
+      if (patch.newPerDay === Number(current.newPerDay)) { paintSettings(); return; }
+    } else if (field === 'newOrder') {
+      patch.newOrder = el.value || 'mix';
+      if (patch.newOrder === (current.newOrder || 'mix')) { paintSettings(); return; }
+    } else if (field === 'reminder') {
+      patch.reminder = !!el.checked;
+      if (patch.reminder === !!current.reminder) { paintSettings(); return; }
+    } else if (field === 'reminderTime') {
+      patch.reminderTime = el.value || '20:00';
+      if (patch.reminderTime === (current.reminderTime || '20:00')) { paintSettings(); return; }
+    } else {
+      return;
+    }
+    api.setPrefs(patch);
+    if (field === 'reminder' && patch.reminder && api.requestNotify) {
+      api.requestNotify();
+      setTimeout(paintNotifyStatus, 600);
+      setTimeout(paintNotifyStatus, 1600);
+    }
+    refresh();
+    toast('Đã lưu');
+  }
+
+  function fileDateStamp() {
+    const d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+
+  function exportProgressFile() {
+    const api = srs();
+    if (!api || !api.getExportPayload) return;
+    const payload = api.getExportPayload();
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'toeic-progress-' + fileDateStamp() + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    toast('Đã xuất file tiến độ.');
+  }
+
+  function importProgressFile(input) {
+    if (!input) return;
+    const file = input.files && input.files[0];
+    const clear = () => { try { input.value = ''; } catch (e) {} };
+    if (!file) return;
+    const fail = () => {
+      clear();
+      toast('File không hợp lệ hoặc bị hỏng.', { type: 'error' });
+    };
+    const reader = new FileReader();
+    reader.onerror = fail;
+    reader.onload = () => {
+      let data = null;
+      try {
+        data = JSON.parse(String(reader.result));
+      } catch (e) {
+        fail();
+        return;
+      }
+      if (!data || typeof data !== 'object' || !data.words ||
+        typeof data.words !== 'object' || Array.isArray(data.words)) {
+        fail();
+        return;
+      }
+      confirmDialog({
+        title: 'Nhập tiến độ học?',
+        message: 'Tệp sẽ thay thế tiến độ SRS hiện tại. Từ vựng và từ đánh dấu được giữ theo tệp.',
+        confirmLabel: 'Nhập',
+        cancelLabel: 'Huỷ'
+      }).then(ok => {
+        if (ok) {
+          const api = srs();
+          const applied = api && api.applyImport ? api.applyImport(data) : false;
+          if (applied) {
+            refresh();
+            toast('Đã nhập tiến độ học.');
+          } else {
+            toast('File không hợp lệ hoặc bị hỏng.', { type: 'error' });
+          }
+        }
+        clear();
+      });
+    };
+    reader.readAsText(file);
+  }
+
+  function resetProgressFlow() {
+    confirmDialog({
+      title: 'Xoá tiến độ ôn tập?',
+      message: 'Xoá toàn bộ tiến độ SRS trên máy này. Từ vựng và từ đánh dấu vẫn được giữ nguyên.',
+      confirmLabel: 'Xoá tiến độ',
+      cancelLabel: 'Huỷ',
+      danger: true
+    }).then(ok => {
+      if (!ok) return;
+      const api = srs();
+      if (api && api.clearProgress) api.clearProgress();
+      refresh();
+      toast('Đã xoá tiến độ học.');
+    });
+  }
+
   // ── Session / triage views (spec §10.3) ───────────────────────────────
   function srs() { return typeof SRS !== 'undefined' ? SRS : null; }
   function sessionSnapshot() {
@@ -9748,6 +10049,8 @@ const WS = (() => {
       } else if (tab.type === 'review') {
         view.innerHTML = readingReviewShellHtml(tab);
         mountReadingView();
+      } else if (tab.type === 'settings') {
+        view.innerHTML = settingsShellHtml();
       } else view.innerHTML = placeholderHtml(tab);
     }
     if (tab.type === 'today') paintToday();
@@ -9758,6 +10061,7 @@ const WS = (() => {
     else if (tab.type === 'vocab') paintVocab(tab);
     else if (tab.type === 'exam') readingPaint(tab);
     else if (tab.type === 'review') reviewPaintPage();
+    else if (tab.type === 'settings') paintSettings();
   }
 
   // ── status bar (spec §10.7) ───────────────────────────────────────────
@@ -9767,6 +10071,11 @@ const WS = (() => {
     const titleSync = $('[data-testid="title-sync"]');
     if (statusSync) statusSync.textContent = text;
     if (titleSync) titleSync.textContent = text;
+    const settingsSync = $('[data-settings="sync"]');
+    if (settingsSync) {
+      settingsSync.textContent = text;
+      settingsSync.classList.toggle('is-offline', /offline/i.test(text));
+    }
   }
 
   function paintStatus() {
@@ -10030,6 +10339,13 @@ const WS = (() => {
       else if (snap && !snap.finished) openTab(key);
       return;
     }
+    if (action === 'settings-export') { exportProgressFile(); return; }
+    if (action === 'settings-import') {
+      const input = $('[data-testid="set-import"]');
+      if (input) input.click();
+      return;
+    }
+    if (action === 'settings-reset') { resetProgressFlow(); return; }
     if (!srs()) return;
     if (action === 'session-reveal') { srs().reveal(); focusView(); return; }
     if (action === 'session-rate') { srs().rate(el && el.dataset ? el.dataset.rate : ''); focusView(); return; }
@@ -10164,6 +10480,16 @@ const WS = (() => {
     }
   }
 
+  function onRootChange(e) {
+    const target = e.target;
+    if (!target || typeof target.matches !== 'function') return;
+    if (target.matches('[data-settings-field]')) {
+      applySettingsField(target.dataset.settingsField, target);
+      return;
+    }
+    if (target.matches('[data-settings-file="import"]')) importProgressFile(target);
+  }
+
   function onRootFocusIn(e) {
     const target = e.target;
     const node = target && typeof target.closest === 'function'
@@ -10256,9 +10582,11 @@ const WS = (() => {
     root.addEventListener('click', onRootClick);
     root.addEventListener('keydown', onRootKeyDown);
     root.addEventListener('focusin', onRootFocusIn);
+    root.addEventListener('change', onRootChange);
     document.addEventListener('keydown', onDocKeyDown);
     window.addEventListener('online', checkHealth);
     window.addEventListener('offline', () => setSync('Offline · lưu trên máy này'));
+    window.addEventListener('focus', paintNotifyStatus);
 
     if (typeof SRS !== 'undefined') {
       if (SRS.setHost) SRS.setHost('workspace');
