@@ -1,0 +1,67 @@
+import { test, expect } from '@playwright/test';
+
+import { gotoApp, seedSrs, dueRecord } from './helpers.mjs';
+
+const ONE_DUE = seedSrs({ 'lc-1-0': dueRecord() });
+
+async function openFromDuePool(page) {
+  await page.getByTestId('activity-practice').click();
+  await page.getByTestId('practice-dictation').click();
+  await expect(page.getByTestId('dictation-view')).toBeVisible();
+  await expect(page.getByTestId('dictation-input')).toBeFocused();
+}
+
+async function firstDueWord(page) {
+  return page.evaluate(() => {
+    const it = window.WS.getVocabItems('vocab:lc:1')
+      .find(x => x.section === 'lc' && x.test === 1 && x.idx === 0);
+    return it ? it.w : '';
+  });
+}
+
+test('opens from practice, focuses the input, and grades a correct answer', async ({ page }) => {
+  await gotoApp(page, { ws: true, seed: ONE_DUE });
+  const answer = await firstDueWord(page);
+  expect(answer).not.toBe('');
+  await page.getByTestId('activity-practice').click();
+  await expect(page.getByTestId('practice-dictation')).toContainText('đến hạn');
+  await openFromDuePool(page);
+  await page.getByTestId('dictation-input').fill(answer);
+  await page.getByTestId('dictation-input').press('Enter');
+  await expect(page.getByTestId('dictation-feedback')).toContainText('Chính xác');
+  await expect(page.getByTestId('dictation-result')).toBeVisible({ timeout: 2500 });
+  await expect(page.getByTestId('dictation-score')).toContainText('1 / 1');
+});
+
+test('wrong answer shows the answer and waits for Enter', async ({ page }) => {
+  await gotoApp(page, { ws: true, seed: ONE_DUE });
+  const answer = await firstDueWord(page);
+  await openFromDuePool(page);
+  await page.getByTestId('dictation-input').fill('zzz');
+  await page.getByTestId('dictation-input').press('Enter');
+  await expect(page.getByTestId('dictation-feedback')).toContainText('Sai');
+  await expect(page.getByTestId('dictation-answer')).toContainText(answer);
+  await expect(page.getByTestId('dictation-result')).toBeHidden();
+  await page.getByTestId('dictation-input').press('Enter');
+  await expect(page.getByTestId('dictation-result')).toBeVisible();
+  await expect(page.getByTestId('dictation-score')).toContainText('0 / 1');
+  await expect(page.getByTestId('dictation-wrong-only')).toBeVisible();
+});
+
+test('empty submit does not grade or advance', async ({ page }) => {
+  await gotoApp(page, { ws: true, seed: ONE_DUE });
+  await openFromDuePool(page);
+  await page.getByTestId('dictation-input').press('Enter');
+  await expect(page.getByTestId('dictation-feedback')).not.toContainText('Sai');
+  await expect(page.getByTestId('dictation-feedback')).not.toContainText('Chính xác');
+  await expect(page.getByTestId('dictation-progress')).toContainText('1 / 1');
+  await expect(page.getByTestId('dictation-input')).toBeFocused();
+});
+
+test('palette opens dictation', async ({ page }) => {
+  await gotoApp(page, { ws: true, seed: ONE_DUE });
+  await page.keyboard.press('Control+p');
+  await page.getByTestId('palette-input').fill('nghe & viet');
+  await page.getByTestId('palette-input').press('Enter');
+  await expect(page.getByTestId('dictation-view')).toBeVisible();
+});

@@ -553,6 +553,29 @@
       #ws .ws-flashcard.flipped .ws-flash-back { display: flex; }
       #ws .ws-flash-actions { max-width: 640px; }
 
+      /* ── Dictation: Nghe & viết (design §4.6) ────────────────────────── */
+      #ws .ws-dict { max-width: 760px; }
+      #ws .ws-dict-label { color: var(--muted); font-size: 11px; }
+      #ws .ws-dict-input {
+        width: 100%;
+        min-height: 40px;
+        padding: 8px 10px;
+        background: var(--bg-title);
+        border: 1px solid var(--border-strong);
+        border-radius: 2px;
+        color: var(--text-strong);
+        font: 16px/1.4 "Cascadia Code", Consolas, "Courier New", monospace;
+      }
+      #ws .ws-dict-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+      #ws .ws-dict-input[readonly] { color: var(--muted-strong); }
+      #ws .ws-dict-hint { margin: 0; color: var(--muted); font-size: 11px; }
+      #ws .ws-dict-actions { display: flex; gap: 8px; }
+      #ws .ws-dict-answer { display: flex; flex-direction: column; gap: 6px; }
+      #ws .ws-dict-answer[hidden] { display: none; }
+      #ws .ws-dict-wrong { margin: 8px 0 0; padding-left: 18px; max-height: 160px; overflow: auto; }
+      #ws .ws-dict-wrong li { margin: 4px 0; }
+      #ws .ws-dict-wrong b { color: var(--word); font-family: "Cascadia Code", Consolas, monospace; }
+
       /* ── Vocabulary explorer (spec §10.2) ────────────────────────────── */
       #ws .ws-vocab {
         display: flex;
@@ -4536,6 +4559,7 @@ const WS = (() => {
     triage: 'practice',
     quiz: 'practice',
     flashcard: 'practice',
+    dictation: 'practice',
     exam: 'exam',
     result: 'exam',
     review: 'exam',
@@ -4558,7 +4582,7 @@ const WS = (() => {
   const ACTIVITY = {
     today: { label: 'Hôm nay', note: 'Mục tiêu hôm nay, đến hạn và chuỗi học.' },
     vocab: { label: 'Từ vựng', note: 'Explorer: LISTENING, READING, BỔ SUNG và bộ lọc.' },
-    practice: { label: 'Luyện tập', note: 'Phiên học, sàng lọc, quiz và flashcard.' },
+    practice: { label: 'Luyện tập', note: 'Phiên học, sàng lọc, quiz, flashcard và nghe & viết.' },
     exam: { label: 'Đề thi', note: '10 đề ETS và lịch sử làm bài.' },
     settings: { label: 'Cài đặt', note: 'Kỳ thi, phiên học, nhắc học và dữ liệu.' }
   };
@@ -4607,8 +4631,10 @@ const WS = (() => {
   // memory-only and rebuilt whenever the tab is opened again.
   const QUIZ_MAX = 20;
   const FLASH_MAX = 30;
+  const DICTATION_MAX = 20;
   let quiz = null;
   let flash = null;
+  let dictation = null;
 
   // Reading exam (Task 7). The clock is global and derives the remaining time
   // from `startedAt`, so it keeps running while another tab is active and
@@ -4713,6 +4739,8 @@ const WS = (() => {
         return simple('quiz', 'Quiz', true);
       case 'flashcard':
         return simple('flashcard', 'Flashcard', true);
+      case 'dictation':
+        return simple('dictation', 'Nghe & viết', true);
       case 'settings':
         return simple('settings', 'Cài đặt');
       case 'vocab': {
@@ -4934,6 +4962,8 @@ const WS = (() => {
             ' title="Quiz · ' + esc(pool.phrase) + '">Quiz · ' + esc(pool.phrase) + '</button>' +
             '<button class="ws-btn" type="button" data-ws-action="practice-flash" data-testid="practice-flash"' +
             ' title="Flashcard · ' + esc(pool.phrase) + '">Flashcard · ' + esc(pool.phrase) + '</button>' +
+            '<button class="ws-btn" type="button" data-ws-action="practice-dictation" data-testid="practice-dictation"' +
+            ' title="Nghe &amp; viết · ' + esc(pool.phrase) + '">Nghe &amp; viết · ' + esc(pool.phrase) + '</button>' +
           '</div>' +
         '</div>';
       return;
@@ -5308,6 +5338,7 @@ const WS = (() => {
     { id: 'triage', label: 'Sàng lọc', run: () => beginTriage() },
     { id: 'quiz', label: 'Quiz', run: () => startQuizFlow() },
     { id: 'flashcard', label: 'Flashcard', run: () => startFlashFlow() },
+    { id: 'dictation', label: 'Nghe & viết', run: () => startDictationFlow() },
     { id: 'today', label: 'Hôm nay', run: () => openTab('today') },
     { id: 'vocab', label: 'Từ vựng', run: () => chooseActivity('vocab') },
     { id: 'exam', label: 'Đề thi', run: () => chooseActivity('exam') },
@@ -5680,9 +5711,10 @@ const WS = (() => {
       state.reading = null;
       persist();
     }
-    // Quiz/Flashcard close freely (ephemeral tabs); drop their in-memory game.
+    // Quiz/Flashcard/Dictation close freely (ephemeral tabs); drop their game.
     if (tab.type === 'quiz') { quizDispose(); quiz = null; }
     if (tab.type === 'flashcard') flash = null;
+    if (tab.type === 'dictation') { dictationDispose(); dictation = null; }
     return removeTab(key);
   }
 
@@ -5722,6 +5754,12 @@ const WS = (() => {
     }
     if (tab.type === 'session' || tab.type === 'triage' ||
       tab.type === 'flashcard' || tab.type === 'quiz') {
+      focusView();
+      return;
+    }
+    if (tab.type === 'dictation') {
+      const input = document.querySelector('#ws-editor-view [data-testid="dictation-input"]');
+      if (input && dictation && !dictation.finished) { focusEl(input); return; }
       focusView();
       return;
     }
@@ -6775,6 +6813,294 @@ const WS = (() => {
       if (!ok) return;
       flashStart(pool.items);
       openTab('flashcard');
+    });
+  }
+
+  // ── Dictation: Nghe & viết (design §4) ────────────────────────────────
+  function dictationNorm(s) {
+    return String(s == null ? '' : s)
+      .toLowerCase()
+      .replace(/['\u2019]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim()
+      .replace(/\s+/g, ' ');
+  }
+
+  function dictationShellHtml() {
+    return '<section class="ws-view ws-dict" data-testid="dictation-view" tabindex="-1">' +
+      '<div class="ws-session-head">' +
+        '<span class="ws-session-title">Nghe &amp; viết</span>' +
+        '<span class="ws-session-count" data-testid="dictation-progress" aria-live="polite">0 / 0</span>' +
+      '</div>' +
+      '<div class="ws-session-progress"><span class="ws-session-progress-fill" data-dict="progress"></span></div>' +
+      '<div class="ws-quiz-card ws-dict-card" data-dict="card">' +
+        '<div class="ws-card-tag">Nghe và viết lại</div>' +
+        '<label class="ws-dict-label" for="ws-dict-input">Gõ lại từ vừa nghe</label>' +
+        '<input id="ws-dict-input" class="ws-dict-input" type="text" data-testid="dictation-input" data-dict="input"' +
+        ' autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="ws-dict-hint ws-dict-feedback">' +
+        '<p class="ws-dict-hint" id="ws-dict-hint">Enter: kiểm tra</p>' +
+        '<div class="ws-dict-actions">' +
+          '<button class="ws-btn" type="button" data-ws-action="dictation-replay" data-testid="dictation-replay">Nghe lại</button>' +
+          '<button class="ws-btn ws-btn-primary" type="button" data-ws-action="dictation-submit" data-testid="dictation-submit" data-dict="submit">Kiểm tra (Enter)</button>' +
+        '</div>' +
+        '<p class="ws-quiz-feedback" id="ws-dict-feedback" data-testid="dictation-feedback" data-dict="feedback" aria-live="polite"></p>' +
+        '<div class="ws-dict-answer" data-dict="answer" hidden>' +
+          '<div class="ws-card-meaning" data-testid="dictation-answer" data-dict="answer-word"></div>' +
+          '<div class="ws-quiz-meta" data-dict="meta"></div>' +
+          '<div class="ws-card-meaning" data-dict="meaning"></div>' +
+          '<div class="ws-card-example" data-dict="example"></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ws-session-summary" data-testid="dictation-result" data-dict="result" hidden>' +
+        '<div class="ws-summary-title" data-dict="result-title" tabindex="-1"></div>' +
+        '<div class="ws-summary-score" data-testid="dictation-score" data-dict="score"></div>' +
+        '<div class="ws-summary-grid" data-dict="result-grid"></div>' +
+        '<p class="ws-summary-note" data-dict="result-note"></p>' +
+        '<ul class="ws-dict-wrong" data-dict="wrong-list"></ul>' +
+        '<div class="ws-card-actions" data-dict="result-actions"></div>' +
+      '</div>' +
+      '</section>';
+  }
+
+  function dictationDispose() {
+    if (dictation && dictation.timer) {
+      clearTimeout(dictation.timer);
+      dictation.timer = null;
+    }
+  }
+
+  function dictationStart(pool) {
+    dictationDispose();
+    const prevToken = dictation ? dictation.token : 0;
+    const source = Array.isArray(pool) ? pool.slice() : [];
+    const items = shuffle(source.slice()).slice(0, Math.min(DICTATION_MAX, source.length));
+    dictation = {
+      source,
+      items,
+      idx: 0,
+      correct: 0,
+      wrong: [],
+      checked: false,
+      lastOk: false,
+      draft: '',
+      finished: false,
+      timer: null,
+      token: prevToken + 1,
+      renderSig: '',
+      spokenKey: '',
+      focusPending: 'input'
+    };
+  }
+
+  function dictationSpeak() {
+    if (!dictation || dictation.finished) return;
+    const item = dictation.items[dictation.idx];
+    const api = srs();
+    if (!item || !api || !api.speakWord) return;
+    const view = document.getElementById('ws-editor-view');
+    const btn = view ? $('[data-testid="dictation-replay"]', view) : null;
+    dictation.spokenKey = dictation.token + '|' + dictation.idx;
+    if (api.stopAudio) api.stopAudio();
+    api.speakWord(item, btn);
+  }
+
+  function dictationReplay() {
+    if (!dictation || dictation.finished) return;
+    if (dictation.timer) {
+      clearTimeout(dictation.timer);
+      dictation.timer = null;
+    }
+    dictationSpeak();
+  }
+
+  function dictationCheck() {
+    if (!dictation || dictation.finished || dictation.checked) return;
+    const view = document.getElementById('ws-editor-view');
+    const input = view ? $('[data-dict="input"]', view) : null;
+    const item = dictation.items[dictation.idx];
+    if (!input || !item) return;
+    const raw = String(input.value || '');
+    if (!raw.trim()) {
+      focusEl(input);
+      return;
+    }
+    dictation.draft = raw;
+    dictation.checked = true;
+    dictation.lastOk = dictationNorm(raw) === dictationNorm(item.w);
+    if (dictation.lastOk) dictation.correct++;
+    else dictation.wrong.push(item);
+    dictation.focusPending = null;
+    if (dictation.lastOk) {
+      const token = dictation.token;
+      dictation.timer = setTimeout(() => {
+        if (!dictation || dictation.token !== token || !dictation.checked) return;
+        dictation.timer = null;
+        dictationAdvance();
+      }, 900);
+    }
+    paintDictation();
+  }
+
+  function dictationAdvance() {
+    if (!dictation || dictation.finished) return;
+    if (dictation.timer) {
+      clearTimeout(dictation.timer);
+      dictation.timer = null;
+    }
+    dictation.idx++;
+    dictation.checked = false;
+    dictation.lastOk = false;
+    dictation.draft = '';
+    dictation.renderSig = '';
+    if (dictation.idx >= dictation.items.length) {
+      dictation.finished = true;
+      dictation.focusPending = 'result';
+    } else {
+      dictation.focusPending = 'input';
+    }
+    if (state.activeKey === 'dictation') paintDictation();
+  }
+
+  function dictationSubmit() {
+    if (!dictation || dictation.finished) return;
+    if (dictation.checked) dictationAdvance();
+    else dictationCheck();
+  }
+
+  function dictationRestart() {
+    if (!dictation) return;
+    dictationStart(dictation.source);
+    if (state.activeKey === 'dictation') paintDictation();
+  }
+
+  function dictationReviewWrong() {
+    if (!dictation || !dictation.wrong.length) return;
+    dictationStart(dictation.wrong.slice());
+    if (state.activeKey === 'dictation') paintDictation();
+  }
+
+  function paintDictation() {
+    const view = document.getElementById('ws-editor-view');
+    if (!view) return;
+    const card = $('[data-dict="card"]', view);
+    const result = $('[data-dict="result"]', view);
+    if (!card || !result) return;
+    if (!dictation || !dictation.items.length) {
+      card.hidden = true;
+      result.hidden = true;
+      return;
+    }
+    const total = dictation.items.length;
+    const finished = !!dictation.finished;
+    card.hidden = finished;
+    result.hidden = !finished;
+    const bar = $('[data-dict="progress"]', view);
+    if (bar) bar.style.width = (finished ? 100 : Math.round(dictation.idx / total * 100)) + '%';
+    const progress = $('[data-testid="dictation-progress"]', view);
+    if (progress) {
+      progress.textContent = finished
+        ? 'Hoàn tất · ' + total + ' từ'
+        : 'Câu ' + Math.min(dictation.idx + 1, total) + ' / ' + total + ' · ' + dictation.correct + ' đúng';
+    }
+    const set = (name, value) => {
+      const el = $('[data-dict="' + name + '"]', view);
+      if (el) el.textContent = value;
+    };
+    if (finished) {
+      const pct = total ? Math.round(dictation.correct / total * 100) : 0;
+      set('result-title', pct >= 80 ? 'Xuất sắc!' : pct >= 60 ? 'Tốt lắm!' : 'Cần ôn thêm!');
+      set('score', dictation.correct + ' / ' + total);
+      const grid = $('[data-dict="result-grid"]', view);
+      if (grid) {
+        grid.innerHTML =
+          '<div><b>' + dictation.correct + '</b><span>Đúng</span></div>' +
+          '<div><b>' + (total - dictation.correct) + '</b><span>Sai</span></div>';
+      }
+      set('result-note', pct + '% chính xác · ' + total + ' từ');
+      const wrongList = $('[data-dict="wrong-list"]', view);
+      if (wrongList) {
+        wrongList.hidden = !dictation.wrong.length;
+        wrongList.innerHTML = dictation.wrong.map(it =>
+          '<li><b>' + esc(it.w) + '</b> — ' + esc(it.m) + '</li>'
+        ).join('');
+      }
+      const actions = $('[data-dict="result-actions"]', view);
+      if (actions) {
+        actions.innerHTML =
+          (dictation.wrong.length
+            ? '<button class="ws-btn" type="button" data-ws-action="dictation-wrong-only" data-testid="dictation-wrong-only">Luyện lại từ sai (' + dictation.wrong.length + ')</button>'
+            : '') +
+          '<button class="ws-btn ws-btn-primary" type="button" data-ws-action="dictation-again" data-testid="dictation-again">Làm lại</button>' +
+          '<button class="ws-btn" type="button" data-ws-action="dictation-close" data-testid="dictation-close">Đóng</button>';
+      }
+      if (dictation.focusPending === 'result') {
+        dictation.focusPending = null;
+        if (!dialogClose) focusEl($('[data-dict="result-title"]', view));
+      }
+      return;
+    }
+    const item = dictation.items[dictation.idx];
+    if (!item) return;
+    const input = $('[data-dict="input"]', view);
+    const feedback = $('[data-dict="feedback"]', view);
+    const answer = $('[data-dict="answer"]', view);
+    const submit = $('[data-dict="submit"]', view);
+    const example = $('[data-dict="example"]', view);
+    const sig = dictation.token + '|' + dictation.idx + '|' + (dictation.checked ? '1' : '0');
+    if (dictation.renderSig !== sig) {
+      dictation.renderSig = sig;
+      if (feedback) {
+        feedback.textContent = '';
+        feedback.className = 'ws-quiz-feedback';
+      }
+      if (answer) answer.hidden = true;
+      if (input) {
+        input.value = dictation.draft;
+        input.readOnly = false;
+      }
+      if (submit) submit.textContent = 'Kiểm tra (Enter)';
+    }
+    if (dictation.checked) {
+      const ok = !!dictation.lastOk;
+      if (feedback) {
+        feedback.textContent = ok ? 'Chính xác' : 'Sai — đáp án: ' + item.w;
+        feedback.classList.toggle('is-correct', ok);
+        feedback.classList.toggle('is-wrong', !ok);
+      }
+      if (answer) answer.hidden = false;
+      set('answer-word', item.w);
+      set('meta', itemMeta(item));
+      set('meaning', item.m || '');
+      if (example) {
+        example.textContent = item.ex ? '“' + item.ex + '”' : '';
+        example.hidden = !item.ex;
+      }
+      if (input) input.readOnly = true;
+      if (submit) submit.textContent = 'Tiếp tục (Enter)';
+    }
+    if (!dictation.checked && dictation.spokenKey !== dictation.token + '|' + dictation.idx) {
+      dictationSpeak();
+    }
+    if (dictation.focusPending === 'input' && input) {
+      dictation.focusPending = null;
+      if (!dialogClose) focusEl(input);
+    }
+  }
+
+  function startDictationFlow() {
+    const pool = practicePoolInfo();
+    if (!pool.items.length) {
+      toast('Không có từ nào trong nguồn hiện tại để mở Nghe & viết.');
+      return;
+    }
+    if (!('speechSynthesis' in window)) {
+      toast('Trình duyệt chưa hỗ trợ phát âm.');
+      return;
+    }
+    discardActiveFor('dictation').then(ok => {
+      if (!ok) return;
+      dictationStart(pool.items);
+      openTab('dictation');
     });
   }
 
@@ -8428,6 +8754,12 @@ const WS = (() => {
       } else if (tab.type === 'flashcard') {
         view.innerHTML = flashShellHtml();
         if (flash) flash.renderSig = '';
+      } else if (tab.type === 'dictation') {
+        view.innerHTML = dictationShellHtml();
+        if (dictation) {
+          dictation.renderSig = '';
+          dictation.focusPending = dictation.finished ? 'result' : 'input';
+        }
       } else if (tab.type === 'vocab') {
         vocabBoundKey = null;
         vocabRenderSig = '';
@@ -8455,6 +8787,7 @@ const WS = (() => {
     else if (tab.type === 'triage') paintPractice('triage');
     else if (tab.type === 'quiz') paintQuiz();
     else if (tab.type === 'flashcard') paintFlash();
+    else if (tab.type === 'dictation') paintDictation();
     else if (tab.type === 'vocab') paintVocab(tab);
     else if (tab.type === 'exam') readingPaint(tab);
     else if (tab.type === 'review') reviewPaintPage();
@@ -8599,10 +8932,16 @@ const WS = (() => {
     paintStatus();
     const active = state.tabs.find(t => t.key === state.activeKey) || null;
     if (active && (active.type === 'session' || active.type === 'triage' ||
-      active.type === 'flashcard')) {
+      active.type === 'flashcard' || active.type === 'dictation')) {
       if (lastFocusedViewKey !== active.key) {
         lastFocusedViewKey = active.key;
-        focusView();
+        if (active.type === 'dictation' && dictation && !dictation.finished) {
+          const input = document.querySelector('#ws-editor-view [data-testid="dictation-input"]');
+          if (input) focusEl(input);
+          else focusView();
+        } else {
+          focusView();
+        }
       }
     } else {
       lastFocusedViewKey = null;
@@ -8803,6 +9142,12 @@ const WS = (() => {
     if (action === 'flash-hard-only') { flashReviewHard(); return; }
     if (action === 'flash-again') { flashRestart(); return; }
     if (action === 'flash-close') { closeTab('flashcard'); return; }
+    if (action === 'practice-dictation') { startDictationFlow(); return; }
+    if (action === 'dictation-submit') { dictationSubmit(); return; }
+    if (action === 'dictation-replay') { dictationReplay(); return; }
+    if (action === 'dictation-again') { dictationRestart(); return; }
+    if (action === 'dictation-wrong-only') { dictationReviewWrong(); return; }
+    if (action === 'dictation-close') { closeTab('dictation'); return; }
     if (action === 'status-session') {
       const snap = sessionSnapshot();
       const key = snap && snap.mode === 'triage' ? 'triage' : 'session';
@@ -8996,6 +9341,14 @@ const WS = (() => {
   }
 
   function onRootKeyDown(e) {
+    const dictInput = e.target && typeof e.target.closest === 'function'
+      ? e.target.closest('[data-testid="dictation-input"]')
+      : null;
+    if (dictInput && e.key === 'Enter' && !e.isComposing) {
+      e.preventDefault();
+      dictationSubmit();
+      return;
+    }
     const treeNode = e.target && typeof e.target.closest === 'function'
       ? e.target.closest('[data-tree-node]')
       : null;
