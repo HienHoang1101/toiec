@@ -65,3 +65,58 @@ test('palette opens dictation', async ({ page }) => {
   await page.getByTestId('palette-input').press('Enter');
   await expect(page.getByTestId('dictation-view')).toBeVisible();
 });
+
+test('tap Ctrl replays; Ctrl+C does not', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__spoken = [];
+    const synth = window.speechSynthesis;
+    if (synth) {
+      synth.speak = (u) => { window.__spoken.push(u.text); };
+      synth.cancel = () => {};
+      synth.pause = () => {};
+      synth.resume = () => {};
+    }
+    if (!window.SpeechSynthesisUtterance) {
+      window.SpeechSynthesisUtterance = function (text) { this.text = text; };
+    }
+  });
+  await gotoApp(page, { ws: true, seed: ONE_DUE });
+  await openFromDuePool(page);
+  await expect.poll(() => page.evaluate(() => window.__spoken.length)).toBe(1);
+  await page.keyboard.press('Control');
+  await expect.poll(() => page.evaluate(() => window.__spoken.length)).toBe(2);
+  await page.keyboard.down('Control');
+  await page.keyboard.press('c');
+  await page.keyboard.up('Control');
+  await expect.poll(() => page.evaluate(() => window.__spoken.length)).toBe(2);
+});
+
+test('replay on a correct answer cancels auto-advance', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__spoken = [];
+    const synth = window.speechSynthesis;
+    if (synth) {
+      synth.speak = (u) => { window.__spoken.push(u.text); };
+      synth.cancel = () => {};
+      synth.pause = () => {};
+      synth.resume = () => {};
+    }
+    if (!window.SpeechSynthesisUtterance) {
+      window.SpeechSynthesisUtterance = function (text) { this.text = text; };
+    }
+  });
+  await gotoApp(page, { ws: true, seed: ONE_DUE });
+  const answer = await firstDueWord(page);
+  await openFromDuePool(page);
+  await page.getByTestId('dictation-input').fill(answer);
+  await page.getByTestId('dictation-input').press('Enter');
+  await expect(page.getByTestId('dictation-feedback')).toContainText('Chính xác');
+  await page.keyboard.press('Control');
+  await expect.poll(() => page.evaluate(() => window.__spoken.length)).toBe(2);
+  await page.waitForTimeout(1200);
+  await expect(page.getByTestId('dictation-result')).toBeHidden();
+  await page.getByTestId('dictation-input').press('Enter');
+  await expect(page.getByTestId('dictation-result')).toBeVisible();
+  await page.keyboard.press('Control');
+  await expect.poll(() => page.evaluate(() => window.__spoken.length)).toBe(2);
+});

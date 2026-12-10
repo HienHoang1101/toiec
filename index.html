@@ -4635,6 +4635,7 @@ const WS = (() => {
   let quiz = null;
   let flash = null;
   let dictation = null;
+  let dictationCtrlTap = false;
 
   // Reading exam (Task 7). The clock is global and derives the remaining time
   // from `startedAt`, so it keeps running while another tab is active and
@@ -6838,9 +6839,9 @@ const WS = (() => {
         '<label class="ws-dict-label" for="ws-dict-input">Gõ lại từ vừa nghe</label>' +
         '<input id="ws-dict-input" class="ws-dict-input" type="text" data-testid="dictation-input" data-dict="input"' +
         ' autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="ws-dict-hint ws-dict-feedback">' +
-        '<p class="ws-dict-hint" id="ws-dict-hint">Enter: kiểm tra</p>' +
+        '<p class="ws-dict-hint" id="ws-dict-hint">Ctrl: nghe lại · Enter: kiểm tra</p>' +
         '<div class="ws-dict-actions">' +
-          '<button class="ws-btn" type="button" data-ws-action="dictation-replay" data-testid="dictation-replay">Nghe lại</button>' +
+          '<button class="ws-btn" type="button" data-ws-action="dictation-replay" data-testid="dictation-replay" title="Nghe lại (Ctrl)">Nghe lại</button>' +
           '<button class="ws-btn ws-btn-primary" type="button" data-ws-action="dictation-submit" data-testid="dictation-submit" data-dict="submit">Kiểm tra (Enter)</button>' +
         '</div>' +
         '<p class="ws-quiz-feedback" id="ws-dict-feedback" data-testid="dictation-feedback" data-dict="feedback" aria-live="polite"></p>' +
@@ -6867,6 +6868,31 @@ const WS = (() => {
       clearTimeout(dictation.timer);
       dictation.timer = null;
     }
+  }
+
+  function dictationActive() {
+    const tab = state.tabs.find(t => t.key === state.activeKey);
+    return !!(tab && tab.type === 'dictation' && dictation && !dictation.finished);
+  }
+
+  function onDictationKeyDown(e) {
+    if (!dictationActive() || dialogClose || paletteOpen) {
+      dictationCtrlTap = false;
+      return;
+    }
+    if (e.key === 'Control') {
+      if (!e.repeat && !e.altKey && !e.shiftKey && !e.metaKey) dictationCtrlTap = true;
+      return;
+    }
+    dictationCtrlTap = false;
+  }
+
+  function onDocKeyUp(e) {
+    if (e.key !== 'Control' || !dictationCtrlTap) return;
+    dictationCtrlTap = false;
+    if (e.altKey || e.shiftKey || e.metaKey) return;
+    if (!dictationActive() || dialogClose || paletteOpen) return;
+    dictationReplay();
   }
 
   function dictationStart(pool) {
@@ -9374,6 +9400,9 @@ const WS = (() => {
   function onDocKeyDown(e) {
     // Never interpret IME composition keys as workspace shortcuts.
     if (e.isComposing || e.keyCode === 229) return;
+    // Track Ctrl taps before any shortcut handler can return early; Ctrl+P/B must
+    // clear the tap flag or releasing Ctrl would replay the dictation word.
+    onDictationKeyDown(e);
     if (onPaletteKeyDown(e)) return;
     if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'p' || e.key === 'P')) {
       e.preventDefault();
@@ -9444,6 +9473,8 @@ const WS = (() => {
     root.addEventListener('focusin', onRootFocusIn);
     root.addEventListener('change', onRootChange);
     document.addEventListener('keydown', onDocKeyDown);
+    document.addEventListener('keyup', onDocKeyUp);
+    window.addEventListener('blur', () => { dictationCtrlTap = false; });
     const paletteInput = $('[data-testid="palette-input"]');
     if (paletteInput) {
       paletteInput.addEventListener('input', event => {
