@@ -150,7 +150,7 @@ lại ô nhập, không tự phát lại (audio đã dừng khi rời view theo 
   auto-advance do nghe lại).
 - Feedback và progress có `aria-live="polite"`; nút Nghe lại có `aria-label`,
   `title="Nghe lại (Ctrl)"`.
-- Test ID dự kiến: `dictation-view`, `dictation-input`, `dictation-check`, `dictation-next`,
+- Test ID dự kiến: `dictation-view`, `dictation-input`, `dictation-submit`,
   `dictation-replay`, `dictation-feedback`, `dictation-answer`, `dictation-progress`,
   `dictation-result`, `dictation-score`, `dictation-wrong-only`, `dictation-again`.
 
@@ -161,7 +161,7 @@ lại ô nhập, không tự phát lại (audio đã dừng khi rời view theo 
 - `renderSidebar()` khối practice; `PALETTE_ACTIONS`.
 - `closeTab()` dọn state; `focusActiveTabOrView()` thêm type (focus ô nhập khi chưa xong);
   `renderView()` shell + paint khôi phục `draft`.
-- Handler action (`onRootClick`/`onRootKeyDown`) cho check/replay/next/again/wrong-only/close;
+- Handler action (`onRootClick`/`onRootKeyDown`) cho submit/replay/again/wrong-only/close;
   thêm keydown/keyup cho tap Ctrl (đặt cờ, xoá cờ khi có phím khác, phát lại khi keyup).
 - CSS khối mới cạnh Quiz/Flashcard.
 - Test: `tests/06-practice.spec.mjs` hoặc spec mới `tests/13-dictation.spec.mjs`.
