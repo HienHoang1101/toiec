@@ -120,3 +120,62 @@ test('replay on a correct answer cancels auto-advance', async ({ page }) => {
   await page.keyboard.press('Control');
   await expect.poll(() => page.evaluate(() => window.__spoken.length)).toBe(2);
 });
+
+async function seedOnlyWord(page, word) {
+  const info = await page.evaluate((word) => {
+    const items = window.WS.getVocabItems('vocab:all:0');
+    const it = items.find(x => x.w === word);
+    return it ? { key: it.section + '-' + it.test + '-' + it.idx, w: it.w } : null;
+  }, word);
+  expect(info).not.toBeNull();
+  await page.evaluate(([key, rec]) => {
+    localStorage.setItem('toeic2026.srs.v1', JSON.stringify({ v: 1, words: { [key]: rec }, meta: {} }));
+  }, [info.key, dueRecord()]);
+  await page.reload();
+  await page.waitForFunction(() => window.__wsReady === true);
+  return info;
+}
+
+test('phrase grading ignores case, punctuation, and parentheses', async ({ page }) => {
+  await gotoApp(page, { ws: true });
+  await seedOnlyWord(page, 'Audio-visual (AV)');
+  await openFromDuePool(page);
+  await page.getByTestId('dictation-input').fill('AUDIO VISUAL AV');
+  await page.getByTestId('dictation-input').press('Enter');
+  await expect(page.getByTestId('dictation-feedback')).toContainText('Chính xác');
+});
+
+test('accented English words accept the unaccented spelling', async ({ page }) => {
+  await gotoApp(page, { ws: true });
+  await seedOnlyWord(page, 'résumé');
+  await openFromDuePool(page);
+  await page.getByTestId('dictation-input').fill('resume');
+  await page.getByTestId('dictation-input').press('Enter');
+  await expect(page.getByTestId('dictation-feedback')).toContainText('Chính xác');
+});
+
+test('keeps a typed draft across tab switches without replaying', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__spoken = [];
+    const synth = window.speechSynthesis;
+    if (synth) {
+      synth.speak = (u) => { window.__spoken.push(u.text); };
+      synth.cancel = () => {};
+      synth.pause = () => {};
+      synth.resume = () => {};
+    }
+    if (!window.SpeechSynthesisUtterance) {
+      window.SpeechSynthesisUtterance = function (text) { this.text = text; };
+    }
+  });
+  await gotoApp(page, { ws: true, seed: ONE_DUE });
+  await openFromDuePool(page);
+  const input = page.getByTestId('dictation-input');
+  await input.fill('par');
+  await expect.poll(() => page.evaluate(() => window.__spoken.length)).toBe(1);
+  await page.locator('[data-testid="tab"][data-key="today"] .ws-tab-button').click();
+  await page.locator('[data-testid="tab"][data-key="dictation"] .ws-tab-button').click();
+  await expect(input).toHaveValue('par');
+  await expect(input).toBeFocused();
+  await expect.poll(() => page.evaluate(() => window.__spoken.length)).toBe(1);
+});

@@ -6821,6 +6821,7 @@ const WS = (() => {
   function dictationNorm(s) {
     return String(s == null ? '' : s)
       .toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
       .replace(/['\u2019]/g, '')
       .replace(/[^a-z0-9]+/g, ' ')
       .trim()
@@ -9251,6 +9252,17 @@ const WS = (() => {
       const index = state.tabs.findIndex(t => t.key === key);
       if (key && index >= 0 && key !== state.activeKey) {
         activateTab(key);
+        // Dictation owns the editor focus: refresh() focused the input (or the
+        // summary title) already; focusing the tab button would steal it.
+        if (key === 'dictation' && dictation) {
+          const targetEl = dictation.finished
+            ? document.querySelector('#ws-editor-view [data-dict="result-title"]')
+            : document.querySelector('#ws-editor-view [data-testid="dictation-input"]');
+          if (targetEl) {
+            focusEl(targetEl);
+            return;
+          }
+        }
         focusTabAt(index);
       }
       return;
@@ -9346,6 +9358,14 @@ const WS = (() => {
       e.preventDefault();
       chooseActivity('today');
     }
+  }
+
+  function onRootInput(e) {
+    const input = e.target && typeof e.target.closest === 'function'
+      ? e.target.closest('[data-testid="dictation-input"]')
+      : null;
+    if (!input || !dictation || dictation.checked || dictation.finished) return;
+    dictation.draft = input.value;
   }
 
   function onRootChange(e) {
@@ -9472,6 +9492,7 @@ const WS = (() => {
     root.addEventListener('keydown', onRootKeyDown);
     root.addEventListener('focusin', onRootFocusIn);
     root.addEventListener('change', onRootChange);
+    root.addEventListener('input', onRootInput);
     document.addEventListener('keydown', onDocKeyDown);
     document.addEventListener('keyup', onDocKeyUp);
     window.addEventListener('blur', () => { dictationCtrlTap = false; });
