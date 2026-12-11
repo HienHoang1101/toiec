@@ -1,0 +1,1575 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Duyệt lời giải — TOEIC 2026</title>
+    <meta name="description" content="Duyệt lời giải Reading 101–200: sửa lỗi, lưu nháp và duyệt từng câu." />
+    <meta name="theme-color" content="#1e1e1e" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='12' fill='%231e1e1e'/%3E%3Ctext x='50' y='72' font-family='Segoe UI,system-ui,sans-serif' font-size='60' font-weight='600' text-anchor='middle' fill='%23cccccc'%3ET%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+      /* ── Dark+ tokens (docs/UI-UX-RULES.md §2) ───────────────────────── */
+      :root {
+        color-scheme: dark;
+        --bg: #1e1e1e;
+        --bg-sidebar: #252526;
+        --bg-activity: #333333;
+        --bg-title: #3c3c3c;
+        --bg-tab: #2d2d2d;
+        --border: #3c3c3c;
+        --border-strong: #454545;
+        --text: #cccccc;
+        --text-strong: #e6e6e6;
+        --muted: #858585;
+        --muted-strong: #9a9a9a;
+        --muted-title: #bdbdbd;
+        --muted-selected: #bdbdbd;
+        --accent: #007acc;
+        --accent-text: #3794ff;
+        --list-hover: #2a2d2e;
+        --list-active: #094771;
+        --list-inactive: #37373d;
+        --success: #4ec9b0;
+        --warning: #cca700;
+        --error: #f48771;
+        --star: #d7ba7d;
+        --mono: "Cascadia Code", Consolas, "Courier New", monospace;
+        --ui: "Segoe UI", system-ui, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-width: 1024px;
+        overflow: auto;
+        background: var(--bg);
+        color: var(--text);
+        font: 13px/1.4 var(--ui);
+      }
+
+      ::selection {
+        background: #264f78;
+        color: #ffffff;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent-text);
+        outline-offset: 1px;
+      }
+
+      /* ── Frame ────────────────────────────────────────────────────────── */
+      #review-app {
+        display: grid;
+        grid-template-rows: 30px auto minmax(0, 1fr) 22px;
+        height: 100vh;
+        min-width: 1024px;
+        font: 13px/1.4 var(--ui);
+        color: var(--text);
+      }
+
+      /* ── Title bar ────────────────────────────────────────────────────── */
+      .rv-titlebar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        padding: 0 8px;
+        background: var(--bg-activity);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .rv-title {
+        flex: none;
+        margin: 0;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-strong);
+        white-space: nowrap;
+      }
+
+      .rv-title .rv-sep {
+        color: var(--muted-title);
+        font-weight: 400;
+      }
+
+      .rv-title .rv-test {
+        color: var(--muted-title);
+        font-weight: 400;
+      }
+
+      .rv-counts {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 11px;
+        color: var(--muted-title);
+      }
+
+      .rv-filters {
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+      }
+
+      .rv-filter {
+        height: 24px;
+        padding: 0 8px;
+        border: 1px solid transparent;
+        border-radius: 2px;
+        background: transparent;
+        color: var(--muted-title);
+        font: 11px/1 var(--ui);
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 80ms ease;
+      }
+
+      .rv-filter:hover {
+        background: var(--list-hover);
+        color: var(--text-strong);
+      }
+
+      .rv-filter[aria-pressed="true"] {
+        background: var(--bg-tab);
+        border-color: var(--border-strong);
+        color: var(--text-strong);
+      }
+
+      /* ── Banner ───────────────────────────────────────────────────────── */
+      .rv-banner {
+        max-height: 30vh;
+        overflow: auto;
+        padding: 6px 12px 8px;
+        background: var(--bg-sidebar);
+        border-bottom: 1px solid var(--border);
+        border-left: 3px solid var(--warning);
+      }
+
+      .rv-banner.is-error {
+        border-left-color: var(--error);
+      }
+
+      .rv-banner.is-warning {
+        border-left-color: var(--warning);
+      }
+
+      .rv-banner.is-success {
+        border-left-color: var(--success);
+      }
+
+      .rv-banner-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .rv-banner-title {
+        flex: 1 1 auto;
+        min-width: 0;
+        font-size: 13px;
+        color: var(--text-strong);
+      }
+
+      .rv-banner-close {
+        flex: none;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        border: 0;
+        border-radius: 2px;
+        background: transparent;
+        color: var(--muted-title);
+        font: 16px/1 var(--ui);
+        cursor: pointer;
+      }
+
+      .rv-banner-close:hover {
+        background: var(--list-hover);
+        color: var(--text-strong);
+      }
+
+      .rv-banner-issues {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin-top: 4px;
+      }
+
+      .rv-issue {
+        display: grid;
+        grid-template-columns: 64px 190px minmax(0, 1fr);
+        gap: 8px;
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      .rv-issue-level {
+        font-weight: 600;
+      }
+
+      .rv-issue-level.is-error {
+        color: var(--error);
+      }
+
+      .rv-issue-level.is-warning {
+        color: var(--warning);
+      }
+
+      .rv-issue-field {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-family: var(--mono);
+        color: var(--muted-title);
+      }
+
+      .rv-issue-msg {
+        overflow-wrap: anywhere;
+        color: var(--text);
+      }
+
+      /* ── Main ─────────────────────────────────────────────────────────── */
+      .rv-main {
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+        min-height: 0;
+      }
+
+      /* List */
+      .rv-list-pane {
+        display: grid;
+        grid-template-rows: 24px minmax(0, 1fr);
+        min-height: 0;
+        background: var(--bg-sidebar);
+        border-right: 1px solid var(--border);
+      }
+
+      .rv-list-head {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr) 64px;
+        gap: 8px;
+        align-items: center;
+        padding: 0 8px;
+        border-bottom: 1px solid var(--border);
+        font-size: 11px;
+        color: var(--muted-title);
+      }
+
+      .rv-list-head span:last-child {
+        text-align: right;
+      }
+
+      .rv-list {
+        overflow: auto;
+        padding: 2px 0 8px;
+      }
+
+      .rv-list:focus {
+        outline: none;
+      }
+
+      .rv-list:focus-visible {
+        outline: 2px solid var(--accent-text);
+        outline-offset: -2px;
+      }
+
+      .rv-row {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr) 64px;
+        gap: 8px;
+        align-items: center;
+        width: 100%;
+        height: 28px;
+        padding: 0 8px;
+        border: 0;
+        border-left: 2px solid transparent;
+        background: transparent;
+        color: var(--text);
+        font: 13px/1.4 var(--ui);
+        text-align: left;
+        cursor: pointer;
+        transition: background-color 80ms ease;
+      }
+
+      .rv-row:hover {
+        background: var(--list-hover);
+      }
+
+      .rv-list:focus-within .rv-row[aria-selected="true"] {
+        background: var(--list-active);
+      }
+
+      .rv-list:not(:focus-within) .rv-row[aria-selected="true"] {
+        background: var(--list-inactive);
+      }
+
+      .rv-row:focus-visible {
+        outline: 2px solid var(--accent-text);
+        outline-offset: -2px;
+      }
+
+      .rv-row-q {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--text-strong);
+      }
+
+      .rv-row-status {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 11px;
+        color: var(--muted-title);
+      }
+
+      .rv-row-status.is-draft {
+        color: var(--warning);
+      }
+
+      .rv-row-status.is-approved {
+        color: var(--success);
+      }
+
+      .rv-row-status.is-rejected {
+        color: var(--error);
+      }
+
+      .rv-row-issues {
+        font-size: 11px;
+        color: var(--muted-title);
+        white-space: nowrap;
+        text-align: right;
+      }
+
+      .rv-row-issues.is-error {
+        color: var(--error);
+      }
+
+      .rv-row-issues.is-warning {
+        color: var(--warning);
+      }
+
+      .rv-row[aria-selected="true"] .rv-row-status {
+        color: var(--muted-selected);
+      }
+
+      .rv-row[aria-selected="true"] .rv-row-issues.is-error {
+        /* --error on the focused --list-active row is ~4.0:1; keep the text
+           and raise contrast with --text-strong instead. */
+        color: var(--text-strong);
+      }
+
+      .rv-row[aria-selected="true"] .rv-row-issues.is-warning {
+        color: var(--star);
+      }
+
+      .rv-list-empty {
+        padding: 12px;
+        font-size: 11px;
+        line-height: 1.5;
+        color: var(--muted-title);
+      }
+
+      /* Detail split */
+      .rv-detail {
+        display: grid;
+        grid-template-columns: minmax(280px, 40%) minmax(440px, 1fr);
+        min-height: 0;
+      }
+
+      .rv-image-pane {
+        display: grid;
+        grid-template-rows: 28px minmax(0, 1fr);
+        min-height: 0;
+        background: var(--bg);
+        border-right: 1px solid var(--border);
+      }
+
+      .rv-pane-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 0 8px;
+        background: var(--bg-sidebar);
+        border-bottom: 1px solid var(--border);
+        font-size: 11px;
+        color: var(--muted-title);
+      }
+
+      .rv-image-wrap {
+        min-height: 0;
+        overflow: auto;
+        padding: 8px;
+      }
+
+      .rv-image-wrap img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--border);
+        background: #ffffff;
+      }
+
+      .rv-image-empty,
+      .rv-image-error {
+        max-width: 420px;
+        margin: 12px auto;
+        padding: 10px 12px;
+        background: var(--bg-sidebar);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--error);
+        font-size: 13px;
+      }
+
+      .rv-image-empty {
+        border-left-color: var(--border-strong);
+        color: var(--muted-title);
+      }
+
+      .rv-image-error p {
+        margin: 0 0 8px;
+      }
+
+      .rv-image-error p:last-of-type {
+        margin-bottom: 10px;
+      }
+
+      .rv-image-error code {
+        padding: 0 4px;
+        border-radius: 2px;
+        background: var(--bg-activity);
+        color: var(--text-strong);
+        font-family: var(--mono);
+      }
+
+      /* Form pane */
+      .rv-form-pane {
+        display: grid;
+        grid-template-rows: 34px minmax(0, 1fr);
+        min-height: 0;
+      }
+
+      .rv-detail-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0 8px;
+        background: var(--bg-sidebar);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .rv-toolbar-q {
+        flex: none;
+        font-size: 13px;
+        color: var(--muted-title);
+        white-space: nowrap;
+      }
+
+      .rv-toolbar-q b {
+        font-family: var(--mono);
+        font-weight: 600;
+        color: var(--text-strong);
+      }
+
+      .rv-status {
+        flex: none;
+        padding: 1px 6px;
+        border: 1px solid var(--border-strong);
+        border-radius: 2px;
+        font-size: 11px;
+        color: var(--muted-title);
+        white-space: nowrap;
+      }
+
+      .rv-status[data-status="draft"] {
+        color: var(--warning);
+        border-color: var(--warning);
+      }
+
+      .rv-status[data-status="approved"] {
+        color: var(--success);
+        border-color: var(--success);
+      }
+
+      .rv-status[data-status="rejected"] {
+        color: var(--error);
+        border-color: var(--error);
+      }
+
+      .rv-toolbar-spacer {
+        flex: 1 1 auto;
+      }
+
+      .rv-form-body {
+        min-height: 0;
+        overflow: auto;
+        padding: 12px 16px 24px;
+      }
+
+      .rv-section {
+        max-width: 860px;
+        margin: 0 0 16px;
+        padding: 0 0 14px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .rv-section:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+
+      .rv-section-title {
+        margin: 0 0 8px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-strong);
+      }
+
+      .rv-field {
+        display: block;
+        margin: 0 0 10px;
+      }
+
+      .rv-label {
+        display: block;
+        margin: 0 0 4px;
+        font-size: 11px;
+        color: var(--muted-strong);
+      }
+
+      .rv-row-2 {
+        display: grid;
+        grid-template-columns: 150px 110px;
+        gap: 8px;
+      }
+
+      .rv-row-2 .rv-field {
+        margin-bottom: 10px;
+      }
+
+      .rv-field textarea,
+      .rv-field input,
+      .rv-field select {
+        display: block;
+        width: 100%;
+        border: 1px solid var(--border-strong);
+        border-radius: 2px;
+        background: var(--bg-title);
+        color: var(--text);
+        font: 13px/1.55 var(--ui);
+        padding: 4px 6px;
+      }
+
+      .rv-field input,
+      .rv-field select {
+        height: 28px;
+        padding: 2px 6px;
+      }
+
+      .rv-field textarea {
+        min-height: 44px;
+        resize: vertical;
+      }
+
+      .rv-field textarea.rv-code {
+        font-family: var(--mono);
+        line-height: 1.5;
+      }
+
+      .rv-quote {
+        min-height: 40px;
+        margin: 0 0 12px;
+        padding: 8px 10px;
+        background: var(--bg-sidebar);
+        border: 1px solid var(--border);
+        border-left: 2px solid var(--accent);
+        color: var(--text-strong);
+        font: 13px/1.55 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+
+      .rv-quote:empty::before {
+        content: "Chưa có trích dẫn.";
+        color: var(--muted-strong);
+      }
+
+      .rv-wrong-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 8px;
+      }
+
+      .rv-wrong-grid .rv-field {
+        margin-bottom: 10px;
+      }
+
+      /* Buttons */
+      .rv-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 28px;
+        padding: 0 10px;
+        border: 1px solid var(--border-strong);
+        border-radius: 2px;
+        background: transparent;
+        color: var(--text);
+        font: 13px/1 var(--ui);
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 80ms ease;
+      }
+
+      .rv-btn:hover:not(:disabled) {
+        background: var(--list-hover);
+      }
+
+      .rv-btn:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+
+      .rv-btn-primary {
+        height: 30px;
+        border-color: var(--accent);
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .rv-btn-primary:hover:not(:disabled) {
+        background: #0b6fb8;
+      }
+
+      .rv-btn-danger {
+        color: var(--error);
+      }
+
+      /* ── Status bar ───────────────────────────────────────────────────── */
+      .rv-statusbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 8px;
+        overflow: hidden;
+        background: var(--accent);
+        color: #ffffff;
+        font-size: 11px;
+        white-space: nowrap;
+      }
+
+      .rv-statusbar span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="review-app" data-testid="review-app">
+      <header class="rv-titlebar">
+        <h1 class="rv-title">
+          Duyệt lời giải
+          <span class="rv-sep">·</span>
+          <span class="rv-test" data-test-name>Reading Test 01</span>
+        </h1>
+        <span class="rv-counts" data-testid="review-counts">Đang tải…</span>
+        <nav class="rv-filters" aria-label="Lọc câu hỏi">
+          <button class="rv-filter" type="button" data-filter="all" data-testid="review-filter-all" aria-pressed="true">Tất cả</button>
+          <button class="rv-filter" type="button" data-filter="draft" data-testid="review-filter-draft" aria-pressed="false">Cần duyệt</button>
+          <button class="rv-filter" type="button" data-filter="error" data-testid="review-filter-error" aria-pressed="false">Có lỗi</button>
+          <button class="rv-filter" type="button" data-filter="approved" data-testid="review-filter-approved" aria-pressed="false">Đã duyệt</button>
+        </nav>
+      </header>
+
+      <div class="rv-banner" data-testid="review-banner" role="status" aria-live="polite" hidden>
+        <div class="rv-banner-head">
+          <span class="rv-banner-title"></span>
+          <button class="rv-banner-close" type="button" aria-label="Đóng thông báo">×</button>
+        </div>
+        <div class="rv-banner-issues" hidden></div>
+      </div>
+
+      <main class="rv-main">
+        <aside class="rv-list-pane" aria-label="Danh sách câu hỏi">
+          <div class="rv-list-head" aria-hidden="true">
+            <span>Câu</span>
+            <span>Trạng thái</span>
+            <span>Lỗi</span>
+          </div>
+          <div class="rv-list" data-testid="review-list" role="listbox" tabindex="0" aria-label="Câu hỏi 101–200"></div>
+        </aside>
+
+        <section class="rv-detail" aria-label="Chi tiết lời giải">
+          <div class="rv-image-pane">
+            <div class="rv-pane-head">
+              <span data-testid="review-page-label">Trang —</span>
+              <span data-test-name>Reading Test 01</span>
+            </div>
+            <div class="rv-image-wrap">
+              <img data-testid="review-image" alt="" hidden />
+              <div class="rv-image-empty" data-testid="review-image-empty">Chọn một câu để xem trang đề.</div>
+              <div class="rv-image-error" data-testid="review-image-error" hidden>
+                <p>Không tải được trang đề.</p>
+                <p>Kiểm tra server bằng <code>run-server.bat</code> rồi thử lại.</p>
+                <button class="rv-btn" type="button" data-testid="review-image-retry">Thử lại</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="rv-form-pane">
+            <div class="rv-detail-toolbar">
+              <span class="rv-toolbar-q">Câu <b data-testid="review-q-label">—</b></span>
+              <span class="rv-status" data-testid="review-status" title="Trạng thái: —">—</span>
+              <span class="rv-toolbar-spacer"></span>
+              <button class="rv-btn" type="button" data-testid="review-save" title="Ctrl+S" disabled>Lưu nháp</button>
+              <button class="rv-btn rv-btn-primary" type="button" data-testid="review-approve" disabled>Duyệt</button>
+              <button class="rv-btn rv-btn-danger" type="button" data-testid="review-reject" disabled>Từ chối</button>
+            </div>
+
+            <div class="rv-form-body">
+              <section class="rv-section">
+                <h2 class="rv-section-title">Câu hỏi</h2>
+                <blockquote class="rv-quote" data-testid="review-quote"></blockquote>
+                <div class="rv-row-2">
+                  <label class="rv-field">
+                    <span class="rv-label">Đáp án</span>
+                    <select data-testid="review-answer">
+                      <option value="A">A</option>
+                      <option value="B">B</option>
+                      <option value="C">C</option>
+                      <option value="D">D</option>
+                    </select>
+                  </label>
+                  <label class="rv-field">
+                    <span class="rv-label">Trang (1–28)</span>
+                    <input type="number" min="1" max="28" step="1" data-testid="review-page" />
+                  </label>
+                </div>
+                <label class="rv-field">
+                  <span class="rv-label">Trích câu hỏi (EN)</span>
+                  <textarea rows="3" data-testid="review-question-quote"></textarea>
+                </label>
+                <label class="rv-field">
+                  <span class="rv-label">Bằng chứng · JSON [{ page, quote }]</span>
+                  <textarea class="rv-code" rows="4" data-testid="review-evidence"></textarea>
+                </label>
+              </section>
+
+              <section class="rv-section">
+                <h2 class="rv-section-title">Lời giải</h2>
+                <label class="rv-field">
+                  <span class="rv-label">Vì sao đúng</span>
+                  <textarea rows="3" data-testid="review-why-correct"></textarea>
+                </label>
+                <div class="rv-wrong-grid" data-testid="review-why-wrong"></div>
+                <label class="rv-field">
+                  <span class="rv-label">Dịch câu hỏi</span>
+                  <textarea rows="2" data-testid="review-translation-question"></textarea>
+                </label>
+                <label class="rv-field">
+                  <span class="rv-label">Dịch bằng chứng</span>
+                  <textarea rows="2" data-testid="review-translation-evidence"></textarea>
+                </label>
+              </section>
+
+              <section class="rv-section">
+                <h2 class="rv-section-title">Dữ liệu</h2>
+                <label class="rv-field">
+                  <span class="rv-label">Ngữ pháp · JSON [{ point, note }]</span>
+                  <textarea class="rv-code" rows="4" data-testid="review-grammar"></textarea>
+                </label>
+                <label class="rv-field">
+                  <span class="rv-label">Từ vựng · JSON [{ word, type, meaning }]</span>
+                  <textarea class="rv-code" rows="4" data-testid="review-vocab"></textarea>
+                </label>
+                <label class="rv-field">
+                  <span class="rv-label">Ghi chú</span>
+                  <textarea rows="2" data-testid="review-notes"></textarea>
+                </label>
+              </section>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="rv-statusbar">
+        <span>Duyệt lời giải · <span data-test-name>Reading Test 01</span> · 101–200</span>
+        <span>Ctrl+S lưu nháp · ↑/↓ đổi câu · Esc về danh sách</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var LETTERS = ['A', 'B', 'C', 'D'];
+        var TOTAL_PAGES = 28;
+        var STATUS_TEXT = { draft: 'Nháp', approved: 'Đã duyệt', rejected: 'Từ chối' };
+        var COUNT_KEYS = ['total', 'draft', 'approved', 'rejected', 'errors', 'warnings'];
+
+        var app = document.querySelector('[data-testid="review-app"]');
+        var listEl = document.querySelector('[data-testid="review-list"]');
+        var countsEl = document.querySelector('[data-testid="review-counts"]');
+        var statusEl = document.querySelector('[data-testid="review-status"]');
+        var qLabelEl = document.querySelector('[data-testid="review-q-label"]');
+        var bannerEl = document.querySelector('[data-testid="review-banner"]');
+        var bannerTitleEl = bannerEl.querySelector('.rv-banner-title');
+        var bannerIssuesEl = bannerEl.querySelector('.rv-banner-issues');
+        var bannerCloseEl = bannerEl.querySelector('.rv-banner-close');
+        var imageEl = document.querySelector('[data-testid="review-image"]');
+        var imageEmptyEl = document.querySelector('[data-testid="review-image-empty"]');
+        var imageErrorEl = document.querySelector('[data-testid="review-image-error"]');
+        var imageRetryEl = document.querySelector('[data-testid="review-image-retry"]');
+        var pageLabelEl = document.querySelector('[data-testid="review-page-label"]');
+        var answerEl = document.querySelector('[data-testid="review-answer"]');
+        var pageEl = document.querySelector('[data-testid="review-page"]');
+        var quoteEl = document.querySelector('[data-testid="review-question-quote"]');
+        var quoteDisplayEl = document.querySelector('[data-testid="review-quote"]');
+        var evidenceEl = document.querySelector('[data-testid="review-evidence"]');
+        var whyCorrectEl = document.querySelector('[data-testid="review-why-correct"]');
+        var whyWrongEl = document.querySelector('[data-testid="review-why-wrong"]');
+        var translationQuestionEl = document.querySelector('[data-testid="review-translation-question"]');
+        var translationEvidenceEl = document.querySelector('[data-testid="review-translation-evidence"]');
+        var grammarEl = document.querySelector('[data-testid="review-grammar"]');
+        var vocabEl = document.querySelector('[data-testid="review-vocab"]');
+        var notesEl = document.querySelector('[data-testid="review-notes"]');
+        var saveEl = document.querySelector('[data-testid="review-save"]');
+        var approveEl = document.querySelector('[data-testid="review-approve"]');
+        var rejectEl = document.querySelector('[data-testid="review-reject"]');
+        var filterEls = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+
+        var state = {
+          test: 1,
+          filter: 'all',
+          questions: [],
+          counts: emptyCounts(),
+          selected: null,
+          record: null,
+          issues: [],
+          loadToken: 0,
+          saving: false,
+          listLoaded: false,
+          loadError: ''
+        };
+
+        // ── Small helpers ────────────────────────────────────────────────
+        function pad2(value) {
+          return String(value).padStart(2, '0');
+        }
+
+        function emptyCounts() {
+          return { total: 0, draft: 0, approved: 0, rejected: 0, errors: 0, warnings: 0 };
+        }
+
+        function el(tag, className, text) {
+          var node = document.createElement(tag);
+          if (className) node.className = className;
+          if (text !== undefined && text !== null) node.textContent = String(text);
+          return node;
+        }
+
+        function asText(value) {
+          return typeof value === 'string' ? value : '';
+        }
+
+        function asObject(value) {
+          return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+        }
+
+        function jsonText(value, fallback) {
+          if (value === undefined || value === null) return JSON.stringify(fallback, null, 2);
+          return JSON.stringify(value, null, 2);
+        }
+
+        function statusText(status) {
+          return STATUS_TEXT[status] || '—';
+        }
+
+        function countIssues(issues, level) {
+          return issues.filter(function (issue) {
+            return issue && issue.level === level;
+          }).length;
+        }
+
+        // ── Banner ───────────────────────────────────────────────────────
+        function setBanner(kind, title, issues) {
+          var rows = Array.isArray(issues) ? issues : [];
+          bannerEl.hidden = false;
+          bannerEl.classList.remove('is-error', 'is-warning', 'is-success');
+          bannerEl.classList.add('is-' + kind);
+          bannerTitleEl.textContent = asText(title);
+          bannerIssuesEl.textContent = '';
+          rows.forEach(function (issue) {
+            if (!issue || typeof issue !== 'object') return;
+            var isWarning = issue.level === 'warning';
+            var row = el('div', 'rv-issue');
+            row.appendChild(el('span', 'rv-issue-level ' + (isWarning ? 'is-warning' : 'is-error'), isWarning ? 'Cảnh báo' : 'Lỗi'));
+            row.appendChild(el('span', 'rv-issue-field', asText(issue.field)));
+            row.appendChild(el('span', 'rv-issue-msg', asText(issue.message)));
+            bannerIssuesEl.appendChild(row);
+          });
+          bannerIssuesEl.hidden = bannerIssuesEl.childElementCount === 0;
+        }
+
+        function hideBanner() {
+          bannerEl.hidden = true;
+          bannerTitleEl.textContent = '';
+          bannerIssuesEl.textContent = '';
+        }
+
+        // ── Counts / status / actions ────────────────────────────────────
+        function renderCounts() {
+          var c = state.counts;
+          countsEl.textContent =
+            'Tổng ' + c.total + ' câu · Nháp ' + c.draft + ' · Đã duyệt ' + c.approved +
+            ' · Từ chối ' + c.rejected + ' · Lỗi ' + c.errors + ' · Cảnh báo ' + c.warnings;
+          countsEl.title = countsEl.textContent;
+        }
+
+        function setStatus(status) {
+          statusEl.textContent = statusText(status);
+          statusEl.dataset.status = status || '';
+          statusEl.title = 'Trạng thái: ' + statusText(status);
+        }
+
+        function updateActions() {
+          var disabled = state.saving || !state.record;
+          saveEl.disabled = disabled;
+          approveEl.disabled = disabled;
+          rejectEl.disabled = disabled;
+          app.setAttribute('aria-busy', state.saving ? 'true' : 'false');
+        }
+
+        // ── List ─────────────────────────────────────────────────────────
+        function matchesFilter(item) {
+          if (state.filter === 'draft') return item.status === 'draft';
+          if (state.filter === 'approved') return item.status === 'approved';
+          if (state.filter === 'error') return (Number(item.errors) || 0) > 0;
+          return true;
+        }
+
+        function renderList() {
+          var focusedQ = null;
+          if (listEl.contains(document.activeElement) && document.activeElement.classList.contains('rv-row')) {
+            focusedQ = Number(document.activeElement.dataset.q);
+          }
+          listEl.textContent = '';
+
+          if (!state.listLoaded) {
+            listEl.appendChild(el('div', 'rv-list-empty', 'Đang tải danh sách…'));
+            return;
+          }
+
+          var rows = state.questions.filter(matchesFilter);
+          if (!rows.length) {
+            listEl.appendChild(el('div', 'rv-list-empty', state.loadError || 'Không có câu phù hợp.'));
+            return;
+          }
+
+          var fragment = document.createDocumentFragment();
+          rows.forEach(function (item) {
+            var q = Number(item.q);
+            var errors = Number(item.errors) || 0;
+            var warnings = Number(item.warnings) || 0;
+            var selected = q === state.selected;
+            var button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'rv-row';
+            button.setAttribute('role', 'option');
+            button.setAttribute('data-testid', 'review-q-' + q);
+            button.dataset.q = String(q);
+            button.setAttribute('aria-selected', selected ? 'true' : 'false');
+            button.tabIndex = selected ? 0 : -1;
+            button.title =
+              'Câu ' + q + ' · ' + statusText(item.status) +
+              (errors ? ' · ' + errors + ' lỗi' : '') +
+              (warnings ? ' · ' + warnings + ' cảnh báo' : '');
+            button.appendChild(el('span', 'rv-row-q', q));
+            button.appendChild(el('span', 'rv-row-status is-' + (item.status || 'none'), statusText(item.status)));
+            var issueText = '';
+            var issueClass = 'rv-row-issues';
+            if (errors) {
+              issueText = errors + ' lỗi';
+              issueClass += ' is-error';
+            } else if (warnings) {
+              issueText = warnings + ' cảnh báo';
+              issueClass += ' is-warning';
+            }
+            button.appendChild(el('span', issueClass, issueText));
+            fragment.appendChild(button);
+          });
+          listEl.appendChild(fragment);
+
+          if (focusedQ !== null) {
+            var nextRow = listEl.querySelector('.rv-row[data-q="' + focusedQ + '"]');
+            if (nextRow) nextRow.focus({ preventScroll: true });
+            else listEl.focus();
+          }
+        }
+
+        function markSelected(q) {
+          var rows = listEl.querySelectorAll('.rv-row');
+          for (var i = 0; i < rows.length; i += 1) {
+            var row = rows[i];
+            var selected = Number(row.dataset.q) === q;
+            row.setAttribute('aria-selected', selected ? 'true' : 'false');
+            row.tabIndex = selected ? 0 : -1;
+          }
+          var current = listEl.querySelector('.rv-row[aria-selected="true"]');
+          if (current) current.scrollIntoView({ block: 'nearest' });
+        }
+
+        function visibleRows() {
+          return state.questions.filter(matchesFilter);
+        }
+
+        function focusList() {
+          var row = listEl.querySelector('.rv-row[aria-selected="true"]');
+          if (row) row.focus();
+          else listEl.focus();
+        }
+
+        function stepQuestion(delta) {
+          var rows = visibleRows();
+          if (!rows.length) return;
+          var index = -1;
+          for (var i = 0; i < rows.length; i += 1) {
+            if (Number(rows[i].q) === state.selected) {
+              index = i;
+              break;
+            }
+          }
+          if (index === -1) index = delta > 0 ? -1 : 0;
+          var nextIndex = Math.max(0, Math.min(rows.length - 1, index + delta));
+          var target = rows[nextIndex];
+          if (!target || Number(target.q) === state.selected) return;
+          selectQuestion(Number(target.q), { focusRow: true });
+        }
+
+        function normalizeRow(row) {
+          return {
+            q: Number(row && row.q),
+            status: row && typeof row.status === 'string' ? row.status : null,
+            errors: row && Number.isFinite(Number(row.errors)) ? Number(row.errors) : 0,
+            warnings: row && Number.isFinite(Number(row.warnings)) ? Number(row.warnings) : 0
+          };
+        }
+
+        function normalizeCounts(raw, rows) {
+          var source = asObject(raw);
+          var fallback = emptyCounts();
+          fallback.total = rows.length;
+          rows.forEach(function (row) {
+            if (row.status === 'draft') fallback.draft += 1;
+            if (row.status === 'approved') fallback.approved += 1;
+            if (row.status === 'rejected') fallback.rejected += 1;
+            fallback.errors += Number(row.errors) || 0;
+            fallback.warnings += Number(row.warnings) || 0;
+          });
+          var result = emptyCounts();
+          COUNT_KEYS.forEach(function (key) {
+            var value = source[key];
+            result[key] = typeof value === 'number' && Number.isFinite(value) ? value : fallback[key];
+          });
+          return result;
+        }
+
+        function updateRow(q, status, issues) {
+          var item = null;
+          for (var i = 0; i < state.questions.length; i += 1) {
+            if (Number(state.questions[i].q) === q) {
+              item = state.questions[i];
+              break;
+            }
+          }
+          if (!item) return;
+
+          var prevStatus = item.status;
+          var prevErrors = Number(item.errors) || 0;
+          var prevWarnings = Number(item.warnings) || 0;
+          var nextErrors = countIssues(issues, 'error');
+          var nextWarnings = countIssues(issues, 'warning');
+
+          if (prevStatus !== status) {
+            if (prevStatus === 'draft') state.counts.draft = Math.max(0, state.counts.draft - 1);
+            if (prevStatus === 'approved') state.counts.approved = Math.max(0, state.counts.approved - 1);
+            if (prevStatus === 'rejected') state.counts.rejected = Math.max(0, state.counts.rejected - 1);
+            if (status === 'draft') state.counts.draft += 1;
+            if (status === 'approved') state.counts.approved += 1;
+            if (status === 'rejected') state.counts.rejected += 1;
+          }
+          item.status = status;
+          item.errors = nextErrors;
+          item.warnings = nextWarnings;
+          state.counts.errors = Math.max(0, state.counts.errors + nextErrors - prevErrors);
+          state.counts.warnings = Math.max(0, state.counts.warnings + nextWarnings - prevWarnings);
+          renderCounts();
+          renderList();
+        }
+
+        // ── Form ─────────────────────────────────────────────────────────
+        function setQuoteDisplay(text) {
+          quoteDisplayEl.textContent = asText(text);
+        }
+
+        function renderWhyWrong(answer, values) {
+          var safeAnswer = LETTERS.indexOf(answer) === -1 ? '' : answer;
+          var source = asObject(values);
+          whyWrongEl.textContent = '';
+          LETTERS.forEach(function (letter) {
+            if (letter === safeAnswer) return;
+            var label = el('label', 'rv-field');
+            label.appendChild(el('span', 'rv-label', 'Vì sao ' + letter + ' sai'));
+            var textarea = document.createElement('textarea');
+            textarea.rows = 2;
+            textarea.setAttribute('data-testid', 'review-why-wrong-' + letter);
+            textarea.dataset.letter = letter;
+            textarea.value = asText(source[letter]);
+            label.appendChild(textarea);
+            whyWrongEl.appendChild(label);
+          });
+        }
+
+        function collectWhyWrong() {
+          var result = {};
+          var areas = whyWrongEl.querySelectorAll('textarea[data-letter]');
+          for (var i = 0; i < areas.length; i += 1) {
+            result[areas[i].dataset.letter] = areas[i].value;
+          }
+          return result;
+        }
+
+        function fillForm(record) {
+          var question = asObject(record.question);
+          var translation = asObject(record.translation);
+          answerEl.value = LETTERS.indexOf(record.answer) === -1 ? 'A' : record.answer;
+          pageEl.value = Number.isInteger(question.page) ? String(question.page) : '';
+          quoteEl.value = asText(question.quote);
+          setQuoteDisplay(quoteEl.value);
+          evidenceEl.value = jsonText(record.evidence, []);
+          whyCorrectEl.value = asText(record.why_correct);
+          renderWhyWrong(answerEl.value, record.why_wrong);
+          translationQuestionEl.value = asText(translation.question);
+          translationEvidenceEl.value = asText(translation.evidence);
+          grammarEl.value = jsonText(record.grammar, []);
+          vocabEl.value = jsonText(record.vocab, []);
+          notesEl.value = asText(record.notes);
+        }
+
+        function clearForm() {
+          fillForm({});
+        }
+
+        function clearRecord() {
+          state.record = null;
+          state.issues = [];
+          clearForm();
+          setStatus(null);
+          renderImage(null);
+          updateActions();
+        }
+
+        // ── Image ────────────────────────────────────────────────────────
+        function renderImage(page) {
+          var valid = Number.isInteger(page) && page >= 1 && page <= TOTAL_PAGES;
+          pageLabelEl.textContent = valid ? 'Trang ' + page + ' / ' + TOTAL_PAGES : 'Trang —';
+          imageEl.hidden = true;
+          imageErrorEl.hidden = true;
+          imageEmptyEl.hidden = valid;
+          if (!valid) {
+            imageEl.removeAttribute('src');
+            imageEl.removeAttribute('data-url');
+            imageEl.removeAttribute('data-failed');
+            imageEl.alt = '';
+            return;
+          }
+          imageEl.hidden = false;
+          imageEl.alt = 'Trang ' + page + ' · Reading Test ' + pad2(state.test);
+          imageEl.dataset.url = '/api/reading/page/' + state.test + '/' + page;
+          // Re-selecting a question on a page whose image previously failed
+          // must re-request it instead of leaving a broken image behind.
+          if (imageEl.dataset.failed === 'true') {
+            imageEl.dataset.failed = 'false';
+            imageEl.src = imageEl.dataset.url + '?retry=' + Date.now();
+          } else {
+            imageEl.src = imageEl.dataset.url;
+          }
+        }
+
+        // ── Detail / selection ───────────────────────────────────────────
+        function renderDetail(data) {
+          var record = asObject(data.record);
+          state.record = record;
+          state.issues = Array.isArray(data.issues) ? data.issues : [];
+          fillForm(record);
+          setStatus(record.status);
+          qLabelEl.textContent = String(state.selected);
+          renderImage(asObject(record.question).page);
+          updateActions();
+
+          var errors = countIssues(state.issues, 'error');
+          var warnings = countIssues(state.issues, 'warning');
+          if (errors) {
+            setBanner('error', 'Câu ' + state.selected + ' có ' + errors + ' lỗi cần sửa.', state.issues);
+          } else if (warnings) {
+            setBanner('warning', 'Câu ' + state.selected + ' có ' + warnings + ' cảnh báo.', state.issues);
+          } else {
+            hideBanner();
+          }
+        }
+
+        function detailUrl(q) {
+          return '/api/explanations/review/' + state.test + '/' + q;
+        }
+
+        async function requestJson(url, options) {
+          var response = await fetch(url, options || {});
+          var data = null;
+          try {
+            data = await response.json();
+          } catch (err) {
+            data = null;
+          }
+          return { response: response, data: data };
+        }
+
+        async function selectQuestion(q, options) {
+          var number = Number(q);
+          if (!Number.isInteger(number)) return;
+          state.selected = number;
+          qLabelEl.textContent = String(number);
+          markSelected(number);
+          if (options && options.focusRow) {
+            var row = listEl.querySelector('.rv-row[data-q="' + number + '"]');
+            if (row) row.focus({ preventScroll: true });
+          }
+          var token = (state.loadToken += 1);
+          // Disable save/approve/reject until the selected record arrives so a
+          // stale form can never be PUT to a newly selected question.
+          state.record = null;
+          updateActions();
+          setStatus(null);
+          var result = await requestJson(detailUrl(number));
+          if (token !== state.loadToken) return;
+          if (!result.response.ok || !result.data || !result.data.record) {
+            clearRecord();
+            qLabelEl.textContent = String(number);
+            var detail = result.data && typeof result.data.detail === 'string'
+              ? result.data.detail
+              : 'HTTP ' + result.response.status;
+            setBanner('error', 'Không tải được câu ' + number + ': ' + detail, []);
+            return;
+          }
+          renderDetail(result.data);
+        }
+
+        // ── Save / approve / reject ──────────────────────────────────────
+        function parseArrayField(textarea, label) {
+          var raw = textarea.value.trim();
+          if (!raw) return [];
+          var parsed;
+          try {
+            parsed = JSON.parse(raw);
+          } catch (err) {
+            throw new Error(label + ': JSON không hợp lệ.');
+          }
+          if (!Array.isArray(parsed)) {
+            throw new Error(label + ' phải là một mảng JSON.');
+          }
+          return parsed;
+        }
+
+        function buildPayload(status) {
+          var pageNumber = Number(pageEl.value.trim());
+          var page = Number.isInteger(pageNumber) ? pageNumber : 0;
+          return {
+            status: status,
+            answer: answerEl.value,
+            question: { page: page, quote: quoteEl.value },
+            evidence: parseArrayField(evidenceEl, 'Bằng chứng'),
+            why_correct: whyCorrectEl.value,
+            why_wrong: collectWhyWrong(),
+            translation: {
+              question: translationQuestionEl.value,
+              evidence: translationEvidenceEl.value
+            },
+            grammar: parseArrayField(grammarEl, 'Ngữ pháp'),
+            vocab: parseArrayField(vocabEl, 'Từ vựng'),
+            notes: notesEl.value
+          };
+        }
+
+        async function submit(status) {
+          if (state.saving || !state.record || state.selected === null) return;
+          var payload;
+          try {
+            payload = buildPayload(status);
+          } catch (err) {
+            setBanner('error', err && err.message ? err.message : 'Dữ liệu nhập không hợp lệ.', []);
+            return;
+          }
+
+          state.saving = true;
+          updateActions();
+          var q = state.selected;
+          try {
+            var result = await requestJson(detailUrl(q), {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            var response = result.response;
+            var data = result.data;
+
+            if (response.status === 422 && data && data.saved) {
+              var rejectedIssues = Array.isArray(data.issues) ? data.issues : [];
+              var savedRecord = data.record && typeof data.record === 'object' ? data.record : payload;
+              var savedStatus = savedRecord.status || data.status || 'draft';
+              updateRow(q, savedStatus, rejectedIssues);
+              // A slow PUT must not paint over the question the user moved to.
+              if (state.selected === q) {
+                state.record = savedRecord;
+                state.issues = rejectedIssues;
+                setStatus(savedStatus);
+              }
+              setBanner(
+                'error',
+                'Không thể duyệt câu ' + q + ' — còn ' + countIssues(rejectedIssues, 'error') + ' lỗi. Đã lưu nháp.',
+                rejectedIssues
+              );
+              return;
+            }
+
+            if (!response.ok) {
+              var detail = data && typeof data.detail === 'string' ? data.detail : 'HTTP ' + response.status;
+              setBanner('error', 'Không lưu được câu ' + q + ': ' + detail, []);
+              return;
+            }
+
+            var record = data && data.record && typeof data.record === 'object' ? data.record : payload;
+            var issues = data && Array.isArray(data.issues) ? data.issues : [];
+            var finalStatus = record.status || status;
+            updateRow(q, finalStatus, issues);
+            if (state.selected === q) {
+              state.record = record;
+              state.issues = issues;
+              setStatus(finalStatus);
+            }
+
+            var errors = countIssues(issues, 'error');
+            var warnings = countIssues(issues, 'warning');
+            var verb = status === 'approved' ? 'Đã duyệt' : status === 'rejected' ? 'Đã từ chối' : 'Đã lưu nháp';
+            var title = verb + ' câu ' + q + '.';
+            if (errors) title += ' Còn ' + errors + ' lỗi.';
+            else if (warnings) title += ' ' + warnings + ' cảnh báo.';
+            setBanner(errors ? 'warning' : 'success', title, issues);
+          } catch (err) {
+            setBanner(
+              'error',
+              'Không lưu được câu ' + q + ': ' + (err && err.message ? err.message : 'lỗi mạng.'),
+              []
+            );
+          } finally {
+            state.saving = false;
+            updateActions();
+          }
+        }
+
+        // ── Summary ──────────────────────────────────────────────────────
+        async function loadSummary() {
+          state.listLoaded = false;
+          renderList();
+          try {
+            var result = await requestJson('/api/explanations/review/summary?test=' + state.test);
+            state.listLoaded = true;
+            if (!result.response.ok || !result.data || !Array.isArray(result.data.questions)) {
+              state.loadError = result.data && typeof result.data.detail === 'string'
+                ? result.data.detail
+                : 'HTTP ' + result.response.status;
+              state.questions = [];
+              state.counts = emptyCounts();
+              renderCounts();
+              renderList();
+              clearRecord();
+              qLabelEl.textContent = '—';
+              setBanner('error', 'Không tải được danh sách câu hỏi: ' + state.loadError, []);
+              return;
+            }
+
+            state.loadError = '';
+            state.questions = result.data.questions
+              .map(normalizeRow)
+              .filter(function (row) { return Number.isInteger(row.q); });
+            state.counts = normalizeCounts(result.data.counts, state.questions);
+            renderCounts();
+            renderList();
+
+            var target = null;
+            for (var i = 0; i < state.questions.length; i += 1) {
+              if (state.questions[i].errors > 0) {
+                target = state.questions[i];
+                break;
+              }
+            }
+            if (!target) target = state.questions[0] || null;
+
+            if (target) {
+              await selectQuestion(Number(target.q));
+            } else if (!state.questions.length) {
+              clearRecord();
+              qLabelEl.textContent = '—';
+              setBanner('warning', 'Chưa có câu hỏi nào để duyệt.', []);
+            }
+          } catch (err) {
+            state.listLoaded = true;
+            state.loadError = err && err.message ? err.message : 'lỗi mạng.';
+            state.questions = [];
+            state.counts = emptyCounts();
+            renderCounts();
+            renderList();
+            clearRecord();
+            qLabelEl.textContent = '—';
+            setBanner('error', 'Không tải được danh sách câu hỏi: ' + state.loadError, []);
+          }
+        }
+
+        // ── Events ───────────────────────────────────────────────────────
+        listEl.addEventListener('click', function (event) {
+          var target = event.target;
+          var row = target && target.closest ? target.closest('.rv-row') : null;
+          if (!row) return;
+          selectQuestion(Number(row.dataset.q));
+        });
+
+        listEl.addEventListener('focus', function () {
+          if (document.activeElement !== listEl) return;
+          var row = listEl.querySelector('.rv-row[aria-selected="true"]');
+          if (row) row.focus();
+        });
+
+        filterEls.forEach(function (button) {
+          button.addEventListener('click', function () {
+            state.filter = button.dataset.filter || 'all';
+            filterEls.forEach(function (other) {
+              other.setAttribute('aria-pressed', other === button ? 'true' : 'false');
+            });
+            renderList();
+          });
+        });
+
+        saveEl.addEventListener('click', function () { submit('draft'); });
+        approveEl.addEventListener('click', function () { submit('approved'); });
+        rejectEl.addEventListener('click', function () { submit('rejected'); });
+        bannerCloseEl.addEventListener('click', hideBanner);
+
+        answerEl.addEventListener('change', function () {
+          renderWhyWrong(answerEl.value, collectWhyWrong());
+        });
+
+        quoteEl.addEventListener('input', function () {
+          setQuoteDisplay(quoteEl.value);
+        });
+
+        imageEl.addEventListener('load', function () {
+          imageEl.dataset.failed = 'false';
+          imageEmptyEl.hidden = true;
+          imageErrorEl.hidden = true;
+        });
+
+        imageEl.addEventListener('error', function () {
+          if (!imageEl.getAttribute('src')) return;
+          imageEl.dataset.failed = 'true';
+          imageEl.hidden = true;
+          imageEmptyEl.hidden = true;
+          imageErrorEl.hidden = false;
+        });
+
+        imageRetryEl.addEventListener('click', function () {
+          if (!imageEl.dataset.url) return;
+          imageEl.dataset.failed = 'false';
+          imageEmptyEl.hidden = true;
+          imageErrorEl.hidden = true;
+          imageEl.hidden = false;
+          imageEl.src = imageEl.dataset.url + '?retry=' + Date.now();
+        });
+
+        document.addEventListener('keydown', function (event) {
+          var key = event.key;
+          var mod = event.ctrlKey || event.metaKey;
+          if (mod && !event.altKey && (key === 's' || key === 'S')) {
+            event.preventDefault();
+            submit('draft');
+            return;
+          }
+          if (key === 'Escape') {
+            event.preventDefault();
+            focusList();
+            return;
+          }
+          if (key === 'ArrowDown' || key === 'ArrowUp') {
+            var target = event.target;
+            if (target instanceof HTMLElement) {
+              var tag = target.tagName;
+              if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable) {
+                return;
+              }
+            }
+            event.preventDefault();
+            stepQuestion(key === 'ArrowDown' ? 1 : -1);
+          }
+        });
+
+        // ── Init ─────────────────────────────────────────────────────────
+        function init() {
+          var params = new URLSearchParams(window.location.search);
+          var requested = Number(params.get('test'));
+          state.test = Number.isInteger(requested) && requested >= 1 && requested <= 10 ? requested : 1;
+          document.title = 'Duyệt lời giải — Reading Test ' + pad2(state.test);
+          var testNodes = document.querySelectorAll('[data-test-name]');
+          for (var i = 0; i < testNodes.length; i += 1) {
+            testNodes[i].textContent = 'Reading Test ' + pad2(state.test);
+          }
+          clearForm();
+          updateActions();
+          renderCounts();
+          renderList();
+          loadSummary();
+        }
+
+        init();
+      })();
+    </script>
+  </body>
+</html>
