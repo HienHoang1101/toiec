@@ -38,6 +38,19 @@ test('opens from practice, focuses the input, and grades a correct answer', asyn
   await next.click();
   await expect(page.getByTestId('dictation-result')).toBeVisible();
   await expect(page.getByTestId('dictation-score')).toContainText('1 / 1');
+  const gridBox = await page.locator('[data-testid="dictation-result"] .ws-summary-grid')
+    .evaluate(el => {
+      const grid = el.getBoundingClientRect();
+      const child = el.firstElementChild.getBoundingClientRect();
+      return {
+        grid: Math.round(grid.width),
+        child: Math.round(child.width),
+        ratio: child.width / grid.width,
+        tracks: getComputedStyle(el).gridTemplateColumns,
+      };
+    });
+  // Two cells must fill the row; the old four-track grid left half of it empty.
+  expect(gridBox.ratio, JSON.stringify(gridBox)).toBeGreaterThan(0.4);
 });
 
 test('wrong answer shows the answer and waits for Enter', async ({ page }) => {
