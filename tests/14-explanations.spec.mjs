@@ -64,3 +64,27 @@ test('explanation fetch failure leaves the result usable', async ({ page }) => {
   await expect(page.locator('[data-explain-for="101"]')).toContainText('Không tải được');
   await expect(page.getByTestId('result-score')).toContainText('85');
 });
+
+test('review sheet opens the explanation drawer and jumps to the evidence page', async ({ page }) => {
+  await mockReading(page, {
+    explanations: {
+      '101': {
+        ...EXPLAIN['101'],
+        evidence: [{ page: 2, quote: 'The company implemented a new policy last week.' }],
+      },
+    },
+  });
+  await gotoApp(page, { ws: true });
+  await submitWrong(page);
+  await page.getByTestId('result-review').click();
+  await page.getByTestId('review-q-101').click();
+  const drawer = page.getByTestId('review-explain');
+  await expect(drawer).toBeVisible();
+  await expect(drawer).toContainText('Câu 101');
+  await expect(drawer).toContainText('The company implemented');
+  await page.getByTestId('review-explain-page').click();
+  await expect(page.getByTestId('exam-page-label')).toHaveText('Trang 2 / 28');
+  await page.keyboard.press('Escape');
+  await expect(drawer).toBeHidden();
+  await expect(page.getByTestId('review-q-101')).toBeFocused();
+});

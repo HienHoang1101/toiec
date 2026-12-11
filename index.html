@@ -1060,6 +1060,21 @@
         font-size: 11px;
         text-align: right;
       }
+      #ws .ws-sheet-no-btn {
+        height: 28px;
+        padding: 0 4px 0 0;
+        background: transparent;
+        border: 0;
+        color: var(--muted);
+        font: inherit;
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+        font-size: 11px;
+        text-align: right;
+        cursor: pointer;
+      }
+      #ws .ws-sheet-no-btn:hover { color: var(--text-strong); text-decoration: underline; }
+      #ws .ws-sheet-no-btn.is-open { color: var(--accent); font-weight: 700; }
+      #ws .ws-sheet-no-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
       #ws .ws-sheet-opt {
         width: 28px;
         height: 28px;
@@ -1227,6 +1242,59 @@
       #ws .ws-explain-retry { height: 22px; margin-left: 6px; padding: 0 8px; font-size: 11px; }
       #ws .ws-result-actions { display: flex; gap: 8px; margin-top: 16px; }
       #ws .ws-review { height: 100%; }
+      /* Review explanation drawer: a non-modal region under the split. */
+      #ws .ws-explain-drawer {
+        flex: 0 1 auto;
+        min-height: 0;
+        max-height: 45%;
+        overflow: auto;
+        padding: 10px 12px;
+        background: var(--bg-sidebar);
+        border-top: 1px solid var(--border);
+        outline: none;
+      }
+      #ws .ws-explain-drawer[hidden] { display: none; }
+      #ws .ws-explain-drawer-head {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        margin: 0 0 8px;
+      }
+      #ws .ws-explain-drawer-title {
+        flex: 1 1 auto;
+        margin: 0;
+        color: var(--text-strong);
+        font-size: 13px;
+        font-weight: 600;
+        outline: none;
+      }
+      #ws .ws-explain-close {
+        flex: 0 0 auto;
+        height: 22px;
+        padding: 0 8px;
+        background: transparent;
+        border-color: transparent;
+        color: var(--muted-strong);
+        font-size: 11px;
+      }
+      #ws .ws-explain-close:hover {
+        background: var(--list-hover);
+        border-color: transparent;
+        color: var(--text-strong);
+      }
+      #ws .ws-explain-drawer .ws-explain-section { font-size: 13px; }
+      #ws .ws-explain-page-btn {
+        height: 20px;
+        padding: 0 6px;
+        background: transparent;
+        border: 1px solid var(--border-strong);
+        border-radius: 2px;
+        color: var(--muted-strong);
+        font: inherit;
+        font-size: 11px;
+        cursor: pointer;
+      }
+      #ws .ws-explain-page-btn:hover { background: var(--list-hover); color: var(--text-strong); }
 
       /* Explorer tree */
       #ws .ws-tree { padding: 0; margin: 0; }
@@ -4704,6 +4772,10 @@ const WS = (() => {
   // latest result for a test id.
   const readingResults = new Map();
   const reviewView = {};
+  // Task 6: the review drawer remembers the open question (0 = closed). Its
+  // content is repainted in place when a fetch settles or the evidence page
+  // changes, so the question buttons never need a full view rebuild.
+  const reviewExplain = { testId: 0, q: 0 };
   let readingSubmitInFlight = false;
   // Task 5: approved explanations are fetched per submitted attempt and live in
   // memory only. `resultExplainOpen` remembers which wrong rows are expanded so
@@ -7647,8 +7719,14 @@ const WS = (() => {
     const partHtml = part => {
       let rows = '';
       for (let q = part.from; q <= part.to; q++) {
+        const noHtml = review
+          ? '<button class="ws-sheet-no ws-sheet-no-btn" type="button"' +
+            ' data-ws-action="review-pick" data-q="' + q + '"' +
+            ' data-testid="review-q-' + q + '" aria-label="Xem giải thích câu ' + q + '"' +
+            ' aria-expanded="false" aria-controls="review-explain-drawer">' + q + '</button>'
+          : '<span class="ws-sheet-no">' + q + '</span>';
         rows += '<div class="ws-sheet-row" data-q="' + q + '">' +
-          '<span class="ws-sheet-no">' + q + '</span>' +
+          noHtml +
           ['A', 'B', 'C', 'D'].map(a => {
             const chosen = answers[q] === a;
             return '<button class="ws-sheet-opt' + (review ? ' ws-ans-opt' : '') + (review && chosen ? ' on' : '') + '"' +
@@ -7874,6 +7952,9 @@ const WS = (() => {
       '</div>' +
       '<div class="ws-exam-split">' + readingViewerHtml(testId, 'review') +
       readingSheetHtml(snapshot.answers || {}, 'review') + '</div>' +
+      '<section class="ws-explain-drawer" id="review-explain-drawer"' +
+      ' data-testid="review-explain" role="region" aria-label="Giải thích câu"' +
+      ' tabindex="-1" hidden></section>' +
       '</section>';
   }
 
@@ -8025,8 +8106,11 @@ const WS = (() => {
   }
 
   /** Body of one approved explanation; every value is escaped. */
-  function readingExplainBodyHtml(rec) {
+  function readingExplainBodyHtml(rec, opts) {
     if (!rec || typeof rec !== 'object') return '';
+    // The review drawer jumps to an evidence page; the result panel keeps the
+    // plain "Trang N" label so its behaviour does not change.
+    const pageJump = !!(opts && opts.pageJump);
     const parts = [];
     if (typeof rec.why_correct === 'string' && rec.why_correct.trim()) {
       parts.push('<div class="ws-explain-section">' + readingExplainLabel('Vì sao đúng') +
@@ -8089,13 +8173,21 @@ const WS = (() => {
     }
     const evidence = Array.isArray(rec.evidence) ? rec.evidence : [];
     if (evidence.length) {
+      let evidenceNo = 0;
       const evidenceRows = evidence.map(item => {
         if (!item || typeof item !== 'object') return '';
         const quote = typeof item.quote === 'string' ? item.quote.trim() : '';
         if (!quote) return '';
+        evidenceNo += 1;
         const page = Number(item.page);
-        return '<li><span class="ws-explain-page">Trang ' +
-          (Number.isFinite(page) ? page : '—') + '</span> ' +
+        const pageLabel = 'Trang ' + (Number.isFinite(page) ? page : '—');
+        const pageHtml = pageJump && Number.isFinite(page) && page >= 1
+          ? '<button class="ws-explain-page-btn" type="button" data-ws-action="review-explain-page"' +
+            ' data-page="' + esc(page) + '"' +
+            ' data-testid="review-explain-page' + (evidenceNo === 1 ? '' : '-' + evidenceNo) + '"' +
+            ' aria-label="Mở ' + esc(pageLabel) + ' đề">' + esc(pageLabel) + '</button>'
+          : '<span class="ws-explain-page">' + pageLabel + '</span>';
+        return '<li>' + pageHtml + ' ' +
           '<q class="ws-explain-quote">' + esc(quote) + '</q></li>';
       }).join('');
       if (evidenceRows) {
@@ -8329,6 +8421,9 @@ const WS = (() => {
       if (error) error.hidden = true;
       img.src = readingApiUrl('/api/reading/page/' + testId + '/' + page);
     }
+    // Keep the evidence drawer in sync: a page jump repaints the viewer only,
+    // and the drawer content is unchanged (its signature guard skips the DOM).
+    if (reviewExplain.q) paintReviewExplain();
   }
 
   function reviewGoPage(delta) {
@@ -8352,6 +8447,142 @@ const WS = (() => {
     delete img.dataset.pageKey;
     img.removeAttribute('src');
     reviewPaintPage();
+  }
+
+  // ── review explanation drawer (Task 6) ────────────────────────────────
+  /**
+   * Open the drawer for one question. The record is loaded once per attempt;
+   * `paintReviewExplain` covers loading/missing/error and the ready body.
+   */
+  function reviewPickQuestion(rawQ) {
+    const q = Number(rawQ);
+    const model = reviewModel();
+    if (!model || !Number.isInteger(q) || q < 1) return;
+    const testId = Number(model.tab.params.testId);
+    reviewExplain.testId = testId;
+    reviewExplain.q = q;
+    paintReviewExplain();
+    const rec = readingExplain.get(Number(model.snapshot.attemptId));
+    if (!rec) {
+      readingExplainLoad(model.snapshot.testId, model.snapshot.attemptId).finally(paintReviewExplain);
+    }
+    // Move focus to the heading so the drawer announces the new question.
+    const view = document.getElementById('ws-editor-view');
+    const target = view ? $('[data-testid="review-explain-title"]', view) : null;
+    focusEl(target || document.getElementById('review-explain-drawer'));
+  }
+
+  /** Mark the open question in the sheet (aria-expanded + colour). */
+  function paintReviewQuestionState(q) {
+    $$('#ws-editor-view [data-ws-action="review-pick"]').forEach(btn => {
+      const on = Number(btn.dataset.q) === Number(q);
+      btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      btn.classList.toggle('is-open', on);
+    });
+  }
+
+  /** Repaint the drawer from the current review state; never re-fetches. */
+  function paintReviewExplain() {
+    const view = document.getElementById('ws-editor-view');
+    const drawer = view ? $('[data-testid="review-explain"]', view) : null;
+    if (!drawer) return;
+    const model = reviewModel();
+    const q = Number(reviewExplain.q);
+    if (!model || !q || Number(reviewExplain.testId) !== Number(model.tab.params.testId)) {
+      drawer.hidden = true;
+      drawer.innerHTML = '';
+      delete drawer.dataset.sig;
+      if (q) { reviewExplain.testId = 0; reviewExplain.q = 0; }
+      paintReviewQuestionState(0);
+      return;
+    }
+    const snapshot = model.snapshot;
+    const rec = readingExplain.get(Number(snapshot.attemptId));
+    let sig = '';
+    let html = '';
+    if (!rec || rec.state === 'loading') {
+      sig = 'loading';
+      html = '<p class="ws-explain-muted">Đang tải giải thích…</p>';
+    } else if (rec.state === 'missing') {
+      sig = 'missing';
+      html = '<p class="ws-explain-muted">Chưa có giải thích cho đề này.</p>';
+    } else if (rec.state === 'error') {
+      sig = 'error';
+      html = '<p class="ws-explain-muted">Không tải được giải thích. ' +
+        '<button class="ws-btn ws-explain-retry" type="button" data-testid="review-explain-retry"' +
+        ' data-ws-action="review-explain-retry">Thử lại</button></p>';
+    } else {
+      const record = readingExplainRecord(snapshot.testId, q);
+      if (!record) {
+        sig = 'ready:none';
+        html = '<p class="ws-explain-muted">Chưa có giải thích cho câu này.</p>';
+      } else {
+        const chosen = snapshot.answers && snapshot.answers[q] ? String(snapshot.answers[q]) : '—';
+        const answer = record.answer ? String(record.answer) : '—';
+        sig = 'ready:' + q + ':' + answer + ':' + chosen;
+        html = '<div class="ws-explain-drawer-head">' +
+          '<h2 class="ws-explain-drawer-title" tabindex="-1" data-testid="review-explain-title">' +
+          'Câu ' + esc(q) + ' · Đáp án ' + esc(answer) + ' · Bạn chọn ' + esc(chosen) + '</h2>' +
+          '<button class="ws-btn ws-explain-close" type="button" data-testid="review-explain-close"' +
+          ' data-ws-action="review-explain-close" aria-label="Đóng giải thích">Đóng</button>' +
+          '</div>' +
+          readingExplainBodyHtml(record, { pageJump: true });
+      }
+    }
+    // Rebuild only when the content changed, so clicking an evidence page
+    // button keeps focus on that button.
+    const hadFocus = drawer === document.activeElement || drawer.contains(document.activeElement);
+    if (drawer.dataset.sig !== sig) {
+      drawer.innerHTML = html;
+      drawer.dataset.sig = sig;
+    }
+    drawer.hidden = false;
+    paintReviewQuestionState(q);
+    // The loading placeholder was focused when the click opened the drawer;
+    // move focus to the real heading once it exists.
+    if (hadFocus) {
+      const heading = $('[data-testid="review-explain-title"]', drawer);
+      focusEl(heading || drawer);
+    }
+  }
+
+  /** Evidence row "Trang N": move the viewer and leave the drawer open. */
+  function reviewExplainGoPage(el) {
+    const model = reviewModel();
+    if (!model) return;
+    const page = Number(el && el.dataset ? el.dataset.page : NaN);
+    if (!Number.isFinite(page) || page < 1) return;
+    model.view.page = page;
+    reviewPaintPage();
+    paintReviewExplain();
+  }
+
+  /** Retry after a transport failure. */
+  function reviewExplainRetry() {
+    const model = reviewModel();
+    if (!model) return;
+    readingExplainLoad(model.snapshot.testId, model.snapshot.attemptId, true)
+      .finally(paintReviewExplain);
+    paintReviewExplain();
+  }
+
+  /** Close the drawer and return focus to the question that opened it. */
+  function reviewExplainClose() {
+    const q = Number(reviewExplain.q);
+    reviewExplain.q = 0;
+    reviewExplain.testId = 0;
+    const view = document.getElementById('ws-editor-view');
+    const drawer = view ? $('[data-testid="review-explain"]', view) : null;
+    if (drawer) {
+      drawer.hidden = true;
+      drawer.innerHTML = '';
+      delete drawer.dataset.sig;
+    }
+    paintReviewQuestionState(0);
+    if (q) {
+      const btn = view ? $('[data-testid="review-q-' + q + '"]', view) : null;
+      if (btn) focusEl(btn);
+    }
   }
 
   function restoreStoredReading() {
@@ -9441,6 +9672,10 @@ const WS = (() => {
     if (action === 'result-again') { openReadingTest(el && el.dataset ? el.dataset.resultTest : ''); return; }
     if (action === 'result-explain') { toggleResultExplain(el); return; }
     if (action === 'result-explain-retry') { retryResultExplain(el); return; }
+    if (action === 'review-pick') { reviewPickQuestion(el && el.dataset ? el.dataset.q : NaN); return; }
+    if (action === 'review-explain-close') { reviewExplainClose(); return; }
+    if (action === 'review-explain-page') { reviewExplainGoPage(el); return; }
+    if (action === 'review-explain-retry') { reviewExplainRetry(); return; }
     if (action === 'review-prev') { reviewGoPage(-1); return; }
     if (action === 'review-next') { reviewGoPage(1); return; }
     if (action === 'review-zoom-in') { reviewZoomBy(0.2); return; }
@@ -9742,6 +9977,16 @@ const WS = (() => {
     }
     // A modal owns the keyboard; never drive the hidden view behind it.
     if (dialogClose) return;
+    // The review explanation drawer is a non-modal region: Escape closes it
+    // before any tab/view shortcut sees the key.
+    if (e.key === 'Escape' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const active = state.tabs.find(t => t.key === state.activeKey);
+      if (active && active.type === 'review' && reviewExplain.q) {
+        e.preventDefault();
+        reviewExplainClose();
+        return;
+      }
+    }
     if (onReadingKeyDown(e)) return;
     if (onVocabKeyDown(e)) return;
     if (!(e.ctrlKey || e.metaKey) && !e.altKey) {
