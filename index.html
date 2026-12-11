@@ -393,6 +393,17 @@
       .ws-side-cta { width: 100%; }
       .ws-side-menu { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
       .ws-side-menu .ws-btn { width: 100%; text-align: left; }
+      /* Sidebar labels can wrap to 2-3 lines at a narrow width; let the button
+         grow with the text instead of spilling out of its fixed 28px frame. */
+      #ws .ws-side-block .ws-btn {
+        height: auto;
+        min-height: 28px;
+        padding-top: 4px;
+        padding-bottom: 4px;
+        line-height: 1.4;
+        white-space: normal;
+        overflow-wrap: break-word;
+      }
 
       /* ── Session / triage views (spec §10.3) ─────────────────────────── */
       .ws-session-head {

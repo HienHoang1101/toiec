@@ -16,6 +16,28 @@ test('quiz uses the active vocab filter and gives feedback', async ({ page }) =>
   await expect(opt).toHaveAttribute('data-state', /correct|wrong/);
 });
 
+test('practice sidebar buttons fit wrapped labels', async ({ page }) => {
+  await page.setViewportSize({ width: 1100, height: 800 });
+  await gotoApp(page, { ws: true });
+  await page.getByTestId('activity-vocab').click();
+  await page.getByTestId('tree-test-lc-5').click();
+  await page.getByTestId('activity-practice').click();
+  const btn = page.getByTestId('practice-dictation');
+  await expect(btn).toBeVisible();
+  const overflow = await btn.evaluate(el => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const text = range.getBoundingClientRect();
+    const box = el.getBoundingClientRect();
+    return {
+      bottom: Math.round(text.bottom - box.bottom),
+      right: Math.round(text.right - box.right),
+      height: Math.round(box.height),
+    };
+  });
+  expect(overflow.bottom, JSON.stringify(overflow)).toBeLessThanOrEqual(1);
+  expect(overflow.right, JSON.stringify(overflow)).toBeLessThanOrEqual(1);
+});
 test('flashcard flips and marks', async ({ page }) => {
   await gotoApp(page, { ws: true });
   await page.getByTestId('activity-vocab').click();
