@@ -1304,6 +1304,1000 @@
       ],
       "vocab": [],
       "notes": ""
+    },
+    "147": {
+      "status": "draft",
+      "answer": "C",
+      "ai_answer": "C",
+      "question": {
+        "page": 8,
+        "quote": "What is the purpose of the notice?"
+      },
+      "evidence": [
+        {
+          "page": 8,
+          "quote": "Riverside Paving Company is coming to High View Apartments on May 3 and 4 to resurface the parking area."
+        },
+        {
+          "page": 8,
+          "quote": "All parking spaces will be widened, and some spaces could be moved during the work."
+        }
+      ],
+      "why_correct": "Công ty Riverside Paving đến High View Apartments ngày 3 và 4 tháng 5 để làm lại mặt bãi đỗ xe, tức một dự án sắp diễn ra tại khu chung cư. Các chi tiết còn lại - thời hạn di chuyển xe, ngày được dùng lại bãi, việc mở rộng ô đỗ - đều là thông tin chuẩn bị cho công việc đó.",
+      "why_wrong": {
+        "A": "Thông báo không mời cư dân họp; mốc 3 tháng 5 là ngày bắt đầu thi công.",
+        "B": "Không có câu nào xin ý kiến phản hồi về bãi đỗ, chỉ có yêu cầu di chuyển xe.",
+        "D": "Không có thông tin nào về phí đỗ xe, càng không nói đến việc tăng phí."
+      },
+      "translation": {
+        "question": "Mục đích của thông báo là gì?",
+        "evidence": "Công ty Riverside Paving sẽ đến High View Apartments vào ngày 3 và 4 tháng 5 để làm lại mặt bãi đỗ xe. Tất cả các ô đỗ sẽ được mở rộng, và một số ô có thể bị dời trong quá trình thi công."
+      },
+      "grammar": [],
+      "vocab": [
+        {
+          "word": "resurface",
+          "meaning": "làm lại bề mặt (đường, bãi)"
+        }
+      ],
+      "notes": ""
+    },
+    "148": {
+      "status": "draft",
+      "answer": "D",
+      "ai_answer": "D",
+      "question": {
+        "page": 8,
+        "quote": "What is suggested about High View Apartments?"
+      },
+      "evidence": [
+        {
+          "page": 8,
+          "quote": "Note that all parking spaces will be widened, and some spaces could be moved during the work."
+        },
+        {
+          "page": 8,
+          "quote": "You will receive an e-mail if your parking space is moved more than 20 meters from your previous one."
+        }
+      ],
+      "why_correct": "Thông báo gọi ô đỗ là \"your parking space\" và hứa gửi e-mail nếu ô của từng người bị dời quá 20 mét, tức mỗi cư dân gắn với một ô cụ thể do ban quản lý xếp. Việc dời ô phải báo riêng cho từng người chỉ hợp lý khi ô đỗ đã được ấn định.",
+      "why_wrong": {
+        "A": "Không có mục nào nhắc phí bảo trì hàng tháng.",
+        "B": "Bà Judith Alvarez chỉ ký tên với chức danh Property Manager, không có chi tiết nào cho thấy bà mới được tuyển.",
+        "C": "Thông báo chỉ nói lần làm lại mặt bãi này, không nói việc đó diễn ra hằng năm."
+      },
+      "translation": {
+        "question": "Điều gì được ngụ ý về High View Apartments?",
+        "evidence": "Lưu ý rằng tất cả các ô đỗ sẽ được mở rộng, và một số ô có thể bị dời trong quá trình thi công. Quý vị sẽ nhận được e-mail nếu ô đỗ của mình bị dời xa hơn 20 mét so với ô trước đó."
+      },
+      "grammar": [],
+      "vocab": [
+        {
+          "word": "widen",
+          "meaning": "mở rộng"
+        }
+      ],
+      "notes": ""
+    },
+    "149": {
+      "status": "draft",
+      "answer": "B",
+      "ai_answer": "B",
+      "question": {
+        "page": 9,
+        "quote": "What most likely is Ms. Seang's job?"
+      },
+      "evidence": [
+        {
+          "page": 9,
+          "quote": "We have fifteen participants enrolled in your mosaic workshop tomorrow."
+        },
+        {
+          "page": 9,
+          "quote": "We'll be creating mosaic designs using bits of sea glass I collected on my vacation last summer."
+        }
+      ],
+      "why_correct": "Bà Barger cho biết mười lăm người đã đăng ký \"your mosaic workshop\" của bà Seang, và bà Seang đáp lại bằng kế hoạch buổi học dùng mảnh thủy tinh biển để tạo tranh khảm. Người trực tiếp đứng lớp một workshop mỹ thuật như vậy là giáo viên hay hướng dẫn nghệ thuật.",
+      "why_wrong": {
+        "A": "Bà Seang dùng thủy tinh biển làm nguyên liệu chứ không sản xuất thủy tinh để bán.",
+        "C": "Chi tiết bãi biển chỉ là nơi bà nhặt mảnh thủy tinh, không phải công việc cứu hộ.",
+        "D": "Bà Barger mới là người lo đăng ký và theo dõi số người tham gia, còn bà Seang trực tiếp dạy workshop."
+      },
+      "translation": {
+        "question": "Công việc của bà Seang rất có thể là gì?",
+        "evidence": "Chúng tôi có mười lăm người đã đăng ký workshop làm tranh khảm của bà vào ngày mai. Chúng tôi sẽ tạo các mẫu tranh khảm bằng những mảnh thủy tinh biển mà tôi đã nhặt trong kỳ nghỉ hè năm ngoái."
+      },
+      "grammar": [],
+      "vocab": [
+        {
+          "word": "participant",
+          "meaning": "người tham gia"
+        }
+      ],
+      "notes": ""
+    },
+    "150": {
+      "status": "draft",
+      "answer": "C",
+      "ai_answer": "C",
+      "question": {
+        "page": 9,
+        "quote": "At 11:23 A.M., what does Ms. Seang imply when she writes, \"I have plenty to go around\"?"
+      },
+      "evidence": [
+        {
+          "page": 9,
+          "quote": "Do you have enough materials on hand for that many participants?"
+        },
+        {
+          "page": 9,
+          "quote": "I have plenty to go around."
+        }
+      ],
+      "why_correct": "Câu hỏi ngay trước đó của bà Barger là liệu bà Seang có đủ nguyên liệu cho mười lăm người tham gia không. \"I have plenty to go around\" trả lời đúng câu hỏi ấy: số thủy tinh biển bà có đủ để chia cho tất cả người dự.",
+      "why_wrong": {
+        "A": "\"To go around\" là đủ để chia cho nhiều người, không phải ý định làm một bức khảm quá khổ.",
+        "B": "Bà chỉ nhặt thủy tinh trong kỳ nghỉ hè năm ngoái, không nói đã sưu tầm nhiều năm.",
+        "D": "Ngược với hàm ý: bà khẳng định có dư nguyên liệu để dùng hết cho buổi học."
+      },
+      "translation": {
+        "question": "Lúc 11:23, bà Seang ngụ ý gì khi viết \"Tôi có nhiều để chia\"?",
+        "evidence": "Cô có đủ nguyên liệu trong tay cho ngần ấy người tham gia không? Tôi có nhiều để chia."
+      },
+      "grammar": [],
+      "vocab": [
+        {
+          "word": "go around",
+          "meaning": "đủ để chia cho mọi người"
+        }
+      ],
+      "notes": ""
+    },
+    "151": {
+      "status": "draft",
+      "answer": "D",
+      "ai_answer": "D",
+      "question": {
+        "page": 10,
+        "quote": "What is mentioned about Mr. Norton?"
+      },
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "Jasen Norton will transfer to our Kingston headquarters next month."
+        }
+      ],
+      "why_correct": "\"Transfer to our Kingston headquarters\" nghĩa là ông Norton được chuyển sang trụ sở Kingston, một địa điểm khác của công ty, đúng với phương án D.",
+      "why_wrong": {
+        "A": "Không có hội nghị bán hàng nào được nhắc; lý do chuyển công tác là về trụ sở Kingston.",
+        "B": "Không có yêu cầu cung cấp văn phòng phẩm nào từ ông Norton trong thư.",
+        "C": "Ông Norton chỉ được nhắc ở mục \"In other news\", không phải tác giả bài trong bản tin tháng Chín."
+      },
+      "translation": {
+        "question": "Điều gì được nhắc đến về ông Norton?",
+        "evidence": "Ở tin khác, ông Jasen Norton sẽ chuyển đến trụ sở Kingston của chúng ta vào tháng sau."
+      },
+      "grammar": [],
+      "vocab": [
+        {
+          "word": "transfer",
+          "meaning": "chuyển công tác, điều chuyển"
+        }
+      ],
+      "notes": ""
+    },
+    "152": {
+      "status": "draft",
+      "answer": "C",
+      "ai_answer": "C",
+      "question": {
+        "page": 10,
+        "quote": "What does Ms. Correa ask members of the sales team to do?"
+      },
+      "evidence": [
+        {
+          "page": 10,
+          "quote": "There will be a farewell luncheon for Mr. Norton on 28 October at 1:00 P.M. in the second-floor conference room."
+        },
+        {
+          "page": 10,
+          "quote": "Let me know by 12 October whether you will be able to attend."
+        }
+      ],
+      "why_correct": "Bà Correa thông báo buổi tiệc chia tay ông Norton ngày 28 tháng 10 rồi đề nghị mọi người cho bà biết trước ngày 12 tháng 10 liệu có dự được không. Đó là việc báo cho bà kế hoạch tham dự một sự kiện.",
+      "why_wrong": {
+        "A": "Không ai được yêu cầu gửi truyện cho bản tin; \"a story to share\" là chuyện vui kể tại buổi tiệc.",
+        "B": "Thư không nhắc tuyển dụng hay xin giới thiệu ứng viên.",
+        "D": "Công ty lo trang trí: \"The company will supply lunch, a cake, and decorations.\""
+      },
+      "translation": {
+        "question": "Bà Correa yêu cầu các thành viên nhóm bán hàng làm gì?",
+        "evidence": "Sẽ có một bữa trưa chia tay dành cho ông Norton vào ngày 28 tháng 10 lúc 1 giờ chiều tại phòng hội nghị tầng hai. Hãy cho tôi biết trước ngày 12 tháng 10 liệu anh chị có thể tham dự không."
+      },
+      "grammar": [],
+      "vocab": [
+        {
+          "word": "attend",
+          "meaning": "tham dự"
+        }
+      ],
+      "notes": ""
+    },
+    "153": {
+      "status": "draft",
+      "answer": "B",
+      "ai_answer": "B",
+      "question": {
+        "page": 11,
+        "quote": "What is the purpose of the article?"
+      },
+      "evidence": [
+        {
+          "page": 11,
+          "quote": "The 40-year-old Crown Coastal Theater is scheduled to reopen in June."
+        },
+        {
+          "page": 11,
+          "quote": "Fortunately, the theater has new owners who have spent the last year updating the interior and the projection system."
+        }
+      ],
+      "why_correct": "Bài báo lấy việc rạp Crown Coastal 40 năm tuổi sắp mở cửa lại vào tháng Sáu làm thông tin chính, kèm chủ mới và phần nâng cấp đã thực hiện. Đó là thông báo một cơ sở kinh doanh hoạt động trở lại.",
+      "why_wrong": {
+        "A": "Bài viết không nói về điều kiện bãi biển dù nhắc thị trấn ven biển.",
+        "C": "Không có buổi công chiếu phim nào được quảng bá; mốc tháng Sáu là ngày mở cửa lại.",
+        "D": "Nhà hàng Blue Bay Bistro chỉ được nhắc để nói về chủ rạp, không phải đối tượng quảng cáo."
+      },
+      "translation": {
+        "question": "Mục đích của bài báo là gì?",
+        "evidence": "Rạp Crown Coastal 40 năm tuổi dự kiến mở cửa lại vào tháng Sáu. May mắn thay, rạp đã có chủ mới, những người đã dành năm qua để cập nhật phần nội thất và hệ thống máy chiếu."
+      },
+      "grammar": [],
+      "vocab": [
+        {
+          "word": "reopen",
+          "meaning": "mở cửa lại"
+        }
+      ],
+      "notes": ""
+    },
+    "154": {
+      "status": "draft",
+      "answer": "C",
+      "ai_answer": "C",
+      "question": {
+        "page": 11,
+        "quote": "Who is Ms. Flanagan?"
+      },
+      "evidence": [
+        {
+          "page": 11,
+          "quote": "Christine Lafferty said that she and her childhood friend Morgan Flanagan spent plenty of time at the theater while growing up."
+        },
+        {
+          "page": 11,
+          "quote": "The friends, who also own the popular Blue Bay Bistro, decided to buy the theater and make the necessary repairs to keep it a thriving business."
+        }
+      ],
+      "why_correct": "Bài báo gọi bà Lafferty và bà Flanagan là bạn thời thơ ấu, rồi nói hai người bạn cùng sở hữu Blue Bay Bistro và cùng quyết định mua rạp. Vậy bà Flanagan là đối tác kinh doanh của bà Lafferty.",
+      "why_wrong": {
+        "A": "Không có chi tiết nào về hội đồng thị trấn hay chức vụ công quyền của bà Flanagan.",
+        "B": "Bài không nhắc vai trò điều phối sự kiện; trang web chỉ để tra thông tin về rạp.",
+        "D": "Bà Flanagan xuất hiện trong lời kể của bà Lafferty với tư cách bạn và người đồng sở hữu, không phải tác giả bài viết."
+      },
+      "translation": {
+        "question": "Bà Flanagan là ai?",
+        "evidence": "Christine Lafferty cho biết bà và người bạn thời thơ ấu Morgan Flanagan đã dành rất nhiều thời gian ở rạp khi lớn lên. Hai người bạn, hiện cũng sở hữu nhà hàng Blue Bay Bistro nổi tiếng, đã quyết định mua rạp và thực hiện những sửa chữa cần thiết để giữ nó là một cơ sở kinh doanh phát đạt."
+      },
+      "grammar": [],
+      "vocab": [
+        {
+          "word": "thriving",
+          "meaning": "phát đạt, đang lớn mạnh"
+        }
+      ],
+      "notes": ""
+    },
+    "155": {
+      "status": "draft",
+      "answer": "D",
+      "ai_answer": "D",
+      "question": {
+        "page": 12,
+        "quote": "What is the purpose of the e-mail?"
+      },
+      "evidence": [
+        {
+          "page": 12,
+          "quote": "Unfortunately, the item you requested is on back order."
+        },
+        {
+          "page": 12,
+          "quote": "If you would prefer not to wait, we have a similar telescope made by another manufacturer, Belter Telescopes."
+        }
+      ],
+      "why_correct": "Món hàng bà Longfellow đặt đang chờ nhập nên ông Welman giới thiệu một kính viễn vọng tương tự của hãng Belter để bà cân nhắc thay thế. Nội dung chính của thư là đề nghị đổi sang món thay thế đó.",
+      "why_wrong": {
+        "A": "Thư không đòi thanh toán; trái lại còn đề nghị hoàn 200 đô nếu đổi đơn.",
+        "B": "Không có hướng dẫn lắp đặt hay sử dụng kính viễn vọng.",
+        "C": "Đây là thư trả lời một đơn hàng cụ thể, không phải quảng cáo sản phẩm mới ra mắt."
+      },
+      "translation": {
+        "question": "Mục đích của e-mail là gì?",
+        "evidence": "Thật tiếc, món hàng bà yêu cầu đang phải chờ nhập hàng. Nếu bà không muốn chờ, chúng tôi có một kính viễn vọng tương tự do hãng khác sản xuất, Belter Telescopes."
+      },
+      "grammar": [
+        {
+          "point": "Câu điều kiện loại 2",
+          "note": "\"If you would prefer not to wait\" dùng would + V để nêu một lựa chọn giả định và giữ giọng lịch sự."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "back order",
+          "meaning": "tình trạng hết hàng, phải chờ nhập thêm"
+        }
+      ],
+      "notes": ""
+    },
+    "156": {
+      "status": "draft",
+      "answer": "C",
+      "ai_answer": "C",
+      "question": {
+        "page": 12,
+        "quote": "What is mentioned about the Belter BTR-1483 telescope?"
+      },
+      "evidence": [
+        {
+          "page": 12,
+          "quote": "Like the Makatasi model you ordered, the Belter BTR-1483 has a 120 mm aperture and a retractable lens hood."
+        },
+        {
+          "page": 12,
+          "quote": "In addition, all Belter telescopes include a padded carrying case."
+        }
+      ],
+      "why_correct": "Thư nói mọi kính viễn vọng Belter đều kèm một túi đựng có đệm lót, tức có vỏ bảo vệ khi mang đi. \"Padded carrying case\" chính là \"protective case\" trong phương án C.",
+      "why_wrong": {
+        "A": "Không có điều kiện chỉ đặt được qua mạng; thư còn cho phép trả lời e-mail để đổi đơn.",
+        "B": "Không có thông tin giao hàng trực tiếp từ nhà sản xuất; công ty còn hứa giao qua đêm.",
+        "D": "Ngược lại, kính Belter rẻ hơn Makatasi 200 đô."
+      },
+      "translation": {
+        "question": "Điều gì được nhắc đến về kính viễn vọng Belter BTR-1483?",
+        "evidence": "Giống mẫu Makatasi mà bà đã đặt, Belter BTR-1483 có khẩu độ 120 mm và loa che ống kính có thể thu lại. Ngoài ra, tất cả kính viễn vọng Belter đều có kèm một túi đựng có đệm lót."
+      },
+      "grammar": [],
+      "vocab": [
+        {
+          "word": "padded",
+          "meaning": "có đệm lót"
+        }
+      ],
+      "notes": ""
+    },
+    "157": {
+      "status": "draft",
+      "answer": "B",
+      "ai_answer": "B",
+      "question": {
+        "page": 12,
+        "quote": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"You can see a full list of specifications on our Web site.\""
+      },
+      "evidence": [
+        {
+          "page": 12,
+          "quote": "If you would prefer not to wait, we have a similar telescope made by another manufacturer, Belter Telescopes."
+        },
+        {
+          "page": 12,
+          "quote": "Like the Makatasi model you ordered, the Belter BTR-1483 has a 120 mm aperture and a retractable lens hood."
+        }
+      ],
+      "why_correct": "Câu cần chèn nói về danh sách thông số kỹ thuật trên trang web, nên phải đứng ngay sau chỗ vừa nêu các thông số của kính Belter là khẩu độ 120 mm và loa che ống kính thu lại. Vị trí [2] nằm đúng cuối câu mô tả thông số đó, trước khi thư chuyển sang giá và thủ tục đổi đơn.",
+      "why_wrong": {
+        "A": "[1] đứng sau thông báo hết hàng, chèn câu về thông số vào đây sẽ cắt ngang lời giải thích lý do phải chờ.",
+        "C": "[3] nằm trong đoạn nói về hoàn tiền và giao hàng, không liên quan đến thông số kỹ thuật.",
+        "D": "[4] khép lại phương án chờ hàng về kho, chèn câu về thông số ở đây làm sai mạch kết thư."
+      },
+      "translation": {
+        "question": "Câu sau nên được đặt ở vị trí nào trong các vị trí [1], [2], [3] và [4]? \"Bạn có thể xem danh sách đầy đủ thông số kỹ thuật trên trang web của chúng tôi.\"",
+        "evidence": "Nếu bà không muốn chờ, chúng tôi có một kính viễn vọng tương tự do hãng khác sản xuất, Belter Telescopes. Giống mẫu Makatasi mà bà đã đặt, Belter BTR-1483 có khẩu độ 120 mm và loa che ống kính có thể thu lại."
+      },
+      "grammar": [],
+      "vocab": [
+        {
+          "word": "specifications",
+          "meaning": "thông số kỹ thuật"
+        }
+      ],
+      "notes": ""
+    },
+    "158": {
+      "status": "draft",
+      "answer": "D",
+      "ai_answer": "D",
+      "question": {
+        "page": 13,
+        "quote": "What is one purpose of the e-mail?"
+      },
+      "evidence": [
+        {
+          "page": 13,
+          "quote": "I am currently on holiday and will return to the office on 15 March."
+        },
+        {
+          "page": 13,
+          "quote": "I will respond to your message as soon as possible after I return."
+        }
+      ],
+      "why_correct": "Ông Delpit báo mình đang nghỉ phép, sẽ về văn phòng ngày 15 tháng Ba và trả lời thư sau đó. Đây là thư thông báo vắng mặt, nên mục đích là cho biết ông đang ra khỏi văn phòng.",
+      "why_wrong": {
+        "A": "Không có hướng dẫn sử dụng phần mềm nào; phần mềm mới chỉ được nhắc là sắp ra mắt.",
+        "B": "Ông Delpit không nhờ bà Myo giúp việc gì, mà chuyển người liên hệ sang trợ lý Sita Viswan.",
+        "C": "Không có nhân viên mới nào được giới thiệu; bà Viswan là trợ lý đã có."
+      },
+      "translation": {
+        "question": "Một mục đích của e-mail là gì?",
+        "evidence": "Hiện tôi đang nghỉ phép và sẽ trở lại văn phòng vào ngày 15 tháng Ba. Tôi sẽ trả lời tin nhắn của bà ngay khi có thể sau khi trở về."
+      },
+      "grammar": [],
+      "vocab": [
+        {
+          "word": "on holiday",
+          "meaning": "đang nghỉ phép"
+        }
+      ],
+      "notes": ""
+    },
+    "159": {
+      "status": "draft",
+      "answer": "B",
+      "ai_answer": "B",
+      "question": {
+        "page": 13,
+        "quote": "What will happen on April 2 ?"
+      },
+      "evidence": [
+        {
+          "page": 13,
+          "quote": "Additionally, I am happy to announce that our new graphic design software program will be released on 2 April."
+        }
+      ],
+      "why_correct": "Thư cho biết chương trình phần mềm thiết kế đồ họa mới sẽ \"be released\" ngày 2 tháng Tư, tức một sản phẩm được ra mắt đúng ngày đó.",
+      "why_wrong": {
+        "A": "Không có vị trí tuyển dụng nào được lấp trong ngày 2 tháng Tư; vị trí đang mở chỉ được nhắc làm chủ đề liên hệ.",
+        "C": "Không có cuộc họp khách hàng nào vào ngày đó.",
+        "D": "Trang web đã được thiết kế lại rồi, không phải bắt đầu vào 2 tháng Tư."
+      },
+      "translation": {
+        "question": "Điều gì sẽ xảy ra vào ngày 2 tháng Tư?",
+        "evidence": "Ngoài ra, tôi vui mừng thông báo rằng chương trình phần mềm thiết kế đồ họa mới của chúng tôi sẽ được phát hành vào ngày 2 tháng Tư."
+      },
+      "grammar": [],
+      "vocab": [
+        {
+          "word": "release",
+          "meaning": "phát hành, ra mắt"
+        }
+      ],
+      "notes": ""
+    },
+    "160": {
+      "status": "draft",
+      "answer": "C",
+      "ai_answer": "C",
+      "question": {
+        "page": 13,
+        "quote": "How can people subscribe to a newsletter?"
+      },
+      "evidence": [
+        {
+          "page": 13,
+          "quote": "You can read more about the program at Hamerkoptech's newly redesigned Web site, www.hamerkoptech.co.nz."
+        },
+        {
+          "page": 13,
+          "quote": "There, you may also sign up to receive our weekly newsletter by following the instructions on the home page."
+        }
+      ],
+      "why_correct": "Thư hướng dẫn vào trang web mới của Hamerkoptech, và tại đó đăng ký nhận bản tin hằng tuần bằng cách làm theo hướng dẫn ở trang chủ. Vậy cách đăng ký là truy cập trang web của công ty.",
+      "why_wrong": {
+        "A": "Số của bà Viswan dành cho câu hỏi về vị trí tuyển dụng hoặc hỗ trợ chung, không phải đăng ký bản tin.",
+        "B": "Không có hướng dẫn trả lời e-mail của ông Delpit để đăng ký.",
+        "D": "Bộ phận dịch vụ khách hàng chỉ để hỏi về sản phẩm phần mềm."
+      },
+      "translation": {
+        "question": "Mọi người có thể đăng ký nhận bản tin bằng cách nào?",
+        "evidence": "Bà có thể đọc thêm về chương trình tại trang web vừa được thiết kế lại của Hamerkoptech, www.hamerkoptech.co.nz. Tại đó, bà cũng có thể đăng ký nhận bản tin hằng tuần của chúng tôi bằng cách làm theo hướng dẫn trên trang chủ."
+      },
+      "grammar": [],
+      "vocab": [
+        {
+          "word": "sign up",
+          "meaning": "đăng ký"
+        }
+      ],
+      "notes": ""
+    },
+    "161": {
+      "status": "draft",
+      "answer": "C",
+      "ai_answer": "C",
+      "question": {
+        "page": 14,
+        "quote": "What is one purpose of the article?"
+      },
+      "evidence": [
+        {
+          "page": 14,
+          "quote": "Vimalo Brands, the large consumer goods company that markets popular nutritional-support and personal-care products, including Powerburst breakfast drinks and Honeysoft soaps and lotions, will soon offer something new for its customers: frozen foods."
+        },
+        {
+          "page": 14,
+          "quote": "Nutridinna foods will be available in supermarkets beginning in November."
+        }
+      ],
+      "why_correct": "Bài báo cho biết Vimalo Brands sắp cung cấp thực phẩm đông lạnh cho khách hàng và giới thiệu dòng sản phẩm mới Nutridinna cùng thời điểm bán ra. Trọng tâm bài là công bố dòng sản phẩm mới, không phải kỹ thuật nấu ăn hay sáp nhập.",
+      "why_wrong": {
+        "A": "Kỹ thuật flash-freezing chỉ được nhắc để giải thích chất lượng sản phẩm, không phải chủ đề bài báo.",
+        "B": "Không có thương vụ sáp nhập nào; Vimalo tự hợp tác với nông trại địa phương.",
+        "D": "Bà Martens là CEO hiện tại, không phải nhân sự mới được tuyển."
+      },
+      "translation": {
+        "question": "Một mục đích của bài báo là gì?",
+        "evidence": "Vimalo Brands, công ty hàng tiêu dùng lớn chuyên kinh doanh các sản phẩm bổ sung dinh dưỡng và chăm sóc cá nhân phổ biến, gồm đồ uống điểm tâm Powerburst và xà phòng, kem dưỡng Honeysoft, sẽ sớm cung cấp cho khách hàng một thứ mới: thực phẩm đông lạnh. Thực phẩm Nutridinna sẽ có mặt tại các siêu thị từ tháng Mười Một."
+      },
+      "grammar": [],
+      "vocab": [
+        {
+          "word": "offer",
+          "meaning": "cung cấp, chào bán"
+        }
+      ],
+      "notes": ""
+    },
+    "162": {
+      "status": "draft",
+      "answer": "D",
+      "ai_answer": "D",
+      "question": {
+        "page": 14,
+        "quote": "The word \"just\" in paragraph 1, line 8, is closest in meaning to"
+      },
+      "evidence": [
+        {
+          "page": 14,
+          "quote": "\"Our new Nutridinna line is not just about convenience,\" CEO Danitza Martens said during a press conference earlier today."
+        }
+      ],
+      "why_correct": "\"Not just about convenience\" nghĩa là không chỉ vì tiện lợi; các câu sau bổ sung lý do thứ hai là giữ được chất lượng, hương vị và dưỡng chất. Ở đây \"just\" đồng nghĩa với \"only\".",
+      "why_wrong": {
+        "A": "\"Recently\" chỉ thời gian gần đây, không thay được \"just\" trong cụm \"not just about\".",
+        "B": "\"Exactly\" mang nghĩa chính xác, không tạo ra nghĩa \"không chỉ\" của câu.",
+        "C": "\"Slightly\" chỉ mức độ nhẹ, không liên quan đến cấu trúc \"not just X\"."
+      },
+      "translation": {
+        "question": "Từ \"just\" ở đoạn 1, dòng 8, gần nghĩa nhất với",
+        "evidence": "\"Dòng Nutridinna mới của chúng tôi không chỉ vì tiện lợi\", CEO Danitza Martens phát biểu tại một cuộc họp báo sáng nay."
+      },
+      "grammar": [],
+      "vocab": [
+        {
+          "word": "just",
+          "meaning": "chỉ, duy nhất"
+        }
+      ],
+      "notes": ""
+    },
+    "163": {
+      "status": "draft",
+      "answer": "B",
+      "ai_answer": "B",
+      "question": {
+        "page": 14,
+        "quote": "What does Ms. Martens suggest about flash-frozen food?"
+      },
+      "evidence": [
+        {
+          "page": 14,
+          "quote": "Frozen foods are not a new concept, but our method of flash-freezing fresh produce and meats ensures that our products retain their texture and flavour as well as their healthy vitamins and minerals."
+        },
+        {
+          "page": 14,
+          "quote": "Now our customers can enjoy the convenience of frozen food without sacrificing quality."
+        }
+      ],
+      "why_correct": "Bà Martens nói cách đông lạnh nhanh giúp sản phẩm giữ được kết cấu, hương vị cùng vitamin và khoáng chất, tức giá trị dinh dưỡng ngang thực phẩm tươi. Câu kết \"without sacrificing quality\" khẳng định thêm điều đó.",
+      "why_wrong": {
+        "A": "Bài không so sánh giá; chỉ nói lợi ích về chất lượng và sự tiện lợi.",
+        "C": "Không có so sánh về vận chuyển; bài chỉ nói giữ hoạt động tại địa phương để tránh chậm trễ giao hàng.",
+        "D": "Ngược lại, sản phẩm được nói là giữ nguyên hương vị chứ không kém thơm ngon hơn."
+      },
+      "translation": {
+        "question": "Bà Martens ngụ ý gì về thực phẩm đông lạnh nhanh?",
+        "evidence": "Thực phẩm đông lạnh không phải khái niệm mới, nhưng phương pháp đông lạnh nhanh rau quả và thịt tươi của chúng tôi bảo đảm sản phẩm giữ được kết cấu, hương vị cũng như các vitamin và khoáng chất tốt cho sức khỏe. Giờ đây khách hàng có thể tận hưởng sự tiện lợi của thực phẩm đông lạnh mà không phải đánh đổi chất lượng."
+      },
+      "grammar": [],
+      "vocab": [
+        {
+          "word": "retain",
+          "meaning": "giữ lại, duy trì"
+        }
+      ],
+      "notes": ""
+    },
+    "164": {
+      "status": "draft",
+      "answer": "B",
+      "ai_answer": "B",
+      "question": {
+        "page": 15,
+        "quote": "According to the advertisement, who most likely is Ms. Navani?"
+      },
+      "evidence": [
+        {
+          "page": 15,
+          "quote": "Karning Creative Designs began ten years ago as a two-person operation set up in the home of our current CEO and founder Shirin Navani."
+        }
+      ],
+      "why_correct": "Quảng cáo gọi bà Shirin Navani là \"our current CEO and founder\" của Karning Creative Designs, người sáng lập và điều hành công ty. Vì vậy bà là chủ doanh nghiệp.",
+      "why_wrong": {
+        "A": "Bà Navani sáng lập và điều hành công ty thiết kế, không phải khách hàng của công ty.",
+        "C": "Không có thông tin nào về nghề nhiếp ảnh.",
+        "D": "Không có chi tiết nào về môi giới bất động sản; căn loft ở trung tâm chỉ là trụ sở."
+      },
+      "translation": {
+        "question": "Theo quảng cáo, bà Navani rất có thể là ai?",
+        "evidence": "Karning Creative Designs khởi đầu cách đây mười năm như một cơ sở hai người đặt tại nhà của bà Shirin Navani, CEO và người sáng lập hiện nay của chúng tôi."
+      },
+      "grammar": [],
+      "vocab": [
+        {
+          "word": "founder",
+          "meaning": "người sáng lập"
+        }
+      ],
+      "notes": ""
+    },
+    "165": {
+      "status": "draft",
+      "answer": "B",
+      "ai_answer": "B",
+      "question": {
+        "page": 15,
+        "quote": "What is indicated about Karning Creative Designs?"
+      },
+      "evidence": [
+        {
+          "page": 15,
+          "quote": "Karning Creative Designs began ten years ago as a two-person operation set up in the home of our current CEO and founder Shirin Navani."
+        },
+        {
+          "page": 15,
+          "quote": "Now located in a beautiful loft in downtown Hollinson, our firm currently employs 25 full-time staff members."
+        }
+      ],
+      "why_correct": "Quảng cáo nói công ty khởi đầu là \"a two-person operation\", tức lúc đầu chỉ có hai người, và nay đã có 25 nhân viên toàn thời gian. Vậy phương án B đúng với thông tin về quy mô ban đầu.",
+      "why_wrong": {
+        "A": "Công ty thiết kế brochure, catalog, quảng cáo và poster giấy, không lấy thiết kế web làm trọng tâm.",
+        "C": "Người sáng lập là bà Shirin Navani; ông Tomassin chỉ là người liên hệ nhận hồ sơ.",
+        "D": "Không có chính sách làm việc tại nhà; văn phòng hiện đặt trong một loft ở trung tâm."
+      },
+      "translation": {
+        "question": "Điều gì được nêu về Karning Creative Designs?",
+        "evidence": "Karning Creative Designs khởi đầu cách đây mười năm như một cơ sở hai người đặt tại nhà của bà Shirin Navani, CEO và người sáng lập hiện nay của chúng tôi. Hiện nay, công ty chúng tôi đặt tại một căn loft đẹp ở trung tâm Hollinson và đang có 25 nhân viên toàn thời gian."
+      },
+      "grammar": [],
+      "vocab": [
+        {
+          "word": "employ",
+          "meaning": "thuê, sử dụng lao động"
+        }
+      ],
+      "notes": ""
+    },
+    "166": {
+      "status": "draft",
+      "answer": "A",
+      "ai_answer": "A",
+      "question": {
+        "page": 15,
+        "quote": "What is required of job applicants?"
+      },
+      "evidence": [
+        {
+          "page": 15,
+          "quote": "Demonstrates a strong ability to work closely with colleagues"
+        },
+        {
+          "page": 15,
+          "quote": "Graphic design or related experience is a plus but not strictly necessary."
+        }
+      ],
+      "why_correct": "Danh sách yêu cầu nêu ứng viên phải \"demonstrates a strong ability to work closely with colleagues\", tức biết phối hợp chặt chẽ với đồng nghiệp. Kinh nghiệm thiết kế chỉ là lợi thế, không bắt buộc.",
+      "why_wrong": {
+        "B": "Kinh nghiệm thiết kế được ghi là \"a plus but not strictly necessary\", không phải điều kiện bắt buộc.",
+        "C": "Không có yêu cầu làm việc cuối tuần; chỉ nói chịu được áp lực và đúng hạn.",
+        "D": "Quảng cáo không nêu phần mềm cụ thể nào ứng viên phải biết."
+      },
+      "translation": {
+        "question": "Điều gì là yêu cầu đối với người ứng tuyển?",
+        "evidence": "Thể hiện khả năng làm việc chặt chẽ với đồng nghiệp. Kinh nghiệm thiết kế đồ họa hoặc lĩnh vực liên quan là lợi thế nhưng không thực sự bắt buộc."
+      },
+      "grammar": [
+        {
+          "point": "Danh sách yêu cầu lược chủ ngữ",
+          "note": "Các gạch đầu dòng \"Holds\", \"Demonstrates\", \"Maintains\" đều bỏ chủ ngữ \"The ideal candidate\" và chia hiện tại đơn."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "a plus",
+          "meaning": "lợi thế, điểm cộng"
+        }
+      ],
+      "notes": ""
+    },
+    "167": {
+      "status": "draft",
+      "answer": "B",
+      "ai_answer": "B",
+      "question": {
+        "page": 15,
+        "quote": "What will happen on March 31 ?"
+      },
+      "evidence": [
+        {
+          "page": 15,
+          "quote": "All applications must be received by March 31."
+        }
+      ],
+      "why_correct": "Quảng cáo yêu cầu mọi hồ sơ phải được nhận trước ngày 31 tháng Ba, nên đó là hạn chót nộp đơn. Phương án B \"a deadline will occur\" diễn đạt đúng ý này.",
+      "why_wrong": {
+        "A": "Không có dự án nào bắt đầu vào ngày 31 tháng Ba.",
+        "C": "Không có ai chuyển chỗ ở hay công tác trong quảng cáo.",
+        "D": "Mẫu đơn không được nói là sẽ phát hành ngày đó; ngày đó là hạn nhận hồ sơ."
+      },
+      "translation": {
+        "question": "Điều gì sẽ xảy ra vào ngày 31 tháng Ba?",
+        "evidence": "Mọi hồ sơ ứng tuyển phải được nhận trước ngày 31 tháng Ba."
+      },
+      "grammar": [
+        {
+          "point": "Giới từ \"by\" chỉ hạn chót",
+          "note": "\"By March 31\" nghĩa là muộn nhất vào ngày 31 tháng Ba, khác với \"on March 31\" chỉ đúng ngày đó."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "application",
+          "meaning": "hồ sơ ứng tuyển"
+        }
+      ],
+      "notes": ""
+    },
+    "168": {
+      "status": "draft",
+      "answer": "C",
+      "ai_answer": "C",
+      "question": {
+        "page": 16,
+        "quote": "What does the article mention about Marco's Italian Restaurant?"
+      },
+      "evidence": [
+        {
+          "page": 16,
+          "quote": "It closed three months ago after a water leak caused extensive damage to the kitchen."
+        },
+        {
+          "page": 16,
+          "quote": "A significant amount of work needed to be done in the kitchen and dining areas."
+        }
+      ],
+      "why_correct": "Bài báo cho biết rò nước gây hư hại lớn cho bếp và phải làm một khối lượng công việc đáng kể ở khu bếp lẫn khu ăn. Đó chính là việc cải tạo lớn trước khi mở cửa lại.",
+      "why_wrong": {
+        "A": "Không có so sánh tuổi với các nhà hàng khác ở New Haven.",
+        "B": "Nhà hàng không tuyển đầu bếp; đội ngũ cũ quay lại làm và ông Marco nói sẽ nấu các món truyền thống.",
+        "D": "Nhà hàng mở lại tại địa chỉ cũ trên Frontage Road, không chuyển địa điểm."
+      },
+      "translation": {
+        "question": "Bài báo nhắc đến điều gì về nhà hàng Marco's Italian Restaurant?",
+        "evidence": "Nhà hàng đóng cửa ba tháng trước sau khi một vụ rò nước gây hư hại lớn cho khu bếp. Một khối lượng công việc đáng kể đã phải làm ở khu bếp và khu ăn."
+      },
+      "grammar": [],
+      "vocab": [
+        {
+          "word": "extensive",
+          "meaning": "lớn, trên diện rộng"
+        }
+      ],
+      "notes": ""
+    },
+    "169": {
+      "status": "draft",
+      "answer": "B",
+      "ai_answer": "B",
+      "question": {
+        "page": 16,
+        "quote": "What is indicated about Marco's Italian Market?"
+      },
+      "evidence": [
+        {
+          "page": 16,
+          "quote": "During the past three months, many of the restaurant's employees were able to work at Marco's Italian Market, which is located on the opposite side of the street."
+        },
+        {
+          "page": 16,
+          "quote": "We needed to add staff there temporarily, and I was happy to keep my restaurant crew employed."
+        }
+      ],
+      "why_correct": "Ông Marco nói phải \"add staff there temporarily\" ở chợ trong ba tháng, tức chợ nhận thêm người làm tạm thời khi vào mùa bận. Phương án B khái quát đúng chi tiết đó.",
+      "why_wrong": {
+        "A": "Bài không nói chợ cung cấp nguyên liệu cho nhà hàng; chỉ nói nhân viên nhà hàng sang làm ở chợ.",
+        "C": "Không có kế hoạch đóng cửa chợ; chính nhà hàng mới đóng ba tháng để sửa.",
+        "D": "Chợ nằm ở bên kia đường, không phải ngay sát nhà hàng."
+      },
+      "translation": {
+        "question": "Điều gì được nêu về Marco's Italian Market?",
+        "evidence": "Trong ba tháng qua, nhiều nhân viên của nhà hàng đã có thể làm việc tại Marco's Italian Market, nơi nằm ở bên kia đường. Chúng tôi cần thêm nhân sự ở đó tạm thời, và tôi rất vui vì giữ được đội ngũ nhà hàng có việc làm."
+      },
+      "grammar": [],
+      "vocab": [
+        {
+          "word": "temporarily",
+          "meaning": "tạm thời"
+        }
+      ],
+      "notes": ""
+    },
+    "170": {
+      "status": "draft",
+      "answer": "B",
+      "ai_answer": "B",
+      "question": {
+        "page": 16,
+        "quote": "What will happen during the event on June 25 ?"
+      },
+      "evidence": [
+        {
+          "page": 16,
+          "quote": "Mr. Marco has planned a grand reopening for June 25."
+        },
+        {
+          "page": 16,
+          "quote": "Guests will enjoy live music and a new tasting menu."
+        }
+      ],
+      "why_correct": "Sự kiện ngày 25 tháng Sáu là lễ khai trương lại, và khách sẽ được thưởng thức nhạc sống cùng \"a new tasting menu\". Thực đơn nếm thử mới chính là các món đặc biệt được phục vụ hôm đó.",
+      "why_wrong": {
+        "A": "Không có việc giảm giá món; bài chỉ nói thực đơn nếm thử mới.",
+        "C": "Ông Marco mở lại nhà hàng chứ không nghỉ hưu.",
+        "D": "Cộng đồng được mời quay lại dùng bữa, không có việc vinh danh ông Marco."
+      },
+      "translation": {
+        "question": "Điều gì sẽ diễn ra trong sự kiện ngày 25 tháng Sáu?",
+        "evidence": "Ông Marco đã lên kế hoạch cho một lễ khai trương lại hoành tráng vào ngày 25 tháng Sáu. Khách sẽ được thưởng thức nhạc sống và một thực đơn nếm thử mới."
+      },
+      "grammar": [],
+      "vocab": [
+        {
+          "word": "tasting menu",
+          "meaning": "thực đơn nếm thử nhiều món nhỏ"
+        }
+      ],
+      "notes": ""
+    },
+    "171": {
+      "status": "draft",
+      "answer": "A",
+      "ai_answer": "A",
+      "question": {
+        "page": 16,
+        "quote": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"During repairs, some additional dining space was added.\""
+      },
+      "evidence": [
+        {
+          "page": 16,
+          "quote": "A significant amount of work needed to be done in the kitchen and dining areas."
+        },
+        {
+          "page": 16,
+          "quote": "The restaurant will accommodate larger parties when it reopens."
+        }
+      ],
+      "why_correct": "Câu cần chèn nói việc bổ sung thêm chỗ ngồi trong lúc sửa chữa, nên phải nằm ngay sau câu về khối lượng việc ở khu bếp và khu ăn, trước câu nói nhà hàng sẽ đón được nhóm đông hơn. Vị trí [1] nối đúng chuỗi sửa chữa, thêm chỗ ngồi, rồi phục vụ nhóm lớn.",
+      "why_wrong": {
+        "B": "[2] nằm sau câu về nhân viên sang làm ở chợ bên kia đường, không liên quan đến việc sửa chữa.",
+        "C": "[3] đứng sau việc nhân viên quay lại nhà hàng, đã rời xa chủ đề cải tạo.",
+        "D": "[4] ở cuối đoạn nói về tiệc khai trương, không còn gắn với phần sửa chữa."
+      },
+      "translation": {
+        "question": "Câu sau nên được đặt ở vị trí nào trong các vị trí [1], [2], [3] và [4]? \"Trong thời gian sửa chữa, một số chỗ ngồi ăn thêm đã được bổ sung.\"",
+        "evidence": "Một khối lượng công việc đáng kể đã phải làm ở khu bếp và khu ăn. Nhà hàng sẽ đón được những nhóm đông hơn khi mở cửa lại."
+      },
+      "grammar": [],
+      "vocab": [
+        {
+          "word": "additional",
+          "meaning": "thêm, bổ sung"
+        }
+      ],
+      "notes": ""
+    },
+    "172": {
+      "status": "draft",
+      "answer": "D",
+      "ai_answer": "D",
+      "question": {
+        "page": 18,
+        "quote": "Why did Ms. Barry begin an online chat with Mr. Kubelski?"
+      },
+      "evidence": [
+        {
+          "page": 17,
+          "quote": "We're contacting you about your data request for the e-mail addresses of all account holders, sorted by age."
+        },
+        {
+          "page": 17,
+          "quote": "I have a question for you first."
+        },
+        {
+          "page": 17,
+          "quote": "Do you really need the e-mail addresses of all account holders?"
+        }
+      ],
+      "why_correct": "Bà Barry mở cuộc trò chuyện về yêu cầu dữ liệu của ông Kubelski nhưng nói ngay \"I have a question for you first\" rồi hỏi lại phạm vi danh sách e-mail cần lấy. Mục đích là làm rõ yêu cầu trước khi thực hiện.",
+      "why_wrong": {
+        "A": "Bà Barry không chuyển ông Kubelski sang bộ phận khác; chính bộ phận phân tích dữ liệu của bà xử lý yêu cầu.",
+        "B": "Không có lời mời nào bị từ chối trong cuộc trò chuyện.",
+        "C": "Bà Barry không xin lỗi; bà chỉ hỏi lại cho rõ phạm vi dữ liệu."
+      },
+      "translation": {
+        "question": "Vì sao bà Barry bắt đầu cuộc trò chuyện trực tuyến với ông Kubelski?",
+        "evidence": "Chúng tôi liên hệ với ông về yêu cầu dữ liệu của ông, cụ thể là địa chỉ e-mail của tất cả chủ tài khoản, sắp xếp theo độ tuổi. Tôi có một câu hỏi cho ông trước. Ông có thực sự cần địa chỉ e-mail của tất cả chủ tài khoản không?"
+      },
+      "grammar": [],
+      "vocab": [
+        {
+          "word": "data request",
+          "meaning": "yêu cầu cung cấp dữ liệu"
+        }
+      ],
+      "notes": ""
+    },
+    "173": {
+      "status": "draft",
+      "answer": "A",
+      "ai_answer": "A",
+      "question": {
+        "page": 18,
+        "quote": "Who will receive an e-mail from Mr. Kubelski?"
+      },
+      "evidence": [
+        {
+          "page": 17,
+          "quote": "I want to e-mail account holders aged 55 to 65 to invite them to meet with a retirement planning expert."
+        }
+      ],
+      "why_correct": "Ông Kubelski nói rõ sẽ gửi e-mail cho chủ tài khoản trong độ tuổi 55 đến 65, tức một nhóm tuổi nhất định chứ không phải toàn bộ. Phương án A khớp với phạm vi đó.",
+      "why_wrong": {
+        "B": "Nhóm phân tích dữ liệu là người xử lý yêu cầu, không phải người nhận e-mail mời.",
+        "C": "Chuyên gia hoạch định hưu trí là người được mời đến gặp khách hàng, không nhận e-mail mời.",
+        "D": "Không có thông tin nào về toàn bộ khách hàng của ông Kubelski; phạm vi chỉ là chủ tài khoản 55-65 tuổi."
+      },
+      "translation": {
+        "question": "Ai sẽ nhận được e-mail từ ông Kubelski?",
+        "evidence": "Tôi muốn gửi e-mail cho các chủ tài khoản từ 55 đến 65 tuổi để mời họ gặp một chuyên gia hoạch định hưu trí."
+      },
+      "grammar": [],
+      "vocab": [
+        {
+          "word": "account holder",
+          "meaning": "chủ tài khoản"
+        }
+      ],
+      "notes": ""
     }
   }
 }
