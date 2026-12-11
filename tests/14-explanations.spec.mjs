@@ -88,3 +88,71 @@ test('review sheet opens the explanation drawer and jumps to the evidence page',
   await expect(drawer).toBeHidden();
   await expect(page.getByTestId('review-q-101')).toBeFocused();
 });
+
+test('review drawer settles a fetch that started on the result tab', async ({ page }) => {
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  await mockReading(page, { explanations: EXPLAIN });
+  // The result tab starts the fetch right after submit; hold it until the
+  // drawer has joined so the regression is deterministic.
+  await page.route('**/api/explanations/**', async route => {
+    await gate;
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ test: 1, questions: EXPLAIN }),
+    });
+  });
+  await gotoApp(page, { ws: true });
+  await submitWrong(page);
+  await page.locator('[data-testid="result-explain"][data-q="101"]').click();
+  await expect(page.locator('[data-explain-for="101"]')).toContainText('Đang tải giải thích');
+  await page.getByTestId('result-review').click();
+  await page.getByTestId('review-q-101').click();
+  const drawer = page.getByTestId('review-explain');
+  await expect(drawer).toContainText('Đang tải giải thích');
+  release();
+  await expect(drawer).toContainText('Vì sao đúng');
+  await expect(drawer).toContainText('last week');
+});
+
+test('review drawer does not reopen with the previous attempt after a retake', async ({ page }) => {
+  let submits = 0;
+  await mockReading(page, { explanations: EXPLAIN });
+  // Each submit gets a distinct attempt id, like the real server.
+  await page.route('**/api/reading/submit', route => {
+    submits += 1;
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        ok: true,
+        attempt_id: submits,
+        test: 1,
+        score: 85,
+        total: 100,
+        percent: 85,
+        wrong: [{ q: 101, your: 'B', correct: 'A' }],
+        unanswered: [],
+        duration_sec: 120,
+      }),
+    });
+  });
+  await gotoApp(page, { ws: true });
+  await submitWrong(page);
+  await page.getByTestId('result-review').click();
+  await page.getByTestId('review-q-101').click();
+  await expect(page.getByTestId('review-explain')).toContainText('Vì sao đúng');
+  // Retake the same test: the old review tab stays, but its drawer state must
+  // not follow the new attempt.
+  await page.getByTestId('activity-exam').click();
+  await page.getByTestId('reading-test').first().click();
+  await page.getByTestId('exam-start').click();
+  await page.locator('[data-testid="sheet"] [data-q="101"][data-a="B"]').click();
+  await page.getByTestId('exam-submit').click();
+  await page.getByTestId('dialog-confirm').click();
+  await expect(page.getByTestId('result')).toBeVisible();
+  await page.getByTestId('result-review').click();
+  await expect(page.getByTestId('review-view')).toBeVisible();
+  await expect(page.getByTestId('review-explain')).toBeHidden();
+});

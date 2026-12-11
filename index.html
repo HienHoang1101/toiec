@@ -4772,10 +4772,11 @@ const WS = (() => {
   // latest result for a test id.
   const readingResults = new Map();
   const reviewView = {};
-  // Task 6: the review drawer remembers the open question (0 = closed). Its
-  // content is repainted in place when a fetch settles or the evidence page
+  // Task 6: the review drawer remembers the open question (0 = closed) and the
+  // attempt it belongs to, so a retake can never reopen it with stale content.
+  // Its content is repainted in place when a fetch settles or the evidence page
   // changes, so the question buttons never need a full view rebuild.
-  const reviewExplain = { testId: 0, q: 0 };
+  const reviewExplain = { testId: 0, attemptId: 0, q: 0 };
   let readingSubmitInFlight = false;
   // Task 5: approved explanations are fetched per submitted attempt and live in
   // memory only. `resultExplainOpen` remembers which wrong rows are expanded so
@@ -5750,6 +5751,13 @@ const WS = (() => {
   function removeTab(key) {
     const index = state.tabs.findIndex(t => t.key === key);
     if (index < 0) return false;
+    const closing = state.tabs[index];
+    // A closed review tab owns no drawer any more; forgetting its question
+    // prevents the drawer from reopening on a later attempt of the same test.
+    if (closing && closing.type === 'review' && closing.params &&
+      Number(closing.params.testId) === Number(reviewExplain.testId)) {
+      reviewExplainReset();
+    }
     const wasActive = state.activeKey === key;
     state.tabs.splice(index, 1);
     if (wasActive) {
@@ -8458,13 +8466,15 @@ const WS = (() => {
     const q = Number(rawQ);
     const model = reviewModel();
     if (!model || !Number.isInteger(q) || q < 1) return;
-    const testId = Number(model.tab.params.testId);
-    reviewExplain.testId = testId;
+    reviewExplain.testId = Number(model.tab.params.testId);
+    reviewExplain.attemptId = Number(model.snapshot.attemptId);
     reviewExplain.q = q;
     paintReviewExplain();
-    const rec = readingExplain.get(Number(model.snapshot.attemptId));
-    if (!rec) {
-      readingExplainLoad(model.snapshot.testId, model.snapshot.attemptId).finally(paintReviewExplain);
+    // Join a request that may already be in flight from the result tab (or
+    // start the first one); `readingExplainLoad` deduplicates by attempt.
+    const rec = readingExplain.get(reviewExplain.attemptId);
+    if (!rec || rec.state === 'loading') {
+      readingExplainLoad(model.snapshot.testId, reviewExplain.attemptId).finally(paintReviewExplain);
     }
     // Move focus to the heading so the drawer announces the new question.
     const view = document.getElementById('ws-editor-view');
@@ -8481,25 +8491,47 @@ const WS = (() => {
     });
   }
 
-  /** Repaint the drawer from the current review state; never re-fetches. */
+  /** Forget the open drawer (closed tab, retake, or a different snapshot). */
+  function reviewExplainReset() {
+    reviewExplain.testId = 0;
+    reviewExplain.attemptId = 0;
+    reviewExplain.q = 0;
+  }
+
+  /** Repaint the drawer from the current review state. */
   function paintReviewExplain() {
     const view = document.getElementById('ws-editor-view');
     const drawer = view ? $('[data-testid="review-explain"]', view) : null;
     if (!drawer) return;
     const model = reviewModel();
     const q = Number(reviewExplain.q);
-    if (!model || !q || Number(reviewExplain.testId) !== Number(model.tab.params.testId)) {
+    const snapshot = model ? model.snapshot : null;
+    // The same question number can exist in a later attempt; only the exact
+    // test + attempt pair may reopen the drawer.
+    const matches = !!(model && snapshot && q &&
+      Number(reviewExplain.testId) === Number(model.tab.params.testId) &&
+      Number(reviewExplain.attemptId) === Number(snapshot.attemptId));
+    if (!matches) {
       drawer.hidden = true;
       drawer.innerHTML = '';
       delete drawer.dataset.sig;
-      if (q) { reviewExplain.testId = 0; reviewExplain.q = 0; }
+      reviewExplainReset();
       paintReviewQuestionState(0);
       return;
     }
-    const snapshot = model.snapshot;
     const rec = readingExplain.get(Number(snapshot.attemptId));
     let sig = '';
     let html = '';
+    if (!rec) {
+      // Opening the drawer from a repaint (tab switch, stale state) must start
+      // its own request; a placeholder without an in-flight load can never
+      // settle on its own.
+      const testId = Number(snapshot.testId);
+      const attemptId = Number(snapshot.attemptId);
+      if (Number.isInteger(testId) && testId > 0 && Number.isInteger(attemptId) && attemptId > 0) {
+        readingExplainLoad(testId, attemptId).finally(paintReviewExplain);
+      }
+    }
     if (!rec || rec.state === 'loading') {
       sig = 'loading';
       html = '<p class="ws-explain-muted">Đang tải giải thích…</p>';
@@ -8569,8 +8601,7 @@ const WS = (() => {
   /** Close the drawer and return focus to the question that opened it. */
   function reviewExplainClose() {
     const q = Number(reviewExplain.q);
-    reviewExplain.q = 0;
-    reviewExplain.testId = 0;
+    reviewExplainReset();
     const view = document.getElementById('ws-editor-view');
     const drawer = view ? $('[data-testid="review-explain"]', view) : null;
     if (drawer) {
