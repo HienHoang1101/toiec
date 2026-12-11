@@ -201,7 +201,7 @@ def validate_question(
     pages = {str(k): v for k, v in pages.items()} if isinstance(pages, dict) else {}
 
     status = rec.get("status")
-    if status not in VALID_STATUSES:
+    if not isinstance(status, str) or status not in VALID_STATUSES:
         issues.append(
             Issue(
                 qs,
@@ -268,10 +268,15 @@ def validate_question(
         evidence = []
 
     part = _part(q)
-    if part == 7 and not evidence:
-        issues.append(
-            Issue(qs, "error", "evidence", "Part 7 requires at least one evidence item")
-        )
+    if part == 7:
+        if not evidence:
+            issues.append(
+                Issue(qs, "error", "evidence", "Part 7 requires at least one evidence item")
+            )
+        elif len(evidence) > 3:
+            issues.append(
+                Issue(qs, "error", "evidence", "Part 7 allows at most 3 evidence items")
+            )
 
     evidence_quotes: list[str] = []
     for index, item in enumerate(evidence):

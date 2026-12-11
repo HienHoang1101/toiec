@@ -75,9 +75,20 @@ class ValidatorTest(unittest.TestCase):
         issues = validate_question(147, rec(147, evidence=[]), KEYS, PAGES)
         self.assertTrue(any(i.field == "evidence" and i.level == "error" for i in issues))
 
+    def test_part7_with_four_evidence_items_is_error(self):
+        quote = {"page": 2, "quote": "The notice informs employees that the parking lot will close for repairs."}
+        issues = validate_question(147, rec(147, evidence=[quote] * 4), KEYS, PAGES)
+        self.assertEqual([i.field for i in errors(issues)], ["evidence"])
+
     def test_question_quote_missing_on_page_is_error(self):
         bad = rec(question={"page": 1, "quote": "This sentence is not on the page."})
         self.assertTrue(any(i.field == "question.quote" for i in errors(validate_question(101, bad, KEYS, PAGES))))
+
+    def test_non_string_status_is_error_not_crash(self):
+        for status in ([], {}):
+            with self.subTest(status=status):
+                issues = validate_question(101, rec(status=status), KEYS, PAGES)
+                self.assertEqual([i.field for i in errors(issues)], ["status"])
 
     def test_answer_not_in_key_is_error(self):
         bad = rec(answer="B", why_wrong={"A": "Sai.", "C": "Sai.", "D": "Sai."})
