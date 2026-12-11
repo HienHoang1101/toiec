@@ -950,9 +950,9 @@
         "quote": "With more than 40 years in the landscape-design business, ------- expertise is unmatched."
       },
       "evidence": [],
-      "why_correct": "Tờ rơi xưng 'we' xuyên suốt ('We will listen', 'We are equipped', 'our name'), nên tính từ sở hữu phải là 'our' để cùng chỉ Riessler Landscaping. 'Our expertise' cũng khớp với cụm 'more than 40 years' mô tả kinh nghiệm của chính công ty.",
+      "why_correct": "Từ câu 'We will listen to your ideas' trở đi, phần thân tờ rơi tự xưng 'we' và dùng 'our name', nên tính từ sở hữu ở đây phải là 'our' để giữ nguyên ngôi thứ nhất. 'Our expertise' cũng khớp với cụm 'more than 40 years' mô tả kinh nghiệm của chính công ty.",
       "why_wrong": {
-        "A": "'Its' chỉ ngôi thứ ba, trong khi tờ rơi tự xưng 'we' và không có danh từ số ít nào để 'its' thay thế.",
+        "A": "'Its' là tính từ sở hữu ngôi thứ ba, sẽ chuyển câu sang cách nói khách quan trong khi các câu quanh đó đều xưng 'we/our'.",
         "C": "'Others' là đại từ số nhiều đứng độc lập, không thể bổ nghĩa cho danh từ 'expertise'.",
         "D": "'Their' chỉ người khác, nhưng câu đang nói về chuyên môn của chính Riessler Landscaping."
       },
@@ -1202,15 +1202,15 @@
         "quote": "We hope you found our services ------- , and we welcome suggestions for improvement."
       },
       "evidence": [],
-      "why_correct": "Sau 'found our services' cần tính từ làm bổ ngữ cho tân ngữ 'our services', nên 'satisfactory' là dạng đúng. Nghĩa dịch vụ làm hài lòng khớp với lời cảm ơn ở câu trước và lời mời góp ý ở vế sau.",
+      "why_correct": "Sau 'found our services' cần tính từ làm bổ ngữ cho tân ngữ 'our services', nên 'satisfactory' là dạng đúng. 'Satisfactory' nghĩa là thỏa đáng, đạt yêu cầu, khớp với lời cảm ơn ở câu trước và lời mời góp ý ở vế sau.",
       "why_wrong": {
         "A": "'Satisfied' là tính từ chỉ người cảm thấy hài lòng, không thể bổ nghĩa cho 'services'.",
         "B": "'Satisfaction' là danh từ, không đứng sau tân ngữ 'our services' làm bổ ngữ.",
         "D": "'Satisfactorily' là trạng từ, không dùng ở vị trí bổ ngữ cho danh từ 'services'."
       },
       "translation": {
-        "question": "Chúng tôi hy vọng bà thấy dịch vụ của chúng tôi hài lòng, và chúng tôi hoan nghênh mọi góp ý cải thiện.",
-        "evidence": "Chúng tôi hy vọng bà thấy dịch vụ của chúng tôi hài lòng, và chúng tôi hoan nghênh mọi góp ý cải thiện."
+        "question": "Chúng tôi hy vọng bà thấy dịch vụ của chúng tôi thỏa đáng, và chúng tôi hoan nghênh mọi góp ý cải thiện.",
+        "evidence": "Chúng tôi hy vọng bà thấy dịch vụ của chúng tôi thỏa đáng, và chúng tôi hoan nghênh mọi góp ý cải thiện."
       },
       "grammar": [
         {
