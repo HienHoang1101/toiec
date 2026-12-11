@@ -1,0 +1,3973 @@
+{
+  "test": 1,
+  "pages": {
+    "1": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "1-001",
+          "text": "READING TEST"
+        },
+        {
+          "id": "1-002",
+          "text": "In the Reading test, you will read a variety of texts and answer several different types of reading comprehension questions."
+        },
+        {
+          "id": "1-003",
+          "text": "The entire Reading test will last 75 minutes."
+        },
+        {
+          "id": "1-004",
+          "text": "There are three parts, and directions are given for each part."
+        },
+        {
+          "id": "1-005",
+          "text": "You are encouraged to answer as many questions as possible within the time allowed."
+        },
+        {
+          "id": "1-006",
+          "text": "You must mark your answers on the separate answer sheet."
+        },
+        {
+          "id": "1-007",
+          "text": "Do not write your answers in your test book."
+        },
+        {
+          "id": "1-008",
+          "text": "PART 5"
+        },
+        {
+          "id": "1-009",
+          "text": "Directions: A word or phrase is missing in each of the sentences below."
+        },
+        {
+          "id": "1-010",
+          "text": "Four answer choices are given below each sentence."
+        },
+        {
+          "id": "1-011",
+          "text": "Select the best answer to complete the sentence."
+        },
+        {
+          "id": "1-012",
+          "text": "Then mark the letter (A), (B), (C), or (D) on your answer sheet."
+        },
+        {
+          "id": "1-013",
+          "text": "101. The lecture will take place at 6:00 P.M., ------- which attendees may ask questions."
+        },
+        {
+          "id": "1-014",
+          "text": "(A) across"
+        },
+        {
+          "id": "1-015",
+          "text": "(B) after"
+        },
+        {
+          "id": "1-016",
+          "text": "(C) inside"
+        },
+        {
+          "id": "1-017",
+          "text": "(D) among"
+        },
+        {
+          "id": "1-018",
+          "text": "102. The ------- antique shop in Pepper Valley will close down next month."
+        },
+        {
+          "id": "1-019",
+          "text": "(A) last"
+        },
+        {
+          "id": "1-020",
+          "text": "(B) lasts"
+        },
+        {
+          "id": "1-021",
+          "text": "(C) lasted"
+        },
+        {
+          "id": "1-022",
+          "text": "(D) lasting"
+        },
+        {
+          "id": "1-023",
+          "text": "103. Merryville residents will receive an online status ------- about the ongoing bridge construction project."
+        },
+        {
+          "id": "1-024",
+          "text": "(A) update"
+        },
+        {
+          "id": "1-025",
+          "text": "(B) change"
+        },
+        {
+          "id": "1-026",
+          "text": "(C) payment"
+        },
+        {
+          "id": "1-027",
+          "text": "(D) request"
+        },
+        {
+          "id": "1-028",
+          "text": "104. As a result of ------- many years leading media organizations, Ms. Ayo was selected for the Dowel Journalism Prize."
+        },
+        {
+          "id": "1-029",
+          "text": "(A) she"
+        },
+        {
+          "id": "1-030",
+          "text": "(B) her"
+        },
+        {
+          "id": "1-031",
+          "text": "(C) hers"
+        },
+        {
+          "id": "1-032",
+          "text": "(D) herself"
+        },
+        {
+          "id": "1-033",
+          "text": "105. To stop the ------- of computer viruses, do not open suspicious e-mails."
+        },
+        {
+          "id": "1-034",
+          "text": "(A) break"
+        },
+        {
+          "id": "1-035",
+          "text": "(B) spread"
+        },
+        {
+          "id": "1-036",
+          "text": "(C) balance"
+        },
+        {
+          "id": "1-037",
+          "text": "(D) surface"
+        },
+        {
+          "id": "1-038",
+          "text": "106. The hiring manager ------- considered each applicant's résumé and qualifications."
+        },
+        {
+          "id": "1-039",
+          "text": "(A) caring"
+        },
+        {
+          "id": "1-040",
+          "text": "(B) careful"
+        },
+        {
+          "id": "1-041",
+          "text": "(C) carefully"
+        },
+        {
+          "id": "1-042",
+          "text": "(D) carefulness"
+        },
+        {
+          "id": "1-043",
+          "text": "107. In October, Mr. Sakamoto will leave for New Zealand ------- will oversee the opening of the new Auckland branch."
+        },
+        {
+          "id": "1-044",
+          "text": "(A) because"
+        },
+        {
+          "id": "1-045",
+          "text": "(B) in addition"
+        },
+        {
+          "id": "1-046",
+          "text": "(C) and"
+        },
+        {
+          "id": "1-047",
+          "text": "(D) prior to"
+        },
+        {
+          "id": "1-048",
+          "text": "108. Tarateer Pharmaceuticals is varying its product ------- to include over-the-counter medications."
+        },
+        {
+          "id": "1-049",
+          "text": "(A) to line"
+        },
+        {
+          "id": "1-050",
+          "text": "(B) lining"
+        },
+        {
+          "id": "1-051",
+          "text": "(C) lined"
+        },
+        {
+          "id": "1-052",
+          "text": "(D) line"
+        }
+      ]
+    },
+    "2": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "2-001",
+          "text": "109. Dynart, Inc., continuously ------- new ways to reduce its use of plastics."
+        },
+        {
+          "id": "2-002",
+          "text": "(A) seeks"
+        },
+        {
+          "id": "2-003",
+          "text": "(B) seeker"
+        },
+        {
+          "id": "2-004",
+          "text": "(C) to seek"
+        },
+        {
+          "id": "2-005",
+          "text": "(D) seeking"
+        },
+        {
+          "id": "2-006",
+          "text": "110. The cash registers at Pirkle Books automatically ------- the remaining inventory of books available."
+        },
+        {
+          "id": "2-007",
+          "text": "(A) calculate"
+        },
+        {
+          "id": "2-008",
+          "text": "(B) calculator"
+        },
+        {
+          "id": "2-009",
+          "text": "(C) calculating"
+        },
+        {
+          "id": "2-010",
+          "text": "(D) calculation"
+        },
+        {
+          "id": "2-011",
+          "text": "111. The product team is designing mapping software that can ------- locate underground minerals."
+        },
+        {
+          "id": "2-012",
+          "text": "(A) infinitely"
+        },
+        {
+          "id": "2-013",
+          "text": "(B) sincerely"
+        },
+        {
+          "id": "2-014",
+          "text": "(C) precisely"
+        },
+        {
+          "id": "2-015",
+          "text": "(D) greatly"
+        },
+        {
+          "id": "2-016",
+          "text": "112. According to CEO Mayu Yamada, it would not be ------- responsible to expand the warehouse at this time."
+        },
+        {
+          "id": "2-017",
+          "text": "(A) finance"
+        },
+        {
+          "id": "2-018",
+          "text": "(B) financials"
+        },
+        {
+          "id": "2-019",
+          "text": "(C) financially"
+        },
+        {
+          "id": "2-020",
+          "text": "(D) financing"
+        },
+        {
+          "id": "2-021",
+          "text": "113. Analysts cannot say with any ------- what the regional demand for electric trucks will be."
+        },
+        {
+          "id": "2-022",
+          "text": "(A) certainty"
+        },
+        {
+          "id": "2-023",
+          "text": "(B) justice"
+        },
+        {
+          "id": "2-024",
+          "text": "(C) excellence"
+        },
+        {
+          "id": "2-025",
+          "text": "(D) denial"
+        },
+        {
+          "id": "2-026",
+          "text": "114. As part of its marketing campaign, Elegancia Dishware is ------- soliciting feedback from customers."
+        },
+        {
+          "id": "2-027",
+          "text": "(A) lightly"
+        },
+        {
+          "id": "2-028",
+          "text": "(B) loyally"
+        },
+        {
+          "id": "2-029",
+          "text": "(C) actively"
+        },
+        {
+          "id": "2-030",
+          "text": "(D) cleanly"
+        },
+        {
+          "id": "2-031",
+          "text": "115. Rain gardens are intended to ------- water to prevent flooding of local roads."
+        },
+        {
+          "id": "2-032",
+          "text": "(A) engage"
+        },
+        {
+          "id": "2-033",
+          "text": "(B) undergo"
+        },
+        {
+          "id": "2-034",
+          "text": "(C) absorb"
+        },
+        {
+          "id": "2-035",
+          "text": "(D) overwhelm"
+        },
+        {
+          "id": "2-036",
+          "text": "116. Theta Industries' training program aims to increase the ------- of its manufacturing systems."
+        },
+        {
+          "id": "2-037",
+          "text": "(A) producer"
+        },
+        {
+          "id": "2-038",
+          "text": "(B) produced"
+        },
+        {
+          "id": "2-039",
+          "text": "(C) productive"
+        },
+        {
+          "id": "2-040",
+          "text": "(D) productivity"
+        },
+        {
+          "id": "2-041",
+          "text": "117. The board of directors has voted to award Mr. Mitrakos a bonus for his role ------- obtaining the international contract."
+        },
+        {
+          "id": "2-042",
+          "text": "(A) in"
+        },
+        {
+          "id": "2-043",
+          "text": "(B) at"
+        },
+        {
+          "id": "2-044",
+          "text": "(C) except"
+        },
+        {
+          "id": "2-045",
+          "text": "(D) apart"
+        },
+        {
+          "id": "2-046",
+          "text": "118. The finance director gave his approval ------- the project can move forward."
+        },
+        {
+          "id": "2-047",
+          "text": "(A) along"
+        },
+        {
+          "id": "2-048",
+          "text": "(B) furthermore"
+        },
+        {
+          "id": "2-049",
+          "text": "(C) cautiously"
+        },
+        {
+          "id": "2-050",
+          "text": "(D) so that"
+        },
+        {
+          "id": "2-051",
+          "text": "119. The newspaper article describes ways job seekers can ------- for having little workplace experience."
+        },
+        {
+          "id": "2-052",
+          "text": "(A) reply"
+        },
+        {
+          "id": "2-053",
+          "text": "(B) capture"
+        },
+        {
+          "id": "2-054",
+          "text": "(C) compensate"
+        },
+        {
+          "id": "2-055",
+          "text": "(D) accumulate"
+        },
+        {
+          "id": "2-056",
+          "text": "120. Mr. Ellis and Ms. Barnes were both highly qualified, but ------- got the job."
+        },
+        {
+          "id": "2-057",
+          "text": "(A) myself"
+        },
+        {
+          "id": "2-058",
+          "text": "(B) neither"
+        },
+        {
+          "id": "2-059",
+          "text": "(C) anybody"
+        },
+        {
+          "id": "2-060",
+          "text": "(D) whoever"
+        }
+      ]
+    },
+    "3": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "3-001",
+          "text": "121. Ennis Photography purchased all new lighting equipment ------- the high cost."
+        },
+        {
+          "id": "3-002",
+          "text": "(A) even though"
+        },
+        {
+          "id": "3-003",
+          "text": "(B) however"
+        },
+        {
+          "id": "3-004",
+          "text": "(C) until"
+        },
+        {
+          "id": "3-005",
+          "text": "(D) despite"
+        },
+        {
+          "id": "3-006",
+          "text": "122. Marburton residents who wish to ------- a home should contact the award-winning team at Kwan Real Estate."
+        },
+        {
+          "id": "3-007",
+          "text": "(A) seller"
+        },
+        {
+          "id": "3-008",
+          "text": "(B) sold"
+        },
+        {
+          "id": "3-009",
+          "text": "(C) sell"
+        },
+        {
+          "id": "3-010",
+          "text": "(D) selling"
+        },
+        {
+          "id": "3-011",
+          "text": "123. Maswa Bistro began a ------- agreement with local farmers to purchase a set amount of produce each week."
+        },
+        {
+          "id": "3-012",
+          "text": "(A) disruptive"
+        },
+        {
+          "id": "3-013",
+          "text": "(B) cooperative"
+        },
+        {
+          "id": "3-014",
+          "text": "(C) grateful"
+        },
+        {
+          "id": "3-015",
+          "text": "(D) concerned"
+        },
+        {
+          "id": "3-016",
+          "text": "124. The City of Doyle's new downtown parking ------- have been met with opposition by residents and visitors."
+        },
+        {
+          "id": "3-017",
+          "text": "(A) restricts"
+        },
+        {
+          "id": "3-018",
+          "text": "(B) restricted"
+        },
+        {
+          "id": "3-019",
+          "text": "(C) restrictions"
+        },
+        {
+          "id": "3-020",
+          "text": "(D) restricting"
+        },
+        {
+          "id": "3-021",
+          "text": "125. The plumbing position requires extensive training, even for those who studied ------- in technical school."
+        },
+        {
+          "id": "3-022",
+          "text": "(A) diligently"
+        },
+        {
+          "id": "3-023",
+          "text": "(B) scientifically"
+        },
+        {
+          "id": "3-024",
+          "text": "(C) objectively"
+        },
+        {
+          "id": "3-025",
+          "text": "(D) decidedly"
+        },
+        {
+          "id": "3-026",
+          "text": "126. With its fixed price -------, Omega Cellular guarantees no phone bill increases for three years."
+        },
+        {
+          "id": "3-027",
+          "text": "(A) assurance"
+        },
+        {
+          "id": "3-028",
+          "text": "(B) assuredly"
+        },
+        {
+          "id": "3-029",
+          "text": "(C) assuring"
+        },
+        {
+          "id": "3-030",
+          "text": "(D) assures"
+        },
+        {
+          "id": "3-031",
+          "text": "127. As chief analytics officer, Mr. Ko has worked at Lochston Ltd. with great ------- for more than twenty years."
+        },
+        {
+          "id": "3-032",
+          "text": "(A) deduction"
+        },
+        {
+          "id": "3-033",
+          "text": "(B) duplication"
+        },
+        {
+          "id": "3-034",
+          "text": "(C) declaration"
+        },
+        {
+          "id": "3-035",
+          "text": "(D) dedication"
+        },
+        {
+          "id": "3-036",
+          "text": "128. Milltown Hospital's cafeteria serves lunch seven days a week ------- only on weekdays."
+        },
+        {
+          "id": "3-037",
+          "text": "(A) up to"
+        },
+        {
+          "id": "3-038",
+          "text": "(B) as though"
+        },
+        {
+          "id": "3-039",
+          "text": "(C) each time"
+        },
+        {
+          "id": "3-040",
+          "text": "(D) rather than"
+        },
+        {
+          "id": "3-041",
+          "text": "129. The store's entire inventory of lumber comes from a nearby ------- supplier."
+        },
+        {
+          "id": "3-042",
+          "text": "(A) financial"
+        },
+        {
+          "id": "3-043",
+          "text": "(B) promotional"
+        },
+        {
+          "id": "3-044",
+          "text": "(C) chemical"
+        },
+        {
+          "id": "3-045",
+          "text": "(D) commercial"
+        },
+        {
+          "id": "3-046",
+          "text": "130. For a $95 ------- fee, our mechanics will determine what repairs are needed."
+        },
+        {
+          "id": "3-047",
+          "text": "(A) diagnosed"
+        },
+        {
+          "id": "3-048",
+          "text": "(B) diagnostic"
+        },
+        {
+          "id": "3-049",
+          "text": "(C) diagnosable"
+        },
+        {
+          "id": "3-050",
+          "text": "(D) diagnose"
+        }
+      ]
+    },
+    "4": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "4-001",
+          "text": "PART 6"
+        },
+        {
+          "id": "4-002",
+          "text": "Directions: Read the texts that follow."
+        },
+        {
+          "id": "4-003",
+          "text": "A word, phrase, or sentence is missing in parts of each text."
+        },
+        {
+          "id": "4-004",
+          "text": "Four answer choices for each question are given below the text."
+        },
+        {
+          "id": "4-005",
+          "text": "Select the best answer to complete the text."
+        },
+        {
+          "id": "4-006",
+          "text": "Then mark the letter (A), (B), (C), or (D) on your answer sheet."
+        },
+        {
+          "id": "4-007",
+          "text": "Questions 131-134 refer to the following flyer."
+        },
+        {
+          "id": "4-008",
+          "text": "Look to Riessler Landscaping for your Garden Needs"
+        },
+        {
+          "id": "4-009",
+          "text": "Riessler Landscaping has everything you need to create your dream garden."
+        },
+        {
+          "id": "4-010",
+          "text": "We will listen to your ideas and offer suggestions that match your gardening desires. ------- ."
+        },
+        {
+          "id": "4-011",
+          "text": "The nursery here at Riessler Landscaping includes plants of many varieties and sizes that burst with eye-catching colors year-round."
+        },
+        {
+          "id": "4-012",
+          "text": "You are guaranteed to find something that will add ------- to your garden."
+        },
+        {
+          "id": "4-013",
+          "text": "We are ------- equipped to construct small ponds or other water features."
+        },
+        {
+          "id": "4-014",
+          "text": "And as our name suggests, we can take on more ambitious landscaping projects—whatever you need!"
+        },
+        {
+          "id": "4-015",
+          "text": "With more than 40 years in the landscape-design business, ------- expertise is unmatched."
+        },
+        {
+          "id": "4-016",
+          "text": "131."
+        },
+        {
+          "id": "4-017",
+          "text": "(A) Staff members have written articles for the local newspaper."
+        },
+        {
+          "id": "4-018",
+          "text": "(B) Installing lights can enhance the effect of a well-designed garden."
+        },
+        {
+          "id": "4-019",
+          "text": "(C) Local competitors cannot beat the prices we charge."
+        },
+        {
+          "id": "4-020",
+          "text": "(D) Riessler Landscaping's goal is to make your vision a reality."
+        },
+        {
+          "id": "4-021",
+          "text": "132."
+        },
+        {
+          "id": "4-022",
+          "text": "(A) years"
+        },
+        {
+          "id": "4-023",
+          "text": "(B) space"
+        },
+        {
+          "id": "4-024",
+          "text": "(C) beauty"
+        },
+        {
+          "id": "4-025",
+          "text": "(D) moisture"
+        },
+        {
+          "id": "4-026",
+          "text": "133."
+        },
+        {
+          "id": "4-027",
+          "text": "(A) also"
+        },
+        {
+          "id": "4-028",
+          "text": "(B) rarely"
+        },
+        {
+          "id": "4-029",
+          "text": "(C) somehow"
+        },
+        {
+          "id": "4-030",
+          "text": "(D) nevertheless"
+        },
+        {
+          "id": "4-031",
+          "text": "134."
+        },
+        {
+          "id": "4-032",
+          "text": "(A) its"
+        },
+        {
+          "id": "4-033",
+          "text": "(B) our"
+        },
+        {
+          "id": "4-034",
+          "text": "(C) others"
+        },
+        {
+          "id": "4-035",
+          "text": "(D) their"
+        }
+      ]
+    },
+    "5": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "5-001",
+          "text": "Questions 135-138 refer to the following letter."
+        },
+        {
+          "id": "5-002",
+          "text": "10 January"
+        },
+        {
+          "id": "5-003",
+          "text": "Cindy Mulligan"
+        },
+        {
+          "id": "5-004",
+          "text": "88 Manchester Road"
+        },
+        {
+          "id": "5-005",
+          "text": "HARROGATE"
+        },
+        {
+          "id": "5-006",
+          "text": "HG82 2MJ"
+        },
+        {
+          "id": "5-007",
+          "text": "Dear Ms. Mulligan,"
+        },
+        {
+          "id": "5-008",
+          "text": "We are delighted to celebrate your 30th anniversary with Brandrix Distribution Centre. ------- ."
+        },
+        {
+          "id": "5-009",
+          "text": "Your dedication, loyalty, and hard work have contributed greatly to our success over the years."
+        },
+        {
+          "id": "5-010",
+          "text": "We appreciate your commitment to excellence."
+        },
+        {
+          "id": "5-011",
+          "text": "Over the years, you ------- great initiative, creativity, and leadership."
+        },
+        {
+          "id": "5-012",
+          "text": "You will ------- be receiving a commemorative plaque by post."
+        },
+        {
+          "id": "5-013",
+          "text": "We hope this token of our gratitude reminds you how much you mean to us."
+        },
+        {
+          "id": "5-014",
+          "text": "Congratulations on reaching this ------- ."
+        },
+        {
+          "id": "5-015",
+          "text": "Thank you for being part of our Brandrix family."
+        },
+        {
+          "id": "5-016",
+          "text": "Sincerely,"
+        },
+        {
+          "id": "5-017",
+          "text": "Lance Powar, Vice President of Human Resources"
+        },
+        {
+          "id": "5-018",
+          "text": "Brandrix Distribution Centre"
+        },
+        {
+          "id": "5-019",
+          "text": "135."
+        },
+        {
+          "id": "5-020",
+          "text": "(A) We especially value our long-term customers."
+        },
+        {
+          "id": "5-021",
+          "text": "(B) Please join our holiday celebration."
+        },
+        {
+          "id": "5-022",
+          "text": "(C) Our annual report will be released soon."
+        },
+        {
+          "id": "5-023",
+          "text": "(D) You have been a valuable member of our team."
+        },
+        {
+          "id": "5-024",
+          "text": "136."
+        },
+        {
+          "id": "5-025",
+          "text": "(A) will show"
+        },
+        {
+          "id": "5-026",
+          "text": "(B) must show"
+        },
+        {
+          "id": "5-027",
+          "text": "(C) have shown"
+        },
+        {
+          "id": "5-028",
+          "text": "(D) are showing"
+        },
+        {
+          "id": "5-029",
+          "text": "137."
+        },
+        {
+          "id": "5-030",
+          "text": "(A) then"
+        },
+        {
+          "id": "5-031",
+          "text": "(B) soon"
+        },
+        {
+          "id": "5-032",
+          "text": "(C) instead"
+        },
+        {
+          "id": "5-033",
+          "text": "(D) likewise"
+        },
+        {
+          "id": "5-034",
+          "text": "138."
+        },
+        {
+          "id": "5-035",
+          "text": "(A) milestone"
+        },
+        {
+          "id": "5-036",
+          "text": "(B) consensus"
+        },
+        {
+          "id": "5-037",
+          "text": "(C) destination"
+        },
+        {
+          "id": "5-038",
+          "text": "(D) understanding"
+        }
+      ]
+    },
+    "6": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "6-001",
+          "text": "Questions 139-142 refer to the following e-mail."
+        },
+        {
+          "id": "6-002",
+          "text": "To: Kay Berman <kberman@xmail.com>"
+        },
+        {
+          "id": "6-003",
+          "text": "From: Ali Chaleby <achaleby@ralenciadesign.com>"
+        },
+        {
+          "id": "6-004",
+          "text": "Date: August 21"
+        },
+        {
+          "id": "6-005",
+          "text": "Subject: Plans for living room"
+        },
+        {
+          "id": "6-006",
+          "text": "Attachment: Samples"
+        },
+        {
+          "id": "6-007",
+          "text": "Dear Ms. Berman,"
+        },
+        {
+          "id": "6-008",
+          "text": "My design team is in the process of ------- the plans for your living room."
+        },
+        {
+          "id": "6-009",
+          "text": "Based on our last conversation, I have chosen different paints for the walls and borders."
+        },
+        {
+          "id": "6-010",
+          "text": "Please review the attached file and decide whether you like those new ------- ."
+        },
+        {
+          "id": "6-011",
+          "text": "If not, it is not too late to make a change."
+        },
+        {
+          "id": "6-012",
+          "text": "------- ."
+        },
+        {
+          "id": "6-013",
+          "text": "Your review will help us refine the design before we start."
+        },
+        {
+          "id": "6-014",
+          "text": "Please let ------- know if you have any questions."
+        },
+        {
+          "id": "6-015",
+          "text": "I look forward to hearing from you."
+        },
+        {
+          "id": "6-016",
+          "text": "Kind regards,"
+        },
+        {
+          "id": "6-017",
+          "text": "Ali Chaleby, Ralencia Design"
+        },
+        {
+          "id": "6-018",
+          "text": "139."
+        },
+        {
+          "id": "6-019",
+          "text": "(A) finalizing"
+        },
+        {
+          "id": "6-020",
+          "text": "(B) finalize"
+        },
+        {
+          "id": "6-021",
+          "text": "(C) finalized"
+        },
+        {
+          "id": "6-022",
+          "text": "(D) finalizes"
+        },
+        {
+          "id": "6-023",
+          "text": "140."
+        },
+        {
+          "id": "6-024",
+          "text": "(A) organizations"
+        },
+        {
+          "id": "6-025",
+          "text": "(B) schedules"
+        },
+        {
+          "id": "6-026",
+          "text": "(C) colors"
+        },
+        {
+          "id": "6-027",
+          "text": "(D) times"
+        },
+        {
+          "id": "6-028",
+          "text": "141."
+        },
+        {
+          "id": "6-029",
+          "text": "(A) I have already begun drawing up plans for your kitchen."
+        },
+        {
+          "id": "6-030",
+          "text": "(B) We are not planning to begin work for another two weeks."
+        },
+        {
+          "id": "6-031",
+          "text": "(C) Your living room is particularly spacious and airy."
+        },
+        {
+          "id": "6-032",
+          "text": "(D) We have not yet received your current payment."
+        },
+        {
+          "id": "6-033",
+          "text": "142."
+        },
+        {
+          "id": "6-034",
+          "text": "(A) them"
+        },
+        {
+          "id": "6-035",
+          "text": "(B) ours"
+        },
+        {
+          "id": "6-036",
+          "text": "(C) his"
+        },
+        {
+          "id": "6-037",
+          "text": "(D) me"
+        }
+      ]
+    },
+    "7": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "7-001",
+          "text": "Questions 143-146 refer to the following e-mail."
+        },
+        {
+          "id": "7-002",
+          "text": "To: Marsha Zalen <mzalen@mansfield.com>"
+        },
+        {
+          "id": "7-003",
+          "text": "From: Kaymar PCP <info@kaymarpcp.com>"
+        },
+        {
+          "id": "7-004",
+          "text": "Date: September 8"
+        },
+        {
+          "id": "7-005",
+          "text": "Subject: Your recent office visit"
+        },
+        {
+          "id": "7-006",
+          "text": "Dear Ms. Zalen,"
+        },
+        {
+          "id": "7-007",
+          "text": "Thank you for your recent visit to Kaymar Primary Care Practice."
+        },
+        {
+          "id": "7-008",
+          "text": "We hope you found our services ------- , and we welcome suggestions for improvement."
+        },
+        {
+          "id": "7-009",
+          "text": "We have posted a ------- of your consultation on our portal."
+        },
+        {
+          "id": "7-010",
+          "text": "Please take a moment to go through it and let us know if you have any questions."
+        },
+        {
+          "id": "7-011",
+          "text": "As a reminder, you can log in to the portal for various activities."
+        },
+        {
+          "id": "7-012",
+          "text": "------- , you can make appointments and payments, view your medical history, review lab results, and request medication refills."
+        },
+        {
+          "id": "7-013",
+          "text": "------- ."
+        },
+        {
+          "id": "7-014",
+          "text": "Rest assured that your personal information is safe and secure."
+        },
+        {
+          "id": "7-015",
+          "text": "We thank you for your business and look forward to serving you again."
+        },
+        {
+          "id": "7-016",
+          "text": "Kaymar Primary Care Practice"
+        },
+        {
+          "id": "7-017",
+          "text": "143."
+        },
+        {
+          "id": "7-018",
+          "text": "(A) satisfied"
+        },
+        {
+          "id": "7-019",
+          "text": "(B) satisfaction"
+        },
+        {
+          "id": "7-020",
+          "text": "(C) satisfactory"
+        },
+        {
+          "id": "7-021",
+          "text": "(D) satisfactorily"
+        },
+        {
+          "id": "7-022",
+          "text": "144."
+        },
+        {
+          "id": "7-023",
+          "text": "(A) photo"
+        },
+        {
+          "id": "7-024",
+          "text": "(B) lecture"
+        },
+        {
+          "id": "7-025",
+          "text": "(C) summary"
+        },
+        {
+          "id": "7-026",
+          "text": "(D) schedule"
+        },
+        {
+          "id": "7-027",
+          "text": "145."
+        },
+        {
+          "id": "7-028",
+          "text": "(A) To repeat"
+        },
+        {
+          "id": "7-029",
+          "text": "(B) For instance"
+        },
+        {
+          "id": "7-030",
+          "text": "(C) Otherwise"
+        },
+        {
+          "id": "7-031",
+          "text": "(D) Consequently"
+        },
+        {
+          "id": "7-032",
+          "text": "146."
+        },
+        {
+          "id": "7-033",
+          "text": "(A) We hope you will use this resource to manage your health-care needs."
+        },
+        {
+          "id": "7-034",
+          "text": "(B) The staff will close the office early on Friday afternoons."
+        },
+        {
+          "id": "7-035",
+          "text": "(C) Please be sure to come to our office fifteen minutes in advance."
+        },
+        {
+          "id": "7-036",
+          "text": "(D) We apologize for any confusion about your appointment time."
+        }
+      ]
+    },
+    "8": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "8-001",
+          "text": "PART 7"
+        },
+        {
+          "id": "8-002",
+          "text": "Directions: In this part you will read a selection of texts, such as magazine and newspaper articles, e-mails, and instant messages."
+        },
+        {
+          "id": "8-003",
+          "text": "Each text or set of texts is followed by several questions."
+        },
+        {
+          "id": "8-004",
+          "text": "Select the best answer for each question and mark the letter (A), (B), (C), or (D) on your answer sheet."
+        },
+        {
+          "id": "8-005",
+          "text": "Questions 147-148 refer to the following notice."
+        },
+        {
+          "id": "8-006",
+          "text": "Dear High View Apartments Resident,"
+        },
+        {
+          "id": "8-007",
+          "text": "Riverside Paving Company is coming to High View Apartments on May 3 and 4 to resurface the parking area."
+        },
+        {
+          "id": "8-008",
+          "text": "All vehicles must be removed by 8 A.M. on May 3 for the work to commence."
+        },
+        {
+          "id": "8-009",
+          "text": "Residents may use the parking area again starting on May 5 at 8 A.M."
+        },
+        {
+          "id": "8-010",
+          "text": "We realize that trying to find another place to park is inconvenient, but it is necessary for the job to be completed in the two days scheduled."
+        },
+        {
+          "id": "8-011",
+          "text": "Note that all parking spaces will be widened, and some spaces could be moved during the work."
+        },
+        {
+          "id": "8-012",
+          "text": "You will receive an e-mail if your parking space is moved more than 20 meters from your previous one."
+        },
+        {
+          "id": "8-013",
+          "text": "Thank you for your cooperation,"
+        },
+        {
+          "id": "8-014",
+          "text": "Judith Alvarez, Property Manager"
+        },
+        {
+          "id": "8-015",
+          "text": "147. What is the purpose of the notice?"
+        },
+        {
+          "id": "8-016",
+          "text": "(A) To invite residents to a meeting on May 3"
+        },
+        {
+          "id": "8-017",
+          "text": "(B) To request feedback about parking facilities"
+        },
+        {
+          "id": "8-018",
+          "text": "(C) To inform residents of an upcoming project"
+        },
+        {
+          "id": "8-019",
+          "text": "(D) To announce an increase in parking fees"
+        },
+        {
+          "id": "8-020",
+          "text": "148. What is suggested about High View Apartments?"
+        },
+        {
+          "id": "8-021",
+          "text": "(A) It charges residents a monthly maintenance fee."
+        },
+        {
+          "id": "8-022",
+          "text": "(B) It recently hired a new property manager."
+        },
+        {
+          "id": "8-023",
+          "text": "(C) It has the parking area repaved every year."
+        },
+        {
+          "id": "8-024",
+          "text": "(D) It assigns tenants specific parking spots."
+        }
+      ]
+    },
+    "9": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "9-001",
+          "text": "Questions 149-150 refer to the following text-message chain."
+        },
+        {
+          "id": "9-002",
+          "text": "Carol Barger (10:45 A.M.)"
+        },
+        {
+          "id": "9-003",
+          "text": "Hello, Ms. Seang."
+        },
+        {
+          "id": "9-004",
+          "text": "Leakhena Seang (10:55 A.M.)"
+        },
+        {
+          "id": "9-005",
+          "text": "Good morning!"
+        },
+        {
+          "id": "9-006",
+          "text": "Carol Barger (11:15 A.M.)"
+        },
+        {
+          "id": "9-007",
+          "text": "We have fifteen participants enrolled in your mosaic workshop tomorrow."
+        },
+        {
+          "id": "9-008",
+          "text": "That is five more than last summer."
+        },
+        {
+          "id": "9-009",
+          "text": "Your workshops get more popular every year!"
+        },
+        {
+          "id": "9-010",
+          "text": "Do you have enough materials on hand for that many participants?"
+        },
+        {
+          "id": "9-011",
+          "text": "Leakhena Seang (11:23 A.M.)"
+        },
+        {
+          "id": "9-012",
+          "text": "I have plenty to go around."
+        },
+        {
+          "id": "9-013",
+          "text": "We'll be creating mosaic designs using bits of sea glass I collected on my vacation last summer."
+        },
+        {
+          "id": "9-014",
+          "text": "They are pieces of brown, green, and blue bottles that have washed up on the beach."
+        },
+        {
+          "id": "9-015",
+          "text": "The sand has smoothed all the sharp edges, so they're perfectly safe for everyone to use."
+        },
+        {
+          "id": "9-016",
+          "text": "Carol Barger (11:30 A.M.)"
+        },
+        {
+          "id": "9-017",
+          "text": "Sounds good."
+        },
+        {
+          "id": "9-018",
+          "text": "See you tomorrow at breakfast."
+        },
+        {
+          "id": "9-019",
+          "text": "149. What most likely is Ms. Seang's job?"
+        },
+        {
+          "id": "9-020",
+          "text": "(A) Glassmaker"
+        },
+        {
+          "id": "9-021",
+          "text": "(B) Art instructor"
+        },
+        {
+          "id": "9-022",
+          "text": "(C) Beach lifeguard"
+        },
+        {
+          "id": "9-023",
+          "text": "(D) Program administrator"
+        },
+        {
+          "id": "9-024",
+          "text": "150. At 11:23 A.M., what does Ms. Seang imply when she writes, \"I have plenty to go around\"?"
+        },
+        {
+          "id": "9-025",
+          "text": "(A) She intends to create an extra-large mosaic."
+        },
+        {
+          "id": "9-026",
+          "text": "(B) She has been collecting sea glass for many years."
+        },
+        {
+          "id": "9-027",
+          "text": "(C) She can share her sea glass with all the workshop participants."
+        },
+        {
+          "id": "9-028",
+          "text": "(D) She does not think she will use much of her sea glass."
+        }
+      ]
+    },
+    "10": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "10-001",
+          "text": "Questions 151-152 refer to the following e-mail."
+        },
+        {
+          "id": "10-002",
+          "text": "*E-mail*"
+        },
+        {
+          "id": "10-003",
+          "text": "To: Sales Team"
+        },
+        {
+          "id": "10-004",
+          "text": "From: Laura Correa"
+        },
+        {
+          "id": "10-005",
+          "text": "Date: 5 October"
+        },
+        {
+          "id": "10-006",
+          "text": "Subject: Updates"
+        },
+        {
+          "id": "10-007",
+          "text": "Dear Team,"
+        },
+        {
+          "id": "10-008",
+          "text": "As announced in the Brighter Sails September newsletter, our performance has been consistently strong this year."
+        },
+        {
+          "id": "10-009",
+          "text": "This is an accomplishment we can all be proud of."
+        },
+        {
+          "id": "10-010",
+          "text": "Please take a moment to congratulate each other."
+        },
+        {
+          "id": "10-011",
+          "text": "We will continue to dream up new and exciting plans for the future!"
+        },
+        {
+          "id": "10-012",
+          "text": "In other news, Jasen Norton will transfer to our Kingston headquarters next month."
+        },
+        {
+          "id": "10-013",
+          "text": "We are sad to lose Mr. Norton, but we gratefully acknowledge his excellent work and wish him continued success in his new role."
+        },
+        {
+          "id": "10-014",
+          "text": "There will be a farewell luncheon for Mr. Norton on 28 October at 1:00 P.M. in the second-floor conference room."
+        },
+        {
+          "id": "10-015",
+          "text": "Bring your good cheer and perhaps a story to share."
+        },
+        {
+          "id": "10-016",
+          "text": "The company will supply lunch, a cake, and decorations."
+        },
+        {
+          "id": "10-017",
+          "text": "Let me know by 12 October whether you will be able to attend."
+        },
+        {
+          "id": "10-018",
+          "text": "Sincerely,"
+        },
+        {
+          "id": "10-019",
+          "text": "Laura Correa, Sales Manager"
+        },
+        {
+          "id": "10-020",
+          "text": "Brighter Sails Ltd."
+        },
+        {
+          "id": "10-021",
+          "text": "151. What is mentioned about Mr. Norton?"
+        },
+        {
+          "id": "10-022",
+          "text": "(A) He will be attending a sales conference."
+        },
+        {
+          "id": "10-023",
+          "text": "(B) He sent Ms. Correa an office supply request."
+        },
+        {
+          "id": "10-024",
+          "text": "(C) He wrote an article in the September newsletter."
+        },
+        {
+          "id": "10-025",
+          "text": "(D) He will be moving to another company location."
+        },
+        {
+          "id": "10-026",
+          "text": "152. What does Ms. Correa ask members of the sales team to do?"
+        },
+        {
+          "id": "10-027",
+          "text": "(A) Send her stories for a newsletter"
+        },
+        {
+          "id": "10-028",
+          "text": "(B) Give her names of potential new hires"
+        },
+        {
+          "id": "10-029",
+          "text": "(C) Inform her of plans to attend an event"
+        },
+        {
+          "id": "10-030",
+          "text": "(D) Help her decorate the office"
+        }
+      ]
+    },
+    "11": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "11-001",
+          "text": "Questions 153-154 refer to the following article."
+        },
+        {
+          "id": "11-002",
+          "text": "Refurbished Theater Gives Town a Boost"
+        },
+        {
+          "id": "11-003",
+          "text": "BEACHVILLE (February 24)—Beachville residents and tourists have a good reason to celebrate."
+        },
+        {
+          "id": "11-004",
+          "text": "The 40-year-old Crown Coastal Theater is scheduled to reopen in June."
+        },
+        {
+          "id": "11-005",
+          "text": "Many were saddened when the former theater owners decided to close the venue over a year ago, citing the cost of needed renovations."
+        },
+        {
+          "id": "11-006",
+          "text": "Fortunately, the theater has new owners who have spent the last year updating the interior and the projection system."
+        },
+        {
+          "id": "11-007",
+          "text": "Christine Lafferty said that she and her childhood friend Morgan Flanagan spent plenty of time at the theater while growing up."
+        },
+        {
+          "id": "11-008",
+          "text": "\"Going to the movies is the thing to do on a rainy day in a seaside town."
+        },
+        {
+          "id": "11-009",
+          "text": "We were sorry to see it close.\""
+        },
+        {
+          "id": "11-010",
+          "text": "The friends, who also own the popular Blue Bay Bistro, decided to buy the theater and make the necessary repairs to keep it a thriving business."
+        },
+        {
+          "id": "11-011",
+          "text": "For more information about the theater and its upcoming events, visit www.crowncoastaltheater.com."
+        },
+        {
+          "id": "11-012",
+          "text": "153. What is the purpose of the article?"
+        },
+        {
+          "id": "11-013",
+          "text": "(A) To report on beach conditions"
+        },
+        {
+          "id": "11-014",
+          "text": "(B) To announce a business reopening"
+        },
+        {
+          "id": "11-015",
+          "text": "(C) To promote a movie premiere"
+        },
+        {
+          "id": "11-016",
+          "text": "(D) To advertise a new restaurant"
+        },
+        {
+          "id": "11-017",
+          "text": "154. Who is Ms. Flanagan?"
+        },
+        {
+          "id": "11-018",
+          "text": "(A) A town council member"
+        },
+        {
+          "id": "11-019",
+          "text": "(B) An event coordinator"
+        },
+        {
+          "id": "11-020",
+          "text": "(C) Ms. Lafferty's business partner"
+        },
+        {
+          "id": "11-021",
+          "text": "(D) The writer of the article"
+        }
+      ]
+    },
+    "12": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "12-001",
+          "text": "Questions 155-157 refer to the following e-mail."
+        },
+        {
+          "id": "12-002",
+          "text": "*E-mail*"
+        },
+        {
+          "id": "12-003",
+          "text": "To: Randi Longfellow <rlongfellow@sapphiremail.com.au>"
+        },
+        {
+          "id": "12-004",
+          "text": "From: Deon Welman <deonwelman@skyviewscopes.com.au>"
+        },
+        {
+          "id": "12-005",
+          "text": "Date: 27 March"
+        },
+        {
+          "id": "12-006",
+          "text": "Subject: Makatasi model METX-33948"
+        },
+        {
+          "id": "12-007",
+          "text": "Dear Ms. Longfellow,"
+        },
+        {
+          "id": "12-008",
+          "text": "Thank you for ordering the Makatasi ETX-Triple Refracting Telescope, model METX-33948."
+        },
+        {
+          "id": "12-009",
+          "text": "Unfortunately, the item you requested is on back order. — [1] —."
+        },
+        {
+          "id": "12-010",
+          "text": "If you would prefer not to wait, we have a similar telescope made by another manufacturer, Belter Telescopes."
+        },
+        {
+          "id": "12-011",
+          "text": "Like the Makatasi model you ordered, the Belter BTR-1483 has a 120 mm aperture and a retractable lens hood. — [2] —."
+        },
+        {
+          "id": "12-012",
+          "text": "In addition, all Belter telescopes include a padded carrying case."
+        },
+        {
+          "id": "12-013",
+          "text": "The Belter BTR-1483 costs $200 less than the Makatasi METX-33948."
+        },
+        {
+          "id": "12-014",
+          "text": "If you wish to revise your order, simply reply to this e-mail within 48 hours or go to our Web site to chat with a representative at http://www.skyviewscopes.com.au."
+        },
+        {
+          "id": "12-015",
+          "text": "We will then change your order, refund $200 to your credit card, and ship your new telescope overnight at no extra charge. — [3] —."
+        },
+        {
+          "id": "12-016",
+          "text": "Otherwise, we will notify you when the Makatasi model METX-33948 is back in stock and provide delivery information at that point. — [4] —."
+        },
+        {
+          "id": "12-017",
+          "text": "Best regards,"
+        },
+        {
+          "id": "12-018",
+          "text": "Deon Welman"
+        },
+        {
+          "id": "12-019",
+          "text": "Sales Representative, Skyview Scopes"
+        },
+        {
+          "id": "12-020",
+          "text": "155. What is the purpose of the e-mail?"
+        },
+        {
+          "id": "12-021",
+          "text": "(A) To request payment"
+        },
+        {
+          "id": "12-022",
+          "text": "(B) To provide operating instructions"
+        },
+        {
+          "id": "12-023",
+          "text": "(C) To advertise a new product"
+        },
+        {
+          "id": "12-024",
+          "text": "(D) To offer a substitute item"
+        },
+        {
+          "id": "12-025",
+          "text": "156. What is mentioned about the Belter BTR-1483 telescope?"
+        },
+        {
+          "id": "12-026",
+          "text": "(A) It can only be ordered online."
+        },
+        {
+          "id": "12-027",
+          "text": "(B) It will ship directly from the manufacturer."
+        },
+        {
+          "id": "12-028",
+          "text": "(C) It includes a protective case."
+        },
+        {
+          "id": "12-029",
+          "text": "(D) It is the most expensive telescope of its type."
+        },
+        {
+          "id": "12-030",
+          "text": "157. In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?"
+        },
+        {
+          "id": "12-031",
+          "text": "\"You can see a full list of specifications on our Web site.\""
+        },
+        {
+          "id": "12-032",
+          "text": "(A) [1]"
+        },
+        {
+          "id": "12-033",
+          "text": "(B) [2]"
+        },
+        {
+          "id": "12-034",
+          "text": "(C) [3]"
+        },
+        {
+          "id": "12-035",
+          "text": "(D) [4]"
+        }
+      ]
+    },
+    "13": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "13-001",
+          "text": "Questions 158-160 refer to the following e-mail."
+        },
+        {
+          "id": "13-002",
+          "text": "To: Sun-Hi Myo <shmyo@sunmail.co.nz>"
+        },
+        {
+          "id": "13-003",
+          "text": "From: Jan Delpit <jdelpit@hamerkoptech.co.nz>"
+        },
+        {
+          "id": "13-004",
+          "text": "Date: 8 March"
+        },
+        {
+          "id": "13-005",
+          "text": "Subject: RE: Inquiry about job opening"
+        },
+        {
+          "id": "13-006",
+          "text": "Hello,"
+        },
+        {
+          "id": "13-007",
+          "text": "Thank you for your e-mail."
+        },
+        {
+          "id": "13-008",
+          "text": "I am currently on holiday and will return to the office on 15 March."
+        },
+        {
+          "id": "13-009",
+          "text": "I will respond to your message as soon as possible after I return."
+        },
+        {
+          "id": "13-010",
+          "text": "If you require general assistance during my absence or have questions about the open position in our sales department, please contact my assistant Sita Viswan at 04 555 0193 or sviswan@hamerkoptech.co.nz."
+        },
+        {
+          "id": "13-011",
+          "text": "For questions about specific Hamerkoptech software products, contact the customer service department at customerservice@hamerkoptech.co.nz."
+        },
+        {
+          "id": "13-012",
+          "text": "Additionally, I am happy to announce that our new graphic design software program will be released on 2 April."
+        },
+        {
+          "id": "13-013",
+          "text": "You can read more about the program at Hamerkoptech's newly redesigned Web site, www.hamerkoptech.co.nz."
+        },
+        {
+          "id": "13-014",
+          "text": "There, you may also sign up to receive our weekly newsletter by following the instructions on the home page."
+        },
+        {
+          "id": "13-015",
+          "text": "Sincerely,"
+        },
+        {
+          "id": "13-016",
+          "text": "Jan Delpit"
+        },
+        {
+          "id": "13-017",
+          "text": "158. What is one purpose of the e-mail?"
+        },
+        {
+          "id": "13-018",
+          "text": "(A) To explain how to use a software program"
+        },
+        {
+          "id": "13-019",
+          "text": "(B) To request Ms. Myo's assistance with a project"
+        },
+        {
+          "id": "13-020",
+          "text": "(C) To introduce a new staff member"
+        },
+        {
+          "id": "13-021",
+          "text": "(D) To indicate that Mr. Delpit is out of the office"
+        },
+        {
+          "id": "13-022",
+          "text": "159. What will happen on April 2 ?"
+        },
+        {
+          "id": "13-023",
+          "text": "(A) A job opening will be filled."
+        },
+        {
+          "id": "13-024",
+          "text": "(B) A product will be launched."
+        },
+        {
+          "id": "13-025",
+          "text": "(C) A client meeting will take place."
+        },
+        {
+          "id": "13-026",
+          "text": "(D) A Web site redesign will begin."
+        },
+        {
+          "id": "13-027",
+          "text": "160. How can people subscribe to a newsletter?"
+        },
+        {
+          "id": "13-028",
+          "text": "(A) By calling Ms. Viswan"
+        },
+        {
+          "id": "13-029",
+          "text": "(B) By replying to Mr. Delpit's e-mail"
+        },
+        {
+          "id": "13-030",
+          "text": "(C) By visiting Hamerkoptech's Web site"
+        },
+        {
+          "id": "13-031",
+          "text": "(D) By contacting the customer service department"
+        }
+      ]
+    },
+    "14": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "14-001",
+          "text": "Questions 161-163 refer to the following article."
+        },
+        {
+          "id": "14-002",
+          "text": "Vimalo Brands Enters a New Era"
+        },
+        {
+          "id": "14-003",
+          "text": "By Yvette Maurer"
+        },
+        {
+          "id": "14-004",
+          "text": "VANCOUVER (2 August)—Vimalo Brands, the large consumer goods company that markets popular nutritional-support and personal-care products, including Powerburst breakfast drinks and Honeysoft soaps and lotions, will soon offer something new for its customers: frozen foods."
+        },
+        {
+          "id": "14-005",
+          "text": "\"Our new Nutridinna line is not just about convenience,\" CEO Danitza Martens said during a press conference earlier today."
+        },
+        {
+          "id": "14-006",
+          "text": "\"Frozen foods are not a new concept, but our method of flash-freezing fresh produce and meats ensures that our products retain their texture and flavour as well as their healthy vitamins and minerals."
+        },
+        {
+          "id": "14-007",
+          "text": "Now our customers can enjoy the convenience of frozen food without sacrificing quality.\""
+        },
+        {
+          "id": "14-008",
+          "text": "Vimalo Brands has partnered with Vancouver-area farms to obtain produce and meat for the Nutridinna line."
+        },
+        {
+          "id": "14-009",
+          "text": "\"By keeping our operations local, we avoid shipping delays and can flash-freeze freshly harvested vegetables at their peak of ripeness,\" Martens said."
+        },
+        {
+          "id": "14-010",
+          "text": "\"Our customers benefit further, since our products can be kept in the freezer for up to six months.\""
+        },
+        {
+          "id": "14-011",
+          "text": "Nutridinna foods will be available in supermarkets beginning in November."
+        },
+        {
+          "id": "14-012",
+          "text": "Frozen fish and other seafood will be added early next year."
+        },
+        {
+          "id": "14-013",
+          "text": "161. What is one purpose of the article?"
+        },
+        {
+          "id": "14-014",
+          "text": "(A) To discuss a cooking technique"
+        },
+        {
+          "id": "14-015",
+          "text": "(B) To report on a corporate merger"
+        },
+        {
+          "id": "14-016",
+          "text": "(C) To announce a new product line"
+        },
+        {
+          "id": "14-017",
+          "text": "(D) To introduce a recently hired executive"
+        },
+        {
+          "id": "14-018",
+          "text": "162. The word \"just\" in paragraph 1, line 8, is closest in meaning to"
+        },
+        {
+          "id": "14-019",
+          "text": "(A) recently"
+        },
+        {
+          "id": "14-020",
+          "text": "(B) exactly"
+        },
+        {
+          "id": "14-021",
+          "text": "(C) slightly"
+        },
+        {
+          "id": "14-022",
+          "text": "(D) only"
+        },
+        {
+          "id": "14-023",
+          "text": "163. What does Ms. Martens suggest about flash-frozen food?"
+        },
+        {
+          "id": "14-024",
+          "text": "(A) It is less expensive than fresh food."
+        },
+        {
+          "id": "14-025",
+          "text": "(B) It is as nutritious as fresh food."
+        },
+        {
+          "id": "14-026",
+          "text": "(C) It is as easy to ship as fresh food."
+        },
+        {
+          "id": "14-027",
+          "text": "(D) It is less flavorful than fresh food."
+        }
+      ]
+    },
+    "15": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "15-001",
+          "text": "Questions 164-167 refer to the following advertisement."
+        },
+        {
+          "id": "15-002",
+          "text": "Are you ready to work hard as part of a team of like-minded individuals?"
+        },
+        {
+          "id": "15-003",
+          "text": "Are you willing to put your education, your experience, and your imagination to great use?"
+        },
+        {
+          "id": "15-004",
+          "text": "If so, then we have the job for you."
+        },
+        {
+          "id": "15-005",
+          "text": "Karning Creative Designs is expanding, and with our success comes your opportunity."
+        },
+        {
+          "id": "15-006",
+          "text": "Karning Creative Designs began ten years ago as a two-person operation set up in the home of our current CEO and founder Shirin Navani."
+        },
+        {
+          "id": "15-007",
+          "text": "Now located in a beautiful loft in downtown Hollinson, our firm currently employs 25 full-time staff members."
+        },
+        {
+          "id": "15-008",
+          "text": "At Karning, we design paper-based brochures, catalogs, ads, and posters for our clients."
+        },
+        {
+          "id": "15-009",
+          "text": "We are currently seeking qualified designers and artists who will shine in a fast-paced, collaborative environment."
+        },
+        {
+          "id": "15-010",
+          "text": "The ideal candidate"
+        },
+        {
+          "id": "15-011",
+          "text": "Holds a degree in design, advertising, or graphic art—although several years of direct experience may substitute for a degree"
+        },
+        {
+          "id": "15-012",
+          "text": "Demonstrates a strong ability to work closely with colleagues"
+        },
+        {
+          "id": "15-013",
+          "text": "Maintains a critical eye for detail and precision"
+        },
+        {
+          "id": "15-014",
+          "text": "Consistently meets deadlines and can flourish under pressure"
+        },
+        {
+          "id": "15-015",
+          "text": "Graphic design or related experience is a plus but not strictly necessary."
+        },
+        {
+          "id": "15-016",
+          "text": "If you are ready to join our team, we want to meet you!"
+        },
+        {
+          "id": "15-017",
+          "text": "Contact Salvador Tomassin at 608-555-0144 for further details."
+        },
+        {
+          "id": "15-018",
+          "text": "All applications must be received by March 31."
+        },
+        {
+          "id": "15-019",
+          "text": "164. According to the advertisement, who most likely is Ms. Navani?"
+        },
+        {
+          "id": "15-020",
+          "text": "(A) A Karning Creative Designs client"
+        },
+        {
+          "id": "15-021",
+          "text": "(B) A business owner"
+        },
+        {
+          "id": "15-022",
+          "text": "(C) A photographer"
+        },
+        {
+          "id": "15-023",
+          "text": "(D) A real estate agent"
+        },
+        {
+          "id": "15-024",
+          "text": "165. What is indicated about Karning Creative Designs?"
+        },
+        {
+          "id": "15-025",
+          "text": "(A) Its primary focus is Web design."
+        },
+        {
+          "id": "15-026",
+          "text": "(B) It initially employed two people."
+        },
+        {
+          "id": "15-027",
+          "text": "(C) It was founded by Mr. Tomassin."
+        },
+        {
+          "id": "15-028",
+          "text": "(D) Its staff are permitted to work from home."
+        },
+        {
+          "id": "15-029",
+          "text": "166. What is required of job applicants?"
+        },
+        {
+          "id": "15-030",
+          "text": "(A) Skill in working with others"
+        },
+        {
+          "id": "15-031",
+          "text": "(B) Previous design experience"
+        },
+        {
+          "id": "15-032",
+          "text": "(C) A willingness to work on weekends"
+        },
+        {
+          "id": "15-033",
+          "text": "(D) An ability to use certain software applications"
+        },
+        {
+          "id": "15-034",
+          "text": "167. What will happen on March 31 ?"
+        },
+        {
+          "id": "15-035",
+          "text": "(A) A project will begin."
+        },
+        {
+          "id": "15-036",
+          "text": "(B) A deadline will occur."
+        },
+        {
+          "id": "15-037",
+          "text": "(C) A graphic designer will relocate."
+        },
+        {
+          "id": "15-038",
+          "text": "(D) An application form will be made available."
+        }
+      ]
+    },
+    "16": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "16-001",
+          "text": "Questions 168-171 refer to the following article."
+        },
+        {
+          "id": "16-002",
+          "text": "NEW HAVEN (June 1)—Marco's Italian Restaurant on Frontage Road will be reopening in late June."
+        },
+        {
+          "id": "16-003",
+          "text": "It closed three months ago after a water leak caused extensive damage to the kitchen."
+        },
+        {
+          "id": "16-004",
+          "text": "A significant amount of work needed to be done in the kitchen and dining areas. — [1] —."
+        },
+        {
+          "id": "16-005",
+          "text": "The restaurant will accommodate larger parties when it reopens."
+        },
+        {
+          "id": "16-006",
+          "text": "During the past three months, many of the restaurant's employees were able to work at Marco's Italian Market, which is located on the opposite side of the street. — [2] —."
+        },
+        {
+          "id": "16-007",
+          "text": "\"The leak happened right before the market's busy season started,\" said Tom Marco, who owns both businesses."
+        },
+        {
+          "id": "16-008",
+          "text": "\"We needed to add staff there temporarily, and I was happy to keep my restaurant crew employed.\""
+        },
+        {
+          "id": "16-009",
+          "text": "Most of those employees have now returned to work in the restaurant. — [3] —."
+        },
+        {
+          "id": "16-010",
+          "text": "Mr. Marco has planned a grand reopening for June 25."
+        },
+        {
+          "id": "16-011",
+          "text": "Guests will enjoy live music and a new tasting menu. — [4] —."
+        },
+        {
+          "id": "16-012",
+          "text": "Reservations are required for the day of the celebration and can be made by calling 203-555-0124."
+        },
+        {
+          "id": "16-013",
+          "text": "\"We are excited to be able to prepare our traditional dishes and welcome the community back again,\" stated Mr. Marco."
+        },
+        {
+          "id": "16-014",
+          "text": "168. What does the article mention about Marco's Italian Restaurant?"
+        },
+        {
+          "id": "16-015",
+          "text": "(A) It is the oldest restaurant in New Haven."
+        },
+        {
+          "id": "16-016",
+          "text": "(B) It is looking for a chef who can cook traditional dishes."
+        },
+        {
+          "id": "16-017",
+          "text": "(C) It needed major renovations."
+        },
+        {
+          "id": "16-018",
+          "text": "(D) It opened in a new location."
+        },
+        {
+          "id": "16-019",
+          "text": "169. What is indicated about Marco's Italian Market?"
+        },
+        {
+          "id": "16-020",
+          "text": "(A) It supplies ingredients to Marco's Italian Restaurant."
+        },
+        {
+          "id": "16-021",
+          "text": "(B) It occasionally hires temporary workers."
+        },
+        {
+          "id": "16-022",
+          "text": "(C) It is scheduled to close in three months."
+        },
+        {
+          "id": "16-023",
+          "text": "(D) It is located next door to Marco's Italian Restaurant."
+        },
+        {
+          "id": "16-024",
+          "text": "170. What will happen during the event on June 25 ?"
+        },
+        {
+          "id": "16-025",
+          "text": "(A) The restaurant will reduce its menu prices."
+        },
+        {
+          "id": "16-026",
+          "text": "(B) The restaurant will offer special menu items."
+        },
+        {
+          "id": "16-027",
+          "text": "(C) Mr. Marco will celebrate his retirement."
+        },
+        {
+          "id": "16-028",
+          "text": "(D) The New Haven business community will honor Mr. Marco."
+        },
+        {
+          "id": "16-029",
+          "text": "171. In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?"
+        },
+        {
+          "id": "16-030",
+          "text": "\"During repairs, some additional dining space was added.\""
+        },
+        {
+          "id": "16-031",
+          "text": "(A) [1]"
+        },
+        {
+          "id": "16-032",
+          "text": "(B) [2]"
+        },
+        {
+          "id": "16-033",
+          "text": "(C) [3]"
+        },
+        {
+          "id": "16-034",
+          "text": "(D) [4]"
+        }
+      ]
+    },
+    "17": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "17-001",
+          "text": "Questions 172-175 refer to the following online chat discussion."
+        },
+        {
+          "id": "17-002",
+          "text": "Marlys Barry (10:17 A.M.)"
+        },
+        {
+          "id": "17-003",
+          "text": "This is Ms. Barry from the data analysis department."
+        },
+        {
+          "id": "17-004",
+          "text": "I have included my colleague, Ms. Choi."
+        },
+        {
+          "id": "17-005",
+          "text": "We're contacting you about your data request for the e-mail addresses of all account holders, sorted by age."
+        },
+        {
+          "id": "17-006",
+          "text": "Alexander Kubelski (10:17 A.M.)"
+        },
+        {
+          "id": "17-007",
+          "text": "Yes, how soon can you complete the request?"
+        },
+        {
+          "id": "17-008",
+          "text": "Marlys Barry (10:18 A.M.)"
+        },
+        {
+          "id": "17-009",
+          "text": "I have a question for you first."
+        },
+        {
+          "id": "17-010",
+          "text": "Do you really need the e-mail addresses of all account holders?"
+        },
+        {
+          "id": "17-011",
+          "text": "That would be a huge file."
+        },
+        {
+          "id": "17-012",
+          "text": "Or do you need the e-mail addresses of account holders only within a certain age-group?"
+        },
+        {
+          "id": "17-013",
+          "text": "Alexander Kubelski (10:19 A.M.)"
+        },
+        {
+          "id": "17-014",
+          "text": "I see what you mean."
+        },
+        {
+          "id": "17-015",
+          "text": "I want to e-mail account holders aged 55 to 65 to invite them to meet with a retirement planning expert."
+        },
+        {
+          "id": "17-016",
+          "text": "Do I have to submit a new project request form?"
+        },
+        {
+          "id": "17-017",
+          "text": "Bora Choi (10:21 A.M.)"
+        },
+        {
+          "id": "17-018",
+          "text": "That's not necessary, Mr. Kubelski."
+        },
+        {
+          "id": "17-019",
+          "text": "We can update your current request form for you."
+        },
+        {
+          "id": "17-020",
+          "text": "You do not want to lose your place in the queue."
+        },
+        {
+          "id": "17-021",
+          "text": "Alexander Kubelski (10:21 A.M.)"
+        },
+        {
+          "id": "17-022",
+          "text": "Great, thank you!"
+        },
+        {
+          "id": "17-023",
+          "text": "Is it possible for you to get me that list right away?"
+        },
+        {
+          "id": "17-024",
+          "text": "Marlys Barry (10:22 A.M.)"
+        },
+        {
+          "id": "17-025",
+          "text": "There are several projects ahead of yours."
+        },
+        {
+          "id": "17-026",
+          "text": "Alexander Kubelski (10:23 A.M.)"
+        },
+        {
+          "id": "17-027",
+          "text": "I was hoping to send out the e-mail invitations tomorrow."
+        },
+        {
+          "id": "17-028",
+          "text": "Marlys Barry (10:24 A.M.)"
+        },
+        {
+          "id": "17-029",
+          "text": "We will get to it as soon as we can."
+        }
+      ]
+    },
+    "18": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "18-001",
+          "text": "172. Why did Ms. Barry begin an online chat with Mr. Kubelski?"
+        },
+        {
+          "id": "18-002",
+          "text": "(A) To refer him to a different department"
+        },
+        {
+          "id": "18-003",
+          "text": "(B) To decline an invitation"
+        },
+        {
+          "id": "18-004",
+          "text": "(C) To issue an apology"
+        },
+        {
+          "id": "18-005",
+          "text": "(D) To ask for clarification about a request"
+        },
+        {
+          "id": "18-006",
+          "text": "173. Who will receive an e-mail from Mr. Kubelski?"
+        },
+        {
+          "id": "18-007",
+          "text": "(A) Account holders in one age-group"
+        },
+        {
+          "id": "18-008",
+          "text": "(B) Data analysis team members"
+        },
+        {
+          "id": "18-009",
+          "text": "(C) Financial planners"
+        },
+        {
+          "id": "18-010",
+          "text": "(D) All Mr. Kubelski's clients"
+        },
+        {
+          "id": "18-011",
+          "text": "174. What does Ms. Choi offer to do?"
+        },
+        {
+          "id": "18-012",
+          "text": "(A) Write an e-mail"
+        },
+        {
+          "id": "18-013",
+          "text": "(B) Make a change to a form"
+        },
+        {
+          "id": "18-014",
+          "text": "(C) Open an account"
+        },
+        {
+          "id": "18-015",
+          "text": "(D) Revise a policy"
+        },
+        {
+          "id": "18-016",
+          "text": "175. At 10:22 A.M., what does Ms. Barry most likely mean when she writes, \"There are several projects ahead of yours\"?"
+        },
+        {
+          "id": "18-017",
+          "text": "(A) Ms. Barry will move Mr. Kubelski's request to the end of the queue."
+        },
+        {
+          "id": "18-018",
+          "text": "(B) Ms. Barry will not be able to send out the invitations for Mr. Kubelski."
+        },
+        {
+          "id": "18-019",
+          "text": "(C) Mr. Kubelski's request will not be the first job Ms. Barry completes."
+        },
+        {
+          "id": "18-020",
+          "text": "(D) Mr. Kubelski will need to assist with other projects first."
+        }
+      ]
+    },
+    "19": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "19-001",
+          "text": "Questions 176-180 refer to the following article and e-mail."
+        },
+        {
+          "id": "19-002",
+          "text": "Tips for designing a Web site for a food-truck business"
+        },
+        {
+          "id": "19-003",
+          "text": "Owners of food trucks move from place to place, within and between cities, as they carry out their business, so they often rely on word of mouth or social media to attract customers."
+        },
+        {
+          "id": "19-004",
+          "text": "As a result, they may not build a Web site of their own."
+        },
+        {
+          "id": "19-005",
+          "text": "But in fact, by the very nature of their business, it is crucial that food truck owners have a fixed place for the public to learn about them, order from them, contact them, etc."
+        },
+        {
+          "id": "19-006",
+          "text": "Furthermore, market research shows that a Web site can help build a loyal customer base."
+        },
+        {
+          "id": "19-007",
+          "text": "So, here are some tips for developing a great Web site for your food truck."
+        },
+        {
+          "id": "19-008",
+          "text": "The Home page should have bold graphics with your food truck's name."
+        },
+        {
+          "id": "19-009",
+          "text": "The text must prominently display key information, such as your truck's locations and operating hours."
+        },
+        {
+          "id": "19-010",
+          "text": "Online forms with fields to fill out, such as reservation requests for special events or services, give new visitors too much visual information."
+        },
+        {
+          "id": "19-011",
+          "text": "They are better incorporated as links or pop-up windows."
+        },
+        {
+          "id": "19-012",
+          "text": "The Food Menu page needs attractive, high-definition images along with vivid and precise text that describes each menu item in detail."
+        },
+        {
+          "id": "19-013",
+          "text": "Remember that your photos should be big enough to look appealing on larger computer monitors."
+        },
+        {
+          "id": "19-014",
+          "text": "The About Us page should include some text explaining your food truck's theme and concept, and some biographical data detailing your background in the food industry."
+        },
+        {
+          "id": "19-015",
+          "text": "The News page can include text informing visitors about seasonal food items and upcoming promotions or special events such as food festivals."
+        },
+        {
+          "id": "19-016",
+          "text": "To: Doug Abruzzo <dabruzzo@dzacreative.com>"
+        },
+        {
+          "id": "19-017",
+          "text": "From: Ed Vale <evale@saffronmail.com>"
+        },
+        {
+          "id": "19-018",
+          "text": "Date: March 29"
+        },
+        {
+          "id": "19-019",
+          "text": "Subject: Feedback"
+        },
+        {
+          "id": "19-020",
+          "text": "Dear Mr. Abruzzo,"
+        },
+        {
+          "id": "19-021",
+          "text": "Thank you again for creating the prototype Web site for my food-truck business."
+        },
+        {
+          "id": "19-022",
+          "text": "I just wanted to reiterate that it has gotten positive feedback from customers who have tested it."
+        },
+        {
+          "id": "19-023",
+          "text": "I am so glad we followed the advice in that article you sent me about Web site design for food trucks!"
+        },
+        {
+          "id": "19-024",
+          "text": "As we discussed in our phone call yesterday, we will move forward with the prototype Web site and launch it as the official site on April 5."
+        },
+        {
+          "id": "19-025",
+          "text": "However, I still do not see the information I sent about our new promotion that will begin in mid-April, a free dessert with any sandwich purchase."
+        },
+        {
+          "id": "19-026",
+          "text": "Please be sure to add this important information before we launch the site."
+        },
+        {
+          "id": "19-027",
+          "text": "Regards,"
+        },
+        {
+          "id": "19-028",
+          "text": "Ed"
+        }
+      ]
+    },
+    "20": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "20-001",
+          "text": "176. According to the article, what is one way that food truck owners traditionally attract customers?"
+        },
+        {
+          "id": "20-002",
+          "text": "(A) By word of mouth"
+        },
+        {
+          "id": "20-003",
+          "text": "(B) From highway billboards"
+        },
+        {
+          "id": "20-004",
+          "text": "(C) Through newspaper advertisements"
+        },
+        {
+          "id": "20-005",
+          "text": "(D) From signs at food festivals"
+        },
+        {
+          "id": "20-006",
+          "text": "177. According to the article, what information does not need to appear on the Home page?"
+        },
+        {
+          "id": "20-007",
+          "text": "(A) Truck locations"
+        },
+        {
+          "id": "20-008",
+          "text": "(B) Hours of operation"
+        },
+        {
+          "id": "20-009",
+          "text": "(C) Company name"
+        },
+        {
+          "id": "20-010",
+          "text": "(D) Seasonal food items"
+        },
+        {
+          "id": "20-011",
+          "text": "178. In what field does Mr. Abruzzo most likely work?"
+        },
+        {
+          "id": "20-012",
+          "text": "(A) Market research"
+        },
+        {
+          "id": "20-013",
+          "text": "(B) Catering"
+        },
+        {
+          "id": "20-014",
+          "text": "(C) Web design"
+        },
+        {
+          "id": "20-015",
+          "text": "(D) Package delivery"
+        },
+        {
+          "id": "20-016",
+          "text": "179. In which section of the Web site will information most likely be added?"
+        },
+        {
+          "id": "20-017",
+          "text": "(A) The Home page"
+        },
+        {
+          "id": "20-018",
+          "text": "(B) The Food Menu page"
+        },
+        {
+          "id": "20-019",
+          "text": "(C) The About Us page"
+        },
+        {
+          "id": "20-020",
+          "text": "(D) The News page"
+        },
+        {
+          "id": "20-021",
+          "text": "180. According to the e-mail, when will the Web site launch?"
+        },
+        {
+          "id": "20-022",
+          "text": "(A) On March 28"
+        },
+        {
+          "id": "20-023",
+          "text": "(B) On March 29"
+        },
+        {
+          "id": "20-024",
+          "text": "(C) On April 5"
+        },
+        {
+          "id": "20-025",
+          "text": "(D) On April 15"
+        }
+      ]
+    },
+    "21": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "21-001",
+          "text": "Questions 181-185 refer to the following e-mail and press release."
+        },
+        {
+          "id": "21-002",
+          "text": "*E-mail*"
+        },
+        {
+          "id": "21-003",
+          "text": "To: Manny Green <mgreen@rhba.com>"
+        },
+        {
+          "id": "21-004",
+          "text": "From: John LaRose <jlarose@rilamore.edu>"
+        },
+        {
+          "id": "21-005",
+          "text": "Date: May 18"
+        },
+        {
+          "id": "21-006",
+          "text": "Subject: Drilling notice"
+        },
+        {
+          "id": "21-007",
+          "text": "Dear Mr. Green:"
+        },
+        {
+          "id": "21-008",
+          "text": "As a courtesy, I am writing to you at the Red Hills Business Association, asking you to help me get the word out to your membership."
+        },
+        {
+          "id": "21-009",
+          "text": "It was announced in last month's Daily Gazette that Rilamore University is moving forward with its Net Zero Initiative."
+        },
+        {
+          "id": "21-010",
+          "text": "Within three years, we expect to have geothermal wells installed and operational for the heating and cooling of our entire campus."
+        },
+        {
+          "id": "21-011",
+          "text": "Limiting the institution's reliance on fossil fuels has long been a goal, and the new system is a significant step toward achieving that goal."
+        },
+        {
+          "id": "21-012",
+          "text": "Over the next month, we will conduct test drilling in several campus locations."
+        },
+        {
+          "id": "21-013",
+          "text": "If all goes according to schedule, the crew will be drilling adjacent to the Red Hills Business District and Oak Street Apartments starting Wednesday, June 5."
+        },
+        {
+          "id": "21-014",
+          "text": "We want to tell business owners and residents near the campus to expect a higher-than-usual noise level during the two weeks we estimate it will take to complete the work."
+        },
+        {
+          "id": "21-015",
+          "text": "The work hours for the drilling crew are 10 A.M. to 3 P.M. each day, Monday through Friday."
+        },
+        {
+          "id": "21-016",
+          "text": "We apologize in advance for the inconvenience this may cause to our neighbors."
+        },
+        {
+          "id": "21-017",
+          "text": "Any questions or concerns should be directed to me at 813-555-0123."
+        },
+        {
+          "id": "21-018",
+          "text": "John LaRose"
+        },
+        {
+          "id": "21-019",
+          "text": "Community Liaison, Rilamore University Office of Communications"
+        },
+        {
+          "id": "21-020",
+          "text": "FOR IMMEDIATE RELEASE"
+        },
+        {
+          "id": "21-021",
+          "text": "Contact: Manny Green, mgreen@rhba.com"
+        },
+        {
+          "id": "21-022",
+          "text": "RED HILLS (May 25)—The Red Hills Business Association is shifting the dates of its much-anticipated Lunch Hour Concert Series."
+        },
+        {
+          "id": "21-023",
+          "text": "Normally presented each Thursday in June, the four free concerts will instead take place each Thursday in July."
+        },
+        {
+          "id": "21-024",
+          "text": "The lineup of artists remains unchanged—the Jaystone Jazz Trio will open the series on July 4, followed on successive Thursdays by Joss and the Jaybirds, Ray Starform, and the Barklay Bass Quintet."
+        },
+        {
+          "id": "21-025",
+          "text": "As usual, all three blocks of Oak Street will be closed to traffic, restaurants will serve lunch at outdoor tables, and local arts-and-crafts vendors will display their work on the lawn of the Cultural Center."
+        },
+        {
+          "id": "21-026",
+          "text": "It is a beautiful celebration in the heart of a popular Red Hills neighborhood."
+        },
+        {
+          "id": "21-027",
+          "text": "We hope to see you there!"
+        }
+      ]
+    },
+    "22": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "22-001",
+          "text": "181. What is indicated about the Net Zero Initiative?"
+        },
+        {
+          "id": "22-002",
+          "text": "(A) It is being funded by the Red Hills Business Association."
+        },
+        {
+          "id": "22-003",
+          "text": "(B) It was inspired by similar initiatives in other cities."
+        },
+        {
+          "id": "22-004",
+          "text": "(C) It will use geothermal energy to power a city."
+        },
+        {
+          "id": "22-005",
+          "text": "(D) It will change the way an institution heats its buildings."
+        },
+        {
+          "id": "22-006",
+          "text": "182. In the e-mail, the word \"conduct\" in paragraph 2, line 1, is closest in meaning to"
+        },
+        {
+          "id": "22-007",
+          "text": "(A) behave"
+        },
+        {
+          "id": "22-008",
+          "text": "(B) accompany"
+        },
+        {
+          "id": "22-009",
+          "text": "(C) transmit"
+        },
+        {
+          "id": "22-010",
+          "text": "(D) carry out"
+        },
+        {
+          "id": "22-011",
+          "text": "183. What can be concluded about the Red Hills Business District?"
+        },
+        {
+          "id": "22-012",
+          "text": "(A) It is located near a university campus."
+        },
+        {
+          "id": "22-013",
+          "text": "(B) It hosts an arts festival every July."
+        },
+        {
+          "id": "22-014",
+          "text": "(C) It includes the Oak Street Apartments."
+        },
+        {
+          "id": "22-015",
+          "text": "(D) It is home to the offices of the Daily Gazette."
+        },
+        {
+          "id": "22-016",
+          "text": "184. Why most likely did the Red Hills Business Association change the dates of its concert series?"
+        },
+        {
+          "id": "22-017",
+          "text": "(A) To take advantage of a new power source"
+        },
+        {
+          "id": "22-018",
+          "text": "(B) To accommodate students' schedules"
+        },
+        {
+          "id": "22-019",
+          "text": "(C) To avoid noise from nearby construction"
+        },
+        {
+          "id": "22-020",
+          "text": "(D) To prevent a conflict with a similar event"
+        },
+        {
+          "id": "22-021",
+          "text": "185. What is mentioned in the press release about the Cultural Center?"
+        },
+        {
+          "id": "22-022",
+          "text": "(A) It will provide lunch for musicians."
+        },
+        {
+          "id": "22-023",
+          "text": "(B) It will have artwork for sale on its property."
+        },
+        {
+          "id": "22-024",
+          "text": "(C) It will offer arts-and-crafts workshops."
+        },
+        {
+          "id": "22-025",
+          "text": "(D) It will provide the stage for performers."
+        }
+      ]
+    },
+    "23": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "23-001",
+          "text": "Questions 186-190 refer to the following advertisement, form, and review."
+        },
+        {
+          "id": "23-002",
+          "text": "Lawal Home Service: Serving Southern California for over 40 years"
+        },
+        {
+          "id": "23-003",
+          "text": "Lawal Home Service provides roofing and solar solutions for Southern California residents in Inglewood and the surrounding areas."
+        },
+        {
+          "id": "23-004",
+          "text": "In addition to roof replacement, we offer a wide array of services, from attic insulation and gutter restoration to fixing leaks and installing solar panels."
+        },
+        {
+          "id": "23-005",
+          "text": "Lawal Home Service prides itself on transparent communication and attention to detail."
+        },
+        {
+          "id": "23-006",
+          "text": "Our project supervisors are always on-site to answer client questions, provide updates, and ensure a safe and clean worksite."
+        },
+        {
+          "id": "23-007",
+          "text": "To request a free roofing diagnosis, visit www.lawalhomeservice.com or call our booking agent at 310-555-0108."
+        },
+        {
+          "id": "23-008",
+          "text": "Lawal Home Service Contact Form"
+        },
+        {
+          "id": "23-009",
+          "text": "Trust the experts at Lawal Home Service to diagnose your roofing needs promptly and professionally."
+        },
+        {
+          "id": "23-010",
+          "text": "Please take a few minutes to complete the form with as much detail as possible."
+        },
+        {
+          "id": "23-011",
+          "text": "Remember, all roofs installed by Lawal have a 25-year warranty."
+        },
+        {
+          "id": "23-012",
+          "text": "Name"
+        },
+        {
+          "id": "23-013",
+          "text": "Drew Gerson"
+        },
+        {
+          "id": "23-014",
+          "text": "Date"
+        },
+        {
+          "id": "23-015",
+          "text": "December 12"
+        },
+        {
+          "id": "23-016",
+          "text": "E-mail"
+        },
+        {
+          "id": "23-017",
+          "text": "dgerson95@onyxmail.com"
+        },
+        {
+          "id": "23-018",
+          "text": "Phone"
+        },
+        {
+          "id": "23-019",
+          "text": "310-555-0192"
+        },
+        {
+          "id": "23-020",
+          "text": "Address"
+        },
+        {
+          "id": "23-021",
+          "text": "820 North Acacia Street"
+        },
+        {
+          "id": "23-022",
+          "text": "Inglewood, CA 90301"
+        },
+        {
+          "id": "23-023",
+          "text": "How may we help you?"
+        },
+        {
+          "id": "23-024",
+          "text": "During last week's windstorm, several roof shingles were torn loose and need replacing."
+        },
+        {
+          "id": "23-025",
+          "text": "I am considering replacing the entire roof as it is over 30 years old, and water has begun to drip through the section over the patio."
+        },
+        {
+          "id": "23-026",
+          "text": "I would appreciate talking to someone who could tell me my options and provide an estimate."
+        }
+      ]
+    },
+    "24": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "24-001",
+          "text": "Neighborhood Reviews: Lawal Home Service"
+        },
+        {
+          "id": "24-002",
+          "text": "\"I was very pleased with the thoroughness of their work.\""
+        },
+        {
+          "id": "24-003",
+          "text": "I left a description of my problem with Lawal Home Service, and one of the company's estimators came to inspect my roof the very next day."
+        },
+        {
+          "id": "24-004",
+          "text": "After I decided to replace the roof, the Lawal Home Service crew was able to get to work the following week."
+        },
+        {
+          "id": "24-005",
+          "text": "Diana Perez was on-site for the whole job as promised and answered all my questions."
+        },
+        {
+          "id": "24-006",
+          "text": "Work was started on December 19, and it was finished on December 20."
+        },
+        {
+          "id": "24-007",
+          "text": "Once the roofing was finished, the crew did a great job cleaning up."
+        },
+        {
+          "id": "24-008",
+          "text": "They used two magnetic devices resembling lawnmowers and swept over my entire lawn to find any dropped roofing nails."
+        },
+        {
+          "id": "24-009",
+          "text": "I had never seen anything like that!"
+        },
+        {
+          "id": "24-010",
+          "text": "I was very pleased with the thoroughness of their work."
+        },
+        {
+          "id": "24-011",
+          "text": "— Drew Gerson, Inglewood, CA"
+        },
+        {
+          "id": "24-012",
+          "text": "186. According to the advertisement, what is one type of work performed by Lawal Home Service?"
+        },
+        {
+          "id": "24-013",
+          "text": "(A) Planting trees"
+        },
+        {
+          "id": "24-014",
+          "text": "(B) Repairing gutters"
+        },
+        {
+          "id": "24-015",
+          "text": "(C) Building home additions"
+        },
+        {
+          "id": "24-016",
+          "text": "(D) Replacing heating systems"
+        },
+        {
+          "id": "24-017",
+          "text": "187. What does Mr. Gerson indicate on the form about his roof?"
+        },
+        {
+          "id": "24-018",
+          "text": "(A) It has developed a leak."
+        },
+        {
+          "id": "24-019",
+          "text": "(B) It was recently replaced."
+        },
+        {
+          "id": "24-020",
+          "text": "(C) It was not expensive to install."
+        },
+        {
+          "id": "24-021",
+          "text": "(D) It is under warranty for 30 years."
+        },
+        {
+          "id": "24-022",
+          "text": "188. When did Lawal Home Service inspect Mr. Gerson's roof?"
+        },
+        {
+          "id": "24-023",
+          "text": "(A) On December 12"
+        },
+        {
+          "id": "24-024",
+          "text": "(B) On December 13"
+        },
+        {
+          "id": "24-025",
+          "text": "(C) On December 19"
+        },
+        {
+          "id": "24-026",
+          "text": "(D) On December 20"
+        },
+        {
+          "id": "24-027",
+          "text": "189. Who most likely is Ms. Perez?"
+        },
+        {
+          "id": "24-028",
+          "text": "(A) A project supervisor"
+        },
+        {
+          "id": "24-029",
+          "text": "(B) A roofing estimator"
+        },
+        {
+          "id": "24-030",
+          "text": "(C) An interior decorator"
+        },
+        {
+          "id": "24-031",
+          "text": "(D) A booking agent"
+        },
+        {
+          "id": "24-032",
+          "text": "190. According to the review, what surprised Mr. Gerson about the crew from Lawal Home Service?"
+        },
+        {
+          "id": "24-033",
+          "text": "(A) The price they charged"
+        },
+        {
+          "id": "24-034",
+          "text": "(B) The warranty they offered"
+        },
+        {
+          "id": "24-035",
+          "text": "(C) The quality of their materials"
+        },
+        {
+          "id": "24-036",
+          "text": "(D) The tools they used for a job"
+        }
+      ]
+    },
+    "25": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "25-001",
+          "text": "Questions 191-195 refer to the following e-mails and form."
+        },
+        {
+          "id": "25-002",
+          "text": "To: Omar Balaji <obalaji@darbourycompany.com>"
+        },
+        {
+          "id": "25-003",
+          "text": "From: Juanita Pereira <jpereira@bunbunbooks.com>"
+        },
+        {
+          "id": "25-004",
+          "text": "Date: May 10"
+        },
+        {
+          "id": "25-005",
+          "text": "Subject: Notebook inquiry"
+        },
+        {
+          "id": "25-006",
+          "text": "Dear Mr. Balaji,"
+        },
+        {
+          "id": "25-007",
+          "text": "We are expanding our office supply section at Bun Bun Books and would like to offer a selection of blank notebooks with lined pages."
+        },
+        {
+          "id": "25-008",
+          "text": "We would like your help creating the following cover designs."
+        },
+        {
+          "id": "25-009",
+          "text": "Cover Design Name"
+        },
+        {
+          "id": "25-010",
+          "text": "Central Image"
+        },
+        {
+          "id": "25-011",
+          "text": "Background Color"
+        },
+        {
+          "id": "25-012",
+          "text": "Great Thoughts"
+        },
+        {
+          "id": "25-013",
+          "text": "Lightbulb, lightning bolt, and star icons"
+        },
+        {
+          "id": "25-014",
+          "text": "Blue"
+        },
+        {
+          "id": "25-015",
+          "text": "World Suitcase"
+        },
+        {
+          "id": "25-016",
+          "text": "Suitcase with country name travel stickers"
+        },
+        {
+          "id": "25-017",
+          "text": "Black"
+        },
+        {
+          "id": "25-018",
+          "text": "Lavender Bouquet"
+        },
+        {
+          "id": "25-019",
+          "text": "Large bunch of lavender on tall, pale green stems"
+        },
+        {
+          "id": "25-020",
+          "text": "Yellow"
+        },
+        {
+          "id": "25-021",
+          "text": "Sail Away"
+        },
+        {
+          "id": "25-022",
+          "text": "Sun setting in the sky above a sailboat on a lake"
+        },
+        {
+          "id": "25-023",
+          "text": "White"
+        },
+        {
+          "id": "25-024",
+          "text": "We need to have notebooks in stock in time for our annual sale starting August 1."
+        },
+        {
+          "id": "25-025",
+          "text": "After approving the sample covers, when would we need to place our order?"
+        },
+        {
+          "id": "25-026",
+          "text": "Thank you,"
+        },
+        {
+          "id": "25-027",
+          "text": "Juanita Pereira"
+        },
+        {
+          "id": "25-028",
+          "text": "To: Juanita Pereira <jpereira@bunbunbooks.com>"
+        },
+        {
+          "id": "25-029",
+          "text": "From: Omar Balaji <obalaji@darbourycompany.com>"
+        },
+        {
+          "id": "25-030",
+          "text": "Date: May 25"
+        },
+        {
+          "id": "25-031",
+          "text": "Subject: Re: Notebook inquiry"
+        },
+        {
+          "id": "25-032",
+          "text": "Hello, Ms. Pereira,"
+        },
+        {
+          "id": "25-033",
+          "text": "I have shipped some sample notebook covers for your inspection."
+        },
+        {
+          "id": "25-034",
+          "text": "Unfortunately, I was not able to include one of the designs for your approval because it needed a late-stage change to the background color."
+        },
+        {
+          "id": "25-035",
+          "text": "The sticker art did not show up well against the original black background."
+        },
+        {
+          "id": "25-036",
+          "text": "We are testing a light-beige color, and I will send the updated sample cover to you after it has been approved internally."
+        },
+        {
+          "id": "25-037",
+          "text": "I should have the last sample to you by the end of this week."
+        },
+        {
+          "id": "25-038",
+          "text": "As long as you send your approval of all covers by June 11, we will be able to ship your entire order of bound notebooks before July 20."
+        },
+        {
+          "id": "25-039",
+          "text": "You will have everything before your sale that begins on August 1."
+        },
+        {
+          "id": "25-040",
+          "text": "Please contact me if you have any questions."
+        },
+        {
+          "id": "25-041",
+          "text": "Best regards,"
+        },
+        {
+          "id": "25-042",
+          "text": "Omar Balaji, Darboury Company"
+        }
+      ]
+    },
+    "26": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "26-001",
+          "text": "Darboury Company Order Form"
+        },
+        {
+          "id": "26-002",
+          "text": "Customer: Bun Bun Books"
+        },
+        {
+          "id": "26-003",
+          "text": "Ship by: July 15"
+        },
+        {
+          "id": "26-004",
+          "text": "Shipping method: Standard"
+        },
+        {
+          "id": "26-005",
+          "text": "Requested delivery date: July 20"
+        },
+        {
+          "id": "26-006",
+          "text": "Item code"
+        },
+        {
+          "id": "26-007",
+          "text": "Product Description"
+        },
+        {
+          "id": "26-008",
+          "text": "Cover Design"
+        },
+        {
+          "id": "26-009",
+          "text": "Amount"
+        },
+        {
+          "id": "26-010",
+          "text": "N3-GT"
+        },
+        {
+          "id": "26-011",
+          "text": "Standard-size spiral notebook"
+        },
+        {
+          "id": "26-012",
+          "text": "Great Thoughts"
+        },
+        {
+          "id": "26-013",
+          "text": "200"
+        },
+        {
+          "id": "26-014",
+          "text": "N3-WS"
+        },
+        {
+          "id": "26-015",
+          "text": "Standard-size spiral notebook"
+        },
+        {
+          "id": "26-016",
+          "text": "World Suitcase"
+        },
+        {
+          "id": "26-017",
+          "text": "200"
+        },
+        {
+          "id": "26-018",
+          "text": "H3-LB"
+        },
+        {
+          "id": "26-019",
+          "text": "Small hardbound journal notebook"
+        },
+        {
+          "id": "26-020",
+          "text": "Lavender Bouquet"
+        },
+        {
+          "id": "26-021",
+          "text": "150"
+        },
+        {
+          "id": "26-022",
+          "text": "H3-SA"
+        },
+        {
+          "id": "26-023",
+          "text": "Small hardbound journal notebook"
+        },
+        {
+          "id": "26-024",
+          "text": "Sail Away"
+        },
+        {
+          "id": "26-025",
+          "text": "150"
+        },
+        {
+          "id": "26-026",
+          "text": "D1"
+        },
+        {
+          "id": "26-027",
+          "text": "Large metal display rack (holds standard-size spiral notebooks)"
+        },
+        {
+          "id": "26-028",
+          "text": "—"
+        },
+        {
+          "id": "26-029",
+          "text": "1"
+        },
+        {
+          "id": "26-030",
+          "text": "191. What is one service that Darboury Company most likely provides?"
+        },
+        {
+          "id": "26-031",
+          "text": "(A) Travel booking"
+        },
+        {
+          "id": "26-032",
+          "text": "(B) Textbook publishing"
+        },
+        {
+          "id": "26-033",
+          "text": "(C) Flower delivery"
+        },
+        {
+          "id": "26-034",
+          "text": "(D) Graphic design"
+        },
+        {
+          "id": "26-035",
+          "text": "192. What sample was delayed?"
+        },
+        {
+          "id": "26-036",
+          "text": "(A) Great Thoughts"
+        },
+        {
+          "id": "26-037",
+          "text": "(B) World Suitcase"
+        },
+        {
+          "id": "26-038",
+          "text": "(C) Lavender Bouquet"
+        },
+        {
+          "id": "26-039",
+          "text": "(D) Sail Away"
+        },
+        {
+          "id": "26-040",
+          "text": "193. When is the deadline for Ms. Pereira to approve samples?"
+        },
+        {
+          "id": "26-041",
+          "text": "(A) May 25"
+        },
+        {
+          "id": "26-042",
+          "text": "(B) June 11"
+        },
+        {
+          "id": "26-043",
+          "text": "(C) July 20"
+        },
+        {
+          "id": "26-044",
+          "text": "(D) August 1"
+        },
+        {
+          "id": "26-045",
+          "text": "194. What does the form indicate about the Bun Bun Books order?"
+        },
+        {
+          "id": "26-046",
+          "text": "(A) It will include a display stand."
+        },
+        {
+          "id": "26-047",
+          "text": "(B) It will ship overnight."
+        },
+        {
+          "id": "26-048",
+          "text": "(C) It will be paid upon delivery."
+        },
+        {
+          "id": "26-049",
+          "text": "(D) It will arrive late."
+        },
+        {
+          "id": "26-050",
+          "text": "195. What is the background color on the cover of item N3-GT?"
+        },
+        {
+          "id": "26-051",
+          "text": "(A) Blue"
+        },
+        {
+          "id": "26-052",
+          "text": "(B) Black"
+        },
+        {
+          "id": "26-053",
+          "text": "(C) Yellow"
+        },
+        {
+          "id": "26-054",
+          "text": "(D) White"
+        }
+      ]
+    },
+    "27": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "27-001",
+          "text": "Questions 196-200 refer to the following e-mail, review, and notice."
+        },
+        {
+          "id": "27-002",
+          "text": "To: Managers"
+        },
+        {
+          "id": "27-003",
+          "text": "From: Charlotte Black"
+        },
+        {
+          "id": "27-004",
+          "text": "Date: August 16"
+        },
+        {
+          "id": "27-005",
+          "text": "Subject: Employee of the month"
+        },
+        {
+          "id": "27-006",
+          "text": "Dear Managers,"
+        },
+        {
+          "id": "27-007",
+          "text": "It is time to vote for the Wilson Autos Employee of the Month for September."
+        },
+        {
+          "id": "27-008",
+          "text": "Here are the nominees."
+        },
+        {
+          "id": "27-009",
+          "text": "Erica Boyd has been with us for only a few months but has already shown great promise and is eager to learn new things."
+        },
+        {
+          "id": "27-010",
+          "text": "Lauren Almahdi is very proactive."
+        },
+        {
+          "id": "27-011",
+          "text": "If something needs to be done, she will point it out to a manager and volunteer to take care of it herself."
+        },
+        {
+          "id": "27-012",
+          "text": "Nick Salehi found a glitch in our computer system and stopped us from incorrectly ordering unnecessary inventory (thus saving us money)."
+        },
+        {
+          "id": "27-013",
+          "text": "Max Rhodes has been especially helpful with training new hires."
+        },
+        {
+          "id": "27-014",
+          "text": "He is calm and patient and explains our procedures well."
+        },
+        {
+          "id": "27-015",
+          "text": "Please respond to this e-mail by Friday with your vote."
+        },
+        {
+          "id": "27-016",
+          "text": "The winner must receive at least three votes."
+        },
+        {
+          "id": "27-017",
+          "text": "The winner will be posted at our front desk and on our Web site next Monday."
+        },
+        {
+          "id": "27-018",
+          "text": "Thanks,"
+        },
+        {
+          "id": "27-019",
+          "text": "Charlotte Black"
+        },
+        {
+          "id": "27-020",
+          "text": "General Manager, Wilson Autos"
+        },
+        {
+          "id": "27-021",
+          "text": "https://www.westchesterreviews.com"
+        },
+        {
+          "id": "27-022",
+          "text": "Wilson Autos (Westchester)"
+        },
+        {
+          "id": "27-023",
+          "text": "My wife and I just bought a new Excelera truck at the Wilson Autos Westchester location with the help of Erica Boyd."
+        },
+        {
+          "id": "27-024",
+          "text": "Even though she was new, she was very knowledgeable about all the trucks on the lot that we wanted to test drive."
+        },
+        {
+          "id": "27-025",
+          "text": "The few questions she was unable to answer were quickly addressed by her mentor, Max."
+        },
+        {
+          "id": "27-026",
+          "text": "We were very pleased with the customer service and even more delighted when the general manager agreed to sell us the Excelera for the same price that a competing dealership was advertising."
+        },
+        {
+          "id": "27-027",
+          "text": "I highly recommend Wilson Autos if you are in the market for a new vehicle!"
+        },
+        {
+          "id": "27-028",
+          "text": "—Henry Riggs, August 22"
+        }
+      ]
+    },
+    "28": {
+      "width": 1200,
+      "height": 1553,
+      "lines": [
+        {
+          "id": "28-001",
+          "text": "The employee of the month for September is ERICA BOYD!"
+        },
+        {
+          "id": "28-002",
+          "text": "In her three months at Wilson Autos, Erica has picked up new skills quickly and is always trying to learn more."
+        },
+        {
+          "id": "28-003",
+          "text": "She has become very knowledgeable about our inventory and is able to share her knowledge with customers to complete sales."
+        },
+        {
+          "id": "28-004",
+          "text": "She has also been instrumental in encouraging satisfied customers to post comments on our social media pages."
+        },
+        {
+          "id": "28-005",
+          "text": "We received more great reviews in the past month than we did in the four previous months combined!"
+        },
+        {
+          "id": "28-006",
+          "text": "Erica has received a $50 gift card to Alonzo's Restaurant as a thank-you for her excellent work."
+        },
+        {
+          "id": "28-007",
+          "text": "Congratulations, Erica!"
+        },
+        {
+          "id": "28-008",
+          "text": "196. What is the purpose of the e-mail?"
+        },
+        {
+          "id": "28-009",
+          "text": "(A) To share a list of job candidates"
+        },
+        {
+          "id": "28-010",
+          "text": "(B) To ask for opinions from managers"
+        },
+        {
+          "id": "28-011",
+          "text": "(C) To summarize a managers' meeting"
+        },
+        {
+          "id": "28-012",
+          "text": "(D) To nominate a manager for an award"
+        },
+        {
+          "id": "28-013",
+          "text": "197. According to the e-mail, who identified a technical problem?"
+        },
+        {
+          "id": "28-014",
+          "text": "(A) Mr. Salehi"
+        },
+        {
+          "id": "28-015",
+          "text": "(B) Ms. Almahdi"
+        },
+        {
+          "id": "28-016",
+          "text": "(C) Mr. Rhodes"
+        },
+        {
+          "id": "28-017",
+          "text": "(D) Ms. Black"
+        },
+        {
+          "id": "28-018",
+          "text": "198. What can be concluded about Mr. Riggs?"
+        },
+        {
+          "id": "28-019",
+          "text": "(A) His previous vehicle was an Excelera truck."
+        },
+        {
+          "id": "28-020",
+          "text": "(B) He is a neighbor of Ms. Boyd's."
+        },
+        {
+          "id": "28-021",
+          "text": "(C) He has purchased a vehicle from Wilson Autos in the past."
+        },
+        {
+          "id": "28-022",
+          "text": "(D) He negotiated with Ms. Black for a lower price."
+        },
+        {
+          "id": "28-023",
+          "text": "199. What is indicated in the notice about Ms. Boyd?"
+        },
+        {
+          "id": "28-024",
+          "text": "(A) She eats regularly at Alonzo's Restaurant."
+        },
+        {
+          "id": "28-025",
+          "text": "(B) She manages social media sites for Wilson Autos."
+        },
+        {
+          "id": "28-026",
+          "text": "(C) She is responsible for an increase in customer feedback."
+        },
+        {
+          "id": "28-027",
+          "text": "(D) She recently completed a sales training course."
+        },
+        {
+          "id": "28-028",
+          "text": "200. What is most likely true about Ms. Boyd?"
+        },
+        {
+          "id": "28-029",
+          "text": "(A) She received votes from at least three managers."
+        },
+        {
+          "id": "28-030",
+          "text": "(B) She was the top salesperson in August."
+        },
+        {
+          "id": "28-031",
+          "text": "(C) She has years of experience in the auto industry."
+        },
+        {
+          "id": "28-032",
+          "text": "(D) She was hired by Wilson Autos in April."
+        },
+        {
+          "id": "28-033",
+          "text": "Stop! This is the end of the test."
+        },
+        {
+          "id": "28-034",
+          "text": "If you finish before time is called, you may go back to Parts 5, 6, and 7 and check your work."
+        }
+      ]
+    }
+  }
+}
