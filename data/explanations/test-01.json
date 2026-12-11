@@ -1,0 +1,861 @@
+{
+  "test": 1,
+  "version": 1,
+  "questions": {
+    "101": {
+      "status": "draft",
+      "answer": "B",
+      "ai_answer": "B",
+      "question": {
+        "page": 1,
+        "quote": "The lecture will take place at 6:00 P.M., ------- which attendees may ask questions."
+      },
+      "evidence": [],
+      "why_correct": "Đại từ quan hệ 'which' đứng sau giới từ 'after' tạo cụm 'after which' nghĩa là sau đó, chỉ mốc thời gian sau khi bài giảng kết thúc. Giới từ 'after' khớp với trình tự bài giảng diễn ra trước rồi người tham dự mới đặt câu hỏi.",
+      "why_wrong": {
+        "A": "'Across which' chỉ vị trí băng qua, không diễn tả được quan hệ thời gian giữa bài giảng và phần hỏi đáp.",
+        "C": "'Inside which' chỉ vị trí bên trong, không gắn được với mốc 6 giờ tối đã nêu trước đó.",
+        "D": "'Among which' dùng cho một nhóm nhiều đối tượng, trong khi câu chỉ có một bài giảng và một mốc thời gian."
+      },
+      "translation": {
+        "question": "Buổi thuyết trình sẽ diễn ra lúc 6 giờ tối, sau đó người tham dự có thể đặt câu hỏi.",
+        "evidence": "Buổi thuyết trình sẽ diễn ra lúc 6 giờ tối, sau đó người tham dự có thể đặt câu hỏi."
+      },
+      "grammar": [
+        {
+          "point": "Giới từ + đại từ quan hệ",
+          "note": "'After which' nối mệnh đề quan hệ với mốc thời gian ở mệnh đề trước; 'which' thay cho sự việc bài giảng kết thúc."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "102": {
+      "status": "draft",
+      "answer": "A",
+      "ai_answer": "A",
+      "question": {
+        "page": 1,
+        "quote": "The ------- antique shop in Pepper Valley will close down next month."
+      },
+      "evidence": [],
+      "why_correct": "Chỗ trống đứng trước cụm danh từ 'antique shop' nên cần một tính từ. 'Last' nghĩa là cuối cùng, còn lại duy nhất, khớp với việc cửa hàng sắp đóng cửa vĩnh viễn.",
+      "why_wrong": {
+        "B": "'Lasts' là động từ chia ngôi thứ ba số ít, không thể đứng trước danh từ để bổ nghĩa.",
+        "C": "'Lasted' là động từ quá khứ, thiếu chủ ngữ và không làm tính từ bổ nghĩa cho 'shop'.",
+        "D": "'Lasting' là phân từ hiện tại mang nghĩa kéo dài, không diễn tả ý cửa hàng cuối cùng còn lại."
+      },
+      "translation": {
+        "question": "Cửa hàng đồ cổ cuối cùng ở Pepper Valley sẽ đóng cửa vào tháng sau.",
+        "evidence": "Cửa hàng đồ cổ cuối cùng ở Pepper Valley sẽ đóng cửa vào tháng sau."
+      },
+      "grammar": [
+        {
+          "point": "Tính từ bổ nghĩa danh từ",
+          "note": "Vị trí trước danh từ 'antique shop' cần tính từ; 'last' ở đây nghĩa là cuối cùng, duy nhất còn lại."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "103": {
+      "status": "draft",
+      "answer": "A",
+      "ai_answer": "A",
+      "question": {
+        "page": 1,
+        "quote": "Merryville residents will receive an online status ------- about the ongoing bridge construction project."
+      },
+      "evidence": [],
+      "why_correct": "'Status update' là cụm cố định chỉ bản cập nhật tình trạng, khớp với nội dung thông báo về tiến độ dự án cầu đang thi công.",
+      "why_wrong": {
+        "B": "'Status change' nói về việc trạng thái bị thay đổi, không phải thông tin cập nhật được gửi cho cư dân.",
+        "C": "'Status payment' không phải cụm từ tiếng Anh; 'payment' chỉ việc thanh toán, không liên quan đến dự án xây dựng.",
+        "D": "'Status request' là yêu cầu cung cấp tình trạng, ngược với việc cư dân nhận thông tin."
+      },
+      "translation": {
+        "question": "Cư dân Merryville sẽ nhận được bản cập nhật tình trạng trực tuyến về dự án xây dựng cây cầu đang triển khai.",
+        "evidence": "Cư dân Merryville sẽ nhận được bản cập nhật tình trạng trực tuyến về dự án xây dựng cây cầu đang triển khai."
+      },
+      "grammar": [
+        {
+          "point": "Cụm danh từ cố định",
+          "note": "'Status update' là collocation chỉ bản cập nhật tình trạng, thường dùng trong thông báo tiến độ."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "status",
+          "meaning": "tình trạng, trạng thái"
+        }
+      ],
+      "notes": ""
+    },
+    "104": {
+      "status": "draft",
+      "answer": "B",
+      "ai_answer": "B",
+      "question": {
+        "page": 1,
+        "quote": "As a result of ------- many years leading media organizations, Ms. Ayo was selected for the Dowel Journalism Prize."
+      },
+      "evidence": [],
+      "why_correct": "Trước danh động từ 'leading' cần tính từ sở hữu bổ nghĩa cho chủ thể thực hiện hành động. 'Her' chỉ việc bà Ayo lãnh đạo các tổ chức truyền thông trong nhiều năm.",
+      "why_wrong": {
+        "A": "'She' là đại từ nhân xưng chủ ngữ, không đứng trước danh động từ để làm bổ ngữ sở hữu.",
+        "C": "'Hers' là đại từ sở hữu đứng độc lập, không bổ nghĩa cho danh động từ theo sau.",
+        "D": "'Herself' là đại từ phản thân, chỉ dùng khi chủ ngữ và tân ngữ cùng một người, không sở hữu danh động từ."
+      },
+      "translation": {
+        "question": "Nhờ việc lãnh đạo nhiều tổ chức truyền thông trong nhiều năm, bà Ayo đã được chọn cho Giải Báo chí Dowel.",
+        "evidence": "Nhờ việc lãnh đạo nhiều tổ chức truyền thông trong nhiều năm, bà Ayo đã được chọn cho Giải Báo chí Dowel."
+      },
+      "grammar": [
+        {
+          "point": "Tính từ sở hữu + danh động từ",
+          "note": "Cấu trúc 'possessive + V-ing' nêu người thực hiện hành động: 'her leading' = việc bà ấy lãnh đạo."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "105": {
+      "status": "draft",
+      "answer": "B",
+      "ai_answer": "B",
+      "question": {
+        "page": 1,
+        "quote": "To stop the ------- of computer viruses, do not open suspicious e-mails."
+      },
+      "evidence": [],
+      "why_correct": "'Spread of viruses' là cụm chỉ sự lây lan của vi rút. Mở email đáng ngờ chính là hành vi khiến vi rút lan rộng, nên cần ngăn sự lây lan này.",
+      "why_wrong": {
+        "A": "'Break' không kết hợp với 'of computer viruses' để chỉ sự lây lan; 'break' là sự gián đoạn hoặc vỡ.",
+        "C": "'Balance' là sự cân bằng, không liên quan đến việc vi rút lan truyền qua email.",
+        "D": "'Surface' là bề mặt, không tạo cụm nghĩa với 'of computer viruses'."
+      },
+      "translation": {
+        "question": "Để ngăn chặn sự lây lan của vi rút máy tính, đừng mở những email đáng ngờ.",
+        "evidence": "Để ngăn chặn sự lây lan của vi rút máy tính, đừng mở những email đáng ngờ."
+      },
+      "grammar": [
+        {
+          "point": "Cụm danh từ 'the + N + of'",
+          "note": "Chỗ trống cần danh từ làm trung tâm cho cụm 'the + N + of computer viruses'; 'spread' là danh từ mang nghĩa sự lây lan."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "106": {
+      "status": "draft",
+      "answer": "C",
+      "ai_answer": "C",
+      "question": {
+        "page": 1,
+        "quote": "The hiring manager ------- considered each applicant's résumé and qualifications."
+      },
+      "evidence": [],
+      "why_correct": "Trạng từ 'carefully' bổ nghĩa cho động từ 'considered', diễn tả cách người quản lý tuyển dụng xem xét hồ sơ và trình độ.",
+      "why_wrong": {
+        "A": "'Caring' là phân từ hiện tại, không thể đứng giữa chủ ngữ và động từ để bổ nghĩa cho 'considered'.",
+        "B": "'Careful' là tính từ, không bổ nghĩa cho động từ; vị trí này cần trạng từ.",
+        "D": "'Carefulness' là danh từ, không thể làm trạng từ bổ nghĩa cho 'considered'."
+      },
+      "translation": {
+        "question": "Người quản lý tuyển dụng đã xem xét cẩn thận hồ sơ và trình độ của từng ứng viên.",
+        "evidence": "Người quản lý tuyển dụng đã xem xét cẩn thận hồ sơ và trình độ của từng ứng viên."
+      },
+      "grammar": [
+        {
+          "point": "Trạng từ bổ nghĩa động từ",
+          "note": "Vị trí giữa chủ ngữ và động từ chính cần trạng từ thể cách: 'carefully considered'."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "107": {
+      "status": "draft",
+      "answer": "C",
+      "ai_answer": "C",
+      "question": {
+        "page": 1,
+        "quote": "In October, Mr. Sakamoto will leave for New Zealand ------- will oversee the opening of the new Auckland branch."
+      },
+      "evidence": [],
+      "why_correct": "Hai vị ngữ 'will leave' và 'will oversee' cùng chia sẻ chủ ngữ nên cần liên từ kết hợp 'and' để nối thành chuỗi hành động song song.",
+      "why_wrong": {
+        "A": "'Because' dẫn mệnh đề nguyên nhân có chủ ngữ riêng, không nối trực tiếp hai vị ngữ cùng chủ ngữ.",
+        "B": "'In addition' là trạng từ liên kết, cần dấu phẩy và không đứng giữa hai vị ngữ mà không có liên từ.",
+        "D": "'Prior to' là giới từ đứng trước danh từ, không thể nối với động từ 'will oversee'."
+      },
+      "translation": {
+        "question": "Vào tháng Mười, ông Sakamoto sẽ lên đường đến New Zealand và sẽ giám sát việc khai trương chi nhánh Auckland mới.",
+        "evidence": "Vào tháng Mười, ông Sakamoto sẽ lên đường đến New Zealand và sẽ giám sát việc khai trương chi nhánh Auckland mới."
+      },
+      "grammar": [
+        {
+          "point": "Liên từ kết hợp",
+          "note": "'And' nối hai vị ngữ cùng chia sẻ chủ ngữ: 'will leave for New Zealand and will oversee the opening'."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "108": {
+      "status": "draft",
+      "answer": "D",
+      "ai_answer": "D",
+      "question": {
+        "page": 1,
+        "quote": "Tarateer Pharmaceuticals is varying its product ------- to include over-the-counter medications."
+      },
+      "evidence": [],
+      "why_correct": "'Product line' là cụm danh từ chỉ dòng sản phẩm. Công ty đang đa dạng hóa dòng sản phẩm để có thêm thuốc không kê đơn.",
+      "why_wrong": {
+        "A": "'To line' là dạng động từ nguyên mẫu có 'to', không thể đứng sau 'product' để tạo danh từ ghép.",
+        "B": "'Lining' là danh động từ hoặc lớp lót, không phải từ chỉ dòng sản phẩm.",
+        "C": "'Lined' là động từ quá khứ hoặc tính từ, không kết hợp với 'product' mang nghĩa dòng sản phẩm."
+      },
+      "translation": {
+        "question": "Tarateer Pharmaceuticals đang đa dạng hóa dòng sản phẩm để bao gồm cả thuốc không kê đơn.",
+        "evidence": "Tarateer Pharmaceuticals đang đa dạng hóa dòng sản phẩm để bao gồm cả thuốc không kê đơn."
+      },
+      "grammar": [
+        {
+          "point": "Danh từ ghép",
+          "note": "'Product line' là cụm danh từ cố định nghĩa là dòng sản phẩm; chỗ trống cần danh từ 'line', không phải động từ."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "109": {
+      "status": "draft",
+      "answer": "A",
+      "ai_answer": "A",
+      "question": {
+        "page": 2,
+        "quote": "Dynart, Inc., continuously ------- new ways to reduce its use of plastics."
+      },
+      "evidence": [],
+      "why_correct": "Chủ ngữ 'Dynart, Inc.' là tên một công ty nên động từ chia số ít 'seeks'. Trạng từ 'continuously' đứng trước động từ chính diễn tả hành động diễn ra liên tục.",
+      "why_wrong": {
+        "B": "'Seeker' là danh từ chỉ người tìm kiếm, không làm động từ vị ngữ cho câu.",
+        "C": "'To seek' là dạng nguyên mẫu có 'to', câu thiếu động từ chính và không có cấu trúc nào cần 'to' ở đây.",
+        "D": "'Seeking' là phân từ hiện tại, câu sẽ không có động từ chính nếu chọn dạng này."
+      },
+      "translation": {
+        "question": "Dynart, Inc. liên tục tìm cách mới để giảm việc sử dụng nhựa.",
+        "evidence": "Dynart, Inc. liên tục tìm cách mới để giảm việc sử dụng nhựa."
+      },
+      "grammar": [
+        {
+          "point": "Hòa hợp chủ ngữ và động từ",
+          "note": "'Dynart, Inc.' là một công ty nên chia động từ số ít: 'seeks'."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "110": {
+      "status": "draft",
+      "answer": "A",
+      "ai_answer": "A",
+      "question": {
+        "page": 2,
+        "quote": "The cash registers at Pirkle Books automatically ------- the remaining inventory of books available."
+      },
+      "evidence": [],
+      "why_correct": "Chủ ngữ 'The cash registers' số nhiều nên động từ giữ nguyên mẫu 'calculate'. Trạng từ 'automatically' đứng trước nhấn mạnh việc tính toán diễn ra tự động.",
+      "why_wrong": {
+        "B": "'Calculator' là danh từ chỉ máy tính, không thể làm động từ cho câu.",
+        "C": "'Calculating' là phân từ, thiếu trợ động từ nên không tạo thành vị ngữ hoàn chỉnh.",
+        "D": "'Calculation' là danh từ, không chia được theo chủ ngữ số nhiều."
+      },
+      "translation": {
+        "question": "Các máy tính tiền tại hiệu sách Pirkle tự động tính lượng sách còn trong kho.",
+        "evidence": "Các máy tính tiền tại hiệu sách Pirkle tự động tính lượng sách còn trong kho."
+      },
+      "grammar": [
+        {
+          "point": "Động từ vị ngữ số nhiều",
+          "note": "Chủ ngữ 'cash registers' số nhiều cần động từ nguyên mẫu không chia: 'calculate'."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "111": {
+      "status": "draft",
+      "answer": "C",
+      "ai_answer": "C",
+      "question": {
+        "page": 2,
+        "quote": "The product team is designing mapping software that can ------- locate underground minerals."
+      },
+      "evidence": [],
+      "why_correct": "'Precisely' là trạng từ chỉ độ chính xác, bổ nghĩa cho 'locate' và khớp với chức năng định vị khoáng sản dưới lòng đất của phần mềm bản đồ.",
+      "why_wrong": {
+        "A": "'Infinitely' nghĩa là vô hạn, không diễn tả được yêu cầu định vị chính xác.",
+        "B": "'Sincerely' chỉ sự chân thành, không dùng để bổ nghĩa cho hành động định vị.",
+        "D": "'Greatly' chỉ mức độ nhiều, không nói lên độ chính xác của việc định vị."
+      },
+      "translation": {
+        "question": "Nhóm sản phẩm đang thiết kế phần mềm bản đồ có thể xác định chính xác khoáng sản dưới lòng đất.",
+        "evidence": "Nhóm sản phẩm đang thiết kế phần mềm bản đồ có thể xác định chính xác khoáng sản dưới lòng đất."
+      },
+      "grammar": [
+        {
+          "point": "Trạng từ bổ nghĩa động từ",
+          "note": "Cấu trúc 'can + adverb + V': trạng từ đứng giữa trợ động từ và động từ chính, ở đây 'precisely' bổ nghĩa cho 'locate'."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "112": {
+      "status": "draft",
+      "answer": "C",
+      "ai_answer": "C",
+      "question": {
+        "page": 2,
+        "quote": "According to CEO Mayu Yamada, it would not be ------- responsible to expand the warehouse at this time."
+      },
+      "evidence": [],
+      "why_correct": "Cần trạng từ bổ nghĩa cho tính từ 'responsible'. 'Financially responsible' nghĩa là có trách nhiệm về mặt tài chính, tức không hợp lý nếu xét khả năng tài chính.",
+      "why_wrong": {
+        "A": "'Finance' là danh từ hoặc động từ, không bổ nghĩa cho tính từ 'responsible'.",
+        "B": "'Financials' là danh từ số nhiều chỉ số liệu tài chính, không đứng trước tính từ.",
+        "D": "'Financing' là danh động từ, không làm trạng từ bổ nghĩa cho 'responsible'."
+      },
+      "translation": {
+        "question": "Theo Giám đốc điều hành Mayu Yamada, việc mở rộng kho vào lúc này sẽ không phải là quyết định có trách nhiệm về mặt tài chính.",
+        "evidence": "Theo Giám đốc điều hành Mayu Yamada, việc mở rộng kho vào lúc này sẽ không phải là quyết định có trách nhiệm về mặt tài chính."
+      },
+      "grammar": [
+        {
+          "point": "Trạng từ bổ nghĩa tính từ",
+          "note": "Trạng từ đứng trước tính từ để bổ sung nghĩa: 'financially responsible' = có trách nhiệm về tài chính."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "113": {
+      "status": "draft",
+      "answer": "A",
+      "ai_answer": "A",
+      "question": {
+        "page": 2,
+        "quote": "Analysts cannot say with any ------- what the regional demand for electric trucks will be."
+      },
+      "evidence": [],
+      "why_correct": "'With certainty' là cụm cố định nghĩa là một cách chắc chắn. Câu nói các nhà phân tích không thể khẳng định chắc nhu cầu xe tải điện của khu vực.",
+      "why_wrong": {
+        "B": "'With justice' nghĩa là một cách công bằng, không diễn tả mức độ chắc chắn của dự báo.",
+        "C": "'With excellence' nghĩa là một cách xuất sắc, không phù hợp khi nói về độ tin cậy.",
+        "D": "'With denial' nghĩa là với sự phủ nhận, không tạo cụm 'with any denial' mang nghĩa chắc chắn."
+      },
+      "translation": {
+        "question": "Các nhà phân tích không thể nói chắc chắn nhu cầu xe tải điện của khu vực sẽ ra sao.",
+        "evidence": "Các nhà phân tích không thể nói chắc chắn nhu cầu xe tải điện của khu vực sẽ ra sao."
+      },
+      "grammar": [
+        {
+          "point": "Giới từ + danh từ trừu tượng",
+          "note": "'With certainty' là cụm trạng ngữ chỉ mức độ chắc chắn, thường đi với phủ định 'cannot say with any certainty'."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "114": {
+      "status": "draft",
+      "answer": "C",
+      "ai_answer": "C",
+      "question": {
+        "page": 2,
+        "quote": "As part of its marketing campaign, Elegancia Dishware is ------- soliciting feedback from customers."
+      },
+      "evidence": [],
+      "why_correct": "'Actively' là trạng từ chỉ sự chủ động, bổ nghĩa cho 'soliciting' và khớp với hoạt động thu thập phản hồi trong chiến dịch tiếp thị.",
+      "why_wrong": {
+        "A": "'Lightly' nghĩa là nhẹ nhàng, mờ nhạt, trái với tính chủ động của một chiến dịch tiếp thị.",
+        "B": "'Loyally' chỉ lòng trung thành, không dùng để miêu tả cách công ty thu thập phản hồi.",
+        "D": "'Cleanly' chỉ sự sạch sẽ, gọn gàng, không liên quan đến hành động tiếp thị."
+      },
+      "translation": {
+        "question": "Trong khuôn khổ chiến dịch tiếp thị, Elegancia Dishware đang tích cực thu thập phản hồi từ khách hàng.",
+        "evidence": "Trong khuôn khổ chiến dịch tiếp thị, Elegancia Dishware đang tích cực thu thập phản hồi từ khách hàng."
+      },
+      "grammar": [
+        {
+          "point": "Trạng từ thể cách",
+          "note": "'Actively' đứng trước phân từ 'soliciting' trong thì hiện tại tiếp diễn để chỉ mức độ chủ động."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "115": {
+      "status": "draft",
+      "answer": "C",
+      "ai_answer": "C",
+      "question": {
+        "page": 2,
+        "quote": "Rain gardens are intended to ------- water to prevent flooding of local roads."
+      },
+      "evidence": [],
+      "why_correct": "'Absorb water' nghĩa là thấm hút nước. Vườn mưa được thiết kế để giữ nước mưa lại, từ đó giảm ngập cho đường địa phương.",
+      "why_wrong": {
+        "A": "'Engage' nghĩa là tham gia hoặc thu hút, không kết hợp với 'water' theo nghĩa thấm hút.",
+        "B": "'Undergo' nghĩa là trải qua, không dùng cho việc vườn mưa hút nước.",
+        "D": "'Overwhelm' nghĩa là làm tràn ngập, ngược với mục tiêu chống ngập của vườn mưa."
+      },
+      "translation": {
+        "question": "Vườn mưa được thiết kế để thấm hút nước nhằm ngăn ngập các con đường địa phương.",
+        "evidence": "Vườn mưa được thiết kế để thấm hút nước nhằm ngăn ngập các con đường địa phương."
+      },
+      "grammar": [
+        {
+          "point": "Động từ nguyên mẫu sau 'be intended to'",
+          "note": "'Be intended to + V' diễn tả mục đích; chỗ trống cần động từ nguyên mẫu 'absorb'."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "116": {
+      "status": "draft",
+      "answer": "D",
+      "ai_answer": "D",
+      "question": {
+        "page": 2,
+        "quote": "Theta Industries' training program aims to increase the ------- of its manufacturing systems."
+      },
+      "evidence": [],
+      "why_correct": "Sau 'the' và trước 'of' cần danh từ. 'Productivity' nghĩa là năng suất, khớp với mục tiêu tăng hiệu quả của các hệ thống sản xuất.",
+      "why_wrong": {
+        "A": "'Producer' chỉ người hoặc nước sản xuất, không phải chỉ số năng suất của hệ thống.",
+        "B": "'Produced' là động từ quá khứ hoặc phân từ, không đứng sau 'the' làm danh từ.",
+        "C": "'Productive' là tính từ, không thể làm tân ngữ cho 'increase' ở vị trí này."
+      },
+      "translation": {
+        "question": "Chương trình đào tạo của Theta Industries nhằm tăng năng suất của các hệ thống sản xuất.",
+        "evidence": "Chương trình đào tạo của Theta Industries nhằm tăng năng suất của các hệ thống sản xuất."
+      },
+      "grammar": [
+        {
+          "point": "Danh từ sau mạo từ",
+          "note": "Cấu trúc 'increase the + noun + of' cần danh từ; 'productivity' là danh từ chỉ năng suất."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "117": {
+      "status": "draft",
+      "answer": "A",
+      "ai_answer": "A",
+      "question": {
+        "page": 2,
+        "quote": "The board of directors has voted to award Mr. Mitrakos a bonus for his role ------- obtaining the international contract."
+      },
+      "evidence": [],
+      "why_correct": "'Role in + V-ing' là cấu trúc cố định nghĩa là vai trò trong việc gì. Giới từ 'in' đứng trước danh động từ 'obtaining' để nêu hành động mà ông Mitrakos góp phần.",
+      "why_wrong": {
+        "B": "'Role at' chỉ vị trí tại một nơi, không kết hợp với danh động từ chỉ hành động.",
+        "C": "'Except' không dùng sau 'role' để nêu vai trò; nghĩa ngoại trừ cũng không hợp lý.",
+        "D": "'Apart' cần đi với 'from' thành 'apart from'; đứng một mình không tạo cụm đúng."
+      },
+      "translation": {
+        "question": "Hội đồng quản trị đã bỏ phiếu trao cho ông Mitrakos một khoản thưởng cho vai trò của ông trong việc giành được hợp đồng quốc tế.",
+        "evidence": "Hội đồng quản trị đã bỏ phiếu trao cho ông Mitrakos một khoản thưởng cho vai trò của ông trong việc giành được hợp đồng quốc tế."
+      },
+      "grammar": [
+        {
+          "point": "Giới từ sau 'role'",
+          "note": "Cấu trúc 'one's role in doing something' dùng giới từ 'in' + danh động từ."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "118": {
+      "status": "draft",
+      "answer": "D",
+      "ai_answer": "D",
+      "question": {
+        "page": 2,
+        "quote": "The finance director gave his approval ------- the project can move forward."
+      },
+      "evidence": [],
+      "why_correct": "'So that' dẫn mệnh đề chỉ mục đích, nối việc giám đốc tài chính phê duyệt với kết quả mong muốn là dự án được tiến hành.",
+      "why_wrong": {
+        "A": "'Along' là giới từ hoặc trạng từ chỉ vị trí, không nối được hai mệnh đề.",
+        "B": "'Furthermore' là trạng từ liên kết, cần dấu chấm hoặc dấu phẩy và không dẫn mệnh đề mục đích.",
+        "C": "'Cautiously' là trạng từ thể cách, không có chức năng nối mệnh đề."
+      },
+      "translation": {
+        "question": "Giám đốc tài chính đã phê duyệt để dự án có thể tiến triển.",
+        "evidence": "Giám đốc tài chính đã phê duyệt để dự án có thể tiến triển."
+      },
+      "grammar": [
+        {
+          "point": "Mệnh đề mục đích với 'so that'",
+          "note": "'So that + S + can + V' diễn tả mục đích; sau chỗ trống là mệnh đề đầy đủ 'the project can move forward'."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "119": {
+      "status": "draft",
+      "answer": "C",
+      "ai_answer": "C",
+      "question": {
+        "page": 2,
+        "quote": "The newspaper article describes ways job seekers can ------- for having little workplace experience."
+      },
+      "evidence": [],
+      "why_correct": "'Compensate for' nghĩa là bù đắp cho điều gì. Bài báo hướng dẫn người tìm việc cách bù đắp cho việc còn ít kinh nghiệm làm việc.",
+      "why_wrong": {
+        "A": "'Reply for' không phải cụm đúng; 'reply to' mới là hồi âm cho ai đó.",
+        "B": "'Capture for' không kết hợp với 'for' để diễn tả việc bù đắp.",
+        "D": "'Accumulate for' không phải cụm động từ đúng; 'accumulate' là tích lũy và không đi với 'for' theo nghĩa này."
+      },
+      "translation": {
+        "question": "Bài báo mô tả những cách người tìm việc có thể bù đắp cho việc có ít kinh nghiệm làm việc.",
+        "evidence": "Bài báo mô tả những cách người tìm việc có thể bù đắp cho việc có ít kinh nghiệm làm việc."
+      },
+      "grammar": [
+        {
+          "point": "Động từ + giới từ cố định",
+          "note": "'Compensate for something' = bù đắp cho điều gì; giới từ 'for' đã có sẵn sau chỗ trống."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "120": {
+      "status": "draft",
+      "answer": "B",
+      "ai_answer": "B",
+      "question": {
+        "page": 2,
+        "quote": "Mr. Ellis and Ms. Barnes were both highly qualified, but ------- got the job."
+      },
+      "evidence": [],
+      "why_correct": "'Neither' dùng cho hai người, nghĩa là không ai trong hai người. Liên từ 'but' thể hiện sự tương phản với việc cả hai đều có năng lực cao.",
+      "why_wrong": {
+        "A": "'Myself' là đại từ phản thân, không làm chủ ngữ chỉ hai người được nhắc tên.",
+        "C": "'Anybody' dùng cho câu phủ định hoặc nghi vấn với nghĩa bất kỳ ai, không giới hạn trong hai người.",
+        "D": "'Whoever' là đại từ chỉ bất kỳ ai, không phù hợp để nói về hai ứng viên cụ thể."
+      },
+      "translation": {
+        "question": "Ông Ellis và bà Barnes đều có năng lực cao, nhưng không ai trong hai người được nhận công việc.",
+        "evidence": "Ông Ellis và bà Barnes đều có năng lực cao, nhưng không ai trong hai người được nhận công việc."
+      },
+      "grammar": [
+        {
+          "point": "Đại từ 'neither' cho hai đối tượng",
+          "note": "'Neither' = không ai trong hai, làm chủ ngữ số ít và hợp với động từ 'got'."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "121": {
+      "status": "draft",
+      "answer": "D",
+      "ai_answer": "D",
+      "question": {
+        "page": 3,
+        "quote": "Ennis Photography purchased all new lighting equipment ------- the high cost."
+      },
+      "evidence": [],
+      "why_correct": "'Despite' là giới từ đứng trước cụm danh từ 'the high cost', diễn tả sự nhượng bộ: mua thiết bị dù chi phí cao.",
+      "why_wrong": {
+        "A": "'Even though' cần một mệnh đề đầy đủ chủ ngữ và động từ, không đi trực tiếp với cụm danh từ.",
+        "B": "'However' là trạng từ liên kết, cần dấu chấm hoặc dấu chấm phẩy trước đó, không nối với cụm danh từ.",
+        "C": "'Until' chỉ mốc thời gian, không diễn tả quan hệ nhượng bộ."
+      },
+      "translation": {
+        "question": "Ennis Photography đã mua toàn bộ thiết bị chiếu sáng mới bất chấp chi phí cao.",
+        "evidence": "Ennis Photography đã mua toàn bộ thiết bị chiếu sáng mới bất chấp chi phí cao."
+      },
+      "grammar": [
+        {
+          "point": "Giới từ nhượng bộ",
+          "note": "'Despite + cụm danh từ' tương đương 'although + mệnh đề'; sau chỗ trống là cụm danh từ 'the high cost'."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "122": {
+      "status": "draft",
+      "answer": "C",
+      "ai_answer": "C",
+      "question": {
+        "page": 3,
+        "quote": "Marburton residents who wish to ------- a home should contact the award-winning team at Kwan Real Estate."
+      },
+      "evidence": [],
+      "why_correct": "Sau 'wish to' cần động từ nguyên mẫu. 'Sell a home' nghĩa là bán nhà, hợp với dịch vụ môi giới bất động sản được quảng bá trong câu.",
+      "why_wrong": {
+        "A": "'Seller' là danh từ chỉ người bán, không đứng sau 'to' trong cấu trúc 'wish to'.",
+        "B": "'Sold' là động từ quá khứ hoặc phân từ, không dùng sau 'to' để tạo động từ nguyên mẫu.",
+        "D": "'Selling' là danh động từ, không đứng sau 'to' trong cấu trúc này."
+      },
+      "translation": {
+        "question": "Cư dân Marburton muốn bán nhà nên liên hệ với đội ngũ từng đoạt giải tại Kwan Real Estate.",
+        "evidence": "Cư dân Marburton muốn bán nhà nên liên hệ với đội ngũ từng đoạt giải tại Kwan Real Estate."
+      },
+      "grammar": [
+        {
+          "point": "Động từ nguyên mẫu sau 'wish'",
+          "note": "'Wish to + V' là cấu trúc cố định; chỗ trống cần động từ nguyên mẫu 'sell'."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "123": {
+      "status": "draft",
+      "answer": "B",
+      "ai_answer": "B",
+      "question": {
+        "page": 3,
+        "quote": "Maswa Bistro began a ------- agreement with local farmers to purchase a set amount of produce each week."
+      },
+      "evidence": [],
+      "why_correct": "'Cooperative agreement' nghĩa là thỏa thuận hợp tác, khớp với việc nhà hàng và nông dân cùng cam kết mua bán nông sản hàng tuần.",
+      "why_wrong": {
+        "A": "'Disruptive' nghĩa là gây gián đoạn, trái với tính chất hợp tác của thỏa thuận.",
+        "C": "'Grateful' là biết ơn, dùng cho người chứ không bổ nghĩa cho 'agreement'.",
+        "D": "'Concerned' là lo lắng hoặc có liên quan, không diễn tả một thỏa thuận hợp tác."
+      },
+      "translation": {
+        "question": "Maswa Bistro đã bắt đầu một thỏa thuận hợp tác với nông dân địa phương để mua một lượng nông sản cố định mỗi tuần.",
+        "evidence": "Maswa Bistro đã bắt đầu một thỏa thuận hợp tác với nông dân địa phương để mua một lượng nông sản cố định mỗi tuần."
+      },
+      "grammar": [
+        {
+          "point": "Tính từ bổ nghĩa danh từ",
+          "note": "Chỗ trống cần tính từ đứng trước 'agreement'; 'cooperative agreement' = thỏa thuận hợp tác."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "agreement",
+          "meaning": "thỏa thuận"
+        }
+      ],
+      "notes": ""
+    },
+    "124": {
+      "status": "draft",
+      "answer": "C",
+      "ai_answer": "C",
+      "question": {
+        "page": 3,
+        "quote": "The City of Doyle's new downtown parking ------- have been met with opposition by residents and visitors."
+      },
+      "evidence": [],
+      "why_correct": "Động từ 'have been met' chia số nhiều nên chủ ngữ cần danh từ số nhiều 'restrictions'. 'Parking restrictions' nghĩa là các quy định hạn chế đỗ xe.",
+      "why_wrong": {
+        "A": "'Restricts' là động từ chia ngôi thứ ba số ít, không làm chủ ngữ cho 'have been met'.",
+        "B": "'Restricted' là động từ quá khứ hoặc tính từ, không tạo cụm danh từ số nhiều.",
+        "D": "'Restricting' là phân từ hoặc danh động từ, không phù hợp làm chủ ngữ số nhiều với 'have been met'."
+      },
+      "translation": {
+        "question": "Các quy định hạn chế đỗ xe mới ở trung tâm thành phố Doyle đã vấp phải sự phản đối của cư dân và du khách.",
+        "evidence": "Các quy định hạn chế đỗ xe mới ở trung tâm thành phố Doyle đã vấp phải sự phản đối của cư dân và du khách."
+      },
+      "grammar": [
+        {
+          "point": "Hòa hợp chủ ngữ và động từ",
+          "note": "'Have been met' là bị động số nhiều, nên chủ ngữ phải là danh từ số nhiều 'restrictions'."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "125": {
+      "status": "draft",
+      "answer": "A",
+      "ai_answer": "A",
+      "question": {
+        "page": 3,
+        "quote": "The plumbing position requires extensive training, even for those who studied ------- in technical school."
+      },
+      "evidence": [],
+      "why_correct": "'Diligently' là trạng từ chỉ sự chăm chỉ, bổ nghĩa cho động từ 'studied'. Câu nhấn mạnh dù đã học chăm ở trường kỹ thuật vẫn cần đào tạo thêm.",
+      "why_wrong": {
+        "B": "'Scientifically' nghĩa là một cách khoa học, không diễn tả thái độ học tập chăm chỉ.",
+        "C": "'Objectively' nghĩa là một cách khách quan, không dùng để bổ nghĩa cho việc học.",
+        "D": "'Decidedly' nghĩa là một cách dứt khoát, không phù hợp để miêu tả việc học ở trường kỹ thuật."
+      },
+      "translation": {
+        "question": "Vị trí thợ ống nước đòi hỏi đào tạo chuyên sâu, kể cả với những người đã học rất chăm chỉ ở trường kỹ thuật.",
+        "evidence": "Vị trí thợ ống nước đòi hỏi đào tạo chuyên sâu, kể cả với những người đã học rất chăm chỉ ở trường kỹ thuật."
+      },
+      "grammar": [
+        {
+          "point": "Trạng từ thể cách",
+          "note": "Chỗ trống cần trạng từ bổ nghĩa cho 'studied'; 'diligently' diễn tả cách học chăm chỉ."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "126": {
+      "status": "draft",
+      "answer": "A",
+      "ai_answer": "A",
+      "question": {
+        "page": 3,
+        "quote": "With its fixed price -------, Omega Cellular guarantees no phone bill increases for three years."
+      },
+      "evidence": [],
+      "why_correct": "'Price assurance' là cụm danh từ chỉ sự bảo đảm về giá. Cụm 'with its fixed price assurance' đứng đầu câu nêu căn cứ cho lời hứa không tăng hóa đơn.",
+      "why_wrong": {
+        "B": "'Assuredly' là trạng từ, không đứng sau 'price' để tạo cụm danh từ.",
+        "C": "'Assuring' là phân từ, không kết hợp với 'price' thành danh từ ghép mang nghĩa sự bảo đảm.",
+        "D": "'Assures' là động từ chia ngôi thứ ba, không thể đứng sau 'price' trong cụm giới từ."
+      },
+      "translation": {
+        "question": "Với cam kết giá cố định, Omega Cellular bảo đảm hóa đơn điện thoại không tăng trong ba năm.",
+        "evidence": "Với cam kết giá cố định, Omega Cellular bảo đảm hóa đơn điện thoại không tăng trong ba năm."
+      },
+      "grammar": [
+        {
+          "point": "Danh từ sau 'price'",
+          "note": "Cụm 'fixed price + noun' cần danh từ 'assurance' để tạo nghĩa sự bảo đảm giá cố định."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "127": {
+      "status": "draft",
+      "answer": "D",
+      "ai_answer": "D",
+      "question": {
+        "page": 3,
+        "quote": "As chief analytics officer, Mr. Ko has worked at Lochston Ltd. with great ------- for more than twenty years."
+      },
+      "evidence": [],
+      "why_correct": "'Dedication' nghĩa là sự tận tụy. Cụm 'with great dedication' diễn tả thái độ gắn bó và cống hiến của ông Ko trong hơn hai mươi năm làm việc.",
+      "why_wrong": {
+        "A": "'Deduction' nghĩa là sự suy luận hoặc khấu trừ, không diễn tả thái độ làm việc.",
+        "B": "'Duplication' nghĩa là sự sao chép, không phù hợp với việc gắn bó lâu dài.",
+        "C": "'Declaration' nghĩa là lời tuyên bố, không phải phẩm chất của nhân viên."
+      },
+      "translation": {
+        "question": "Với tư cách giám đốc phân tích, ông Ko đã làm việc tại Lochston Ltd. với sự tận tụy lớn lao trong hơn hai mươi năm.",
+        "evidence": "Với tư cách giám đốc phân tích, ông Ko đã làm việc tại Lochston Ltd. với sự tận tụy lớn lao trong hơn hai mươi năm."
+      },
+      "grammar": [
+        {
+          "point": "Cụm 'with great + danh từ'",
+          "note": "Sau 'with great' cần danh từ trừu tượng chỉ phẩm chất; 'dedication' = sự tận tụy."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "128": {
+      "status": "draft",
+      "answer": "D",
+      "ai_answer": "D",
+      "question": {
+        "page": 3,
+        "quote": "Milltown Hospital's cafeteria serves lunch seven days a week ------- only on weekdays."
+      },
+      "evidence": [],
+      "why_correct": "'Rather than' nối hai cụm đối lập để nêu sự thay thế: quán phục vụ bảy ngày một tuần chứ không chỉ vào các ngày trong tuần.",
+      "why_wrong": {
+        "A": "'Up to' chỉ giới hạn số lượng hoặc mức tối đa, không tạo được ý đối lập.",
+        "B": "'As though' dẫn mệnh đề giả định như thể, không phù hợp với cụm 'only on weekdays'.",
+        "C": "'Each time' dẫn mệnh đề thời gian, không nối được hai cụm trạng ngữ đối lập."
+      },
+      "translation": {
+        "question": "Căng tin của Bệnh viện Milltown phục vụ bữa trưa bảy ngày một tuần chứ không chỉ vào các ngày trong tuần.",
+        "evidence": "Căng tin của Bệnh viện Milltown phục vụ bữa trưa bảy ngày một tuần chứ không chỉ vào các ngày trong tuần."
+      },
+      "grammar": [
+        {
+          "point": "Liên từ đối lập 'rather than'",
+          "note": "'Rather than' nối hai phương án và loại bỏ phương án sau: 'seven days a week rather than only on weekdays'."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "129": {
+      "status": "draft",
+      "answer": "D",
+      "ai_answer": "D",
+      "question": {
+        "page": 3,
+        "quote": "The store's entire inventory of lumber comes from a nearby ------- supplier."
+      },
+      "evidence": [],
+      "why_correct": "'Commercial supplier' nghĩa là nhà cung cấp thương mại. Cửa hàng nhập toàn bộ lượng gỗ trong kho từ một nhà cung cấp như vậy ở gần đó.",
+      "why_wrong": {
+        "A": "'Financial' liên quan đến tài chính, không phân loại được nhà cung cấp gỗ.",
+        "B": "'Promotional' liên quan đến khuyến mãi, không phải loại hình nhà cung cấp.",
+        "C": "'Chemical' liên quan đến hóa chất, không hợp với mặt hàng gỗ xây dựng."
+      },
+      "translation": {
+        "question": "Toàn bộ lượng gỗ trong kho của cửa hàng đến từ một nhà cung cấp thương mại gần đó.",
+        "evidence": "Toàn bộ lượng gỗ trong kho của cửa hàng đến từ một nhà cung cấp thương mại gần đó."
+      },
+      "grammar": [
+        {
+          "point": "Tính từ phân loại",
+          "note": "Chỗ trống cần tính từ bổ nghĩa cho 'supplier'; 'commercial supplier' = nhà cung cấp thương mại."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "supplier",
+          "meaning": "nhà cung cấp"
+        }
+      ],
+      "notes": ""
+    },
+    "130": {
+      "status": "draft",
+      "answer": "B",
+      "ai_answer": "B",
+      "question": {
+        "page": 3,
+        "quote": "For a $95 ------- fee, our mechanics will determine what repairs are needed."
+      },
+      "evidence": [],
+      "why_correct": "'Diagnostic fee' là cụm danh từ chỉ phí chẩn đoán. Tính từ 'diagnostic' bổ nghĩa cho 'fee' và khớp với việc thợ kiểm tra để xác định hỏng hóc.",
+      "why_wrong": {
+        "A": "'Diagnosed' là động từ quá khứ hoặc phân từ, không bổ nghĩa cho danh từ 'fee' theo nghĩa phí chẩn đoán.",
+        "C": "'Diagnosable' nghĩa là có thể chẩn đoán, dùng cho tình trạng bệnh chứ không dùng cho phí.",
+        "D": "'Diagnose' là động từ nguyên mẫu, không đứng trước danh từ 'fee' làm tính từ."
+      },
+      "translation": {
+        "question": "Với mức phí chẩn đoán 95 đô la, các thợ máy của chúng tôi sẽ xác định những sửa chữa cần thiết.",
+        "evidence": "Với mức phí chẩn đoán 95 đô la, các thợ máy của chúng tôi sẽ xác định những sửa chữa cần thiết."
+      },
+      "grammar": [
+        {
+          "point": "Tính từ bổ nghĩa danh từ",
+          "note": "Trước danh từ 'fee' cần tính từ; 'diagnostic fee' = phí chẩn đoán."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    }
+  }
+}
