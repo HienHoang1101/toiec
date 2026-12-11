@@ -856,6 +856,454 @@
       ],
       "vocab": [],
       "notes": ""
+    },
+    "131": {
+      "status": "draft",
+      "answer": "D",
+      "ai_answer": "D",
+      "question": {
+        "page": 4,
+        "quote": "We will listen to your ideas and offer suggestions that match your gardening desires. ------- ."
+      },
+      "evidence": [],
+      "why_correct": "Câu trước nói công ty lắng nghe ý tưởng và gợi ý phù hợp với mong muốn làm vườn, nên câu chèn phải khép lại lời hứa đó bằng ý biến tầm nhìn của khách thành hiện thực. Cụm 'your vision' nối trực tiếp với 'your ideas' và 'your gardening desires', còn 'goal' khớp với giọng quảng cáo của tờ rơi.",
+      "why_wrong": {
+        "A": "Bài báo của nhân viên cho báo địa phương không liên quan đến lời hứa lắng nghe ý tưởng khách hàng và không được câu sau tiếp nối.",
+        "B": "Đèn chiếu sáng không xuất hiện ở câu trước hay câu sau; đoạn đang nói về cây và ao nước nên phương án này lạc chủ đề.",
+        "C": "Giá cả không được nhắc đến trong đoạn; chen vào đây sẽ cắt mạch từ 'gardening desires' sang phần giới thiệu vườn ươm."
+      },
+      "translation": {
+        "question": "Chúng tôi sẽ lắng nghe ý tưởng của quý vị và đưa ra những gợi ý phù hợp với mong muốn làm vườn của quý vị. Mục tiêu của Riessler Landscaping là biến tầm nhìn của quý vị thành hiện thực.",
+        "evidence": "Chúng tôi sẽ lắng nghe ý tưởng của quý vị và đưa ra những gợi ý phù hợp với mong muốn làm vườn của quý vị. Mục tiêu của Riessler Landscaping là biến tầm nhìn của quý vị thành hiện thực."
+      },
+      "grammar": [
+        {
+          "point": "Câu chèn khép mạch lời hứa",
+          "note": "'Your vision' hồi chỉ 'your ideas' và 'your gardening desires' ở câu trước, nên câu chèn phải giữ cùng hướng ngôi thứ hai."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "132": {
+      "status": "draft",
+      "answer": "C",
+      "ai_answer": "C",
+      "question": {
+        "page": 4,
+        "quote": "You are guaranteed to find something that will add ------- to your garden."
+      },
+      "evidence": [],
+      "why_correct": "Cụm 'add beauty to your garden' là cách nói tự nhiên và khớp với câu trước về cây nhiều màu sắc bắt mắt quanh năm. Mục đích của vườn ươm là làm khu vườn đẹp hơn, nên 'beauty' là tân ngữ hợp logic.",
+      "why_wrong": {
+        "A": "'Add years to' thường nói về tuổi thọ, không diễn tả vẻ đẹp mà cây nhiều màu sắc mang lại cho khu vườn.",
+        "B": "Cây trong vườn ươm không làm tăng diện tích khu vườn; câu trước đang nhấn vào màu sắc và kích cỡ cây.",
+        "D": "'Add moisture' chỉ việc cấp ẩm cho đất, lệch khỏi ý khoe màu sắc của các loại cây."
+      },
+      "translation": {
+        "question": "Quý vị chắc chắn sẽ tìm được thứ gì đó làm tăng thêm vẻ đẹp cho khu vườn của mình.",
+        "evidence": "Quý vị chắc chắn sẽ tìm được thứ gì đó làm tăng thêm vẻ đẹp cho khu vườn của mình."
+      },
+      "grammar": [
+        {
+          "point": "Cụm 'add + danh từ + to'",
+          "note": "'Add something to something' là cấu trúc thêm một thứ vào một nơi; chỗ trống cần danh từ làm tân ngữ trực tiếp cho 'add'."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "133": {
+      "status": "draft",
+      "answer": "A",
+      "ai_answer": "A",
+      "question": {
+        "page": 4,
+        "quote": "We are ------- equipped to construct small ponds or other water features."
+      },
+      "evidence": [],
+      "why_correct": "'Also' đánh dấu việc bổ sung một năng lực mới bên cạnh việc cung cấp cây: ngoài bán cây, công ty còn làm được ao nhỏ và tiểu cảnh nước. Câu sau mở bằng 'And' và nói thêm về dự án lớn hơn, nên mạch văn là liệt kê tăng dần.",
+      "why_wrong": {
+        "B": "'Rarely equipped' trái với giọng tự tin của tờ rơi và mâu thuẫn với câu sau khẳng định công ty nhận cả dự án lớn.",
+        "C": "'Somehow' nghĩa là bằng cách nào đó, hàm ý không chắc chắn, không hợp với lời khẳng định về năng lực.",
+        "D": "'Nevertheless' chỉ sự nhượng bộ, nhưng câu này không đối lập với câu trước mà bổ sung thêm dịch vụ."
+      },
+      "translation": {
+        "question": "Chúng tôi cũng được trang bị để xây những ao nhỏ hoặc các tiểu cảnh nước khác.",
+        "evidence": "Chúng tôi cũng được trang bị để xây những ao nhỏ hoặc các tiểu cảnh nước khác."
+      },
+      "grammar": [
+        {
+          "point": "Trạng từ đứng giữa 'be' và quá khứ phân từ",
+          "note": "'Are also equipped' cho thấy trạng từ bổ nghĩa cho cả cụm vị ngữ bị động, không phải chỉ riêng động từ."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "134": {
+      "status": "draft",
+      "answer": "B",
+      "ai_answer": "B",
+      "question": {
+        "page": 4,
+        "quote": "With more than 40 years in the landscape-design business, ------- expertise is unmatched."
+      },
+      "evidence": [],
+      "why_correct": "Tờ rơi xưng 'we' xuyên suốt ('We will listen', 'We are equipped', 'our name'), nên tính từ sở hữu phải là 'our' để cùng chỉ Riessler Landscaping. 'Our expertise' cũng khớp với cụm 'more than 40 years' mô tả kinh nghiệm của chính công ty.",
+      "why_wrong": {
+        "A": "'Its' chỉ ngôi thứ ba, trong khi tờ rơi tự xưng 'we' và không có danh từ số ít nào để 'its' thay thế.",
+        "C": "'Others' là đại từ số nhiều đứng độc lập, không thể bổ nghĩa cho danh từ 'expertise'.",
+        "D": "'Their' chỉ người khác, nhưng câu đang nói về chuyên môn của chính Riessler Landscaping."
+      },
+      "translation": {
+        "question": "Với hơn 40 năm trong ngành thiết kế cảnh quan, chuyên môn của chúng tôi là không ai sánh bằng.",
+        "evidence": "Với hơn 40 năm trong ngành thiết kế cảnh quan, chuyên môn của chúng tôi là không ai sánh bằng."
+      },
+      "grammar": [
+        {
+          "point": "Tính từ sở hữu hòa hợp với ngôi của văn bản",
+          "note": "Văn bản quảng cáo dùng đại từ 'we' nên tính từ sở hữu tương ứng là 'our', không phải 'its' hay 'their'."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "135": {
+      "status": "draft",
+      "answer": "D",
+      "ai_answer": "D",
+      "question": {
+        "page": 5,
+        "quote": "We are delighted to celebrate your 30th anniversary with Brandrix Distribution Centre. ------- ."
+      },
+      "evidence": [],
+      "why_correct": "Câu trước chúc mừng bà Mulligan nhân 30 năm gắn bó với công ty, nên câu chèn phải khẳng định bà là thành viên có giá trị của đội ngũ. Câu sau nói tiếp về 'Your dedication, loyalty, and hard work', tức vẫn hướng tới chính bà Mulligan, khớp với đại từ 'You' trong phương án D.",
+      "why_wrong": {
+        "A": "Phương án này nói chung về khách hàng lâu năm, nhưng bức thư gửi riêng một nhân viên kỷ niệm 30 năm làm việc, không phải khách hàng.",
+        "B": "Lời mời dự tiệc lễ không liên quan đến dịp kỷ niệm 30 năm và không được câu sau tiếp nối.",
+        "C": "Báo cáo thường niên không xuất hiện ở đâu trong thư và cắt mạch từ lời chúc mừng sang phần ca ngợi sự cống hiến."
+      },
+      "translation": {
+        "question": "Chúng tôi rất vui được chúc mừng kỷ niệm 30 năm của bà tại Trung tâm Phân phối Brandrix. Bà đã là một thành viên quý giá của đội ngũ chúng tôi.",
+        "evidence": "Chúng tôi rất vui được chúc mừng kỷ niệm 30 năm của bà tại Trung tâm Phân phối Brandrix. Bà đã là một thành viên quý giá của đội ngũ chúng tôi."
+      },
+      "grammar": [
+        {
+          "point": "Đại từ nhân xưng giữ mạch thư",
+          "note": "Câu sau dùng 'Your dedication' nên câu chèn phải hướng tới người nhận bằng 'You', không chuyển sang khách hàng hay báo cáo chung."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "136": {
+      "status": "draft",
+      "answer": "C",
+      "ai_answer": "C",
+      "question": {
+        "page": 5,
+        "quote": "Over the years, you ------- great initiative, creativity, and leadership."
+      },
+      "evidence": [],
+      "why_correct": "Cụm 'Over the years' chỉ khoảng thời gian kéo dài đến hiện tại, nên cần thì hiện tại hoàn thành 'have shown' để nói những phẩm chất đã thể hiện và còn liên quan tới hiện tại. Câu trước cũng dùng 'have contributed' ở thì hiện tại hoàn thành, tạo sự song song.",
+      "why_wrong": {
+        "A": "'Will show' chỉ tương lai, không hợp với 'Over the years' vốn bao trùm quá khứ đến nay.",
+        "B": "'Must show' diễn tả sự bắt buộc, không phải điều đã được ghi nhận trong nhiều năm.",
+        "D": "'Are showing' là hiện tại tiếp diễn, chỉ hành động đang diễn ra, không đi với khoảng thời gian 'Over the years'."
+      },
+      "translation": {
+        "question": "Trong những năm qua, bà đã thể hiện sự chủ động, óc sáng tạo và năng lực lãnh đạo tuyệt vời.",
+        "evidence": "Trong những năm qua, bà đã thể hiện sự chủ động, óc sáng tạo và năng lực lãnh đạo tuyệt vời."
+      },
+      "grammar": [
+        {
+          "point": "Thì hiện tại hoàn thành với 'over the years'",
+          "note": "'Over the years' đánh dấu hành động bắt đầu trong quá khứ và kéo dài tới hiện tại, nên dùng 'have + quá khứ phân từ'."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "137": {
+      "status": "draft",
+      "answer": "B",
+      "ai_answer": "B",
+      "question": {
+        "page": 5,
+        "quote": "You will ------- be receiving a commemorative plaque by post."
+      },
+      "evidence": [],
+      "why_correct": "Câu dùng 'will be receiving' để nói việc gửi tấm bảng kỷ niệm sẽ diễn ra trong tương lai, nên trạng từ 'soon' phù hợp với ý sẽ nhận được trong thời gian tới. 'Soon' đứng giữa 'will' và 'be receiving' đúng vị trí trạng từ chỉ thời gian.",
+      "why_wrong": {
+        "A": "'Then' chỉ mốc tiếp theo sau một sự việc khác, nhưng câu không nêu sự việc nào trước đó để làm mốc.",
+        "C": "'Instead' diễn tả thay thế, trong khi thư không nói đến phương án nào bị thay thế.",
+        "D": "'Likewise' nghĩa là tương tự như vậy, không dùng để chỉ thời điểm nhận quà."
+      },
+      "translation": {
+        "question": "Bà sẽ sớm nhận được một tấm bảng kỷ niệm qua đường bưu điện.",
+        "evidence": "Bà sẽ sớm nhận được một tấm bảng kỷ niệm qua đường bưu điện."
+      },
+      "grammar": [
+        {
+          "point": "Vị trí trạng từ chỉ thời gian với trợ động từ",
+          "note": "Trạng từ như 'soon' đứng sau 'will' và trước 'be + V-ing': 'will soon be receiving'."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "138": {
+      "status": "draft",
+      "answer": "A",
+      "ai_answer": "A",
+      "question": {
+        "page": 5,
+        "quote": "Congratulations on reaching this ------- ."
+      },
+      "evidence": [],
+      "why_correct": "Kỷ niệm 30 năm làm việc là một cột mốc đáng ghi nhận, nên 'milestone' khớp với '30th anniversary' ở đầu thư. Cụm 'reaching this milestone' là cách diễn đạt cố định chỉ việc đạt một mốc quan trọng.",
+      "why_wrong": {
+        "B": "'Consensus' là sự đồng thuận, không phải mốc thời gian để chúc mừng.",
+        "C": "'Destination' là điểm đến trong hành trình, không dùng cho kỷ niệm số năm làm việc.",
+        "D": "'Understanding' là sự hiểu biết, không tạo được nghĩa cột mốc 30 năm."
+      },
+      "translation": {
+        "question": "Chúc mừng bà đã đạt được cột mốc này.",
+        "evidence": "Chúc mừng bà đã đạt được cột mốc này."
+      },
+      "grammar": [
+        {
+          "point": "Cụm 'reach a milestone'",
+          "note": "'Reach a milestone' nghĩa là đạt một cột mốc quan trọng; 'this' chỉ sự kiện 30 năm vừa được nhắc."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "139": {
+      "status": "draft",
+      "answer": "A",
+      "ai_answer": "A",
+      "question": {
+        "page": 6,
+        "quote": "My design team is in the process of ------- the plans for your living room."
+      },
+      "evidence": [],
+      "why_correct": "Cấu trúc 'in the process of' bắt buộc theo sau là danh động từ, nên 'finalizing' là dạng đúng. Nghĩa đang trong quá trình hoàn thiện bản thiết kế khớp với việc nhóm thiết kế còn chờ khách duyệt màu trước khi thi công.",
+      "why_wrong": {
+        "B": "'Finalize' là động từ nguyên mẫu, không đứng sau giới từ 'of'.",
+        "C": "'Finalized' là quá khứ hoặc phân từ, không dùng sau 'in the process of'.",
+        "D": "'Finalizes' là động từ chia ngôi thứ ba, không thể làm bổ ngữ cho 'of'."
+      },
+      "translation": {
+        "question": "Nhóm thiết kế của tôi đang trong quá trình hoàn thiện bản thiết kế cho phòng khách của bà.",
+        "evidence": "Nhóm thiết kế của tôi đang trong quá trình hoàn thiện bản thiết kế cho phòng khách của bà."
+      },
+      "grammar": [
+        {
+          "point": "Danh động từ sau giới từ 'of'",
+          "note": "'In the process of + V-ing' là cấu trúc cố định; sau giới từ phải là dạng V-ing."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "140": {
+      "status": "draft",
+      "answer": "C",
+      "ai_answer": "C",
+      "question": {
+        "page": 6,
+        "quote": "Please review the attached file and decide whether you like those new ------- ."
+      },
+      "evidence": [],
+      "why_correct": "Câu trước nói người thiết kế đã chọn 'different paints for the walls and borders', nên 'those new colors' quy chiếu trực tiếp tới các màu sơn đó. Đại từ chỉ định 'those' cũng cho thấy danh từ cần điền là thứ vừa được nhắc ngay trước.",
+      "why_wrong": {
+        "A": "'Organizations' chỉ tổ chức, hoàn toàn xa lạ với bối cảnh sơn tường và phòng khách.",
+        "B": "'Schedules' là lịch trình, không phải thứ khách hàng duyệt để chọn màu sơn.",
+        "D": "'Times' là thời gian, không liên quan đến 'paints' vừa được nhắc."
+      },
+      "translation": {
+        "question": "Vui lòng xem tệp đính kèm và quyết định xem bà có thích những màu mới đó không.",
+        "evidence": "Vui lòng xem tệp đính kèm và quyết định xem bà có thích những màu mới đó không."
+      },
+      "grammar": [
+        {
+          "point": "Đại từ chỉ định 'those' + danh từ số nhiều",
+          "note": "'Those' báo hiệu danh từ số nhiều đã được nhắc trước đó, ở đây là các màu sơn mới."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "141": {
+      "status": "draft",
+      "answer": "B",
+      "ai_answer": "B",
+      "question": {
+        "page": 6,
+        "quote": "If not, it is not too late to make a change. ------- ."
+      },
+      "evidence": [],
+      "why_correct": "Câu trước khẳng định vẫn còn kịp đổi màu, nên câu chèn phải nêu lý do: công việc chưa bắt đầu. Phương án B nói đội thiết kế chưa khởi công trong hai tuần tới, khớp với câu sau 'refine the design before we start' và giải thích vì sao khách vẫn kịp góp ý.",
+      "why_wrong": {
+        "A": "Phương án này chuyển sang bếp, trong khi cả thư chỉ bàn về phòng khách và màu sơn.",
+        "C": "Lời khen phòng khách rộng thoáng không trả lời cho ý vẫn chưa quá muộn để thay đổi.",
+        "D": "Việc chưa nhận thanh toán không liên quan đến việc duyệt màu và không dẫn tới câu về việc tinh chỉnh thiết kế."
+      },
+      "translation": {
+        "question": "Nếu không, vẫn chưa quá muộn để thay đổi. Chúng tôi chưa dự định bắt đầu thi công trong hai tuần tới.",
+        "evidence": "Nếu không, vẫn chưa quá muộn để thay đổi. Chúng tôi chưa dự định bắt đầu thi công trong hai tuần tới."
+      },
+      "grammar": [
+        {
+          "point": "Câu chèn liên kết nguyên nhân và kết quả",
+          "note": "Câu chèn giải thích cho 'not too late' và chuẩn bị cho 'before we start', nên phải nói về thời điểm khởi công."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "142": {
+      "status": "draft",
+      "answer": "D",
+      "ai_answer": "D",
+      "question": {
+        "page": 6,
+        "quote": "Please let ------- know if you have any questions."
+      },
+      "evidence": [],
+      "why_correct": "Thư do Ali Chaleby ký và người nhận là bà Berman, nên người gửi tự nhận trách nhiệm trả lời: 'let me know'. Đại từ 'me' khớp với ngôi thứ nhất trong 'I have chosen' và 'I look forward to hearing from you'.",
+      "why_wrong": {
+        "A": "'Them' chỉ một nhóm người khác, trong khi người nhận câu hỏi chính là người viết thư.",
+        "B": "'Ours' là đại từ sở hữu, không làm tân ngữ của 'let' trong cấu trúc 'let somebody know'.",
+        "C": "'His' chỉ một người nam thứ ba, không có ai như vậy trong cuộc trao đổi này."
+      },
+      "translation": {
+        "question": "Vui lòng cho tôi biết nếu bà có bất kỳ câu hỏi nào.",
+        "evidence": "Vui lòng cho tôi biết nếu bà có bất kỳ câu hỏi nào."
+      },
+      "grammar": [
+        {
+          "point": "Cấu trúc 'let + tân ngữ + know'",
+          "note": "Sau 'let' cần đại từ tân ngữ; người viết thư là người tiếp nhận câu hỏi nên dùng 'me'."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "143": {
+      "status": "draft",
+      "answer": "C",
+      "ai_answer": "C",
+      "question": {
+        "page": 7,
+        "quote": "We hope you found our services ------- , and we welcome suggestions for improvement."
+      },
+      "evidence": [],
+      "why_correct": "Sau 'found our services' cần tính từ làm bổ ngữ cho tân ngữ 'our services', nên 'satisfactory' là dạng đúng. Nghĩa dịch vụ làm hài lòng khớp với lời cảm ơn ở câu trước và lời mời góp ý ở vế sau.",
+      "why_wrong": {
+        "A": "'Satisfied' là tính từ chỉ người cảm thấy hài lòng, không thể bổ nghĩa cho 'services'.",
+        "B": "'Satisfaction' là danh từ, không đứng sau tân ngữ 'our services' làm bổ ngữ.",
+        "D": "'Satisfactorily' là trạng từ, không dùng ở vị trí bổ ngữ cho danh từ 'services'."
+      },
+      "translation": {
+        "question": "Chúng tôi hy vọng bà thấy dịch vụ của chúng tôi hài lòng, và chúng tôi hoan nghênh mọi góp ý cải thiện.",
+        "evidence": "Chúng tôi hy vọng bà thấy dịch vụ của chúng tôi hài lòng, và chúng tôi hoan nghênh mọi góp ý cải thiện."
+      },
+      "grammar": [
+        {
+          "point": "Bổ ngữ tân ngữ với 'find + O + adj'",
+          "note": "Sau 'find + tân ngữ' cần tính từ bổ nghĩa cho tân ngữ: 'found our services satisfactory'."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "144": {
+      "status": "draft",
+      "answer": "C",
+      "ai_answer": "C",
+      "question": {
+        "page": 7,
+        "quote": "We have posted a ------- of your consultation on our portal."
+      },
+      "evidence": [],
+      "why_correct": "'A summary of your consultation' là bản tóm tắt buổi tư vấn, thứ khách có thể đọc lại và đặt câu hỏi, khớp với 'go through it' ở câu sau. Cụm 'summary of' cũng là cách diễn đạt chuẩn khi nói về bản ghi tóm tắt một sự việc.",
+      "why_wrong": {
+        "A": "'Photo of your consultation' không phải tài liệu để 'go through' và không khớp với nội dung tư vấn y tế.",
+        "B": "'Lecture' là bài giảng, không phải bản ghi buổi tư vấn của bệnh nhân.",
+        "D": "'Schedule of your consultation' chỉ lịch hẹn, không phải nội dung để xem lại sau buổi khám."
+      },
+      "translation": {
+        "question": "Chúng tôi đã đăng bản tóm tắt buổi tư vấn của bà lên cổng thông tin của chúng tôi.",
+        "evidence": "Chúng tôi đã đăng bản tóm tắt buổi tư vấn của bà lên cổng thông tin của chúng tôi."
+      },
+      "grammar": [],
+      "vocab": [
+        {
+          "word": "consultation",
+          "meaning": "buổi tư vấn, buổi khám bệnh"
+        }
+      ],
+      "notes": ""
+    },
+    "145": {
+      "status": "draft",
+      "answer": "B",
+      "ai_answer": "B",
+      "question": {
+        "page": 7,
+        "quote": "------- , you can make appointments and payments, view your medical history, review lab results, and request medication refills."
+      },
+      "evidence": [],
+      "why_correct": "Câu trước nói chung là có thể đăng nhập cổng thông tin cho nhiều hoạt động, câu này liệt kê các hoạt động cụ thể, nên cần cụm nêu ví dụ 'For instance'. Dấu phẩy sau chỗ trống và chuỗi hành động song song xác nhận đây là phần minh họa.",
+      "why_wrong": {
+        "A": "'To repeat' dùng để nhắc lại điều vừa nói, nhưng câu này đưa ra ví dụ mới chứ không lặp lại câu trước.",
+        "C": "'Otherwise' diễn tả kết quả trái ngược nếu không làm gì, không dẫn được danh sách ví dụ.",
+        "D": "'Consequently' chỉ kết quả, trong khi các hoạt động được liệt kê không phải hệ quả của việc đăng nhập."
+      },
+      "translation": {
+        "question": "Ví dụ, bà có thể đặt lịch hẹn và thanh toán, xem lịch sử y tế, xem kết quả xét nghiệm và yêu cầu cấp lại thuốc.",
+        "evidence": "Ví dụ, bà có thể đặt lịch hẹn và thanh toán, xem lịch sử y tế, xem kết quả xét nghiệm và yêu cầu cấp lại thuốc."
+      },
+      "grammar": [
+        {
+          "point": "Trạng từ liên kết nêu ví dụ",
+          "note": "'For instance' đứng đầu câu, theo sau là dấu phẩy, dùng để dẫn ra các trường hợp cụ thể cho ý vừa nêu."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
+    },
+    "146": {
+      "status": "draft",
+      "answer": "A",
+      "ai_answer": "A",
+      "question": {
+        "page": 7,
+        "quote": "review lab results, and request medication refills. ------- . Rest assured that your personal information is safe and secure."
+      },
+      "evidence": [],
+      "why_correct": "Sau khi liệt kê các tiện ích của cổng thông tin, câu chèn cần khép lại bằng lời khuyến khích dùng công cụ đó, và phương án A nối liền với 'Rest assured' ở câu sau vì cả hai đều nói về việc dùng cổng an toàn. Cụm 'this resource' quy chiếu trực tiếp tới 'the portal' được nhắc ở đầu đoạn.",
+      "why_wrong": {
+        "B": "Giờ đóng cửa sớm hôm thứ Sáu không liên quan đến danh sách tiện ích trực tuyến vừa nêu.",
+        "C": "Nhắc đến việc đến sớm mười lăm phút là hướng dẫn cho buổi hẹn tại phòng khám, không phải cho cổng thông tin.",
+        "D": "Lời xin lỗi về giờ hẹn gây nhầm lẫn không có căn cứ trong thư và cắt mạch sang phần bảo mật thông tin."
+      },
+      "translation": {
+        "question": "Xem kết quả xét nghiệm và yêu cầu cấp lại thuốc. Chúng tôi hy vọng bà sẽ dùng công cụ này để quản lý nhu cầu chăm sóc sức khỏe của mình. Hãy yên tâm rằng thông tin cá nhân của bà được an toàn và bảo mật.",
+        "evidence": "Xem kết quả xét nghiệm và yêu cầu cấp lại thuốc. Chúng tôi hy vọng bà sẽ dùng công cụ này để quản lý nhu cầu chăm sóc sức khỏe của mình. Hãy yên tâm rằng thông tin cá nhân của bà được an toàn và bảo mật."
+      },
+      "grammar": [
+        {
+          "point": "Đại từ chỉ định hồi chỉ 'this resource'",
+          "note": "'This' chỉ thứ vừa được nhắc trong ngữ cảnh, ở đây là cổng thông tin 'portal'; danh từ 'resource' tóm lại các tiện ích vừa liệt kê."
+        }
+      ],
+      "vocab": [],
+      "notes": ""
     }
   }
 }
