@@ -117,7 +117,7 @@ def main() -> int:
             f"{len(attempts)} attempt(s)",
         )
 
-        # Explanation serving (temp fixture; Task 3 appends review checks here)
+        # Explanation serving + review API (temp fixture)
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             (tmp / "explanations").mkdir()
@@ -217,6 +217,90 @@ def main() -> int:
                     f"HTTP {r.status_code} {r.text}",
                 )
                 server.EXPLANATIONS_DIR = tmp / "explanations"
+
+                # Review API (same fixture: approved q101, draft q102)
+                r = client.get("/api/explanations/review/summary?test=1")
+                summary = r.json()
+                check(
+                    "review summary: counts + list",
+                    r.status_code == 200
+                    and summary.get("counts", {}).get("total") == 2
+                    and summary.get("counts", {}).get("approved") == 1
+                    and len(summary.get("questions", [])) == 2,
+                    str(summary),
+                )
+
+                r = client.get("/api/explanations/review/1/101")
+                detail = r.json()
+                check(
+                    "review detail: record + issues",
+                    r.status_code == 200
+                    and detail.get("record", {}).get("status") == "approved"
+                    and isinstance(detail.get("issues"), list),
+                    str(detail),
+                )
+
+                bad = dict(approved, status="approved")
+                bad["question"] = {"page": 1, "quote": "This quote is not on page 1."}
+                r = client.put("/api/explanations/review/1/101", json=bad)
+                check(
+                    "review PUT: invalid approved -> 422 + draft",
+                    r.status_code == 422 and r.json().get("status") == "draft",
+                    f"HTTP {r.status_code} {r.text}",
+                )
+
+                r = client.get(f"/api/explanations/1?attempt_id={test1_attempt}")
+                served = r.json().get("questions", {}) if r.status_code == 200 else {}
+                check(
+                    "review PUT: demoted record no longer served",
+                    r.status_code == 200 and "101" not in served,
+                    f"HTTP {r.status_code} {r.text}",
+                )
+
+                fixed = dict(approved, status="draft")
+                fixed["question"] = {"page": 1, "quote": "This quote is not on page 1."}
+                r = client.put("/api/explanations/review/1/101", json=fixed)
+                check(
+                    "review PUT: invalid draft saves 200",
+                    r.status_code == 200 and r.json().get("record", {}).get("status") == "draft",
+                    f"HTTP {r.status_code} {r.text}",
+                )
+
+                fixed["question"] = {"page": 1, "quote": "The company ------- a new policy last week."}
+                fixed["why_correct"] = "Câu cần thì quá khứ đơn vì có last week."
+                fixed["status"] = "approved"
+                r = client.put("/api/explanations/review/1/101", json=fixed)
+                check(
+                    "review PUT: valid approved saves 200",
+                    r.status_code == 200 and r.json().get("record", {}).get("status") == "approved",
+                    f"HTTP {r.status_code} {r.text}",
+                )
+
+                r = client.get(f"/api/explanations/1?attempt_id={test1_attempt}")
+                served = r.json().get("questions", {}) if r.status_code == 200 else {}
+                check(
+                    "review PUT: approved record served again",
+                    r.status_code == 200
+                    and served.get("101", {}).get("why_correct") == fixed["why_correct"],
+                    f"HTTP {r.status_code} {r.text}",
+                )
+
+                before = client.get("/api/explanations/review/1/101").json().get("record")
+                r = client.put("/api/explanations/review/1/101", json=dict(fixed, status="pending"))
+                after = client.get("/api/explanations/review/1/101").json().get("record")
+                check(
+                    "review PUT: unknown status -> 400, no write",
+                    r.status_code == 400 and after == before,
+                    f"HTTP {r.status_code} {r.text}",
+                )
+
+                r = client.put("/api/explanations/review/1/101", json=["not", "an", "object"])
+                after = client.get("/api/explanations/review/1/101").json().get("record")
+                check(
+                    "review PUT: non-object payload -> 400, no write",
+                    r.status_code == 400 and after == before,
+                    f"HTTP {r.status_code} {r.text}",
+                )
             finally:
                 server.EXPLANATIONS_DIR, server.TEXT_DIR = old_exp, old_text
 

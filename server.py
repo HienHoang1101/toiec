@@ -11,17 +11,20 @@ import sqlite3
 import sys
 import threading
 from contextlib import closing
+from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Dict, Optional
+from typing import Any, Dict, Optional
 
 import pymupdf
 import uvicorn
-from fastapi import FastAPI, HTTPException
+from fastapi import Body, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, Response
 from PIL import Image
 from pydantic import BaseModel
+
+import verify_explanations as ve
 
 BASE = Path(__file__).resolve().parent
 DATA_DIR = BASE / "data"
@@ -53,6 +56,7 @@ else:
 
 DOC: Optional[pymupdf.Document] = None
 DOC_LOCK = threading.Lock()
+EXPLAIN_LOCK = threading.Lock()
 if PDF_PATH.exists():
     DOC = pymupdf.open(PDF_PATH)
 
@@ -165,8 +169,12 @@ def _load_json(path: Path) -> Optional[dict]:
     return data
 
 
+def explanations_path(test: int) -> Path:
+    return EXPLANATIONS_DIR / f"test-{test:02d}.json"
+
+
 def load_explanations(test: int) -> Optional[dict]:
-    return _load_json(EXPLANATIONS_DIR / f"test-{test:02d}.json")
+    return _load_json(explanations_path(test))
 
 
 def load_text_layer(test: int) -> Optional[dict]:
@@ -175,6 +183,56 @@ def load_text_layer(test: int) -> Optional[dict]:
 
 def public_explanation(rec: dict) -> dict:
     return {field: rec.get(field) for field in PUBLIC_FIELDS}
+
+
+REVIEW_FIELDS = (
+    "status",
+    "answer",
+    "question",
+    "evidence",
+    "why_correct",
+    "why_wrong",
+    "translation",
+    "grammar",
+    "vocab",
+    "notes",
+)
+
+
+def write_json_atomic(path: Path, data: dict) -> None:
+    tmp = path.with_suffix(".tmp")
+    with EXPLAIN_LOCK:
+        tmp.write_text(
+            json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8"
+        )
+        tmp.replace(path)
+
+
+def review_merge(rec: dict, payload: dict) -> dict:
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=400, detail="Payload phải là JSON object")
+    merged = dict(rec)
+    for field in REVIEW_FIELDS:
+        if field in payload:
+            merged[field] = payload[field]
+    status = merged.get("status")
+    if not isinstance(status, str) or status not in ve.VALID_STATUSES:
+        raise HTTPException(
+            status_code=400, detail="status phải là draft, approved hoặc rejected"
+        )
+    return merged
+
+
+def validate_question_number(q: int) -> None:
+    if q < 101 or q > 200:
+        raise HTTPException(status_code=404, detail="Câu hỏi không hợp lệ (101-200)")
+
+
+def _question_sort_key(key) -> tuple:
+    try:
+        return (0, int(key), "")
+    except (TypeError, ValueError):
+        return (1, 0, str(key))
 
 
 @app.get("/api/health")
@@ -325,6 +383,140 @@ def reading_attempts(limit: int = 10):
     return {"attempts": out}
 
 
+@app.get("/api/explanations/review/summary")
+def explanation_review_summary(test: int = 1):
+    validate_test(test)
+    data = load_explanations(test)
+    text = load_text_layer(test)
+    if data is None or text is None:
+        raise HTTPException(status_code=404, detail="Chưa có lời giải cho đề này")
+
+    answer_key = ANSWERS.get(str(test))
+    if not isinstance(answer_key, dict):
+        raise HTTPException(status_code=503, detail="Chưa có đáp án cho đề này")
+
+    issues = ve.validate_test(test, data, answer_key, text)
+
+    counts = {
+        "total": 0,
+        "draft": 0,
+        "approved": 0,
+        "rejected": 0,
+        "errors": 0,
+        "warnings": 0,
+    }
+    per_q: Dict[str, Dict[str, int]] = {}
+    for issue in issues:
+        bucket = per_q.setdefault(issue.q, {"errors": 0, "warnings": 0})
+        if issue.level == "error":
+            bucket["errors"] += 1
+            counts["errors"] += 1
+        elif issue.level == "warning":
+            bucket["warnings"] += 1
+            counts["warnings"] += 1
+
+    raw = data.get("questions")
+    records = raw if isinstance(raw, dict) else {}
+    questions = []
+    for key in sorted(records, key=_question_sort_key):
+        rec = records[key]
+        status = rec.get("status") if isinstance(rec, dict) else None
+        if status in ("draft", "approved", "rejected"):
+            counts[status] += 1
+        counts["total"] += 1
+        try:
+            number = int(key)
+        except (TypeError, ValueError):
+            number = key
+        bucket = per_q.get(str(key), {"errors": 0, "warnings": 0})
+        questions.append(
+            {
+                "q": number,
+                "status": status,
+                "errors": bucket["errors"],
+                "warnings": bucket["warnings"],
+            }
+        )
+    return {"test": test, "counts": counts, "questions": questions}
+
+
+@app.get("/api/explanations/review/{test}/{q}")
+def explanation_review_detail(test: int, q: int):
+    validate_test(test)
+    validate_question_number(q)
+    data = load_explanations(test)
+    text = load_text_layer(test)
+    if data is None or text is None:
+        raise HTTPException(status_code=404, detail="Chưa có lời giải cho đề này")
+
+    raw = data.get("questions")
+    records = raw if isinstance(raw, dict) else {}
+    rec = records.get(str(q))
+    if not isinstance(rec, dict):
+        raise HTTPException(status_code=404, detail="Chưa có lời giải cho câu này")
+
+    answer_key = ANSWERS.get(str(test))
+    if not isinstance(answer_key, dict):
+        raise HTTPException(status_code=503, detail="Chưa có đáp án cho đề này")
+
+    issues = ve.validate_question(q, rec, answer_key, text.get("pages", {}))
+    return {
+        "test": test,
+        "q": q,
+        "record": rec,
+        "issues": [asdict(issue) for issue in issues],
+    }
+
+
+@app.put("/api/explanations/review/{test}/{q}")
+def explanation_review_save(test: int, q: int, payload: Any = Body(...)):
+    validate_test(test)
+    validate_question_number(q)
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=400, detail="Payload phải là JSON object")
+
+    data = load_explanations(test)
+    text = load_text_layer(test)
+    if data is None or text is None:
+        raise HTTPException(status_code=404, detail="Chưa có lời giải cho đề này")
+
+    raw = data.get("questions")
+    records = raw if isinstance(raw, dict) else {}
+    rec = records.get(str(q))
+    if not isinstance(rec, dict):
+        raise HTTPException(status_code=404, detail="Chưa có lời giải cho câu này")
+
+    answer_key = ANSWERS.get(str(test))
+    if not isinstance(answer_key, dict):
+        raise HTTPException(status_code=503, detail="Chưa có đáp án cho đề này")
+
+    merged = review_merge(rec, payload)
+    issues = ve.validate_question(q, merged, answer_key, text.get("pages", {}))
+    serialized = [asdict(issue) for issue in issues]
+    requested = merged["status"]
+    path = explanations_path(test)
+
+    if requested == "approved" and any(issue.level == "error" for issue in issues):
+        merged["status"] = "draft"
+        records[str(q)] = merged
+        write_json_atomic(path, data)
+        return JSONResponse(
+            status_code=422,
+            content={
+                "saved": True,
+                "status": "draft",
+                "record": merged,
+                "issues": serialized,
+            },
+        )
+
+    if requested == "approved":
+        merged["review"] = {"by": "local", "at": now_iso()}
+    records[str(q)] = merged
+    write_json_atomic(path, data)
+    return {"record": merged, "issues": serialized}
+
+
 @app.get("/api/explanations/{test}")
 def reading_explanations(test: int, attempt_id: Optional[int] = None):
     validate_test(test)
@@ -384,6 +576,14 @@ def delete_state():
 @app.get("/favicon.ico")
 def favicon():
     return Response(status_code=204)
+
+
+@app.get("/review")
+def review_page():
+    path = BASE / "review.html"
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="review.html not found")
+    return FileResponse(path, media_type="text/html")
 
 
 @app.get("/")
