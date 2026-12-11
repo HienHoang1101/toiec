@@ -60,9 +60,14 @@ export async function gotoApp(page, { ws = false, seed } = {}) {
 
 /**
  * Mock the reading exam endpoints: 10 tests, parts p5/p6/p7, 75-minute limit.
- * `submit` shallow-merges over the default submit response.
+ * `submit` shallow-merges over the default submit response. `explanations` is
+ * the approved-question map served for the submitted attempt;
+ * `explanationsMissing` and `explanationsError` exercise the 404/503 paths.
  */
-export async function mockReading(page, { submit } = {}) {
+export async function mockReading(
+  page,
+  { submit, explanations, explanationsError, explanationsMissing } = {},
+) {
   const meta = {
     tests: Array.from({ length: 10 }, (_, i) => ({
       id: i + 1,
@@ -129,6 +134,16 @@ export async function mockReading(page, { submit } = {}) {
       body: JSON.stringify(submitBody),
     }),
   );
+  await page.route('**/api/explanations/**', (route) => {
+    if (explanationsMissing) return route.fulfill({ status: 404, json: { detail: 'missing' } });
+    if (explanationsError) return route.fulfill({ status: 503, json: { detail: 'down' } });
+    if (route.request().method() !== 'GET') return route.fulfill({ status: 405 });
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ test: 1, questions: explanations || {} }),
+    });
+  });
 }
 
 /** A due SRS record for `gotoApp({ seed })`. */

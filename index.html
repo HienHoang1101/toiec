@@ -1171,7 +1171,8 @@
       #ws .ws-result-wrong { margin: 0 0 4px; border: 1px solid var(--border); }
       #ws .ws-result-wrong-row {
         display: grid;
-        grid-template-columns: 90px 1fr 1fr;
+        grid-template-columns: 90px 1fr 1fr auto;
+        align-items: center;
         gap: 8px;
         padding: 6px 10px;
         border-bottom: 1px solid var(--border);
@@ -1182,6 +1183,48 @@
       #ws .ws-result-your { color: var(--error); }
       #ws .ws-result-correct { color: var(--success); }
       #ws .ws-result-wrong-empty { padding: 8px 10px; }
+      #ws .ws-result-explain-btn {
+        justify-self: end;
+        height: 22px;
+        padding: 0 8px;
+        font-size: 11px;
+      }
+      #ws .ws-result-explain-btn[aria-expanded="true"] {
+        border-color: var(--accent);
+        color: var(--text-strong);
+      }
+      #ws .ws-result-explain {
+        grid-column: 1 / -1;
+        padding: 8px 10px;
+        border-top: 1px solid var(--border);
+        background: var(--bg-title);
+        color: var(--text);
+      }
+      #ws .ws-explain-section + .ws-explain-section { margin-top: 8px; }
+      #ws .ws-explain-label {
+        display: block;
+        margin: 0 0 3px;
+        color: var(--muted-strong);
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      #ws .ws-explain-section p { margin: 0 0 2px; }
+      #ws .ws-explain-list { margin: 0; padding: 0 0 0 16px; }
+      #ws .ws-explain-list li { margin: 0 0 2px; }
+      #ws .ws-explain-list b {
+        color: var(--text-strong);
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+        font-weight: 600;
+      }
+      #ws .ws-explain-page { color: var(--muted-strong); }
+      #ws .ws-explain-quote {
+        color: var(--text-strong);
+        font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+        font-size: 13px;
+      }
+      #ws .ws-explain-muted { margin: 0; color: var(--muted-strong); }
+      #ws .ws-explain-retry { height: 22px; margin-left: 6px; padding: 0 8px; font-size: 11px; }
       #ws .ws-result-actions { display: flex; gap: 8px; margin-top: 16px; }
       #ws .ws-review { height: 100%; }
 
@@ -4662,6 +4705,11 @@ const WS = (() => {
   const readingResults = new Map();
   const reviewView = {};
   let readingSubmitInFlight = false;
+  // Task 5: approved explanations are fetched per submitted attempt and live in
+  // memory only. `resultExplainOpen` remembers which wrong rows are expanded so
+  // an in-place repaint keeps the user's open panels.
+  const readingExplain = new Map();
+  const resultExplainOpen = new Set();
 
   // ── helpers ───────────────────────────────────────────────────────────
   function pad2(n) { return String(n).padStart(2, '0'); }
@@ -7764,11 +7812,26 @@ const WS = (() => {
 
     const wrong = Array.isArray(result.wrong) ? result.wrong : [];
     const wrongHtml = wrong.length
-      ? wrong.map(w => '<div class="ws-result-wrong-row">' +
-          '<span class="ws-result-q">Câu ' + esc(w && w.q != null ? w.q : '—') + '</span>' +
-          '<span class="ws-result-your">Bạn chọn ' + esc(w && w.your ? w.your : '—') + '</span>' +
-          '<span class="ws-result-correct">Đáp án ' + esc(w && w.correct ? w.correct : '—') + '</span>' +
-          '</div>').join('')
+      ? wrong.map(w => {
+          const q = w && w.q != null ? String(w.q) : '';
+          const open = !!q && resultExplainOpen.has(testId + ':' + q);
+          const bodyId = 'result-explain-body-' + snapshot.attemptId + '-' + q;
+          return '<div class="ws-result-wrong-row">' +
+            '<span class="ws-result-q">Câu ' + esc(q || '—') + '</span>' +
+            '<span class="ws-result-your">Bạn chọn ' + esc(w && w.your ? w.your : '—') + '</span>' +
+            '<span class="ws-result-correct">Đáp án ' + esc(w && w.correct ? w.correct : '—') + '</span>' +
+            (q
+              ? '<button class="ws-btn ws-result-explain-btn" type="button"' +
+                ' data-testid="result-explain" data-ws-action="result-explain" data-q="' + esc(q) + '"' +
+                ' aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="' + esc(bodyId) + '">' +
+                'Giải thích</button>' +
+                '<div class="ws-result-explain" id="' + esc(bodyId) + '"' +
+                ' data-testid="result-explain-body" data-explain-for="' + esc(q) + '"' +
+                (open ? '' : ' hidden') + '>' +
+                resultExplainBodyHtml(snapshot, q) + '</div>'
+              : '') +
+            '</div>';
+        }).join('')
       : '<p class="ws-muted ws-result-wrong-empty">Không có câu sai.</p>';
 
     return '<section class="ws-view ws-result" data-testid="result" tabindex="-1">' +
@@ -7887,6 +7950,233 @@ const WS = (() => {
     return resultKey;
   }
 
+  /**
+   * Load approved explanations for one attempt. Uses a plain `fetch` (not
+   * `readingFetch`) so 404 (no explanation file) stays distinguishable from a
+   * transport/5xx failure: 404 → `missing`, any other non-OK → `error`.
+   * `force` retries after a failure; otherwise a settled record is reused.
+   */
+  function readingExplainLoad(testId, attemptId, force) {
+    const test = Number(testId);
+    const id = Number(attemptId);
+    if (!Number.isInteger(test) || test < 1 || !Number.isInteger(id) || id < 1) {
+      return Promise.resolve(null);
+    }
+    const current = readingExplain.get(id);
+    if (!force) {
+      if (current && current.promise) return current.promise;
+      if (current && current.state !== 'loading') return Promise.resolve(current);
+    }
+    const rec = {
+      attemptId: id,
+      testId: test,
+      state: 'loading',
+      data: null,
+      error: '',
+      promise: null
+    };
+    readingExplain.set(id, rec);
+    rec.promise = fetch(readingApiUrl('/api/explanations/' + test + '?attempt_id=' + id), { cache: 'no-store' })
+      .then(res => {
+        if (res.status === 404) {
+          rec.state = 'missing';
+          rec.data = { test, questions: {} };
+          return null;
+        }
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json().then(data => {
+          const questions = data && data.questions && typeof data.questions === 'object' &&
+            !Array.isArray(data.questions) ? data.questions : {};
+          rec.state = 'ready';
+          rec.data = { test, questions };
+        });
+      })
+      .catch(err => {
+        rec.state = 'error';
+        rec.data = null;
+        rec.error = err && err.message ? err.message : 'Không tải được giải thích.';
+        if (err) console.warn('[ws] reading explanations failed', err);
+      })
+      .then(() => {
+        rec.promise = null;
+        // The result view is keyed by tab, so `refresh()` would not rebuild its
+        // innerHTML; repaint the open panels in place instead.
+        readingExplainPaint(test);
+        return rec;
+      });
+    return rec.promise;
+  }
+
+  /** Approved record for `testId`/`q`, or null when it is not loaded. */
+  function readingExplainRecord(testId, q) {
+    const key = String(q);
+    let found = null;
+    readingExplain.forEach(rec => {
+      if (rec.state !== 'ready' || !rec.data) return;
+      if (Number(rec.data.test) !== Number(testId)) return;
+      const questions = rec.data.questions || {};
+      if (Object.prototype.hasOwnProperty.call(questions, key)) found = questions[key];
+    });
+    return found && typeof found === 'object' ? found : null;
+  }
+
+  function readingExplainLabel(text) {
+    return '<span class="ws-explain-label">' + text + '</span>';
+  }
+
+  /** Body of one approved explanation; every value is escaped. */
+  function readingExplainBodyHtml(rec) {
+    if (!rec || typeof rec !== 'object') return '';
+    const parts = [];
+    if (typeof rec.why_correct === 'string' && rec.why_correct.trim()) {
+      parts.push('<div class="ws-explain-section">' + readingExplainLabel('Vì sao đúng') +
+        '<p>' + esc(rec.why_correct) + '</p></div>');
+    }
+    const whyWrong = rec.why_wrong && typeof rec.why_wrong === 'object' && !Array.isArray(rec.why_wrong)
+      ? rec.why_wrong
+      : null;
+    if (whyWrong) {
+      const letters = Object.keys(whyWrong)
+        .filter(letter => /^[A-D]$/.test(letter))
+        .sort();
+      const rows = letters.map(letter => {
+        const text = whyWrong[letter];
+        return typeof text === 'string' && text.trim()
+          ? '<li><b>' + esc(letter) + '</b> ' + esc(text) + '</li>'
+          : '';
+      }).join('');
+      if (rows) {
+        parts.push('<div class="ws-explain-section">' + readingExplainLabel('Vì sao sai') +
+          '<ul class="ws-explain-list">' + rows + '</ul></div>');
+      }
+    }
+    const translation = rec.translation && typeof rec.translation === 'object' && !Array.isArray(rec.translation)
+      ? rec.translation
+      : null;
+    if (translation) {
+      const tq = typeof translation.question === 'string' ? translation.question.trim() : '';
+      const te = typeof translation.evidence === 'string' ? translation.evidence.trim() : '';
+      if (tq || te) {
+        parts.push('<div class="ws-explain-section">' + readingExplainLabel('Dịch') +
+          (tq ? '<p>' + esc(tq) + '</p>' : '') +
+          (te ? '<p>' + esc(te) + '</p>' : '') +
+          '</div>');
+      }
+    }
+    const grammar = Array.isArray(rec.grammar) ? rec.grammar : [];
+    const grammarRows = grammar.map(item => {
+      if (!item || typeof item !== 'object') return '';
+      const point = typeof item.point === 'string' ? item.point.trim() : '';
+      const note = typeof item.note === 'string' ? item.note.trim() : '';
+      if (!point && !note) return '';
+      return '<li>' + (point ? '<b>' + esc(point) + '</b> — ' : '') + esc(note) + '</li>';
+    }).join('');
+    if (grammarRows) {
+      parts.push('<div class="ws-explain-section">' + readingExplainLabel('Ngữ pháp') +
+        '<ul class="ws-explain-list">' + grammarRows + '</ul></div>');
+    }
+    const vocab = Array.isArray(rec.vocab) ? rec.vocab : [];
+    const vocabRows = vocab.map(item => {
+      if (!item || typeof item !== 'object') return '';
+      const word = typeof item.word === 'string' ? item.word.trim() : '';
+      const meaning = typeof item.meaning === 'string' ? item.meaning.trim() : '';
+      if (!word && !meaning) return '';
+      return '<li>' + (word ? '<b>' + esc(word) + '</b> — ' : '') + esc(meaning) + '</li>';
+    }).join('');
+    if (vocabRows) {
+      parts.push('<div class="ws-explain-section">' + readingExplainLabel('Từ vựng') +
+        '<ul class="ws-explain-list">' + vocabRows + '</ul></div>');
+    }
+    const evidence = Array.isArray(rec.evidence) ? rec.evidence : [];
+    if (evidence.length) {
+      const evidenceRows = evidence.map(item => {
+        if (!item || typeof item !== 'object') return '';
+        const quote = typeof item.quote === 'string' ? item.quote.trim() : '';
+        if (!quote) return '';
+        const page = Number(item.page);
+        return '<li><span class="ws-explain-page">Trang ' +
+          (Number.isFinite(page) ? page : '—') + '</span> ' +
+          '<q class="ws-explain-quote">' + esc(quote) + '</q></li>';
+      }).join('');
+      if (evidenceRows) {
+        parts.push('<div class="ws-explain-section">' + readingExplainLabel('Dẫn chứng') +
+          '<ul class="ws-explain-list">' + evidenceRows + '</ul></div>');
+      }
+    }
+    return parts.join('') || '<p class="ws-explain-muted">Chưa có giải thích cho câu này.</p>';
+  }
+
+  /** Panel content for one wrong row, including loading/missing/error states. */
+  function resultExplainBodyHtml(snapshot, q) {
+    const rec = readingExplain.get(Number(snapshot.attemptId));
+    if (!rec || rec.state === 'loading') {
+      return '<p class="ws-explain-muted">Đang tải giải thích…</p>';
+    }
+    if (rec.state === 'missing') {
+      return '<p class="ws-explain-muted">Chưa có giải thích cho đề này.</p>';
+    }
+    if (rec.state === 'error') {
+      return '<p class="ws-explain-muted">Không tải được giải thích. ' +
+        '<button class="ws-btn ws-explain-retry" type="button" data-testid="result-explain-retry"' +
+        ' data-ws-action="result-explain-retry" data-explain-test="' + esc(snapshot.testId) + '"' +
+        ' data-explain-attempt="' + esc(snapshot.attemptId) + '">Thử lại</button></p>';
+    }
+    const record = readingExplainRecord(snapshot.testId, q);
+    if (!record) return '<p class="ws-explain-muted">Chưa có giải thích cho câu này.</p>';
+    return readingExplainBodyHtml(record);
+  }
+
+  /** Repaint open panels of the active result after a fetch settles. */
+  function readingExplainPaint(testId) {
+    const tab = state.tabs.find(t => t.key === state.activeKey);
+    if (!tab || tab.type !== 'result') return;
+    const snapshot = readingResults.get(Number(tab.params.attemptId));
+    if (!snapshot || Number(snapshot.testId) !== Number(testId)) return;
+    $$('#ws-editor-view [data-testid="result-explain-body"]').forEach(body => {
+      const q = body.dataset ? body.dataset.explainFor : '';
+      if (!q || body.hidden) return;
+      body.innerHTML = resultExplainBodyHtml(snapshot, q);
+    });
+  }
+
+  function toggleResultExplain(el) {
+    if (!el || !el.dataset) return;
+    const tab = state.tabs.find(t => t.key === state.activeKey);
+    if (!tab || tab.type !== 'result') return;
+    const snapshot = readingResults.get(Number(tab.params.attemptId));
+    if (!snapshot) return;
+    const q = String(el.dataset.q || '');
+    if (!q) return;
+    const key = snapshot.testId + ':' + q;
+    const body = $$('#ws-editor-view [data-testid="result-explain-body"]')
+      .find(node => node.dataset && node.dataset.explainFor === q);
+    if (resultExplainOpen.has(key)) {
+      resultExplainOpen.delete(key);
+      el.setAttribute('aria-expanded', 'false');
+      if (body) body.hidden = true;
+      return;
+    }
+    resultExplainOpen.add(key);
+    el.setAttribute('aria-expanded', 'true');
+    if (!body) return;
+    body.hidden = false;
+    const rec = readingExplain.get(Number(snapshot.attemptId));
+    body.innerHTML = resultExplainBodyHtml(snapshot, q);
+    // Only fetch when nothing was requested for this attempt yet; a failed
+    // record keeps its retry control instead of refetching on every toggle.
+    if (!rec) readingExplainLoad(snapshot.testId, snapshot.attemptId);
+  }
+
+  function retryResultExplain(el) {
+    if (!el || !el.dataset) return;
+    const testId = Number(el.dataset.explainTest);
+    const attemptId = Number(el.dataset.explainAttempt);
+    if (!Number.isInteger(testId) || !Number.isInteger(attemptId)) return;
+    const body = el.closest('[data-testid="result-explain-body"]');
+    if (body) body.innerHTML = '<p class="ws-explain-muted">Đang tải giải thích…</p>';
+    readingExplainLoad(testId, attemptId, true);
+  }
+
   async function submitReading(auto, opts) {
     if (readingSubmitInFlight) return;
     const reading = readingActive();
@@ -7941,6 +8231,9 @@ const WS = (() => {
     state.reading = null;
     readingTimeUpKey = '';
     const resultKey = readingOpenResult(readingResults.get(attemptId), !auto);
+    // Load after the result tab exists so its shell renders from this state and
+    // the active tab repaints in place when the fetch settles.
+    readingExplainLoad(reading.testId, attemptId, true);
     readingLoad(true);
     // The submit added an attempt to the server history. Refresh Today's
     // "Đề gần đây" cache now so returning to Today never shows a stale table.
@@ -9146,6 +9439,8 @@ const WS = (() => {
     if (action === 'exam-retry') { submitReading(true, { force: true }); return; }
     if (action === 'result-review') { openReview(el && el.dataset ? el.dataset.reviewTest : ''); return; }
     if (action === 'result-again') { openReadingTest(el && el.dataset ? el.dataset.resultTest : ''); return; }
+    if (action === 'result-explain') { toggleResultExplain(el); return; }
+    if (action === 'result-explain-retry') { retryResultExplain(el); return; }
     if (action === 'review-prev') { reviewGoPage(-1); return; }
     if (action === 'review-next') { reviewGoPage(1); return; }
     if (action === 'review-zoom-in') { reviewZoomBy(0.2); return; }
