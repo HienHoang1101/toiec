@@ -285,6 +285,51 @@ def main() -> int:
                     f"HTTP {r.status_code} {r.text}",
                 )
 
+                # Same-origin guard (spec §4.10): a browser on another origin
+                # must not read or write the review API.
+                before_guard = client.get("/api/explanations/review/1/101").json().get("record")
+                r = client.get(
+                    "/api/explanations/review/summary?test=1",
+                    headers={"Origin": "https://evil.example"},
+                )
+                check(
+                    "review: cross-origin GET summary -> 403",
+                    r.status_code == 403,
+                    f"HTTP {r.status_code}",
+                )
+                r = client.put(
+                    "/api/explanations/review/1/101",
+                    json=dict(fixed, status="draft"),
+                    headers={"Origin": "https://evil.example"},
+                )
+                after_guard = client.get("/api/explanations/review/1/101").json().get("record")
+                check(
+                    "review: cross-origin PUT -> 403 and no write",
+                    r.status_code == 403 and after_guard == before_guard,
+                    f"HTTP {r.status_code}",
+                )
+                same_origin = {"Origin": "http://testserver"}
+                r = client.get(
+                    "/api/explanations/review/summary?test=1",
+                    headers=same_origin,
+                )
+                check(
+                    "review: same-origin GET summary -> 200",
+                    r.status_code == 200,
+                    f"HTTP {r.status_code}",
+                )
+                r = client.put(
+                    "/api/explanations/review/1/101",
+                    json=fixed,
+                    headers=same_origin,
+                )
+                check(
+                    "review: same-origin PUT -> 200",
+                    r.status_code == 200
+                    and r.json().get("record", {}).get("status") == "approved",
+                    f"HTTP {r.status_code} {r.text}",
+                )
+
                 before = client.get("/api/explanations/review/1/101").json().get("record")
                 r = client.put("/api/explanations/review/1/101", json=dict(fixed, status="pending"))
                 after = client.get("/api/explanations/review/1/101").json().get("record")

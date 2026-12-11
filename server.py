@@ -15,10 +15,11 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Optional
+from urllib.parse import urlsplit
 
 import pymupdf
 import uvicorn
-from fastapi import Body, FastAPI, HTTPException
+from fastapi import Body, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response
 from PIL import Image
@@ -235,6 +236,62 @@ def _question_sort_key(key) -> tuple:
         return (1, 0, str(key))
 
 
+DEFAULT_PORTS = {"http": 80, "https": 443}
+
+
+def _origin_parts(value: str) -> Optional[tuple]:
+    """Host and effective port of an `Origin` header, or None when unusable."""
+    try:
+        parsed = urlsplit(value)
+        host = parsed.hostname
+        port = parsed.port
+    except ValueError:
+        return None
+    if parsed.scheme not in DEFAULT_PORTS or not host:
+        return None
+    return host.lower(), port if port is not None else DEFAULT_PORTS[parsed.scheme]
+
+
+def _host_parts(value: str) -> Optional[tuple]:
+    """Host and explicit port of a `Host` header (port may be None)."""
+    try:
+        parsed = urlsplit("//" + value)
+        host = parsed.hostname
+        port = parsed.port
+    except ValueError:
+        return None
+    if not host:
+        return None
+    return host.lower(), port
+
+
+def require_same_origin(request: Request) -> None:
+    """Reject browser requests coming from another origin (spec §4.10).
+
+    `/review` and its write API are internal. The app is served same-origin, so
+    a browser page on any other origin gets 403 before any read or write.
+    Requests without an `Origin` header (curl, server-to-server) still work.
+    """
+    origin = request.headers.get("origin")
+    if not origin:
+        return
+    origin_parts = _origin_parts(origin)
+    request_parts = _host_parts(request.headers.get("host") or "")
+    if origin_parts is None or request_parts is None:
+        raise HTTPException(status_code=403, detail="Yêu cầu phải cùng origin với ứng dụng")
+    origin_host, origin_port = origin_parts
+    host_name, host_port = request_parts
+    if origin_host != host_name:
+        raise HTTPException(status_code=403, detail="Yêu cầu phải cùng origin với ứng dụng")
+    # A bare Host header hides the scheme, so accept either default port. A
+    # reverse proxy that keeps the public Host therefore stays same-origin.
+    if host_port is None and origin_port in DEFAULT_PORTS.values():
+        return
+    if host_port == origin_port:
+        return
+    raise HTTPException(status_code=403, detail="Yêu cầu phải cùng origin với ứng dụng")
+
+
 @app.get("/api/health")
 def health():
     return {
@@ -384,7 +441,8 @@ def reading_attempts(limit: int = 10):
 
 
 @app.get("/api/explanations/review/summary")
-def explanation_review_summary(test: int = 1):
+def explanation_review_summary(request: Request, test: int = 1):
+    require_same_origin(request)
     validate_test(test)
     data = load_explanations(test)
     text = load_text_layer(test)
@@ -441,7 +499,8 @@ def explanation_review_summary(test: int = 1):
 
 
 @app.get("/api/explanations/review/{test}/{q}")
-def explanation_review_detail(test: int, q: int):
+def explanation_review_detail(request: Request, test: int, q: int):
+    require_same_origin(request)
     validate_test(test)
     validate_question_number(q)
     data = load_explanations(test)
@@ -469,7 +528,8 @@ def explanation_review_detail(test: int, q: int):
 
 
 @app.put("/api/explanations/review/{test}/{q}")
-def explanation_review_save(test: int, q: int, payload: Any = Body(...)):
+def explanation_review_save(request: Request, test: int, q: int, payload: Any = Body(...)):
+    require_same_origin(request)
     validate_test(test)
     validate_question_number(q)
     if not isinstance(payload, dict):
