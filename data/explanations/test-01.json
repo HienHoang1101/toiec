@@ -3,7 +3,7 @@
   "version": 1,
   "questions": {
     "101": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -28,10 +28,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:53:58.844499+00:00"
+      }
     },
     "102": {
-      "status": "draft",
+      "status": "approved",
       "answer": "A",
       "ai_answer": "A",
       "question": {
@@ -56,10 +60,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:53:58.918815+00:00"
+      }
     },
     "103": {
-      "status": "draft",
+      "status": "approved",
       "answer": "A",
       "ai_answer": "A",
       "question": {
@@ -89,10 +97,14 @@
           "meaning": "tình trạng, trạng thái"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:53:58.966997+00:00"
+      }
     },
     "104": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -117,10 +129,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:53:59.062710+00:00"
+      }
     },
     "105": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -145,10 +161,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:53:59.128577+00:00"
+      }
     },
     "106": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -173,10 +193,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:53:59.178068+00:00"
+      }
     },
     "107": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -201,10 +225,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:53:59.238018+00:00"
+      }
     },
     "108": {
-      "status": "draft",
+      "status": "approved",
       "answer": "D",
       "ai_answer": "D",
       "question": {
@@ -229,10 +257,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:53:59.304369+00:00"
+      }
     },
     "109": {
-      "status": "draft",
+      "status": "approved",
       "answer": "A",
       "ai_answer": "A",
       "question": {
@@ -257,10 +289,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:53:59.348446+00:00"
+      }
     },
     "110": {
-      "status": "draft",
+      "status": "approved",
       "answer": "A",
       "ai_answer": "A",
       "question": {
@@ -285,10 +321,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:53:59.395697+00:00"
+      }
     },
     "111": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -313,10 +353,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:53:59.445267+00:00"
+      }
     },
     "112": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -341,10 +385,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:53:59.490797+00:00"
+      }
     },
     "113": {
-      "status": "draft",
+      "status": "approved",
       "answer": "A",
       "ai_answer": "A",
       "question": {
@@ -369,10 +417,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:53:59.545590+00:00"
+      }
     },
     "114": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -397,10 +449,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:53:59.602268+00:00"
+      }
     },
     "115": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -425,10 +481,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:53:59.666523+00:00"
+      }
     },
     "116": {
-      "status": "draft",
+      "status": "approved",
       "answer": "D",
       "ai_answer": "D",
       "question": {
@@ -453,10 +513,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:53:59.729677+00:00"
+      }
     },
     "117": {
-      "status": "draft",
+      "status": "approved",
       "answer": "A",
       "ai_answer": "A",
       "question": {
@@ -481,10 +545,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:53:59.801760+00:00"
+      }
     },
     "118": {
-      "status": "draft",
+      "status": "approved",
       "answer": "D",
       "ai_answer": "D",
       "question": {
@@ -509,10 +577,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:53:59.864574+00:00"
+      }
     },
     "119": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -537,10 +609,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:53:59.940757+00:00"
+      }
     },
     "120": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -565,10 +641,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:00.031529+00:00"
+      }
     },
     "121": {
-      "status": "draft",
+      "status": "approved",
       "answer": "D",
       "ai_answer": "D",
       "question": {
@@ -593,10 +673,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:00.087295+00:00"
+      }
     },
     "122": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -621,10 +705,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:00.158474+00:00"
+      }
     },
     "123": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -654,10 +742,14 @@
           "meaning": "thỏa thuận"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:00.222538+00:00"
+      }
     },
     "124": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -682,10 +774,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:00.285419+00:00"
+      }
     },
     "125": {
-      "status": "draft",
+      "status": "approved",
       "answer": "A",
       "ai_answer": "A",
       "question": {
@@ -710,10 +806,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:00.364918+00:00"
+      }
     },
     "126": {
-      "status": "draft",
+      "status": "approved",
       "answer": "A",
       "ai_answer": "A",
       "question": {
@@ -738,10 +838,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:00.432896+00:00"
+      }
     },
     "127": {
-      "status": "draft",
+      "status": "approved",
       "answer": "D",
       "ai_answer": "D",
       "question": {
@@ -766,10 +870,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:00.491728+00:00"
+      }
     },
     "128": {
-      "status": "draft",
+      "status": "approved",
       "answer": "D",
       "ai_answer": "D",
       "question": {
@@ -794,10 +902,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:00.562439+00:00"
+      }
     },
     "129": {
-      "status": "draft",
+      "status": "approved",
       "answer": "D",
       "ai_answer": "D",
       "question": {
@@ -827,10 +939,14 @@
           "meaning": "nhà cung cấp"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:00.647691+00:00"
+      }
     },
     "130": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -855,10 +971,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:00.732756+00:00"
+      }
     },
     "131": {
-      "status": "draft",
+      "status": "approved",
       "answer": "D",
       "ai_answer": "D",
       "question": {
@@ -883,10 +1003,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:00.793622+00:00"
+      }
     },
     "132": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -911,10 +1035,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:00.854874+00:00"
+      }
     },
     "133": {
-      "status": "draft",
+      "status": "approved",
       "answer": "A",
       "ai_answer": "A",
       "question": {
@@ -939,10 +1067,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:00.920658+00:00"
+      }
     },
     "134": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -967,10 +1099,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:00.984707+00:00"
+      }
     },
     "135": {
-      "status": "draft",
+      "status": "approved",
       "answer": "D",
       "ai_answer": "D",
       "question": {
@@ -995,10 +1131,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:01.051121+00:00"
+      }
     },
     "136": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -1023,10 +1163,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:01.105729+00:00"
+      }
     },
     "137": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -1051,10 +1195,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:01.170802+00:00"
+      }
     },
     "138": {
-      "status": "draft",
+      "status": "approved",
       "answer": "A",
       "ai_answer": "A",
       "question": {
@@ -1079,10 +1227,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:01.233096+00:00"
+      }
     },
     "139": {
-      "status": "draft",
+      "status": "approved",
       "answer": "A",
       "ai_answer": "A",
       "question": {
@@ -1107,10 +1259,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:01.300230+00:00"
+      }
     },
     "140": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -1135,10 +1291,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:01.363972+00:00"
+      }
     },
     "141": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -1163,10 +1323,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:01.439126+00:00"
+      }
     },
     "142": {
-      "status": "draft",
+      "status": "approved",
       "answer": "D",
       "ai_answer": "D",
       "question": {
@@ -1191,10 +1355,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:01.502646+00:00"
+      }
     },
     "143": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -1219,10 +1387,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:01.549510+00:00"
+      }
     },
     "144": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -1247,10 +1419,14 @@
           "meaning": "buổi tư vấn, buổi khám bệnh"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:01.617387+00:00"
+      }
     },
     "145": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -1275,10 +1451,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:01.649821+00:00"
+      }
     },
     "146": {
-      "status": "draft",
+      "status": "approved",
       "answer": "A",
       "ai_answer": "A",
       "question": {
@@ -1303,10 +1483,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:01.700554+00:00"
+      }
     },
     "147": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -1340,10 +1524,14 @@
           "meaning": "làm lại bề mặt (đường, bãi)"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:01.749901+00:00"
+      }
     },
     "148": {
-      "status": "draft",
+      "status": "approved",
       "answer": "D",
       "ai_answer": "D",
       "question": {
@@ -1377,10 +1565,14 @@
           "meaning": "mở rộng"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:01.803652+00:00"
+      }
     },
     "149": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -1414,10 +1606,14 @@
           "meaning": "người tham gia"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:01.872365+00:00"
+      }
     },
     "150": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -1451,10 +1647,14 @@
           "meaning": "đủ để chia cho mọi người"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:01.916437+00:00"
+      }
     },
     "151": {
-      "status": "draft",
+      "status": "approved",
       "answer": "D",
       "ai_answer": "D",
       "question": {
@@ -1484,10 +1684,14 @@
           "meaning": "chuyển công tác, điều chuyển"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:02.025222+00:00"
+      }
     },
     "152": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -1521,10 +1725,14 @@
           "meaning": "tham dự"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:02.072183+00:00"
+      }
     },
     "153": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -1558,10 +1766,14 @@
           "meaning": "mở cửa lại"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:02.120261+00:00"
+      }
     },
     "154": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -1595,10 +1807,14 @@
           "meaning": "phát đạt, đang lớn mạnh"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:02.179407+00:00"
+      }
     },
     "155": {
-      "status": "draft",
+      "status": "approved",
       "answer": "D",
       "ai_answer": "D",
       "question": {
@@ -1637,10 +1853,14 @@
           "meaning": "tình trạng hết hàng, phải chờ nhập thêm"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:02.250693+00:00"
+      }
     },
     "156": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -1674,10 +1894,14 @@
           "meaning": "có đệm lót"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:02.307254+00:00"
+      }
     },
     "157": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -1711,10 +1935,14 @@
           "meaning": "thông số kỹ thuật"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:02.379857+00:00"
+      }
     },
     "158": {
-      "status": "draft",
+      "status": "approved",
       "answer": "D",
       "ai_answer": "D",
       "question": {
@@ -1748,10 +1976,14 @@
           "meaning": "đang nghỉ phép"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:02.439580+00:00"
+      }
     },
     "159": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -1781,10 +2013,14 @@
           "meaning": "phát hành, ra mắt"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:02.504214+00:00"
+      }
     },
     "160": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -1818,10 +2054,14 @@
           "meaning": "đăng ký"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:02.572818+00:00"
+      }
     },
     "161": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -1855,10 +2095,14 @@
           "meaning": "cung cấp, chào bán"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:02.651245+00:00"
+      }
     },
     "162": {
-      "status": "draft",
+      "status": "approved",
       "answer": "D",
       "ai_answer": "D",
       "question": {
@@ -1888,10 +2132,14 @@
           "meaning": "chỉ, duy nhất"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:02.732619+00:00"
+      }
     },
     "163": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -1925,10 +2173,14 @@
           "meaning": "giữ lại, duy trì"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:02.762413+00:00"
+      }
     },
     "164": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -1958,10 +2210,14 @@
           "meaning": "người sáng lập"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:02.812683+00:00"
+      }
     },
     "165": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -1995,10 +2251,14 @@
           "meaning": "thuê, sử dụng lao động"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:02.894564+00:00"
+      }
     },
     "166": {
-      "status": "draft",
+      "status": "approved",
       "answer": "A",
       "ai_answer": "A",
       "question": {
@@ -2037,10 +2297,14 @@
           "meaning": "lợi thế, điểm cộng"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:02.951759+00:00"
+      }
     },
     "167": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -2075,10 +2339,14 @@
           "meaning": "hồ sơ ứng tuyển"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:03.052115+00:00"
+      }
     },
     "168": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -2112,10 +2380,14 @@
           "meaning": "lớn, trên diện rộng"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:03.124049+00:00"
+      }
     },
     "169": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -2149,10 +2421,14 @@
           "meaning": "tạm thời"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:03.214145+00:00"
+      }
     },
     "170": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -2186,10 +2462,14 @@
           "meaning": "thực đơn nếm thử nhiều món nhỏ"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:03.335670+00:00"
+      }
     },
     "171": {
-      "status": "draft",
+      "status": "approved",
       "answer": "A",
       "ai_answer": "A",
       "question": {
@@ -2223,10 +2503,14 @@
           "meaning": "thêm, bổ sung"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:03.387630+00:00"
+      }
     },
     "172": {
-      "status": "draft",
+      "status": "approved",
       "answer": "D",
       "ai_answer": "D",
       "question": {
@@ -2264,10 +2548,14 @@
           "meaning": "yêu cầu cung cấp dữ liệu"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:03.461690+00:00"
+      }
     },
     "173": {
-      "status": "draft",
+      "status": "approved",
       "answer": "A",
       "ai_answer": "A",
       "question": {
@@ -2297,10 +2585,14 @@
           "meaning": "chủ tài khoản"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:03.515296+00:00"
+      }
     },
     "174": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -2334,10 +2626,14 @@
           "meaning": "mẫu yêu cầu, biểu mẫu đề nghị"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:03.571025+00:00"
+      }
     },
     "175": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -2375,10 +2671,14 @@
           "meaning": "phía trước, xếp trước"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:03.634743+00:00"
+      }
     },
     "176": {
-      "status": "draft",
+      "status": "approved",
       "answer": "A",
       "ai_answer": "A",
       "question": {
@@ -2408,10 +2708,14 @@
           "meaning": "truyền miệng"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:03.701149+00:00"
+      }
     },
     "177": {
-      "status": "draft",
+      "status": "approved",
       "answer": "D",
       "ai_answer": "D",
       "question": {
@@ -2449,10 +2753,14 @@
           "meaning": "theo mùa"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:03.782673+00:00"
+      }
     },
     "178": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -2486,10 +2794,14 @@
           "meaning": "bản mẫu, nguyên mẫu"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:03.862244+00:00"
+      }
     },
     "179": {
-      "status": "draft",
+      "status": "approved",
       "answer": "D",
       "ai_answer": "D",
       "question": {
@@ -2523,10 +2835,14 @@
           "meaning": "chương trình khuyến mãi"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:03.928020+00:00"
+      }
     },
     "180": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -2556,10 +2872,14 @@
           "meaning": "ra mắt, đưa vào hoạt động"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:04.005906+00:00"
+      }
     },
     "181": {
-      "status": "draft",
+      "status": "approved",
       "answer": "D",
       "ai_answer": "D",
       "question": {
@@ -2593,10 +2913,14 @@
           "meaning": "địa nhiệt"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:04.061762+00:00"
+      }
     },
     "182": {
-      "status": "draft",
+      "status": "approved",
       "answer": "D",
       "ai_answer": "D",
       "question": {
@@ -2626,10 +2950,14 @@
           "meaning": "tiến hành, thực hiện"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:04.106901+00:00"
+      }
     },
     "183": {
-      "status": "draft",
+      "status": "approved",
       "answer": "A",
       "ai_answer": "A",
       "question": {
@@ -2663,10 +2991,14 @@
           "meaning": "liền kề, ngay cạnh"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:04.168710+00:00"
+      }
     },
     "184": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -2704,10 +3036,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:04.238208+00:00"
+      }
     },
     "185": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -2737,10 +3073,14 @@
           "meaning": "người bán hàng, quầy bán"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:04.317146+00:00"
+      }
     },
     "186": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -2770,10 +3110,14 @@
           "meaning": "máng xối"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:04.381926+00:00"
+      }
     },
     "187": {
-      "status": "draft",
+      "status": "approved",
       "answer": "A",
       "ai_answer": "A",
       "question": {
@@ -2807,10 +3151,14 @@
           "meaning": "tấm lợp mái"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:04.443588+00:00"
+      }
     },
     "188": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -2844,10 +3192,14 @@
           "meaning": "người thẩm định, người báo giá"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:04.491083+00:00"
+      }
     },
     "189": {
-      "status": "draft",
+      "status": "approved",
       "answer": "A",
       "ai_answer": "A",
       "question": {
@@ -2881,10 +3233,14 @@
           "meaning": "tại chỗ, tại công trình"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:04.542937+00:00"
+      }
     },
     "190": {
-      "status": "draft",
+      "status": "approved",
       "answer": "D",
       "ai_answer": "D",
       "question": {
@@ -2918,10 +3274,14 @@
           "meaning": "trông giống như"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:04.620503+00:00"
+      }
     },
     "191": {
-      "status": "draft",
+      "status": "approved",
       "answer": "D",
       "ai_answer": "D",
       "question": {
@@ -2955,10 +3315,14 @@
           "meaning": "thiết kế bìa"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:04.702201+00:00"
+      }
     },
     "192": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -2992,10 +3356,14 @@
           "meaning": "ở giai đoạn muộn, phút chót"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:04.766258+00:00"
+      }
     },
     "193": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -3025,10 +3393,14 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:04.806983+00:00"
+      }
     },
     "194": {
-      "status": "draft",
+      "status": "approved",
       "answer": "A",
       "ai_answer": "A",
       "question": {
@@ -3058,10 +3430,14 @@
           "meaning": "giá trưng bày"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:04.892273+00:00"
+      }
     },
     "195": {
-      "status": "draft",
+      "status": "approved",
       "answer": "A",
       "ai_answer": "A",
       "question": {
@@ -3095,10 +3471,14 @@
           "meaning": "màu nền"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:04.940230+00:00"
+      }
     },
     "196": {
-      "status": "draft",
+      "status": "approved",
       "answer": "B",
       "ai_answer": "B",
       "question": {
@@ -3132,10 +3512,14 @@
           "meaning": "bỏ phiếu, lá phiếu"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:05.012285+00:00"
+      }
     },
     "197": {
-      "status": "draft",
+      "status": "approved",
       "answer": "A",
       "ai_answer": "A",
       "question": {
@@ -3165,10 +3549,14 @@
           "meaning": "lỗi nhỏ trong hệ thống"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:05.067153+00:00"
+      }
     },
     "198": {
-      "status": "draft",
+      "status": "approved",
       "answer": "D",
       "ai_answer": "D",
       "question": {
@@ -3202,10 +3590,14 @@
           "meaning": "đại lý đối thủ"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:05.123333+00:00"
+      }
     },
     "199": {
-      "status": "draft",
+      "status": "approved",
       "answer": "C",
       "ai_answer": "C",
       "question": {
@@ -3239,10 +3631,14 @@
           "meaning": "có vai trò quan trọng, góp phần"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:05.181818+00:00"
+      }
     },
     "200": {
-      "status": "draft",
+      "status": "approved",
       "answer": "A",
       "ai_answer": "A",
       "question": {
@@ -3276,7 +3672,11 @@
         }
       ],
       "vocab": [],
-      "notes": ""
+      "notes": "",
+      "review": {
+        "by": "local",
+        "at": "2026-12-11T15:54:05.271150+00:00"
+      }
     }
   }
 }
