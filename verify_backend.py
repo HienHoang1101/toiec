@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import sqlite3
 import sys
+import tempfile
 from io import BytesIO
 from pathlib import Path
 
@@ -18,6 +19,10 @@ import server
 
 BASE = Path(__file__).resolve().parent
 RESULTS = []
+
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
 
 
 def check(name: str, condition: bool, detail: str = "") -> None:
@@ -80,7 +85,8 @@ def main() -> int:
         perfect = server.ANSWERS["1"]
         r = client.post("/api/reading/submit", json={"test": 1, "answers": perfect, "duration_sec": 123})
         data = r.json()
-        created_ids.append(data.get("attempt_id"))
+        test1_attempt = data.get("attempt_id")
+        created_ids.append(test1_attempt)
         check(
             "submit: perfect = 100/100, Parts 30/16/54",
             r.status_code == 200
@@ -110,6 +116,109 @@ def main() -> int:
             r.status_code == 200 and len(attempts) >= 2,
             f"{len(attempts)} attempt(s)",
         )
+
+        # Explanation serving (temp fixture; Task 3 appends review checks here)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            (tmp / "explanations").mkdir()
+            (tmp / "reading_text").mkdir()
+            key = server.ANSWERS["1"]["101"]
+            others = [x for x in "ABCD" if x != key]
+            approved = {
+                "status": "approved",
+                "answer": key,
+                "ai_answer": key,
+                "question": {"page": 1, "quote": "The company ------- a new policy last week."},
+                "evidence": [],
+                "why_correct": "Câu cần thì quá khứ đơn.",
+                "why_wrong": {others[0]: "Sai.", others[1]: "Sai.", others[2]: "Sai."},
+                "translation": {
+                    "question": "Công ty đã thực hiện chính sách mới.",
+                    "evidence": "Công ty đã thực hiện chính sách mới.",
+                },
+                "grammar": [{"point": "Thì quá khứ đơn", "note": "last week"}],
+                "vocab": [],
+            }
+            draft = dict(approved, status="draft")
+            (tmp / "explanations" / "test-01.json").write_text(
+                json.dumps(
+                    {"test": 1, "version": 1, "questions": {"101": approved, "102": draft}},
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            (tmp / "reading_text" / "test-01.json").write_text(
+                json.dumps(
+                    {
+                        "test": 1,
+                        "pages": {
+                            "1": {
+                                "width": 1200,
+                                "height": 1600,
+                                "lines": [
+                                    {"id": "1-1", "text": "The company ------- a new policy last week."},
+                                ],
+                            }
+                        },
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+
+            other = client.post(
+                "/api/reading/submit",
+                json={"test": 2, "answers": server.ANSWERS["2"], "duration_sec": 10},
+            )
+            test2_attempt = other.json().get("attempt_id") if other.status_code == 200 else None
+            if test2_attempt:
+                created_ids.append(test2_attempt)
+
+            old_exp, old_text = server.EXPLANATIONS_DIR, server.TEXT_DIR
+            server.EXPLANATIONS_DIR, server.TEXT_DIR = tmp / "explanations", tmp / "reading_text"
+            try:
+                r = client.get(f"/api/explanations/1?attempt_id={test1_attempt}")
+                body = r.json()
+                questions = body.get("questions") if isinstance(body, dict) else None
+                if not isinstance(questions, dict):
+                    questions = {}
+                check(
+                    "explanations: approved only",
+                    r.status_code == 200 and "101" in questions and "102" not in questions,
+                    str(body),
+                )
+                check(
+                    "explanations: public fields only",
+                    set(questions.get("101", {}))
+                    == {"answer", "question", "evidence", "why_correct", "why_wrong", "translation", "grammar", "vocab"},
+                    str(sorted(questions.get("101", {}))),
+                )
+                r = client.get("/api/explanations/1")
+                check("explanations: missing attempt_id -> 403", r.status_code == 403, f"HTTP {r.status_code}")
+                r = client.get(f"/api/explanations/1?attempt_id={test2_attempt}")
+                check("explanations: attempt of another test -> 403", r.status_code == 403, f"HTTP {r.status_code}")
+                server.EXPLANATIONS_DIR = tmp / "empty"
+                r = client.get(f"/api/explanations/1?attempt_id={test1_attempt}")
+                check("explanations: missing file -> 404", r.status_code == 404, f"HTTP {r.status_code}")
+
+                (tmp / "no-approved").mkdir()
+                (tmp / "no-approved" / "test-01.json").write_text(
+                    json.dumps(
+                        {"test": 1, "version": 1, "questions": {"102": draft}},
+                        ensure_ascii=False,
+                    ),
+                    encoding="utf-8",
+                )
+                server.EXPLANATIONS_DIR = tmp / "no-approved"
+                r = client.get(f"/api/explanations/1?attempt_id={test1_attempt}")
+                check(
+                    "explanations: no approved -> 200 with empty questions",
+                    r.status_code == 200 and r.json().get("questions") == {},
+                    f"HTTP {r.status_code} {r.text}",
+                )
+                server.EXPLANATIONS_DIR = tmp / "explanations"
+            finally:
+                server.EXPLANATIONS_DIR, server.TEXT_DIR = old_exp, old_text
 
         # State round-trip
         previous = client.get("/api/state").json().get("state")

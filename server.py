@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import sys
 import threading
 from contextlib import closing
 from datetime import datetime, timezone
@@ -28,6 +29,8 @@ CACHE_DIR = DATA_DIR / "page_cache"
 DB_PATH = DATA_DIR / "toeic.db"
 PDF_PATH = BASE / "READING ETS 2026.pdf"
 ANSWERS_PATH = DATA_DIR / "reading_answers.json"
+EXPLANATIONS_DIR = DATA_DIR / "explanations"
+TEXT_DIR = DATA_DIR / "reading_text"
 
 PAGES_PER_TEST = 28          # useful pages: PDF page 2..29 for each test
 PDF_PAGES_PER_TEST = 30      # every test block is 30 PDF pages
@@ -134,6 +137,44 @@ def part_breakdown(correct: Dict[str, str], submitted: Dict[str, str]) -> Dict[s
             "total": total,
         }
     return result
+
+
+PUBLIC_FIELDS = (
+    "answer",
+    "question",
+    "evidence",
+    "why_correct",
+    "why_wrong",
+    "translation",
+    "grammar",
+    "vocab",
+)
+
+
+def _load_json(path: Path) -> Optional[dict]:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return None
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        print(f"Cảnh báo: không đọc được {path}: {exc}", file=sys.stderr)
+        return None
+    if not isinstance(data, dict):
+        print(f"Cảnh báo: {path} không phải JSON object", file=sys.stderr)
+        return None
+    return data
+
+
+def load_explanations(test: int) -> Optional[dict]:
+    return _load_json(EXPLANATIONS_DIR / f"test-{test:02d}.json")
+
+
+def load_text_layer(test: int) -> Optional[dict]:
+    return _load_json(TEXT_DIR / f"test-{test:02d}.json")
+
+
+def public_explanation(rec: dict) -> dict:
+    return {field: rec.get(field) for field in PUBLIC_FIELDS}
 
 
 @app.get("/api/health")
@@ -282,6 +323,32 @@ def reading_attempts(limit: int = 10):
             }
         )
     return {"attempts": out}
+
+
+@app.get("/api/explanations/{test}")
+def reading_explanations(test: int, attempt_id: Optional[int] = None):
+    validate_test(test)
+    if attempt_id is None:
+        raise HTTPException(status_code=403, detail="Thiếu attempt_id")
+
+    with closing(connect()) as conn:
+        row = conn.execute(
+            "SELECT id, test FROM reading_attempts WHERE id = ?", (attempt_id,)
+        ).fetchone()
+    if row is None or row["test"] != test:
+        raise HTTPException(status_code=403, detail="attempt_id không hợp lệ")
+
+    data = load_explanations(test)
+    if data is None:
+        raise HTTPException(status_code=404, detail="Chưa có lời giải cho đề này")
+
+    records = data.get("questions")
+    questions: Dict[str, dict] = {}
+    if isinstance(records, dict):
+        for q, rec in records.items():
+            if isinstance(rec, dict) and rec.get("status") == "approved":
+                questions[str(q)] = public_explanation(rec)
+    return {"test": test, "questions": questions}
 
 
 @app.get("/api/state")
