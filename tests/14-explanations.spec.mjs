@@ -156,3 +156,68 @@ test('review drawer does not reopen with the previous attempt after a retake', a
   await expect(page.getByTestId('review-view')).toBeVisible();
   await expect(page.getByTestId('review-explain')).toBeHidden();
 });
+
+test('retake never reuses the previous attempt explanation', async ({ page }) => {
+  let submits = 0;
+  await mockReading(page, { explanations: EXPLAIN });
+  // Each submit gets a distinct attempt id, like the real server.
+  await page.route('**/api/reading/submit', route => {
+    submits += 1;
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        ok: true,
+        attempt_id: submits,
+        test: 1,
+        score: 85,
+        total: 100,
+        percent: 85,
+        wrong: [{ q: 101, your: 'B', correct: 'A' }],
+        unanswered: [],
+        duration_sec: 120,
+      }),
+    });
+  });
+  // Attempt 1 has an approved explanation for q101; the retake has none.
+  await page.route('**/api/explanations/**', route => {
+    const attempt = Number(new URL(route.request().url()).searchParams.get('attempt_id'));
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ test: 1, questions: attempt === 1 ? EXPLAIN : {} }),
+    });
+  });
+  await gotoApp(page, { ws: true });
+  await submitWrong(page);
+  const firstBody = page.locator('[data-testid="result-explain-body"][data-explain-for="101"]');
+  await page.locator('[data-testid="result-explain"][data-q="101"]').click();
+  await expect(firstBody).toContainText('Vì sao đúng');
+  await expect(firstBody).toContainText('last week');
+
+  // Retake the same test: attempt 2 has no approved explanation for q101.
+  await page.getByTestId('activity-exam').click();
+  await page.getByTestId('reading-test').first().click();
+  await page.getByTestId('exam-start').click();
+  await page.locator('[data-testid="sheet"] [data-q="101"][data-a="B"]').click();
+  await page.getByTestId('exam-submit').click();
+  await page.getByTestId('dialog-confirm').click();
+  await expect.poll(() => submits).toBe(2);
+  await expect(page.getByTestId('result')).toBeVisible();
+
+  const btn = page.locator('[data-testid="result-explain"][data-q="101"]');
+  // A retake starts collapsed: the open row from attempt 1 is not inherited.
+  await expect(btn).toHaveAttribute('aria-expanded', 'false');
+  await btn.click();
+  const body = page.locator('[data-testid="result-explain-body"][data-explain-for="101"]');
+  await expect(body).toContainText('Chưa có giải thích cho câu này.');
+  await expect(body).not.toContainText('Câu cần thì quá khứ đơn');
+
+  // The review drawer follows the new attempt, not the old approved record.
+  await page.getByTestId('result-review').click();
+  await page.getByTestId('review-q-101').click();
+  const drawer = page.getByTestId('review-explain');
+  await expect(drawer).toBeVisible();
+  await expect(drawer).toContainText('Chưa có giải thích cho câu này.');
+  await expect(drawer).not.toContainText('Câu cần thì quá khứ đơn');
+});

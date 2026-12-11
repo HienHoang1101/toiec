@@ -4779,8 +4779,9 @@ const WS = (() => {
   const reviewExplain = { testId: 0, attemptId: 0, q: 0 };
   let readingSubmitInFlight = false;
   // Task 5: approved explanations are fetched per submitted attempt and live in
-  // memory only. `resultExplainOpen` remembers which wrong rows are expanded so
-  // an in-place repaint keeps the user's open panels.
+  // memory only. `resultExplainOpen` remembers which wrong rows are expanded,
+  // keyed by attempt and question, so an in-place repaint keeps the user's open
+  // panels and a retake never inherits them.
   const readingExplain = new Map();
   const resultExplainOpen = new Set();
 
@@ -7900,7 +7901,7 @@ const WS = (() => {
     const wrongHtml = wrong.length
       ? wrong.map(w => {
           const q = w && w.q != null ? String(w.q) : '';
-          const open = !!q && resultExplainOpen.has(testId + ':' + q);
+          const open = !!q && resultExplainOpen.has(snapshot.attemptId + ':' + q);
           const bodyId = 'result-explain-body-' + snapshot.attemptId + '-' + q;
           return '<div class="ws-result-wrong-row">' +
             '<span class="ws-result-q">Câu ' + esc(q || '—') + '</span>' +
@@ -8096,17 +8097,15 @@ const WS = (() => {
     return rec.promise;
   }
 
-  /** Approved record for `testId`/`q`, or null when it is not loaded. */
-  function readingExplainRecord(testId, q) {
+  /** Approved record for one attempt/question, or null when it is not loaded. */
+  function readingExplainRecord(attemptId, q) {
+    const rec = readingExplain.get(Number(attemptId));
+    if (!rec || rec.state !== 'ready' || !rec.data) return null;
+    const questions = rec.data.questions || {};
     const key = String(q);
-    let found = null;
-    readingExplain.forEach(rec => {
-      if (rec.state !== 'ready' || !rec.data) return;
-      if (Number(rec.data.test) !== Number(testId)) return;
-      const questions = rec.data.questions || {};
-      if (Object.prototype.hasOwnProperty.call(questions, key)) found = questions[key];
-    });
-    return found && typeof found === 'object' ? found : null;
+    if (!Object.prototype.hasOwnProperty.call(questions, key)) return null;
+    const record = questions[key];
+    return record && typeof record === 'object' ? record : null;
   }
 
   function readingExplainLabel(text) {
@@ -8221,7 +8220,7 @@ const WS = (() => {
         ' data-ws-action="result-explain-retry" data-explain-test="' + esc(snapshot.testId) + '"' +
         ' data-explain-attempt="' + esc(snapshot.attemptId) + '">Thử lại</button></p>';
     }
-    const record = readingExplainRecord(snapshot.testId, q);
+    const record = readingExplainRecord(snapshot.attemptId, q);
     if (!record) return '<p class="ws-explain-muted">Chưa có giải thích cho câu này.</p>';
     return readingExplainBodyHtml(record);
   }
@@ -8247,7 +8246,7 @@ const WS = (() => {
     if (!snapshot) return;
     const q = String(el.dataset.q || '');
     if (!q) return;
-    const key = snapshot.testId + ':' + q;
+    const key = snapshot.attemptId + ':' + q;
     const body = $$('#ws-editor-view [data-testid="result-explain-body"]')
       .find(node => node.dataset && node.dataset.explainFor === q);
     if (resultExplainOpen.has(key)) {
@@ -8544,7 +8543,7 @@ const WS = (() => {
         '<button class="ws-btn ws-explain-retry" type="button" data-testid="review-explain-retry"' +
         ' data-ws-action="review-explain-retry">Thử lại</button></p>';
     } else {
-      const record = readingExplainRecord(snapshot.testId, q);
+      const record = readingExplainRecord(snapshot.attemptId, q);
       if (!record) {
         sig = 'ready:none';
         html = '<p class="ws-explain-muted">Chưa có giải thích cho câu này.</p>';
