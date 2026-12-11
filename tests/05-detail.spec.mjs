@@ -16,6 +16,35 @@ test('clicking a word fills the detail pane', async ({ page }) => {
   await expect(page.getByTestId('session-word')).toHaveText('carry');
 });
 
+test('pronunciation button shows pause bars while speaking', async ({ page }) => {
+  await page.addInitScript(() => {
+    const synth = {
+      speaking: true,
+      paused: false,
+      speak() {},
+      cancel() {},
+      pause() { this.paused = true; this.speaking = false; },
+      resume() { this.paused = false; this.speaking = true; },
+    };
+    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: synth });
+    window.SpeechSynthesisUtterance = function (text) { this.text = text; };
+  });
+  await gotoApp(page, { ws: true });
+  await page.getByTestId('activity-vocab').click();
+  await page.getByTestId('tree-test-lc-1').click();
+  await page.getByTestId('vocab-row').filter({ hasText: 'carry' }).click();
+  const btn = page.getByTestId('detail-audio');
+  await btn.click();
+  const bars = btn.locator('.pron-bars');
+  await expect(bars).toBeVisible();
+  await expect(bars.locator('i')).toHaveCount(2);
+  const barWidth = await bars.locator('i').first().evaluate(el => el.getBoundingClientRect().width);
+  expect(barWidth).toBeGreaterThan(0);
+  await btn.click();
+  await expect(btn).toHaveText('▶');
+  await btn.click();
+  await expect(bars).toBeVisible();
+});
 test('closing the detail pane clears it', async ({ page }) => {
   await gotoApp(page, { ws: true, seed: { 'toeic2026.srs.v1': { v:1, words:{ 'lc-1-0': dueRecord() }, meta:{} } }});
   await page.getByTestId('activity-vocab').click();

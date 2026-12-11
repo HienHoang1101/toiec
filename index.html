@@ -721,6 +721,24 @@
         cursor: pointer;
       }
       #ws .ws-vocab-icon:hover { background: rgba(255, 255, 255, 0.1); color: var(--text-strong); }
+      #ws .ws-vocab-icon.speaking { color: var(--accent-text); }
+      /* The pause state is two bars; without explicit geometry the empty <i>
+         elements have zero size and the button looks blank while speaking. */
+      #ws .pron-bars {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        width: 10px;
+        height: 12px;
+      }
+      #ws .pron-bars i {
+        display: block;
+        width: 2px;
+        height: 10px;
+        background: currentColor;
+        border-radius: 1px;
+      }
       #ws .ws-vocab-star[aria-pressed="true"] { color: var(--star); }
       #ws .ws-vocab-row.is-selected .ws-vocab-star[aria-pressed="true"] { color: var(--star); }
       #ws .ws-vocab-empty {
