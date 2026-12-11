@@ -52,9 +52,13 @@ pip install -r requirements.txt
 Lời giải mới soạn ở trạng thái `draft` và phải duyệt trước khi hiện cho người học. Chạy `python server.py` rồi mở `http://127.0.0.1:8123/review?test=1`.
 
 1. Lọc **Có lỗi** để xử lý các câu validator báo trước, đối chiếu với ảnh trang đề bên phải.
-2. Sửa `answer`, `evidence`, `why_correct`, `why_wrong`, `translation`, `grammar`, `vocab` nếu cần.
+2. Sửa `answer`, `evidence`, `why_correct`, `why_wrong`, `translation`, `grammar`, `vocab`, `notes`, kể cả `question.page` và `question.quote` nếu cần.
 3. **Lưu nháp** giữ nguyên chỉnh sửa kể cả khi câu còn lỗi. **Duyệt** chỉ thành công khi không còn lỗi; duyệt câu còn lỗi sẽ bị hạ về nháp.
 4. Sau khi duyệt, chỉ bản `approved` mới được `/api/explanations/{test}` trả về sau khi nộp bài.
+
+Mỗi lần lưu ghi thẳng vào `data/explanations/test-01.json` (không có bản nháp riêng). Duyệt xong cả 100 câu thì commit file dữ liệu đã duyệt.
+
+**Bảo mật:** `/review` và API review không có xác thực ở tầng ứng dụng. Chỉ chạy ở máy local, hoặc đặt sau Caddy/basic auth (xem `Caddyfile.example`); không mở cổng 8123 trực tiếp ra Internet. Image Docker chạy uvicorn với `--host 0.0.0.0`, nên bắt buộc phải nằm sau proxy có xác thực. `/review` trong Docker chỉ hiện được ảnh trang đề khi mount `READING ETS 2026.pdf`; bản local có sẵn PDF nên xem được bình thường.
 
 ## Kiểm thử / tái tạo
 
