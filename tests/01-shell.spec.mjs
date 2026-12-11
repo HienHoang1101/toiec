@@ -9,6 +9,17 @@ test('shell renders title bar, activity and status bar', async ({ page }) => {
   await expect(page.getByTestId('activity-today')).toHaveAttribute('aria-current', 'page');
   await expect(page.getByTestId('statusbar')).toBeVisible();
 });
+test('collapsed sidebar reopens when an activity icon is clicked', async ({ page }) => {
+  await gotoApp(page, { ws: true });
+  await page.getByTestId('sidebar-toggle').click();
+  await expect(page.getByTestId('sidebar')).toBeHidden();
+  await page.getByTestId('activity-vocab').click();
+  await expect(page.getByTestId('sidebar')).toBeVisible();
+  await expect(page.getByTestId('sidebar-title')).toHaveText('Từ vựng');
+  await expect(page.getByTestId('sidebar-toggle')).toHaveAttribute('aria-expanded', 'true');
+  await page.reload();
+  await expect(page.getByTestId('sidebar')).toBeVisible();
+});
 test('toast and confirm work', async ({ page }) => {
   await gotoApp(page, { ws: true });
   await page.evaluate(() => WS.toast('Xin chào'));

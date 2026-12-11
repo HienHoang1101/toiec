@@ -9919,6 +9919,9 @@ const WS = (() => {
     const activityBtn = target.closest('.ws-activity-btn');
     if (activityBtn && activityBtn.dataset.activity) {
       e.preventDefault();
+      // Clicking an activity icon must reveal the sidebar again when it was
+      // collapsed; the icon still switches the activity as before.
+      if (state.sidebarCollapsed) setSidebarCollapsed(false);
       chooseActivity(activityBtn.dataset.activity);
       return;
     }
