@@ -29,7 +29,14 @@ test('opens from practice, focuses the input, and grades a correct answer', asyn
   await page.getByTestId('dictation-input').fill(answer);
   await page.getByTestId('dictation-input').press('Enter');
   await expect(page.getByTestId('dictation-feedback')).toContainText('Chính xác');
-  await expect(page.getByTestId('dictation-result')).toBeVisible({ timeout: 2500 });
+  await expect(page.getByTestId('dictation-answer')).toContainText(answer);
+  // The answer stays until the learner explicitly moves on.
+  await page.waitForTimeout(1200);
+  await expect(page.getByTestId('dictation-result')).toBeHidden();
+  const next = page.getByTestId('dictation-submit');
+  await expect(next).toHaveText('Câu tiếp (Enter)');
+  await next.click();
+  await expect(page.getByTestId('dictation-result')).toBeVisible();
   await expect(page.getByTestId('dictation-score')).toContainText('1 / 1');
 });
 
@@ -91,7 +98,7 @@ test('tap Ctrl replays; Ctrl+C does not', async ({ page }) => {
   await expect.poll(() => page.evaluate(() => window.__spoken.length)).toBe(2);
 });
 
-test('replay on a correct answer cancels auto-advance', async ({ page }) => {
+test('replay after a correct answer keeps the answer and next button', async ({ page }) => {
   await page.addInitScript(() => {
     window.__spoken = [];
     const synth = window.speechSynthesis;
@@ -111,11 +118,13 @@ test('replay on a correct answer cancels auto-advance', async ({ page }) => {
   await page.getByTestId('dictation-input').fill(answer);
   await page.getByTestId('dictation-input').press('Enter');
   await expect(page.getByTestId('dictation-feedback')).toContainText('Chính xác');
-  await page.keyboard.press('Control');
-  await expect.poll(() => page.evaluate(() => window.__spoken.length)).toBe(2);
   await page.waitForTimeout(1200);
   await expect(page.getByTestId('dictation-result')).toBeHidden();
-  await page.getByTestId('dictation-input').press('Enter');
+  await page.keyboard.press('Control');
+  await expect.poll(() => page.evaluate(() => window.__spoken.length)).toBe(2);
+  await expect(page.getByTestId('dictation-feedback')).toContainText('Chính xác');
+  await expect(page.getByTestId('dictation-submit')).toHaveText('Câu tiếp (Enter)');
+  await page.getByTestId('dictation-submit').click();
   await expect(page.getByTestId('dictation-result')).toBeVisible();
   await page.keyboard.press('Control');
   await expect.poll(() => page.evaluate(() => window.__spoken.length)).toBe(2);
@@ -276,7 +285,8 @@ test('wrong-only retry runs the wrong words again', async ({ page }) => {
   await page.getByTestId('dictation-input').fill(answer);
   await page.getByTestId('dictation-input').press('Enter');
   await expect(page.getByTestId('dictation-feedback')).toContainText('Chính xác');
-  await expect(page.getByTestId('dictation-result')).toBeVisible({ timeout: 2500 });
+  await page.getByTestId('dictation-submit').click();
+  await expect(page.getByTestId('dictation-result')).toBeVisible();
   await expect(page.getByTestId('dictation-score')).toContainText('1 / 1');
 });
 

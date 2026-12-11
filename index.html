@@ -6998,7 +6998,7 @@ const WS = (() => {
         '<label class="ws-dict-label" for="ws-dict-input">Gõ lại từ vừa nghe</label>' +
         '<input id="ws-dict-input" class="ws-dict-input" type="text" data-testid="dictation-input" data-dict="input"' +
         ' autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="ws-dict-hint ws-dict-feedback">' +
-        '<p class="ws-dict-hint" id="ws-dict-hint">Ctrl: nghe lại · Enter: kiểm tra</p>' +
+        '<p class="ws-dict-hint" id="ws-dict-hint" data-dict="hint">Ctrl: nghe lại · Enter: kiểm tra</p>' +
         '<div class="ws-dict-actions">' +
           '<button class="ws-btn" type="button" data-ws-action="dictation-replay" data-testid="dictation-replay" title="Nghe lại (Ctrl)" aria-label="Nghe lại (Ctrl)">Nghe lại</button>' +
           '<button class="ws-btn ws-btn-primary" type="button" data-ws-action="dictation-submit" data-testid="dictation-submit" data-dict="submit">Kiểm tra (Enter)</button>' +
@@ -7118,14 +7118,8 @@ const WS = (() => {
     if (dictation.lastOk) dictation.correct++;
     else dictation.wrong.push(item);
     dictation.focusPending = null;
-    if (dictation.lastOk) {
-      const token = dictation.token;
-      dictation.timer = setTimeout(() => {
-        if (!dictation || dictation.token !== token || !dictation.checked) return;
-        dictation.timer = null;
-        dictationAdvance();
-      }, 900);
-    }
+    // Keep the answer on screen until the learner clicks "Câu tiếp" or presses
+    // Enter; the old 900 ms auto-advance was too short to read it.
     paintDictation();
   }
 
@@ -7233,7 +7227,13 @@ const WS = (() => {
     const feedback = $('[data-dict="feedback"]', view);
     const answer = $('[data-dict="answer"]', view);
     const submit = $('[data-dict="submit"]', view);
+    const hint = $('[data-dict="hint"]', view);
     const example = $('[data-dict="example"]', view);
+    if (hint) {
+      hint.textContent = dictation.checked
+        ? 'Enter hoặc nút Câu tiếp để sang câu sau'
+        : 'Ctrl: nghe lại · Enter: kiểm tra';
+    }
     const sig = dictation.token + '|' + dictation.idx + '|' + (dictation.checked ? '1' : '0');
     if (dictation.renderSig !== sig) {
       dictation.renderSig = sig;
@@ -7264,7 +7264,7 @@ const WS = (() => {
         example.hidden = !item.ex;
       }
       if (input) input.readOnly = true;
-      if (submit) submit.textContent = 'Tiếp tục (Enter)';
+      if (submit) submit.textContent = 'Câu tiếp (Enter)';
     }
     if (!dictation.checked && dictation.spokenKey !== dictation.token + '|' + dictation.idx) {
       dictationSpeak();
