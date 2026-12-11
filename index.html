@@ -8119,6 +8119,23 @@ const WS = (() => {
     // plain "Trang N" label so its behaviour does not change.
     const pageJump = !!(opts && opts.pageJump);
     const parts = [];
+    // Show the original question in the result tab too, so the learner does
+    // not have to switch to "Xem lại" just to see what was asked.
+    const question = rec.question && typeof rec.question === 'object' && !Array.isArray(rec.question)
+      ? rec.question
+      : null;
+    const questionQuote = question && typeof question.quote === 'string' ? question.quote.trim() : '';
+    const questionPage = question ? Number(question.page) : NaN;
+    const answer = typeof rec.answer === 'string' ? rec.answer.trim() : '';
+    if (questionQuote) {
+      const label = 'Câu hỏi' +
+        (Number.isFinite(questionPage) && questionPage >= 1 ? ' · Trang ' + questionPage : '') +
+        (answer ? ' · Đáp án ' + answer : '');
+      parts.push('<div class="ws-explain-section ws-explain-question">' +
+        readingExplainLabel(label) +
+        '<q class="ws-explain-quote">' + esc(questionQuote) + '</q></div>');
+    }
+    const evidence = Array.isArray(rec.evidence) ? rec.evidence : [];
     if (typeof rec.why_correct === 'string' && rec.why_correct.trim()) {
       parts.push('<div class="ws-explain-section">' + readingExplainLabel('Vì sao đúng') +
         '<p>' + esc(rec.why_correct) + '</p></div>');
@@ -8147,10 +8164,13 @@ const WS = (() => {
     if (translation) {
       const tq = typeof translation.question === 'string' ? translation.question.trim() : '';
       const te = typeof translation.evidence === 'string' ? translation.evidence.trim() : '';
-      if (tq || te) {
+      // Part 5/6 have no evidence, and their translation.evidence duplicates
+      // the completed sentence; render it once instead of twice.
+      const showEvidenceTranslation = !!te && evidence.length > 0 && te !== tq;
+      if (tq || showEvidenceTranslation) {
         parts.push('<div class="ws-explain-section">' + readingExplainLabel('Dịch') +
           (tq ? '<p>' + esc(tq) + '</p>' : '') +
-          (te ? '<p>' + esc(te) + '</p>' : '') +
+          (showEvidenceTranslation ? '<p>' + esc(te) + '</p>' : '') +
           '</div>');
       }
     }
@@ -8178,7 +8198,6 @@ const WS = (() => {
       parts.push('<div class="ws-explain-section">' + readingExplainLabel('Từ vựng') +
         '<ul class="ws-explain-list">' + vocabRows + '</ul></div>');
     }
-    const evidence = Array.isArray(rec.evidence) ? rec.evidence : [];
     if (evidence.length) {
       let evidenceNo = 0;
       const evidenceRows = evidence.map(item => {

@@ -36,6 +36,11 @@ test('result shows approved explanation for a wrong answer', async ({ page }) =>
   await expect(body).toBeVisible();
   await expect(body).toContainText('Vì sao đúng');
   await expect(body).toContainText('last week');
+  // The original question and the correct answer must be visible without
+  // switching to the review tab, and the Part 5/6 translation must appear once.
+  await expect(body).toContainText('The company ------- a new policy last week.');
+  await expect(body).toContainText('Đáp án A');
+  await expect(body.locator('p', { hasText: 'Công ty đã thực hiện chính sách mới.' })).toHaveCount(1);
   await btn.click();
   await expect(body).toBeHidden();
 });
