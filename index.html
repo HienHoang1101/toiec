@@ -567,7 +567,7 @@
         font: 16px/1.4 "Cascadia Code", Consolas, "Courier New", monospace;
       }
       #ws .ws-dict-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-      #ws .ws-dict-input[readonly] { color: var(--muted-strong); }
+      #ws .ws-dict-input[readonly] { color: var(--muted-title); }
       #ws .ws-dict-hint { margin: 0; color: var(--muted); font-size: 11px; }
       #ws .ws-dict-actions { display: flex; gap: 8px; }
       #ws .ws-dict-answer { display: flex; flex-direction: column; gap: 6px; }
@@ -6842,7 +6842,7 @@ const WS = (() => {
         ' autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="ws-dict-hint ws-dict-feedback">' +
         '<p class="ws-dict-hint" id="ws-dict-hint">Ctrl: nghe lại · Enter: kiểm tra</p>' +
         '<div class="ws-dict-actions">' +
-          '<button class="ws-btn" type="button" data-ws-action="dictation-replay" data-testid="dictation-replay" title="Nghe lại (Ctrl)">Nghe lại</button>' +
+          '<button class="ws-btn" type="button" data-ws-action="dictation-replay" data-testid="dictation-replay" title="Nghe lại (Ctrl)" aria-label="Nghe lại (Ctrl)">Nghe lại</button>' +
           '<button class="ws-btn ws-btn-primary" type="button" data-ws-action="dictation-submit" data-testid="dictation-submit" data-dict="submit">Kiểm tra (Enter)</button>' +
         '</div>' +
         '<p class="ws-quiz-feedback" id="ws-dict-feedback" data-testid="dictation-feedback" data-dict="feedback" aria-live="polite"></p>' +
@@ -6924,11 +6924,11 @@ const WS = (() => {
     const item = dictation.items[dictation.idx];
     const api = srs();
     if (!item || !api || !api.speakWord) return;
-    const view = document.getElementById('ws-editor-view');
-    const btn = view ? $('[data-testid="dictation-replay"]', view) : null;
     dictation.spokenKey = dictation.token + '|' + dictation.idx;
     if (api.stopAudio) api.stopAudio();
-    api.speakWord(item, btn);
+    // No button: speakWord toggles a ▶ icon button, which would overwrite the
+    // replay button's label, title and aria-label with "Phát âm"/"Tạm dừng".
+    api.speakWord(item, null);
   }
 
   function dictationReplay() {
@@ -6938,6 +6938,9 @@ const WS = (() => {
       dictation.timer = null;
     }
     dictationSpeak();
+    const view = document.getElementById('ws-editor-view');
+    const input = view ? $('[data-dict="input"]', view) : null;
+    if (input && !dialogClose) focusEl(input);
   }
 
   function dictationCheck() {
@@ -9394,6 +9397,19 @@ const WS = (() => {
       e.preventDefault();
       dictationSubmit();
       return;
+    }
+    // On the graded answer, Enter should advance wherever focus landed in the
+    // dictation view (unless a button or link owns the key).
+    const dictView = e.target && typeof e.target.closest === 'function'
+      ? e.target.closest('[data-testid="dictation-view"]')
+      : null;
+    if (dictView && dictation && dictation.checked && e.key === 'Enter' && !e.isComposing) {
+      const control = e.target.closest('button, a, input, textarea, select, [role="button"]');
+      if (!control) {
+        e.preventDefault();
+        dictationSubmit();
+        return;
+      }
     }
     const treeNode = e.target && typeof e.target.closest === 'function'
       ? e.target.closest('[data-tree-node]')
