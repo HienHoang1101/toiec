@@ -204,7 +204,7 @@ def write_json_atomic(path: Path, data: dict) -> None:
     tmp = path.with_suffix(".tmp")
     with EXPLAIN_LOCK:
         tmp.write_text(
-            json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8"
+            json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8"
         )
         tmp.replace(path)
 
