@@ -9,8 +9,10 @@ WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY index.html server.py ./
+COPY index.html review.html server.py verify_explanations.py ./
 COPY data/reading_answers.json ./data/reading_answers.json
+COPY data/reading_text ./data/reading_text
+COPY data/explanations ./data/explanations
 
 EXPOSE 8123
 

@@ -18,7 +18,8 @@ pip install -r requirements.txt
 - `https://hienhoang1101.github.io/toiec/` — workspace tĩnh (Từ vựng, phiên SRS, quiz, flashcard, cài đặt, palette).
 - Reading và đồng bộ cần server; trên Pages API trả 404 nên status là Offline và mục Reading báo chạy `run-server.bat`.
 - Tiến độ trên Pages nằm trong localStorage của origin Pages, tách khỏi bản local/server; dùng Xuất/Nhập để chuyển.
-- Site Pages là public (repo public), gồm cả `data/reading_answers.json`; không dùng nếu bạn muốn nội dung riêng tư.
+- Site Pages là public (repo public), gồm cả `data/reading_answers.json` và `data/explanations/`; không dùng nếu bạn muốn nội dung riêng tư.
+- Lời giải là dữ liệu tĩnh trong `data/explanations/` nên cũng public giống đáp án; Pages không có API nên tab Giải thích vẫn cần server.
 
 ## Giao diện workspace
 
@@ -41,8 +42,19 @@ pip install -r requirements.txt
 ## Dữ liệu
 
 - `data/reading_answers.json` — đáp án RC 101–200 của 10 đề.
+- `data/reading_text/` — text layer 28 trang/đề (một file mỗi đề), dùng để đối chiếu trích dẫn và mở đúng trang.
+- `data/explanations/` — lời giải tiếng Việt 101–200 (một file mỗi đề); chỉ bản đã duyệt mới được trả về.
 - `data/toeic.db` — tiến độ SRS và lịch sử làm bài (tự tạo, không commit).
 - `data/page_cache/` — cache ảnh trang đề (tự tạo, không commit).
+
+## Duyệt lời giải
+
+Lời giải mới soạn ở trạng thái `draft` và phải duyệt trước khi hiện cho người học. Chạy `python server.py` rồi mở `http://127.0.0.1:8123/review?test=1`.
+
+1. Lọc **Có lỗi** để xử lý các câu validator báo trước, đối chiếu với ảnh trang đề bên phải.
+2. Sửa `answer`, `evidence`, `why_correct`, `why_wrong`, `translation`, `grammar`, `vocab` nếu cần.
+3. **Lưu nháp** giữ nguyên chỉnh sửa kể cả khi câu còn lỗi. **Duyệt** chỉ thành công khi không còn lỗi; duyệt câu còn lỗi sẽ bị hạ về nháp.
+4. Sau khi duyệt, chỉ bản `approved` mới được `/api/explanations/{test}` trả về sau khi nộp bài.
 
 ## Kiểm thử / tái tạo
 
@@ -55,6 +67,9 @@ python verify_backend.py
 
 # Tái tạo đáp án từ ĐÁP ÁN.pdf
 python build_reading_answers.py
+
+# Kiểm tra text layer + lời giải (read-only)
+python verify_explanations.py --test 1
 ```
 
 ## Ghi chú
